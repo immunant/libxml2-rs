@@ -8760,7 +8760,11 @@ unsafe extern "C" fn xmlSchemaCompareValuesInternal(
                     } else if yws as std::ffi::c_uint
                         == XML_SCHEMA_WHITESPACE_REPLACE as std::ffi::c_int as std::ffi::c_uint
                     {
-                        return xmlSchemaComparePreserveReplaceStrings(xv, yv, 0 as std::ffi::c_int);
+                        return xmlSchemaComparePreserveReplaceStrings(
+                            xv,
+                            yv,
+                            0 as std::ffi::c_int,
+                        );
                     } else if yws as std::ffi::c_uint
                         == XML_SCHEMA_WHITESPACE_COLLAPSE as std::ffi::c_int as std::ffi::c_uint
                     {

@@ -4444,7 +4444,12 @@ unsafe extern "C" fn xmlXPtrCoveringRange(
             } else {
                 let mut node: xmlNodePtr = (*loc).user as xmlNodePtr;
                 if node == (*(*ctxt).context).doc as xmlNodePtr {
-                    return xmlXPtrNewRange(node, 0 as std::ffi::c_int, node, xmlXPtrGetArity(node));
+                    return xmlXPtrNewRange(
+                        node,
+                        0 as std::ffi::c_int,
+                        node,
+                        xmlXPtrGetArity(node),
+                    );
                 } else {
                     match (*node).type_0 as std::ffi::c_uint {
                         2 => {

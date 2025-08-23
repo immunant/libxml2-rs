@@ -5293,7 +5293,11 @@ pub unsafe extern "C" fn xmlTextReaderValue(mut reader: xmlTextReaderPtr) -> *mu
                     1 as std::ffi::c_int,
                 );
             } else {
-                return xmlNodeListGetString(0 as xmlDocPtr, (*attr).children, 1 as std::ffi::c_int);
+                return xmlNodeListGetString(
+                    0 as xmlDocPtr,
+                    (*attr).children,
+                    1 as std::ffi::c_int,
+                );
             }
         }
         3 | 4 | 7 | 8 => {
