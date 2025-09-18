@@ -67,6 +67,12 @@ pub mod globals_h {
         pub fn __xmlGenericErrorContext() -> *mut *mut std::ffi::c_void;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:21"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 use self::globals_h::{__xmlGenericError, __xmlGenericErrorContext, xmlFree, xmlMalloc};
 pub use self::list_h::{
@@ -161,14 +167,14 @@ unsafe extern "C" fn xmlListLinkSearch(
     }
     lk = xmlListLowerSearch(l, data);
     if lk == (*l).sentinel {
-        return 0 as xmlLinkPtr;
+        return NULL as xmlLinkPtr;
     } else {
         if ((*l).linkCompare).expect("non-null function pointer")((*lk).data, data)
             == 0 as std::ffi::c_int
         {
             return lk;
         }
-        return 0 as xmlLinkPtr;
+        return NULL as xmlLinkPtr;
     };
 }
 #[c2rust::src_loc = "162:1"]
@@ -182,14 +188,14 @@ unsafe extern "C" fn xmlListLinkReverseSearch(
     }
     lk = xmlListHigherSearch(l, data);
     if lk == (*l).sentinel {
-        return 0 as xmlLinkPtr;
+        return NULL as xmlLinkPtr;
     } else {
         if ((*l).linkCompare).expect("non-null function pointer")((*lk).data, data)
             == 0 as std::ffi::c_int
         {
             return lk;
         }
-        return 0 as xmlLinkPtr;
+        return NULL as xmlLinkPtr;
     };
 }
 #[no_mangle]
@@ -226,7 +232,7 @@ pub unsafe extern "C" fn xmlListCreate(
     }
     (*(*l).sentinel).next = (*l).sentinel as *mut _xmlLink;
     (*(*l).sentinel).prev = (*l).sentinel as *mut _xmlLink;
-    (*(*l).sentinel).data = 0 as *mut std::ffi::c_void;
+    (*(*l).sentinel).data = NULL as *mut std::ffi::c_void;
     if deallocator.is_some() {
         (*l).linkDeallocator = deallocator as Option<unsafe extern "C" fn(xmlLinkPtr) -> ()>;
     }
@@ -269,7 +275,7 @@ pub unsafe extern "C" fn xmlListSearch(
     if !lk.is_null() {
         return (*lk).data;
     }
-    return 0 as *mut std::ffi::c_void;
+    return NULL as *mut std::ffi::c_void;
 }
 #[no_mangle]
 #[c2rust::src_loc = "251:1"]
@@ -285,7 +291,7 @@ pub unsafe extern "C" fn xmlListReverseSearch(
     if !lk.is_null() {
         return (*lk).data;
     }
-    return 0 as *mut std::ffi::c_void;
+    return NULL as *mut std::ffi::c_void;
 }
 #[no_mangle]
 #[c2rust::src_loc = "272:1"]
@@ -402,7 +408,6 @@ pub unsafe extern "C" fn xmlListRemoveAll(
     }
     while xmlListRemoveFirst(l, data) != 0 {
         count += 1;
-        count;
     }
     return count;
 }
@@ -456,7 +461,6 @@ pub unsafe extern "C" fn xmlListSize(mut l: xmlListPtr) -> std::ffi::c_int {
     while lk != (*l).sentinel {
         lk = (*lk).next as xmlLinkPtr;
         count += 1;
-        count;
     }
     return count;
 }
@@ -628,12 +632,15 @@ pub unsafe extern "C" fn xmlListDup(old: xmlListPtr) -> xmlListPtr {
     if old.is_null() {
         return 0 as xmlListPtr;
     }
-    cur = xmlListCreate(None, (*old).linkCompare as xmlListDataCompare);
+    cur = xmlListCreate(
+        ::core::mem::transmute::<libc::intptr_t, xmlListDeallocator>(NULL as libc::intptr_t),
+        (*old).linkCompare as xmlListDataCompare,
+    );
     if cur.is_null() {
         return 0 as xmlListPtr;
     }
     if 0 as std::ffi::c_int != xmlListCopy(cur, old) {
-        return 0 as xmlListPtr;
+        return NULL as xmlListPtr;
     }
     return cur;
 }

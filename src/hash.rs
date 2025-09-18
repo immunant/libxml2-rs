@@ -118,6 +118,12 @@ pub mod globals_h {
         pub static mut xmlFree: xmlFreeFunc;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:25"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::dict_h::{
     _xmlDict, xmlDict, xmlDictFree, xmlDictLookup, xmlDictOwns, xmlDictPtr, xmlDictReference,
@@ -163,6 +169,8 @@ pub struct stubData {
     pub hashscanner: xmlHashScanner,
     pub data: *mut std::ffi::c_void,
 }
+#[c2rust::src_loc = "47:9"]
+pub const MAX_HASH_LEN: std::ffi::c_int = unsafe { 8 as std::ffi::c_int };
 #[c2rust::src_loc = "82:1"]
 unsafe extern "C" fn xmlHashComputeKey(
     mut table: xmlHashTablePtr,
@@ -353,7 +361,7 @@ pub unsafe extern "C" fn xmlHashCreate(mut size: std::ffi::c_int) -> xmlHashTabl
         ::core::mem::size_of::<xmlHashTable>() as size_t
     ) as xmlHashTablePtr;
     if !table.is_null() {
-        (*table).dict = 0 as xmlDictPtr;
+        (*table).dict = NULL as xmlDictPtr;
         (*table).size = size;
         (*table).nbElems = 0 as std::ffi::c_int;
         (*table).table = xmlMalloc.expect("non-null function pointer")(
@@ -440,10 +448,9 @@ unsafe extern "C" fn xmlHashGrow(
                 ::core::mem::size_of::<xmlHashEntry>() as size_t,
             );
             let ref mut fresh9 = (*((*table).table).offset(key as isize)).next;
-            *fresh9 = 0 as *mut _xmlHashEntry;
+            *fresh9 = NULL as *mut _xmlHashEntry;
         }
         i += 1;
-        i;
     }
     i = 0 as std::ffi::c_int;
     while i < oldsize {
@@ -459,7 +466,7 @@ unsafe extern "C" fn xmlHashGrow(
                     ::core::mem::size_of::<xmlHashEntry>() as size_t,
                 );
                 let ref mut fresh10 = (*((*table).table).offset(key as isize)).next;
-                *fresh10 = 0 as *mut _xmlHashEntry;
+                *fresh10 = NULL as *mut _xmlHashEntry;
                 xmlFree.expect("non-null function pointer")(iter as *mut std::ffi::c_void);
             } else {
                 (*iter).next = (*((*table).table).offset(key as isize)).next;
@@ -469,7 +476,6 @@ unsafe extern "C" fn xmlHashGrow(
             iter = next;
         }
         i += 1;
-        i;
     }
     xmlFree.expect("non-null function pointer")(oldtable as *mut std::ffi::c_void);
     return 0 as std::ffi::c_int;
@@ -515,18 +521,16 @@ pub unsafe extern "C" fn xmlHashFree(mut table: xmlHashTablePtr, mut f: xmlHashD
                             );
                         }
                     }
-                    (*iter).payload = 0 as *mut std::ffi::c_void;
+                    (*iter).payload = NULL as *mut std::ffi::c_void;
                     if inside_table == 0 {
                         xmlFree.expect("non-null function pointer")(iter as *mut std::ffi::c_void);
                     }
                     nbElems -= 1;
-                    nbElems;
                     inside_table = 0 as std::ffi::c_int;
                     iter = next;
                 }
             }
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*table).table as *mut std::ffi::c_void);
     }
@@ -553,8 +557,8 @@ pub unsafe extern "C" fn xmlHashAddEntry(
     return xmlHashAddEntry3(
         table,
         name,
-        0 as *const xmlChar,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
+        NULL as *const xmlChar,
         userdata,
     );
 }
@@ -566,7 +570,7 @@ pub unsafe extern "C" fn xmlHashAddEntry2(
     mut name2: *const xmlChar,
     mut userdata: *mut std::ffi::c_void,
 ) -> std::ffi::c_int {
-    return xmlHashAddEntry3(table, name, name2, 0 as *const xmlChar, userdata);
+    return xmlHashAddEntry3(table, name, name2, NULL as *const xmlChar, userdata);
 }
 #[no_mangle]
 #[c2rust::src_loc = "425:1"]
@@ -579,8 +583,8 @@ pub unsafe extern "C" fn xmlHashUpdateEntry(
     return xmlHashUpdateEntry3(
         table,
         name,
-        0 as *const xmlChar,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
+        NULL as *const xmlChar,
         userdata,
         f,
     );
@@ -594,7 +598,7 @@ pub unsafe extern "C" fn xmlHashUpdateEntry2(
     mut userdata: *mut std::ffi::c_void,
     mut f: xmlHashDeallocator,
 ) -> std::ffi::c_int {
-    return xmlHashUpdateEntry3(table, name, name2, 0 as *const xmlChar, userdata, f);
+    return xmlHashUpdateEntry3(table, name, name2, NULL as *const xmlChar, userdata, f);
 }
 #[no_mangle]
 #[c2rust::src_loc = "461:1"]
@@ -602,7 +606,7 @@ pub unsafe extern "C" fn xmlHashLookup(
     mut table: xmlHashTablePtr,
     mut name: *const xmlChar,
 ) -> *mut std::ffi::c_void {
-    return xmlHashLookup3(table, name, 0 as *const xmlChar, 0 as *const xmlChar);
+    return xmlHashLookup3(table, name, NULL as *const xmlChar, NULL as *const xmlChar);
 }
 #[no_mangle]
 #[c2rust::src_loc = "476:1"]
@@ -611,7 +615,7 @@ pub unsafe extern "C" fn xmlHashLookup2(
     mut name: *const xmlChar,
     mut name2: *const xmlChar,
 ) -> *mut std::ffi::c_void {
-    return xmlHashLookup3(table, name, name2, 0 as *const xmlChar);
+    return xmlHashLookup3(table, name, name2, NULL as *const xmlChar);
 }
 #[no_mangle]
 #[c2rust::src_loc = "492:1"]
@@ -624,10 +628,10 @@ pub unsafe extern "C" fn xmlHashQLookup(
         table,
         prefix,
         name,
-        0 as *const xmlChar,
-        0 as *const xmlChar,
-        0 as *const xmlChar,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
+        NULL as *const xmlChar,
+        NULL as *const xmlChar,
+        NULL as *const xmlChar,
     );
 }
 #[no_mangle]
@@ -645,8 +649,8 @@ pub unsafe extern "C" fn xmlHashQLookup2(
         name,
         prefix2,
         name2,
-        0 as *const xmlChar,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
+        NULL as *const xmlChar,
     );
 }
 #[no_mangle]
@@ -687,7 +691,7 @@ pub unsafe extern "C" fn xmlHashAddEntry3(
     }
     key = xmlHashComputeKey(table, name, name2, name3);
     if (*((*table).table).offset(key as isize)).valid == 0 as std::ffi::c_int {
-        insert = 0 as xmlHashEntryPtr;
+        insert = NULL as xmlHashEntryPtr;
     } else if !((*table).dict).is_null() {
         insert =
             &mut *((*table).table).offset(key as isize) as *mut _xmlHashEntry as xmlHashEntryPtr;
@@ -699,7 +703,6 @@ pub unsafe extern "C" fn xmlHashAddEntry3(
                 return -(1 as std::ffi::c_int);
             }
             len = len.wrapping_add(1);
-            len;
             insert = (*insert).next as xmlHashEntryPtr;
         }
         if (*insert).name == name as *mut xmlChar
@@ -719,7 +722,6 @@ pub unsafe extern "C" fn xmlHashAddEntry3(
                 return -(1 as std::ffi::c_int);
             }
             len = len.wrapping_add(1);
-            len;
             insert = (*insert).next as xmlHashEntryPtr;
         }
         if xmlStrEqual((*insert).name, name) != 0
@@ -750,15 +752,14 @@ pub unsafe extern "C" fn xmlHashAddEntry3(
         (*entry).name3 = xmlStrdup(name3);
     }
     (*entry).payload = userdata;
-    (*entry).next = 0 as *mut _xmlHashEntry;
+    (*entry).next = NULL as *mut _xmlHashEntry;
     (*entry).valid = 1 as std::ffi::c_int;
     if !insert.is_null() {
         (*insert).next = entry as *mut _xmlHashEntry;
     }
     (*table).nbElems += 1;
-    (*table).nbElems;
-    if len > 8 as std::ffi::c_ulong {
-        xmlHashGrow(table, 8 as std::ffi::c_int * (*table).size);
+    if len > MAX_HASH_LEN as std::ffi::c_ulong {
+        xmlHashGrow(table, MAX_HASH_LEN * (*table).size);
     }
     return 0 as std::ffi::c_int;
 }
@@ -800,7 +801,7 @@ pub unsafe extern "C" fn xmlHashUpdateEntry3(
     }
     key = xmlHashComputeKey(table, name, name2, name3);
     if (*((*table).table).offset(key as isize)).valid == 0 as std::ffi::c_int {
-        insert = 0 as xmlHashEntryPtr;
+        insert = NULL as xmlHashEntryPtr;
     } else if !((*table).dict).is_null() {
         insert =
             &mut *((*table).table).offset(key as isize) as *mut _xmlHashEntry as xmlHashEntryPtr;
@@ -875,10 +876,9 @@ pub unsafe extern "C" fn xmlHashUpdateEntry3(
         (*entry).name3 = xmlStrdup(name3);
     }
     (*entry).payload = userdata;
-    (*entry).next = 0 as *mut _xmlHashEntry;
+    (*entry).next = NULL as *mut _xmlHashEntry;
     (*entry).valid = 1 as std::ffi::c_int;
     (*table).nbElems += 1;
-    (*table).nbElems;
     if !insert.is_null() {
         (*insert).next = entry as *mut _xmlHashEntry;
     }
@@ -1046,7 +1046,7 @@ pub unsafe extern "C" fn xmlHashScanFull(
                         if iter == &mut *((*table).table).offset(i as isize) as *mut _xmlHashEntry {
                             if (*((*table).table).offset(i as isize)).valid == 0 as std::ffi::c_int
                             {
-                                iter = 0 as xmlHashEntryPtr;
+                                iter = NULL as xmlHashEntryPtr;
                             }
                             if (*((*table).table).offset(i as isize)).next != next {
                                 iter = &mut *((*table).table).offset(i as isize)
@@ -1062,7 +1062,6 @@ pub unsafe extern "C" fn xmlHashScanFull(
                 }
             }
             i += 1;
-            i;
         }
     }
 }
@@ -1144,7 +1143,6 @@ pub unsafe extern "C" fn xmlHashScanFull3(
                 }
             }
             i += 1;
-            i;
         }
     }
 }
@@ -1187,7 +1185,6 @@ pub unsafe extern "C" fn xmlHashCopy(
                 }
             }
             i += 1;
-            i;
         }
     }
     (*ret).nbElems = (*table).nbElems;
@@ -1208,7 +1205,13 @@ pub unsafe extern "C" fn xmlHashRemoveEntry(
     mut name: *const xmlChar,
     mut f: xmlHashDeallocator,
 ) -> std::ffi::c_int {
-    return xmlHashRemoveEntry3(table, name, 0 as *const xmlChar, 0 as *const xmlChar, f);
+    return xmlHashRemoveEntry3(
+        table,
+        name,
+        NULL as *const xmlChar,
+        NULL as *const xmlChar,
+        f,
+    );
 }
 #[no_mangle]
 #[c2rust::src_loc = "1071:1"]
@@ -1218,7 +1221,7 @@ pub unsafe extern "C" fn xmlHashRemoveEntry2(
     mut name2: *const xmlChar,
     mut f: xmlHashDeallocator,
 ) -> std::ffi::c_int {
-    return xmlHashRemoveEntry3(table, name, name2, 0 as *const xmlChar, f);
+    return xmlHashRemoveEntry3(table, name, name2, NULL as *const xmlChar, f);
 }
 #[no_mangle]
 #[c2rust::src_loc = "1091:1"]
@@ -1231,7 +1234,7 @@ pub unsafe extern "C" fn xmlHashRemoveEntry3(
 ) -> std::ffi::c_int {
     let mut key: std::ffi::c_ulong = 0;
     let mut entry: xmlHashEntryPtr = 0 as *mut xmlHashEntry;
-    let mut prev: xmlHashEntryPtr = 0 as xmlHashEntryPtr;
+    let mut prev: xmlHashEntryPtr = NULL as xmlHashEntryPtr;
     if table.is_null() || name.is_null() {
         return -(1 as std::ffi::c_int);
     }
@@ -1249,7 +1252,7 @@ pub unsafe extern "C" fn xmlHashRemoveEntry3(
                 if f.is_some() && !((*entry).payload).is_null() {
                     f.expect("non-null function pointer")((*entry).payload, (*entry).name);
                 }
-                (*entry).payload = 0 as *mut std::ffi::c_void;
+                (*entry).payload = NULL as *mut std::ffi::c_void;
                 if ((*table).dict).is_null() {
                     if !((*entry).name).is_null() {
                         xmlFree.expect("non-null function pointer")(
@@ -1283,7 +1286,6 @@ pub unsafe extern "C" fn xmlHashRemoveEntry3(
                     xmlFree.expect("non-null function pointer")(entry as *mut std::ffi::c_void);
                 }
                 (*table).nbElems -= 1;
-                (*table).nbElems;
                 return 0 as std::ffi::c_int;
             }
             prev = entry;

@@ -1078,6 +1078,11 @@ pub mod globals_h {
         pub fn __xmlGenericErrorContext() -> *mut *mut std::ffi::c_void;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:16"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 pub use self::dict_h::{_xmlDict, xmlDict, xmlDictPtr};
 pub use self::encoding_h::{
     _xmlCharEncodingHandler, xmlCharEncodingHandler, xmlCharEncodingHandlerPtr,
@@ -1088,7 +1093,6 @@ pub use self::entities_h::{
     XML_EXTERNAL_GENERAL_UNPARSED_ENTITY, XML_EXTERNAL_PARAMETER_ENTITY,
     XML_INTERNAL_GENERAL_ENTITY, XML_INTERNAL_PARAMETER_ENTITY, XML_INTERNAL_PREDEFINED_ENTITY,
 };
-use self::globals_h::{__xmlGenericError, __xmlGenericErrorContext};
 pub use self::hash_h::{_xmlHashTable, xmlHashTable, xmlHashTablePtr};
 pub use self::iconv_h::iconv_t;
 pub use self::parser_h::{
@@ -1154,6 +1158,8 @@ use self::SAX2_h::{
     xmlSAX2Reference, xmlSAX2ResolveEntity, xmlSAX2StartDocument, xmlSAX2StartElement,
     xmlSAX2UnparsedEntityDecl,
 };
+pub use self::__stddef_null_h::NULL;
+use self::globals_h::{__xmlGenericError, __xmlGenericErrorContext};
 #[no_mangle]
 #[c2rust::src_loc = "49:1"]
 pub unsafe extern "C" fn htmlDecodeEntities(
@@ -1233,8 +1239,8 @@ pub unsafe extern "C" fn xmlGetFeaturesList(
 ) -> std::ffi::c_int {
     let mut ret: std::ffi::c_int = 0;
     let mut i: std::ffi::c_int = 0;
-    ret = (::core::mem::size_of::<[*const std::ffi::c_char; 42]>() as std::ffi::c_ulong)
-        .wrapping_div(::core::mem::size_of::<*const std::ffi::c_char>() as std::ffi::c_ulong)
+    ret = (::core::mem::size_of::<[*const std::ffi::c_char; 42]>() as usize)
+        .wrapping_div(::core::mem::size_of::<*const std::ffi::c_char>() as usize)
         as std::ffi::c_int;
     if len.is_null() || result.is_null() {
         return ret;
@@ -1250,7 +1256,6 @@ pub unsafe extern "C" fn xmlGetFeaturesList(
         let ref mut fresh0 = *result.offset(i as isize);
         *fresh0 = xmlFeaturesList[i as usize];
         i += 1;
-        i;
     }
     return ret;
 }
@@ -1968,7 +1973,6 @@ pub unsafe extern "C" fn getPublicId(mut ctx: *mut std::ffi::c_void) -> *const x
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return xmlSAX2GetPublicId(ctx);
 }
 #[no_mangle]
@@ -1982,7 +1986,6 @@ pub unsafe extern "C" fn getSystemId(mut ctx: *mut std::ffi::c_void) -> *const x
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return xmlSAX2GetSystemId(ctx);
 }
 #[no_mangle]
@@ -1996,7 +1999,6 @@ pub unsafe extern "C" fn getLineNumber(mut ctx: *mut std::ffi::c_void) -> std::f
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return xmlSAX2GetLineNumber(ctx);
 }
 #[no_mangle]
@@ -2010,7 +2012,6 @@ pub unsafe extern "C" fn getColumnNumber(mut ctx: *mut std::ffi::c_void) -> std:
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return xmlSAX2GetColumnNumber(ctx);
 }
 #[no_mangle]
@@ -2024,7 +2025,6 @@ pub unsafe extern "C" fn isStandalone(mut ctx: *mut std::ffi::c_void) -> std::ff
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return xmlSAX2IsStandalone(ctx);
 }
 #[no_mangle]
@@ -2038,7 +2038,6 @@ pub unsafe extern "C" fn hasInternalSubset(mut ctx: *mut std::ffi::c_void) -> st
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return xmlSAX2HasInternalSubset(ctx);
 }
 #[no_mangle]
@@ -2052,7 +2051,6 @@ pub unsafe extern "C" fn hasExternalSubset(mut ctx: *mut std::ffi::c_void) -> st
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return xmlSAX2HasExternalSubset(ctx);
 }
 #[no_mangle]
@@ -2071,7 +2069,6 @@ pub unsafe extern "C" fn internalSubset(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2InternalSubset(ctx, name, ExternalID, SystemID);
 }
 #[no_mangle]
@@ -2090,7 +2087,6 @@ pub unsafe extern "C" fn externalSubset(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2ExternalSubset(ctx, name, ExternalID, SystemID);
 }
 #[no_mangle]
@@ -2108,7 +2104,6 @@ pub unsafe extern "C" fn resolveEntity(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return xmlSAX2ResolveEntity(ctx, publicId, systemId);
 }
 #[no_mangle]
@@ -2125,7 +2120,6 @@ pub unsafe extern "C" fn getEntity(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return xmlSAX2GetEntity(ctx, name);
 }
 #[no_mangle]
@@ -2142,7 +2136,6 @@ pub unsafe extern "C" fn getParameterEntity(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return xmlSAX2GetParameterEntity(ctx, name);
 }
 #[no_mangle]
@@ -2163,7 +2156,6 @@ pub unsafe extern "C" fn entityDecl(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2EntityDecl(ctx, name, type_0, publicId, systemId, content);
 }
 #[no_mangle]
@@ -2185,7 +2177,6 @@ pub unsafe extern "C" fn attributeDecl(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2AttributeDecl(ctx, elem, fullname, type_0, def, defaultValue, tree);
 }
 #[no_mangle]
@@ -2204,7 +2195,6 @@ pub unsafe extern "C" fn elementDecl(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2ElementDecl(ctx, name, type_0, content);
 }
 #[no_mangle]
@@ -2223,7 +2213,6 @@ pub unsafe extern "C" fn notationDecl(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2NotationDecl(ctx, name, publicId, systemId);
 }
 #[no_mangle]
@@ -2243,7 +2232,6 @@ pub unsafe extern "C" fn unparsedEntityDecl(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2UnparsedEntityDecl(ctx, name, publicId, systemId, notationName);
 }
 #[no_mangle]
@@ -2260,7 +2248,6 @@ pub unsafe extern "C" fn setDocumentLocator(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
 }
 #[no_mangle]
 #[c2rust::src_loc = "1085:1"]
@@ -2278,7 +2265,6 @@ pub unsafe extern "C" fn endDocument(mut ctx: *mut std::ffi::c_void) {
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2EndDocument(ctx);
 }
 #[no_mangle]
@@ -2296,7 +2282,6 @@ pub unsafe extern "C" fn attribute(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
 }
 #[no_mangle]
 #[c2rust::src_loc = "1136:1"]
@@ -2318,7 +2303,6 @@ pub unsafe extern "C" fn endElement(mut ctx: *mut std::ffi::c_void, mut name: *c
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2EndElement(ctx, name);
 }
 #[no_mangle]
@@ -2332,7 +2316,6 @@ pub unsafe extern "C" fn reference(mut ctx: *mut std::ffi::c_void, mut name: *co
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2Reference(ctx, name);
 }
 #[no_mangle]
@@ -2350,7 +2333,6 @@ pub unsafe extern "C" fn characters(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2Characters(ctx, ch, len);
 }
 #[no_mangle]
@@ -2368,7 +2350,6 @@ pub unsafe extern "C" fn ignorableWhitespace(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
 }
 #[no_mangle]
 #[c2rust::src_loc = "1215:1"]
@@ -2385,7 +2366,6 @@ pub unsafe extern "C" fn processingInstruction(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2ProcessingInstruction(ctx, target, data);
 }
 #[no_mangle]
@@ -2403,7 +2383,6 @@ pub unsafe extern "C" fn globalNamespace(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
 }
 #[no_mangle]
 #[c2rust::src_loc = "1249:1"]
@@ -2416,7 +2395,6 @@ pub unsafe extern "C" fn setNamespace(mut ctx: *mut std::ffi::c_void, mut name: 
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
 }
 #[no_mangle]
 #[c2rust::src_loc = "1266:1"]
@@ -2429,7 +2407,6 @@ pub unsafe extern "C" fn getNamespace(mut ctx: *mut std::ffi::c_void) -> xmlNsPt
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return 0 as xmlNsPtr;
 }
 #[no_mangle]
@@ -2446,7 +2423,6 @@ pub unsafe extern "C" fn checkNamespace(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     return 0 as std::ffi::c_int;
 }
 #[no_mangle]
@@ -2464,7 +2440,6 @@ pub unsafe extern "C" fn namespaceDecl(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
 }
 #[no_mangle]
 #[c2rust::src_loc = "1318:1"]
@@ -2477,7 +2452,6 @@ pub unsafe extern "C" fn comment(mut ctx: *mut std::ffi::c_void, mut value: *con
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2Comment(ctx, value);
 }
 #[no_mangle]
@@ -2495,6 +2469,5 @@ pub unsafe extern "C" fn cdataBlock(
         );
     }
     deprecated_v1_msg += 1;
-    deprecated_v1_msg;
     xmlSAX2CDataBlock(ctx, value, len);
 }

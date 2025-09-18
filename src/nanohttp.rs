@@ -93,6 +93,8 @@ pub mod socket_type_h {
     pub const SOCK_DGRAM: __socket_type = 2;
     #[c2rust::src_loc = "26:3"]
     pub const SOCK_STREAM: __socket_type = 1;
+    #[c2rust::src_loc = "28:9"]
+    pub const SOCK_STREAM_0: std::ffi::c_int = unsafe { SOCK_STREAM as std::ffi::c_int };
 }
 #[c2rust::header_src = "/usr/include/bits/sockaddr.h:30"]
 pub mod sockaddr_h {
@@ -109,13 +111,13 @@ pub mod socket_h {
         pub sa_data: [std::ffi::c_char; 14],
     }
     #[c2rust::src_loc = "45:9"]
-    pub const PF_INET: std::ffi::c_int = 2 as std::ffi::c_int;
+    pub const PF_INET: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
     #[c2rust::src_loc = "53:9"]
-    pub const PF_INET6: std::ffi::c_int = 10 as std::ffi::c_int;
+    pub const PF_INET6: std::ffi::c_int = unsafe { 10 as std::ffi::c_int };
     #[c2rust::src_loc = "97:9"]
-    pub const AF_INET: std::ffi::c_int = PF_INET;
+    pub const AF_INET: std::ffi::c_int = unsafe { PF_INET };
     #[c2rust::src_loc = "105:9"]
-    pub const AF_INET6: std::ffi::c_int = PF_INET6;
+    pub const AF_INET6: std::ffi::c_int = unsafe { PF_INET6 };
     use super::sockaddr_h::sa_family_t;
 }
 #[c2rust::header_src = "/usr/include/bits/stdint-uintn.h:33"]
@@ -235,6 +237,8 @@ pub mod in_h {
         pub sin6_addr: in6_addr,
         pub sin6_scope_id: uint32_t,
     }
+    #[c2rust::src_loc = "51:9"]
+    pub const IPPROTO_TCP_0: std::ffi::c_int = unsafe { IPPROTO_TCP as std::ffi::c_int };
     use super::sockaddr_h::sa_family_t;
     use super::stdint_uintn_h::{uint16_t, uint32_t, uint8_t};
 }
@@ -263,6 +267,16 @@ pub mod netdb_h {
         pub ai_canonname: *mut std::ffi::c_char,
         pub ai_next: *mut addrinfo,
     }
+    #[c2rust::src_loc = "63:10"]
+    pub const HOST_NOT_FOUND: std::ffi::c_int = unsafe { 1 };
+    #[c2rust::src_loc = "64:10"]
+    pub const TRY_AGAIN: std::ffi::c_int = unsafe { 2 };
+    #[c2rust::src_loc = "66:10"]
+    pub const NO_RECOVERY: std::ffi::c_int = unsafe { 3 };
+    #[c2rust::src_loc = "68:10"]
+    pub const NO_DATA: std::ffi::c_int = unsafe { 4 };
+    #[c2rust::src_loc = "74:10"]
+    pub const NO_ADDRESS: std::ffi::c_int = unsafe { NO_DATA };
     use super::socket_h::sockaddr;
     use super::unistd_h::socklen_t;
     extern "C" {
@@ -344,10 +358,15 @@ pub mod zlib_h {
     pub type z_stream = z_stream_s;
     #[c2rust::src_loc = "108:1"]
     pub type z_streamp = *mut z_stream;
+    #[c2rust::src_loc = "40:9"]
+    pub const ZLIB_VERSION: [std::ffi::c_char; 6] =
+        unsafe { *::core::mem::transmute::<&[u8; 6], &[std::ffi::c_char; 6]>(b"1.3.1\0") };
     #[c2rust::src_loc = "168:9"]
-    pub const Z_NO_FLUSH: std::ffi::c_int = 0 as std::ffi::c_int;
+    pub const Z_NO_FLUSH: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
     #[c2rust::src_loc = "177:9"]
-    pub const Z_OK: std::ffi::c_int = 0 as std::ffi::c_int;
+    pub const Z_OK: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+    #[c2rust::src_loc = "212:9"]
+    pub const Z_NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
     use super::zconf_h::{uInt, uLong, voidpf, Bytef};
     extern "C" {
         #[c2rust::src_loc = "84:8"]
@@ -2292,36 +2311,65 @@ pub mod globals_h {
         pub static mut xmlMemStrdup: xmlStrdupFunc;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:21"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 #[c2rust::header_src = "/usr/include/asm-generic/socket.h:30"]
 pub mod asm_generic_socket_h {
     #[c2rust::src_loc = "9:9"]
-    pub const SOL_SOCKET: std::ffi::c_int = 1 as std::ffi::c_int;
+    pub const SOL_SOCKET: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
     #[c2rust::src_loc = "14:9"]
-    pub const SO_ERROR: std::ffi::c_int = 4 as std::ffi::c_int;
+    pub const SO_ERROR: std::ffi::c_int = unsafe { 4 as std::ffi::c_int };
 }
 #[c2rust::header_src = "/usr/include/bits/fcntl-linux.h:48"]
 pub mod fcntl_linux_h {
     #[c2rust::src_loc = "44:9"]
-    pub const O_WRONLY: std::ffi::c_int = 0o1 as std::ffi::c_int;
+    pub const O_WRONLY: std::ffi::c_int = unsafe { 0o1 as std::ffi::c_int };
     #[c2rust::src_loc = "47:10"]
-    pub const O_CREAT: std::ffi::c_int = 0o100 as std::ffi::c_int;
+    pub const O_CREAT: std::ffi::c_int = unsafe { 0o100 as std::ffi::c_int };
     #[c2rust::src_loc = "62:10"]
-    pub const O_NONBLOCK: std::ffi::c_int = 0o4000 as std::ffi::c_int;
+    pub const O_NONBLOCK: std::ffi::c_int = unsafe { 0o4000 as std::ffi::c_int };
     #[c2rust::src_loc = "170:9"]
-    pub const F_GETFL: std::ffi::c_int = 3 as std::ffi::c_int;
+    pub const F_GETFL: std::ffi::c_int = unsafe { 3 as std::ffi::c_int };
     #[c2rust::src_loc = "171:9"]
-    pub const F_SETFL: std::ffi::c_int = 4 as std::ffi::c_int;
+    pub const F_SETFL: std::ffi::c_int = unsafe { 4 as std::ffi::c_int };
+}
+#[c2rust::header_src = "/usr/include/asm-generic/errno.h:51"]
+pub mod asm_generic_errno_h {
+    #[c2rust::src_loc = "22:9"]
+    pub const EWOULDBLOCK: std::ffi::c_int = unsafe { EAGAIN };
+    #[c2rust::src_loc = "87:9"]
+    pub const ECONNRESET: std::ffi::c_int = unsafe { 104 };
+    #[c2rust::src_loc = "91:9"]
+    pub const ESHUTDOWN: std::ffi::c_int = unsafe { 108 };
+    #[c2rust::src_loc = "98:9"]
+    pub const EINPROGRESS: std::ffi::c_int = unsafe { 115 };
+    use super::errno_base_h::EAGAIN;
 }
 #[c2rust::header_src = "/usr/include/asm-generic/errno-base.h:51"]
 pub mod errno_base_h {
     #[c2rust::src_loc = "8:9"]
-    pub const EINTR: std::ffi::c_int = 4 as std::ffi::c_int;
+    pub const EINTR: std::ffi::c_int = unsafe { 4 as std::ffi::c_int };
+    #[c2rust::src_loc = "15:9"]
+    pub const EAGAIN: std::ffi::c_int = unsafe { 11 };
 }
+#[c2rust::header_src = "/usr/include/bits/poll.h:61"]
+pub mod bits_poll_h {
+    #[c2rust::src_loc = "25:9"]
+    pub const POLLIN: std::ffi::c_int = unsafe { 0x1 as std::ffi::c_int };
+    #[c2rust::src_loc = "27:9"]
+    pub const POLLOUT: std::ffi::c_int = unsafe { 0x4 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
+pub use self::asm_generic_errno_h::{ECONNRESET, EINPROGRESS, ESHUTDOWN, EWOULDBLOCK};
 pub use self::asm_generic_socket_h::{SOL_SOCKET, SO_ERROR};
+pub use self::bits_poll_h::{POLLIN, POLLOUT};
 pub use self::byteswap_h::__bswap_16;
 use self::dict_h::_xmlDict;
-pub use self::errno_base_h::EINTR;
+pub use self::errno_base_h::{EAGAIN, EINTR};
 use self::errno_h::__errno_location;
 use self::fcntl_h::{fcntl, open};
 pub use self::fcntl_linux_h::{F_GETFL, F_SETFL, O_CREAT, O_NONBLOCK, O_WRONLY};
@@ -2332,18 +2380,19 @@ pub use self::in_h::{
     IPPROTO_ENCAP, IPPROTO_ESP, IPPROTO_ETHERNET, IPPROTO_GRE, IPPROTO_ICMP, IPPROTO_IDP,
     IPPROTO_IGMP, IPPROTO_IP, IPPROTO_IPIP, IPPROTO_IPV6, IPPROTO_L2TP, IPPROTO_MAX, IPPROTO_MPLS,
     IPPROTO_MPTCP, IPPROTO_MTP, IPPROTO_PIM, IPPROTO_PUP, IPPROTO_RAW, IPPROTO_RSVP, IPPROTO_SCTP,
-    IPPROTO_SMC, IPPROTO_TCP, IPPROTO_TP, IPPROTO_UDP, IPPROTO_UDPLITE,
+    IPPROTO_SMC, IPPROTO_TCP, IPPROTO_TCP_0, IPPROTO_TP, IPPROTO_UDP, IPPROTO_UDPLITE,
 };
 use self::libxml_h::__xmlIOErr;
 pub use self::netdb_h::{
     __h_errno_location, addrinfo, freeaddrinfo, getaddrinfo, gethostbyname, hostent,
+    HOST_NOT_FOUND, NO_ADDRESS, NO_DATA, NO_RECOVERY, TRY_AGAIN,
 };
 pub use self::poll_h::{nfds_t, poll, pollfd};
 pub use self::sockaddr_h::sa_family_t;
 pub use self::socket_h::{sockaddr, AF_INET, AF_INET6, PF_INET, PF_INET6};
 pub use self::socket_type_h::{
     __socket_type, SOCK_CLOEXEC, SOCK_DCCP, SOCK_DGRAM, SOCK_NONBLOCK, SOCK_PACKET, SOCK_RAW,
-    SOCK_RDM, SOCK_SEQPACKET, SOCK_STREAM,
+    SOCK_RDM, SOCK_SEQPACKET, SOCK_STREAM, SOCK_STREAM_0,
 };
 pub use self::stdint_uintn_h::{uint16_t, uint32_t, uint8_t};
 pub use self::stdio_h::{snprintf, ssize_t};
@@ -2626,7 +2675,7 @@ pub use self::xmlstring_h::{
 pub use self::zconf_h::{uInt, uLong, voidpf, Byte, Bytef};
 pub use self::zlib_h::{
     alloc_func, free_func, inflate, inflateEnd, inflateInit2_, internal_state, z_stream,
-    z_stream_s, z_streamp, Z_NO_FLUSH, Z_OK,
+    z_stream_s, z_streamp, ZLIB_VERSION, Z_NO_FLUSH, Z_NULL, Z_OK,
 };
 #[c2rust::src_loc = "124:1"]
 pub type xmlNanoHTTPCtxtPtr = *mut xmlNanoHTTPCtxt;
@@ -2660,18 +2709,22 @@ pub struct xmlNanoHTTPCtxt {
     pub strm: *mut z_stream,
     pub usesGzip: std::ffi::c_int,
 }
+#[c2rust::src_loc = "96:9"]
+pub const INVALID_SOCKET: std::ffi::c_int = unsafe { -(1 as std::ffi::c_int) };
 #[c2rust::src_loc = "115:9"]
-pub const XML_NANO_HTTP_MAX_REDIR: std::ffi::c_int = 10 as std::ffi::c_int;
+pub const XML_NANO_HTTP_MAX_REDIR: std::ffi::c_int = unsafe { 10 as std::ffi::c_int };
+#[c2rust::src_loc = "117:9"]
+pub const XML_NANO_HTTP_CHUNK: std::ffi::c_int = unsafe { 4096 as std::ffi::c_int };
 #[c2rust::src_loc = "120:9"]
-pub const XML_NANO_HTTP_WRITE: std::ffi::c_int = 1 as std::ffi::c_int;
+pub const XML_NANO_HTTP_WRITE: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
 #[c2rust::src_loc = "121:9"]
-pub const XML_NANO_HTTP_READ: std::ffi::c_int = 2 as std::ffi::c_int;
+pub const XML_NANO_HTTP_READ: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
 #[c2rust::src_loc = "122:9"]
-pub const XML_NANO_HTTP_NONE: std::ffi::c_int = 4 as std::ffi::c_int;
+pub const XML_NANO_HTTP_NONE: std::ffi::c_int = unsafe { 4 as std::ffi::c_int };
 #[c2rust::src_loc = "154:12"]
 static mut initialized: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "155:14"]
-static mut proxy: *mut std::ffi::c_char = 0 as *const std::ffi::c_char as *mut std::ffi::c_char;
+static mut proxy: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
 #[c2rust::src_loc = "156:12"]
 static mut proxyPort: std::ffi::c_int = 0;
 #[c2rust::src_loc = "157:21"]
@@ -2681,8 +2734,8 @@ unsafe extern "C" fn xmlHTTPErrMemory(mut extra: *const std::ffi::c_char) {
     __xmlSimpleError(
         XML_FROM_HTTP as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
-        0 as xmlNodePtr,
-        0 as *const std::ffi::c_char,
+        NULL as xmlNodePtr,
+        NULL as *const std::ffi::c_char,
         extra,
     );
 }
@@ -2693,12 +2746,8 @@ unsafe extern "C" fn socket_errno() -> std::ffi::c_int {
 #[c2rust::src_loc = "199:1"]
 unsafe extern "C" fn have_ipv6() -> std::ffi::c_int {
     let mut s: std::ffi::c_int = 0;
-    s = socket(
-        AF_INET6,
-        SOCK_STREAM as std::ffi::c_int,
-        0 as std::ffi::c_int,
-    );
-    if s != -(1 as std::ffi::c_int) {
+    s = socket(AF_INET6, SOCK_STREAM_0, 0 as std::ffi::c_int);
+    if s != INVALID_SOCKET {
         close(s);
         return 1 as std::ffi::c_int;
     }
@@ -2737,7 +2786,7 @@ pub unsafe extern "C" fn xmlNanoHTTPInit() {
 pub unsafe extern "C" fn xmlNanoHTTPCleanup() {
     if !proxy.is_null() {
         xmlFree.expect("non-null function pointer")(proxy as *mut std::ffi::c_void);
-        proxy = 0 as *mut std::ffi::c_char;
+        proxy = NULL as *mut std::ffi::c_char;
     }
     initialized = 0 as std::ffi::c_int;
 }
@@ -2750,19 +2799,19 @@ unsafe extern "C" fn xmlNanoHTTPScanURL(
     let mut len: std::ffi::c_int = 0;
     if !((*ctxt).protocol).is_null() {
         xmlFree.expect("non-null function pointer")((*ctxt).protocol as *mut std::ffi::c_void);
-        (*ctxt).protocol = 0 as *mut std::ffi::c_char;
+        (*ctxt).protocol = NULL as *mut std::ffi::c_char;
     }
     if !((*ctxt).hostname).is_null() {
         xmlFree.expect("non-null function pointer")((*ctxt).hostname as *mut std::ffi::c_void);
-        (*ctxt).hostname = 0 as *mut std::ffi::c_char;
+        (*ctxt).hostname = NULL as *mut std::ffi::c_char;
     }
     if !((*ctxt).path).is_null() {
         xmlFree.expect("non-null function pointer")((*ctxt).path as *mut std::ffi::c_void);
-        (*ctxt).path = 0 as *mut std::ffi::c_char;
+        (*ctxt).path = NULL as *mut std::ffi::c_char;
     }
     if !((*ctxt).query).is_null() {
         xmlFree.expect("non-null function pointer")((*ctxt).query as *mut std::ffi::c_void);
-        (*ctxt).query = 0 as *mut std::ffi::c_char;
+        (*ctxt).query = NULL as *mut std::ffi::c_char;
     }
     if URL.is_null() {
         return;
@@ -2813,7 +2862,7 @@ pub unsafe extern "C" fn xmlNanoHTTPScanProxy(mut URL: *const std::ffi::c_char) 
     let mut uri: xmlURIPtr = 0 as *mut xmlURI;
     if !proxy.is_null() {
         xmlFree.expect("non-null function pointer")(proxy as *mut std::ffi::c_void);
-        proxy = 0 as *mut std::ffi::c_char;
+        proxy = NULL as *mut std::ffi::c_char;
     }
     proxyPort = 0 as std::ffi::c_int;
     if URL.is_null() {
@@ -2861,7 +2910,7 @@ unsafe extern "C" fn xmlNanoHTTPNewCtxt(mut URL: *const std::ffi::c_char) -> xml
     );
     (*ret).port = 80 as std::ffi::c_int;
     (*ret).returnValue = 0 as std::ffi::c_int;
-    (*ret).fd = -(1 as std::ffi::c_int);
+    (*ret).fd = INVALID_SOCKET;
     (*ret).ContentLength = -(1 as std::ffi::c_int);
     xmlNanoHTTPScanURL(ret, URL);
     return ret;
@@ -2909,10 +2958,10 @@ unsafe extern "C" fn xmlNanoHTTPFreeCtxt(mut ctxt: xmlNanoHTTPCtxtPtr) {
         xmlFree.expect("non-null function pointer")((*ctxt).strm as *mut std::ffi::c_void);
     }
     (*ctxt).state = XML_NANO_HTTP_NONE;
-    if (*ctxt).fd != -(1 as std::ffi::c_int) {
+    if (*ctxt).fd != INVALID_SOCKET {
         close((*ctxt).fd);
     }
-    (*ctxt).fd = -(1 as std::ffi::c_int);
+    (*ctxt).fd = INVALID_SOCKET;
     xmlFree.expect("non-null function pointer")(ctxt as *mut std::ffi::c_void);
 }
 #[c2rust::src_loc = "458:1"]
@@ -2937,7 +2986,7 @@ unsafe extern "C" fn xmlNanoHTTPSend(
             ) as std::ffi::c_int;
             if nsent > 0 as std::ffi::c_int {
                 total_sent += nsent;
-            } else if nsent == -(1 as std::ffi::c_int) && socket_errno() != 11 as std::ffi::c_int {
+            } else if nsent == -(1 as std::ffi::c_int) && socket_errno() != EWOULDBLOCK {
                 __xmlIOErr(
                     XML_FROM_HTTP as std::ffi::c_int,
                     0 as std::ffi::c_int,
@@ -2949,7 +2998,7 @@ unsafe extern "C" fn xmlNanoHTTPSend(
                 break;
             } else {
                 p.fd = (*ctxt).fd;
-                p.events = 0x4 as std::ffi::c_short;
+                p.events = POLLOUT as std::ffi::c_short;
                 poll(
                     &mut p,
                     1 as nfds_t,
@@ -2983,7 +3032,7 @@ unsafe extern "C" fn xmlNanoHTTPRecv(mut ctxt: xmlNanoHTTPCtxtPtr) -> std::ffi::
             (*ctxt).content = (*ctxt).inrptr;
             (*ctxt).inptr = (*ctxt).content;
         }
-        if (*ctxt).inrptr > ((*ctxt).in_0).offset(4096 as std::ffi::c_int as isize) {
+        if (*ctxt).inrptr > ((*ctxt).in_0).offset(XML_NANO_HTTP_CHUNK as isize) {
             let mut delta: std::ffi::c_int =
                 ((*ctxt).inrptr).offset_from((*ctxt).in_0) as std::ffi::c_long as std::ffi::c_int;
             let mut len: std::ffi::c_int =
@@ -2998,7 +3047,7 @@ unsafe extern "C" fn xmlNanoHTTPRecv(mut ctxt: xmlNanoHTTPCtxtPtr) -> std::ffi::
             (*ctxt).inptr = ((*ctxt).inptr).offset(-(delta as isize));
         }
         if ((*ctxt).in_0).offset((*ctxt).inlen as isize)
-            < ((*ctxt).inptr).offset(4096 as std::ffi::c_int as isize)
+            < ((*ctxt).inptr).offset(XML_NANO_HTTP_CHUNK as isize)
         {
             let mut d_inptr: std::ffi::c_int =
                 ((*ctxt).inptr).offset_from((*ctxt).in_0) as std::ffi::c_long as std::ffi::c_int;
@@ -3027,7 +3076,7 @@ unsafe extern "C" fn xmlNanoHTTPRecv(mut ctxt: xmlNanoHTTPCtxtPtr) -> std::ffi::
         (*ctxt).last = recv(
             (*ctxt).fd,
             (*ctxt).inptr as *mut std::ffi::c_void,
-            4096 as size_t,
+            XML_NANO_HTTP_CHUNK as size_t,
             0 as std::ffi::c_int,
         ) as std::ffi::c_int;
         if (*ctxt).last > 0 as std::ffi::c_int {
@@ -3039,8 +3088,8 @@ unsafe extern "C" fn xmlNanoHTTPRecv(mut ctxt: xmlNanoHTTPCtxtPtr) -> std::ffi::
         }
         if (*ctxt).last == -(1 as std::ffi::c_int) {
             match socket_errno() {
-                115 | 11 => {}
-                104 | 108 => return 0 as std::ffi::c_int,
+                EINPROGRESS | EWOULDBLOCK => {}
+                ECONNRESET | ESHUTDOWN => return 0 as std::ffi::c_int,
                 _ => {
                     __xmlIOErr(
                         XML_FROM_HTTP as std::ffi::c_int,
@@ -3052,7 +3101,7 @@ unsafe extern "C" fn xmlNanoHTTPRecv(mut ctxt: xmlNanoHTTPCtxtPtr) -> std::ffi::
             }
         }
         p.fd = (*ctxt).fd;
-        p.events = 0x1 as std::ffi::c_short;
+        p.events = POLLIN as std::ffi::c_short;
         if poll(
             &mut p,
             1 as nfds_t,
@@ -3093,7 +3142,6 @@ unsafe extern "C" fn xmlNanoHTTPReadLine(mut ctxt: xmlNanoHTTPCtxtPtr) -> *mut s
         }
         if *bp as std::ffi::c_int != '\r' as i32 {
             bp = bp.offset(1);
-            bp;
         }
     }
     buf[4095 as std::ffi::c_int as usize] = 0 as std::ffi::c_char;
@@ -3121,20 +3169,16 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
             version *= 10 as std::ffi::c_int;
             version += *cur as std::ffi::c_int - '0' as i32;
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int == '.' as i32 {
             cur = cur.offset(1);
-            cur;
             if *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32 {
                 version *= 10 as std::ffi::c_int;
                 version += *cur as std::ffi::c_int - '0' as i32;
                 cur = cur.offset(1);
-                cur;
             }
             while *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32 {
                 cur = cur.offset(1);
-                cur;
             }
         } else {
             version *= 10 as std::ffi::c_int;
@@ -3144,7 +3188,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
         }
         while *cur as std::ffi::c_int == ' ' as i32 || *cur as std::ffi::c_int == '\t' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if (*cur as std::ffi::c_int) < '0' as i32 || *cur as std::ffi::c_int > '9' as i32 {
             return;
@@ -3153,7 +3196,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
             ret *= 10 as std::ffi::c_int;
             ret += *cur as std::ffi::c_int - '0' as i32;
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int != 0 as std::ffi::c_int
             && *cur as std::ffi::c_int != ' ' as i32
@@ -3175,7 +3217,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
         cur = cur.offset(13 as std::ffi::c_int as isize);
         while *cur as std::ffi::c_int == ' ' as i32 || *cur as std::ffi::c_int == '\t' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if !((*ctxt).contentType).is_null() {
             xmlFree.expect("non-null function pointer")(
@@ -3192,7 +3233,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
             && *last as std::ffi::c_int != ',' as i32
         {
             last = last.offset(1);
-            last;
         }
         if !((*ctxt).mimeType).is_null() {
             xmlFree.expect("non-null function pointer")((*ctxt).mimeType as *mut std::ffi::c_void);
@@ -3215,7 +3255,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
                 && *last as std::ffi::c_int != ',' as i32
             {
                 last = last.offset(1);
-                last;
             }
             if !((*ctxt).encoding).is_null() {
                 xmlFree.expect("non-null function pointer")(
@@ -3242,7 +3281,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
         }
         while *cur as std::ffi::c_int == ' ' as i32 || *cur as std::ffi::c_int == '\t' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         (*ctxt).contentType = xmlMemStrdup.expect("non-null function pointer")(cur);
         mime_0 = cur as *const xmlChar;
@@ -3254,7 +3292,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
             && *last_0 as std::ffi::c_int != ',' as i32
         {
             last_0 = last_0.offset(1);
-            last_0;
         }
         if !((*ctxt).mimeType).is_null() {
             xmlFree.expect("non-null function pointer")((*ctxt).mimeType as *mut std::ffi::c_void);
@@ -3277,7 +3314,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
                 && *last_0 as std::ffi::c_int != ',' as i32
             {
                 last_0 = last_0.offset(1);
-                last_0;
             }
             if !((*ctxt).encoding).is_null() {
                 xmlFree.expect("non-null function pointer")(
@@ -3298,7 +3334,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
         cur = cur.offset(9 as std::ffi::c_int as isize);
         while *cur as std::ffi::c_int == ' ' as i32 || *cur as std::ffi::c_int == '\t' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if !((*ctxt).location).is_null() {
             xmlFree.expect("non-null function pointer")((*ctxt).location as *mut std::ffi::c_void);
@@ -3320,7 +3355,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
         cur = cur.offset(17 as std::ffi::c_int as isize);
         while *cur as std::ffi::c_int == ' ' as i32 || *cur as std::ffi::c_int == '\t' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if !((*ctxt).authHeader).is_null() {
             xmlFree.expect("non-null function pointer")(
@@ -3337,7 +3371,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
         cur = cur.offset(19 as std::ffi::c_int as isize);
         while *cur as std::ffi::c_int == ' ' as i32 || *cur as std::ffi::c_int == '\t' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if !((*ctxt).authHeader).is_null() {
             xmlFree.expect("non-null function pointer")(
@@ -3354,7 +3387,6 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
         cur = cur.offset(17 as std::ffi::c_int as isize);
         while *cur as std::ffi::c_int == ' ' as i32 || *cur as std::ffi::c_int == '\t' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if xmlStrncasecmp(
             cur as *mut xmlChar,
@@ -3367,15 +3399,17 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
                 z_stream,
             >() as size_t) as *mut z_stream;
             if !((*ctxt).strm).is_null() {
-                (*(*ctxt).strm).zalloc = None;
-                (*(*ctxt).strm).zfree = None;
-                (*(*ctxt).strm).opaque = 0 as voidpf;
+                (*(*ctxt).strm).zalloc =
+                    ::core::mem::transmute::<libc::intptr_t, alloc_func>(Z_NULL as libc::intptr_t);
+                (*(*ctxt).strm).zfree =
+                    ::core::mem::transmute::<libc::intptr_t, free_func>(Z_NULL as libc::intptr_t);
+                (*(*ctxt).strm).opaque = Z_NULL as voidpf;
                 (*(*ctxt).strm).avail_in = 0 as uInt;
-                (*(*ctxt).strm).next_in = 0 as *mut Bytef;
+                (*(*ctxt).strm).next_in = Z_NULL as *mut Bytef;
                 inflateInit2_(
                     (*ctxt).strm as z_streamp,
                     31 as std::ffi::c_int,
-                    b"1.3.1\0" as *const u8 as *const std::ffi::c_char,
+                    ZLIB_VERSION.as_ptr(),
                     ::core::mem::size_of::<z_stream>() as std::ffi::c_int,
                 );
             }
@@ -3387,8 +3421,11 @@ unsafe extern "C" fn xmlNanoHTTPScanAnswer(
     ) == 0
     {
         cur = cur.offset(15 as std::ffi::c_int as isize);
-        (*ctxt).ContentLength =
-            strtol(cur, 0 as *mut *mut std::ffi::c_char, 10 as std::ffi::c_int) as std::ffi::c_int;
+        (*ctxt).ContentLength = strtol(
+            cur,
+            NULL as *mut *mut std::ffi::c_char,
+            10 as std::ffi::c_int,
+        ) as std::ffi::c_int;
     }
 }
 #[c2rust::src_loc = "857:1"]
@@ -3402,27 +3439,19 @@ unsafe extern "C" fn xmlNanoHTTPConnectAttempt(mut addr: *mut sockaddr) -> std::
     let mut addrlen: std::ffi::c_int = 0;
     let mut s: std::ffi::c_int = 0;
     if (*addr).sa_family as std::ffi::c_int == AF_INET6 {
-        s = socket(
-            PF_INET6,
-            SOCK_STREAM as std::ffi::c_int,
-            IPPROTO_TCP as std::ffi::c_int,
-        );
+        s = socket(PF_INET6, SOCK_STREAM_0, IPPROTO_TCP_0);
         addrlen = ::core::mem::size_of::<sockaddr_in6>() as std::ffi::c_int;
     } else {
-        s = socket(
-            PF_INET,
-            SOCK_STREAM as std::ffi::c_int,
-            IPPROTO_TCP as std::ffi::c_int,
-        );
+        s = socket(PF_INET, SOCK_STREAM_0, IPPROTO_TCP_0);
         addrlen = ::core::mem::size_of::<sockaddr_in>() as std::ffi::c_int;
     }
-    if s == -(1 as std::ffi::c_int) {
+    if s == INVALID_SOCKET {
         __xmlIOErr(
             XML_FROM_HTTP as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"socket failed\n\0" as *const u8 as *const std::ffi::c_char,
         );
-        return -(1 as std::ffi::c_int);
+        return INVALID_SOCKET;
     }
     status = fcntl(s, F_GETFL, 0 as std::ffi::c_int);
     if status != -(1 as std::ffi::c_int) {
@@ -3436,11 +3465,11 @@ unsafe extern "C" fn xmlNanoHTTPConnectAttempt(mut addr: *mut sockaddr) -> std::
             b"error setting non-blocking IO\n\0" as *const u8 as *const std::ffi::c_char,
         );
         close(s);
-        return -(1 as std::ffi::c_int);
+        return INVALID_SOCKET;
     }
     if connect(s, addr, addrlen as socklen_t) == -(1 as std::ffi::c_int) {
         match socket_errno() {
-            115 | 11 => {}
+            EINPROGRESS | EWOULDBLOCK => {}
             _ => {
                 __xmlIOErr(
                     XML_FROM_HTTP as std::ffi::c_int,
@@ -3448,12 +3477,12 @@ unsafe extern "C" fn xmlNanoHTTPConnectAttempt(mut addr: *mut sockaddr) -> std::
                     b"error connecting to HTTP server\0" as *const u8 as *const std::ffi::c_char,
                 );
                 close(s);
-                return -(1 as std::ffi::c_int);
+                return INVALID_SOCKET;
             }
         }
     }
     p.fd = s;
-    p.events = 0x4 as std::ffi::c_short;
+    p.events = POLLOUT as std::ffi::c_short;
     match poll(
         &mut p,
         1 as nfds_t,
@@ -3466,7 +3495,7 @@ unsafe extern "C" fn xmlNanoHTTPConnectAttempt(mut addr: *mut sockaddr) -> std::
                 b"Connect attempt timed out\0" as *const u8 as *const std::ffi::c_char,
             );
             close(s);
-            return -(1 as std::ffi::c_int);
+            return INVALID_SOCKET;
         }
         -1 => {
             __xmlIOErr(
@@ -3475,11 +3504,11 @@ unsafe extern "C" fn xmlNanoHTTPConnectAttempt(mut addr: *mut sockaddr) -> std::
                 b"Connect failed\0" as *const u8 as *const std::ffi::c_char,
             );
             close(s);
-            return -(1 as std::ffi::c_int);
+            return INVALID_SOCKET;
         }
         _ => {}
     }
-    if p.revents as std::ffi::c_int == 0x4 as std::ffi::c_int {
+    if p.revents as std::ffi::c_int == POLLOUT {
         let mut len: socklen_t = 0;
         len = ::core::mem::size_of::<std::ffi::c_int>() as socklen_t;
         if getsockopt(
@@ -3496,7 +3525,7 @@ unsafe extern "C" fn xmlNanoHTTPConnectAttempt(mut addr: *mut sockaddr) -> std::
                 b"getsockopt failed\n\0" as *const u8 as *const std::ffi::c_char,
             );
             close(s);
-            return -(1 as std::ffi::c_int);
+            return INVALID_SOCKET;
         }
         if status != 0 {
             __xmlIOErr(
@@ -3506,7 +3535,7 @@ unsafe extern "C" fn xmlNanoHTTPConnectAttempt(mut addr: *mut sockaddr) -> std::
             );
             close(s);
             *__errno_location() = status;
-            return -(1 as std::ffi::c_int);
+            return INVALID_SOCKET;
         }
     } else {
         __xmlIOErr(
@@ -3515,7 +3544,7 @@ unsafe extern "C" fn xmlNanoHTTPConnectAttempt(mut addr: *mut sockaddr) -> std::
             b"select failed\n\0" as *const u8 as *const std::ffi::c_char,
         );
         close(s);
-        return -(1 as std::ffi::c_int);
+        return INVALID_SOCKET;
     }
     return s;
 }
@@ -3524,7 +3553,7 @@ unsafe extern "C" fn xmlNanoHTTPConnectHost(
     mut host: *const std::ffi::c_char,
     mut port: std::ffi::c_int,
 ) -> std::ffi::c_int {
-    let mut addr: *mut sockaddr = 0 as *mut sockaddr;
+    let mut addr: *mut sockaddr = NULL as *mut sockaddr;
     let mut sockin: sockaddr_in = sockaddr_in {
         sin_family: 0,
         sin_port: 0,
@@ -3572,34 +3601,39 @@ unsafe extern "C" fn xmlNanoHTTPConnectHost(
         };
         let mut res: *mut addrinfo = 0 as *mut addrinfo;
         let mut result: *mut addrinfo = 0 as *mut addrinfo;
-        result = 0 as *mut addrinfo;
+        result = NULL as *mut addrinfo;
         memset(
             &mut hints as *mut addrinfo as *mut std::ffi::c_void,
             0 as std::ffi::c_int,
             ::core::mem::size_of::<addrinfo>() as size_t,
         );
-        hints.ai_socktype = SOCK_STREAM as std::ffi::c_int;
-        status = getaddrinfo(host, 0 as *const std::ffi::c_char, &mut hints, &mut result);
+        hints.ai_socktype = SOCK_STREAM_0;
+        status = getaddrinfo(
+            host,
+            NULL as *const std::ffi::c_char,
+            &mut hints,
+            &mut result,
+        );
         if status != 0 {
             __xmlIOErr(
                 XML_FROM_HTTP as std::ffi::c_int,
                 0 as std::ffi::c_int,
                 b"getaddrinfo failed\n\0" as *const u8 as *const std::ffi::c_char,
             );
-            return -(1 as std::ffi::c_int);
+            return INVALID_SOCKET;
         }
         let mut current_block_33: u64;
         res = result;
         while !res.is_null() {
             if (*res).ai_family == AF_INET {
-                if (*res).ai_addrlen as size_t > ::core::mem::size_of::<sockaddr_in>() as size_t {
+                if (*res).ai_addrlen as size_t > ::core::mem::size_of::<sockaddr_in>() as usize {
                     __xmlIOErr(
                         XML_FROM_HTTP as std::ffi::c_int,
                         0 as std::ffi::c_int,
                         b"address size mismatch\n\0" as *const u8 as *const std::ffi::c_char,
                     );
                     freeaddrinfo(result);
-                    return -(1 as std::ffi::c_int);
+                    return INVALID_SOCKET;
                 }
                 memcpy(
                     &mut sockin as *mut sockaddr_in as *mut std::ffi::c_void,
@@ -3610,14 +3644,14 @@ unsafe extern "C" fn xmlNanoHTTPConnectHost(
                 addr = &mut sockin as *mut sockaddr_in as *mut sockaddr;
                 current_block_33 = 9828876828309294594;
             } else if have_ipv6() != 0 && (*res).ai_family == AF_INET6 {
-                if (*res).ai_addrlen as size_t > ::core::mem::size_of::<sockaddr_in6>() as size_t {
+                if (*res).ai_addrlen as size_t > ::core::mem::size_of::<sockaddr_in6>() as usize {
                     __xmlIOErr(
                         XML_FROM_HTTP as std::ffi::c_int,
                         0 as std::ffi::c_int,
                         b"address size mismatch\n\0" as *const u8 as *const std::ffi::c_char,
                     );
                     freeaddrinfo(result);
-                    return -(1 as std::ffi::c_int);
+                    return INVALID_SOCKET;
                 }
                 memcpy(
                     &mut sockin6 as *mut sockaddr_in6 as *mut std::ffi::c_void,
@@ -3633,7 +3667,7 @@ unsafe extern "C" fn xmlNanoHTTPConnectHost(
             match current_block_33 {
                 9828876828309294594 => {
                     s = xmlNanoHTTPConnectAttempt(addr);
-                    if s != -(1 as std::ffi::c_int) {
+                    if s != INVALID_SOCKET {
                         freeaddrinfo(result);
                         return s;
                     }
@@ -3654,19 +3688,19 @@ unsafe extern "C" fn xmlNanoHTTPConnectHost(
             let mut h_err_txt: *const std::ffi::c_char =
                 b"\0" as *const u8 as *const std::ffi::c_char;
             match *__h_errno_location() {
-                1 => {
+                HOST_NOT_FOUND => {
                     h_err_txt =
                         b"Authoritive host not found\0" as *const u8 as *const std::ffi::c_char;
                 }
-                2 => {
+                TRY_AGAIN => {
                     h_err_txt = b"Non-authoritive host not found or server failure.\0" as *const u8
                         as *const std::ffi::c_char;
                 }
-                3 => {
+                NO_RECOVERY => {
                     h_err_txt = b"Non-recoverable errors:  FORMERR, REFUSED, or NOTIMP.\0"
                         as *const u8 as *const std::ffi::c_char;
                 }
-                4 => {
+                NO_ADDRESS => {
                     h_err_txt = b"Valid name, no data record of requested type.\0" as *const u8
                         as *const std::ffi::c_char;
                 }
@@ -3679,20 +3713,20 @@ unsafe extern "C" fn xmlNanoHTTPConnectHost(
                 0 as std::ffi::c_int,
                 h_err_txt,
             );
-            return -(1 as std::ffi::c_int);
+            return INVALID_SOCKET;
         }
         i = 0 as std::ffi::c_int;
         while !(*((*h).h_addr_list).offset(i as isize)).is_null() {
             if (*h).h_addrtype == AF_INET {
-                if (*h).h_length as std::ffi::c_uint as std::ffi::c_ulong
-                    > ::core::mem::size_of::<in_addr>() as std::ffi::c_ulong
+                if (*h).h_length as std::ffi::c_uint as usize
+                    > ::core::mem::size_of::<in_addr>() as usize
                 {
                     __xmlIOErr(
                         XML_FROM_HTTP as std::ffi::c_int,
                         0 as std::ffi::c_int,
                         b"address size mismatch\n\0" as *const u8 as *const std::ffi::c_char,
                     );
-                    return -(1 as std::ffi::c_int);
+                    return INVALID_SOCKET;
                 }
                 memcpy(
                     &mut ia as *mut in_addr as *mut std::ffi::c_void,
@@ -3707,15 +3741,15 @@ unsafe extern "C" fn xmlNanoHTTPConnectHost(
                 if !(have_ipv6() != 0 && (*h).h_addrtype == AF_INET6) {
                     break;
                 }
-                if (*h).h_length as std::ffi::c_uint as std::ffi::c_ulong
-                    > ::core::mem::size_of::<in6_addr>() as std::ffi::c_ulong
+                if (*h).h_length as std::ffi::c_uint as usize
+                    > ::core::mem::size_of::<in6_addr>() as usize
                 {
                     __xmlIOErr(
                         XML_FROM_HTTP as std::ffi::c_int,
                         0 as std::ffi::c_int,
                         b"address size mismatch\n\0" as *const u8 as *const std::ffi::c_char,
                     );
-                    return -(1 as std::ffi::c_int);
+                    return INVALID_SOCKET;
                 }
                 memcpy(
                     &mut ia6 as *mut in6_addr as *mut std::ffi::c_void,
@@ -3728,14 +3762,13 @@ unsafe extern "C" fn xmlNanoHTTPConnectHost(
                 addr = &mut sockin6 as *mut sockaddr_in6 as *mut sockaddr;
             }
             s = xmlNanoHTTPConnectAttempt(addr);
-            if s != -(1 as std::ffi::c_int) {
+            if s != INVALID_SOCKET {
                 return s;
             }
             i += 1;
-            i;
         }
     }
-    return -(1 as std::ffi::c_int);
+    return INVALID_SOCKET;
 }
 #[no_mangle]
 #[c2rust::src_loc = "1234:1"]
@@ -3744,14 +3777,14 @@ pub unsafe extern "C" fn xmlNanoHTTPOpen(
     mut contentType: *mut *mut std::ffi::c_char,
 ) -> *mut std::ffi::c_void {
     if !contentType.is_null() {
-        *contentType = 0 as *mut std::ffi::c_char;
+        *contentType = NULL as *mut std::ffi::c_char;
     }
     return xmlNanoHTTPMethod(
         URL,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         contentType,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
     );
 }
@@ -3763,18 +3796,18 @@ pub unsafe extern "C" fn xmlNanoHTTPOpenRedir(
     mut redir: *mut *mut std::ffi::c_char,
 ) -> *mut std::ffi::c_void {
     if !contentType.is_null() {
-        *contentType = 0 as *mut std::ffi::c_char;
+        *contentType = NULL as *mut std::ffi::c_char;
     }
     if !redir.is_null() {
-        *redir = 0 as *mut std::ffi::c_char;
+        *redir = NULL as *mut std::ffi::c_char;
     }
     return xmlNanoHTTPMethodRedir(
         URL,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         contentType,
         redir,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
     );
 }
@@ -3871,7 +3904,7 @@ pub unsafe extern "C" fn xmlNanoHTTPMethodRedir(
     let mut blen: std::ffi::c_int = 0;
     let mut ret: std::ffi::c_int = 0;
     let mut nbRedirects: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut redirURL: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut redirURL: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     if URL.is_null() {
         return 0 as *mut std::ffi::c_void;
     }
@@ -3930,7 +3963,7 @@ pub unsafe extern "C" fn xmlNanoHTTPMethodRedir(
             blen = strlen((*ctxt).hostname) as std::ffi::c_int;
             ret = xmlNanoHTTPConnectHost((*ctxt).hostname, (*ctxt).port);
         }
-        if ret == -(1 as std::ffi::c_int) {
+        if ret == INVALID_SOCKET {
             xmlNanoHTTPFreeCtxt(ctxt);
             if !redirURL.is_null() {
                 xmlFree.expect("non-null function pointer")(redirURL as *mut std::ffi::c_void);
@@ -4095,7 +4128,6 @@ pub unsafe extern "C" fn xmlNanoHTTPMethodRedir(
             while xmlNanoHTTPRecv(ctxt) > 0 as std::ffi::c_int {}
             if nbRedirects < XML_NANO_HTTP_MAX_REDIR {
                 nbRedirects += 1;
-                nbRedirects;
                 if !redirURL.is_null() {
                     xmlFree.expect("non-null function pointer")(redirURL as *mut std::ffi::c_void);
                 }
@@ -4114,7 +4146,7 @@ pub unsafe extern "C" fn xmlNanoHTTPMethodRedir(
                     *contentType =
                         xmlMemStrdup.expect("non-null function pointer")((*ctxt).contentType);
                 } else {
-                    *contentType = 0 as *mut std::ffi::c_char;
+                    *contentType = NULL as *mut std::ffi::c_char;
                 }
             }
             if !redir.is_null() && !redirURL.is_null() {
@@ -4124,7 +4156,7 @@ pub unsafe extern "C" fn xmlNanoHTTPMethodRedir(
                     xmlFree.expect("non-null function pointer")(redirURL as *mut std::ffi::c_void);
                 }
                 if !redir.is_null() {
-                    *redir = 0 as *mut std::ffi::c_char;
+                    *redir = NULL as *mut std::ffi::c_char;
                 }
             }
             return ctxt as *mut std::ffi::c_void;
@@ -4146,7 +4178,7 @@ pub unsafe extern "C" fn xmlNanoHTTPMethod(
         method,
         input,
         contentType,
-        0 as *mut *mut std::ffi::c_char,
+        NULL as *mut *mut std::ffi::c_char,
         headers,
         ilen,
     );
@@ -4158,8 +4190,8 @@ pub unsafe extern "C" fn xmlNanoHTTPFetch(
     mut filename: *const std::ffi::c_char,
     mut contentType: *mut *mut std::ffi::c_char,
 ) -> std::ffi::c_int {
-    let mut ctxt: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
-    let mut buf: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut ctxt: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
+    let mut buf: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     let mut fd: std::ffi::c_int = 0;
     let mut len: std::ffi::c_int = 0;
     let mut ret: std::ffi::c_int = 0 as std::ffi::c_int;
@@ -4178,7 +4210,7 @@ pub unsafe extern "C" fn xmlNanoHTTPFetch(
             xmlNanoHTTPClose(ctxt);
             if !contentType.is_null() && !(*contentType).is_null() {
                 xmlFree.expect("non-null function pointer")(*contentType as *mut std::ffi::c_void);
-                *contentType = 0 as *mut std::ffi::c_char;
+                *contentType = NULL as *mut std::ffi::c_char;
             }
             return -(1 as std::ffi::c_int);
         }
@@ -4201,7 +4233,7 @@ pub unsafe extern "C" fn xmlNanoHTTPSave(
     mut ctxt: *mut std::ffi::c_void,
     mut filename: *const std::ffi::c_char,
 ) -> std::ffi::c_int {
-    let mut buf: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut buf: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     let mut fd: std::ffi::c_int = 0;
     let mut len: std::ffi::c_int = 0;
     let mut ret: std::ffi::c_int = 0 as std::ffi::c_int;
@@ -4268,7 +4300,7 @@ pub unsafe extern "C" fn xmlNanoHTTPRedir(
 ) -> *const std::ffi::c_char {
     let mut ctxt: xmlNanoHTTPCtxtPtr = ctx as xmlNanoHTTPCtxtPtr;
     return if ctxt.is_null() {
-        0 as *mut std::ffi::c_char
+        NULL as *mut std::ffi::c_char
     } else {
         (*ctxt).location
     };
@@ -4280,7 +4312,7 @@ pub unsafe extern "C" fn xmlNanoHTTPEncoding(
 ) -> *const std::ffi::c_char {
     let mut ctxt: xmlNanoHTTPCtxtPtr = ctx as xmlNanoHTTPCtxtPtr;
     return if ctxt.is_null() {
-        0 as *mut std::ffi::c_char
+        NULL as *mut std::ffi::c_char
     } else {
         (*ctxt).encoding
     };
@@ -4292,7 +4324,7 @@ pub unsafe extern "C" fn xmlNanoHTTPMimeType(
 ) -> *const std::ffi::c_char {
     let mut ctxt: xmlNanoHTTPCtxtPtr = ctx as xmlNanoHTTPCtxtPtr;
     return if ctxt.is_null() {
-        0 as *mut std::ffi::c_char
+        NULL as *mut std::ffi::c_char
     } else {
         (*ctxt).mimeType
     };
@@ -4308,7 +4340,7 @@ unsafe extern "C" fn xmlNanoHTTPFetchContent(
     let mut cur_lgth: std::ffi::c_int = 0;
     let mut rcvd_lgth: std::ffi::c_int = 0;
     let mut dummy_int: std::ffi::c_int = 0;
-    let mut dummy_ptr: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut dummy_ptr: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     if len.is_null() {
         len = &mut dummy_int;
     }
@@ -4317,7 +4349,7 @@ unsafe extern "C" fn xmlNanoHTTPFetchContent(
     }
     if ctxt.is_null() || ((*ctxt).content).is_null() {
         *len = 0 as std::ffi::c_int;
-        *ptr = 0 as *mut std::ffi::c_char;
+        *ptr = NULL as *mut std::ffi::c_char;
         return -(1 as std::ffi::c_int);
     }
     rcvd_lgth = ((*ctxt).inptr).offset_from((*ctxt).content) as std::ffi::c_long as std::ffi::c_int;

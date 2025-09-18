@@ -1969,6 +1969,12 @@ pub mod globals_h {
         pub static mut xmlFree: xmlFreeFunc;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:19"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::dict_h::{_xmlDict, xmlDict, xmlDictLookup, xmlDictOwns, xmlDictPtr};
 pub use self::entities_h::{
@@ -2263,23 +2269,23 @@ pub use self::xmlstring_h::{
 #[c2rust::src_loc = "36:18"]
 static mut xmlEntityLt: xmlEntity = {
     let mut init = _xmlEntity {
-        _private: 0 as *const std::ffi::c_void as *mut std::ffi::c_void,
+        _private: NULL as *mut std::ffi::c_void,
         type_0: XML_ENTITY_DECL,
         name: b"lt\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        children: 0 as *const _xmlNode as *mut _xmlNode,
-        last: 0 as *const _xmlNode as *mut _xmlNode,
-        parent: 0 as *const _xmlDtd as *mut _xmlDtd,
-        next: 0 as *const _xmlNode as *mut _xmlNode,
-        prev: 0 as *const _xmlNode as *mut _xmlNode,
-        doc: 0 as *const _xmlDoc as *mut _xmlDoc,
+        children: NULL as *mut _xmlNode,
+        last: NULL as *mut _xmlNode,
+        parent: NULL as *mut _xmlDtd,
+        next: NULL as *mut _xmlNode,
+        prev: NULL as *mut _xmlNode,
+        doc: NULL as *mut _xmlDoc,
         orig: b"<\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         content: b"<\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         length: 1 as std::ffi::c_int,
         etype: XML_INTERNAL_PREDEFINED_ENTITY,
-        ExternalID: 0 as *const xmlChar,
-        SystemID: 0 as *const xmlChar,
-        nexte: 0 as *const _xmlEntity as *mut _xmlEntity,
-        URI: 0 as *const xmlChar,
+        ExternalID: NULL as *const xmlChar,
+        SystemID: NULL as *const xmlChar,
+        nexte: NULL as *mut _xmlEntity,
+        URI: NULL as *const xmlChar,
         owner: 0 as std::ffi::c_int,
         checked: 1 as std::ffi::c_int,
     };
@@ -2288,23 +2294,23 @@ static mut xmlEntityLt: xmlEntity = {
 #[c2rust::src_loc = "43:18"]
 static mut xmlEntityGt: xmlEntity = {
     let mut init = _xmlEntity {
-        _private: 0 as *const std::ffi::c_void as *mut std::ffi::c_void,
+        _private: NULL as *mut std::ffi::c_void,
         type_0: XML_ENTITY_DECL,
         name: b"gt\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        children: 0 as *const _xmlNode as *mut _xmlNode,
-        last: 0 as *const _xmlNode as *mut _xmlNode,
-        parent: 0 as *const _xmlDtd as *mut _xmlDtd,
-        next: 0 as *const _xmlNode as *mut _xmlNode,
-        prev: 0 as *const _xmlNode as *mut _xmlNode,
-        doc: 0 as *const _xmlDoc as *mut _xmlDoc,
+        children: NULL as *mut _xmlNode,
+        last: NULL as *mut _xmlNode,
+        parent: NULL as *mut _xmlDtd,
+        next: NULL as *mut _xmlNode,
+        prev: NULL as *mut _xmlNode,
+        doc: NULL as *mut _xmlDoc,
         orig: b">\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         content: b">\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         length: 1 as std::ffi::c_int,
         etype: XML_INTERNAL_PREDEFINED_ENTITY,
-        ExternalID: 0 as *const xmlChar,
-        SystemID: 0 as *const xmlChar,
-        nexte: 0 as *const _xmlEntity as *mut _xmlEntity,
-        URI: 0 as *const xmlChar,
+        ExternalID: NULL as *const xmlChar,
+        SystemID: NULL as *const xmlChar,
+        nexte: NULL as *mut _xmlEntity,
+        URI: NULL as *const xmlChar,
         owner: 0 as std::ffi::c_int,
         checked: 1 as std::ffi::c_int,
     };
@@ -2313,23 +2319,23 @@ static mut xmlEntityGt: xmlEntity = {
 #[c2rust::src_loc = "50:18"]
 static mut xmlEntityAmp: xmlEntity = {
     let mut init = _xmlEntity {
-        _private: 0 as *const std::ffi::c_void as *mut std::ffi::c_void,
+        _private: NULL as *mut std::ffi::c_void,
         type_0: XML_ENTITY_DECL,
         name: b"amp\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        children: 0 as *const _xmlNode as *mut _xmlNode,
-        last: 0 as *const _xmlNode as *mut _xmlNode,
-        parent: 0 as *const _xmlDtd as *mut _xmlDtd,
-        next: 0 as *const _xmlNode as *mut _xmlNode,
-        prev: 0 as *const _xmlNode as *mut _xmlNode,
-        doc: 0 as *const _xmlDoc as *mut _xmlDoc,
+        children: NULL as *mut _xmlNode,
+        last: NULL as *mut _xmlNode,
+        parent: NULL as *mut _xmlDtd,
+        next: NULL as *mut _xmlNode,
+        prev: NULL as *mut _xmlNode,
+        doc: NULL as *mut _xmlDoc,
         orig: b"&\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         content: b"&\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         length: 1 as std::ffi::c_int,
         etype: XML_INTERNAL_PREDEFINED_ENTITY,
-        ExternalID: 0 as *const xmlChar,
-        SystemID: 0 as *const xmlChar,
-        nexte: 0 as *const _xmlEntity as *mut _xmlEntity,
-        URI: 0 as *const xmlChar,
+        ExternalID: NULL as *const xmlChar,
+        SystemID: NULL as *const xmlChar,
+        nexte: NULL as *mut _xmlEntity,
+        URI: NULL as *const xmlChar,
         owner: 0 as std::ffi::c_int,
         checked: 1 as std::ffi::c_int,
     };
@@ -2338,23 +2344,23 @@ static mut xmlEntityAmp: xmlEntity = {
 #[c2rust::src_loc = "57:18"]
 static mut xmlEntityQuot: xmlEntity = {
     let mut init = _xmlEntity {
-        _private: 0 as *const std::ffi::c_void as *mut std::ffi::c_void,
+        _private: NULL as *mut std::ffi::c_void,
         type_0: XML_ENTITY_DECL,
         name: b"quot\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        children: 0 as *const _xmlNode as *mut _xmlNode,
-        last: 0 as *const _xmlNode as *mut _xmlNode,
-        parent: 0 as *const _xmlDtd as *mut _xmlDtd,
-        next: 0 as *const _xmlNode as *mut _xmlNode,
-        prev: 0 as *const _xmlNode as *mut _xmlNode,
-        doc: 0 as *const _xmlDoc as *mut _xmlDoc,
+        children: NULL as *mut _xmlNode,
+        last: NULL as *mut _xmlNode,
+        parent: NULL as *mut _xmlDtd,
+        next: NULL as *mut _xmlNode,
+        prev: NULL as *mut _xmlNode,
+        doc: NULL as *mut _xmlDoc,
         orig: b"\"\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         content: b"\"\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         length: 1 as std::ffi::c_int,
         etype: XML_INTERNAL_PREDEFINED_ENTITY,
-        ExternalID: 0 as *const xmlChar,
-        SystemID: 0 as *const xmlChar,
-        nexte: 0 as *const _xmlEntity as *mut _xmlEntity,
-        URI: 0 as *const xmlChar,
+        ExternalID: NULL as *const xmlChar,
+        SystemID: NULL as *const xmlChar,
+        nexte: NULL as *mut _xmlEntity,
+        URI: NULL as *const xmlChar,
         owner: 0 as std::ffi::c_int,
         checked: 1 as std::ffi::c_int,
     };
@@ -2363,23 +2369,23 @@ static mut xmlEntityQuot: xmlEntity = {
 #[c2rust::src_loc = "64:18"]
 static mut xmlEntityApos: xmlEntity = {
     let mut init = _xmlEntity {
-        _private: 0 as *const std::ffi::c_void as *mut std::ffi::c_void,
+        _private: NULL as *mut std::ffi::c_void,
         type_0: XML_ENTITY_DECL,
         name: b"apos\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        children: 0 as *const _xmlNode as *mut _xmlNode,
-        last: 0 as *const _xmlNode as *mut _xmlNode,
-        parent: 0 as *const _xmlDtd as *mut _xmlDtd,
-        next: 0 as *const _xmlNode as *mut _xmlNode,
-        prev: 0 as *const _xmlNode as *mut _xmlNode,
-        doc: 0 as *const _xmlDoc as *mut _xmlDoc,
+        children: NULL as *mut _xmlNode,
+        last: NULL as *mut _xmlNode,
+        parent: NULL as *mut _xmlDtd,
+        next: NULL as *mut _xmlNode,
+        prev: NULL as *mut _xmlNode,
+        doc: NULL as *mut _xmlDoc,
         orig: b"'\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         content: b"'\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         length: 1 as std::ffi::c_int,
         etype: XML_INTERNAL_PREDEFINED_ENTITY,
-        ExternalID: 0 as *const xmlChar,
-        SystemID: 0 as *const xmlChar,
-        nexte: 0 as *const _xmlEntity as *mut _xmlEntity,
-        URI: 0 as *const xmlChar,
+        ExternalID: NULL as *const xmlChar,
+        SystemID: NULL as *const xmlChar,
+        nexte: NULL as *mut _xmlEntity,
+        URI: NULL as *const xmlChar,
         owner: 0 as std::ffi::c_int,
         checked: 1 as std::ffi::c_int,
     };
@@ -2390,8 +2396,8 @@ unsafe extern "C" fn xmlEntitiesErrMemory(mut extra: *const std::ffi::c_char) {
     __xmlSimpleError(
         XML_FROM_TREE as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
-        0 as xmlNodePtr,
-        0 as *const std::ffi::c_char,
+        NULL as xmlNodePtr,
+        NULL as *const std::ffi::c_char,
         extra,
     );
 }
@@ -2400,14 +2406,14 @@ unsafe extern "C" fn xmlEntitiesErr(mut code: xmlParserErrors, mut msg: *const s
     __xmlSimpleError(
         XML_FROM_TREE as std::ffi::c_int,
         code as std::ffi::c_int,
-        0 as xmlNodePtr,
+        NULL as xmlNodePtr,
         msg,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
     );
 }
 #[c2rust::src_loc = "100:1"]
 unsafe extern "C" fn xmlFreeEntity(mut entity: xmlEntityPtr) {
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if entity.is_null() {
         return;
     }
@@ -2538,10 +2544,10 @@ unsafe extern "C" fn xmlCreateEntity(
         }
     } else {
         (*ret).length = 0 as std::ffi::c_int;
-        (*ret).content = 0 as *mut xmlChar;
+        (*ret).content = NULL as *mut xmlChar;
     }
-    (*ret).URI = 0 as *const xmlChar;
-    (*ret).orig = 0 as *mut xmlChar;
+    (*ret).URI = NULL as *const xmlChar;
+    (*ret).orig = NULL as *mut xmlChar;
     (*ret).owner = 0 as std::ffi::c_int;
     return ret;
 }
@@ -2554,8 +2560,8 @@ unsafe extern "C" fn xmlAddEntity(
     mut SystemID: *const xmlChar,
     mut content: *const xmlChar,
 ) -> xmlEntityPtr {
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
-    let mut table: xmlEntitiesTablePtr = 0 as xmlEntitiesTablePtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
+    let mut table: xmlEntitiesTablePtr = NULL as xmlEntitiesTablePtr;
     let mut ret: xmlEntityPtr = 0 as *mut xmlEntity;
     if name.is_null() {
         return 0 as xmlEntityPtr;
@@ -2758,7 +2764,7 @@ pub unsafe extern "C" fn xmlNewEntity(
     if !doc.is_null() {
         dict = (*doc).dict as xmlDictPtr;
     } else {
-        dict = 0 as xmlDictPtr;
+        dict = NULL as xmlDictPtr;
     }
     ret = xmlCreateEntity(dict, name, type_0, ExternalID, SystemID, content);
     if ret.is_null() {
@@ -2850,8 +2856,8 @@ unsafe extern "C" fn xmlEncodeEntitiesInternal(
 ) -> *mut xmlChar {
     let mut current_block: u64;
     let mut cur: *const xmlChar = input;
-    let mut buffer: *mut xmlChar = 0 as *mut xmlChar;
-    let mut out: *mut xmlChar = 0 as *mut xmlChar;
+    let mut buffer: *mut xmlChar = NULL as *mut xmlChar;
+    let mut out: *mut xmlChar = NULL as *mut xmlChar;
     let mut buffer_size: size_t = 0 as size_t;
     let mut html: std::ffi::c_int = 0 as std::ffi::c_int;
     if input.is_null() {
@@ -3077,8 +3083,8 @@ unsafe extern "C" fn xmlEncodeEntitiesInternal(
                         b"&#%d;\0" as *const u8 as *const std::ffi::c_char,
                         *cur as std::ffi::c_int,
                     );
-                    buf[(::core::mem::size_of::<[std::ffi::c_char; 11]>() as std::ffi::c_ulong)
-                        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+                    buf[(::core::mem::size_of::<[std::ffi::c_char; 11]>() as usize)
+                        .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
                     ptr = buf.as_mut_ptr();
                     while *ptr as std::ffi::c_int != 0 as std::ffi::c_int {
                         let fresh27 = ptr;
@@ -3088,7 +3094,6 @@ unsafe extern "C" fn xmlEncodeEntitiesInternal(
                         *fresh28 = *fresh27 as xmlChar;
                     }
                     cur = cur.offset(1);
-                    cur;
                     continue;
                 } else {
                     if (*cur as std::ffi::c_int) < 0xe0 as std::ffi::c_int {
@@ -3154,9 +3159,8 @@ unsafe extern "C" fn xmlEncodeEntitiesInternal(
                             b"&#%d;\0" as *const u8 as *const std::ffi::c_char,
                             *cur as std::ffi::c_int,
                         );
-                        buf[(::core::mem::size_of::<[std::ffi::c_char; 11]>() as std::ffi::c_ulong)
-                            .wrapping_sub(1 as std::ffi::c_ulong)
-                            as usize] = 0 as std::ffi::c_char;
+                        buf[(::core::mem::size_of::<[std::ffi::c_char; 11]>() as usize)
+                            .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
                         ptr = buf.as_mut_ptr();
                         while *ptr as std::ffi::c_int != 0 as std::ffi::c_int {
                             let fresh29 = ptr;
@@ -3166,7 +3170,6 @@ unsafe extern "C" fn xmlEncodeEntitiesInternal(
                             *fresh30 = *fresh29 as xmlChar;
                         }
                         cur = cur.offset(1);
-                        cur;
                         continue;
                     } else {
                         snprintf(
@@ -3175,9 +3178,8 @@ unsafe extern "C" fn xmlEncodeEntitiesInternal(
                             b"&#x%X;\0" as *const u8 as *const std::ffi::c_char,
                             val,
                         );
-                        buf[(::core::mem::size_of::<[std::ffi::c_char; 11]>() as std::ffi::c_ulong)
-                            .wrapping_sub(1 as std::ffi::c_ulong)
-                            as usize] = 0 as std::ffi::c_char;
+                        buf[(::core::mem::size_of::<[std::ffi::c_char; 11]>() as usize)
+                            .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
                         ptr = buf.as_mut_ptr();
                         while *ptr as std::ffi::c_int != 0 as std::ffi::c_int {
                             let fresh31 = ptr;
@@ -3204,8 +3206,8 @@ unsafe extern "C" fn xmlEncodeEntitiesInternal(
                 b"&#%d;\0" as *const u8 as *const std::ffi::c_char,
                 *cur as std::ffi::c_int,
             );
-            buf_0[(::core::mem::size_of::<[std::ffi::c_char; 11]>() as std::ffi::c_ulong)
-                .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+            buf_0[(::core::mem::size_of::<[std::ffi::c_char; 11]>() as usize)
+                .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
             ptr_0 = buf_0.as_mut_ptr();
             while *ptr_0 as std::ffi::c_int != 0 as std::ffi::c_int {
                 let fresh33 = ptr_0;
@@ -3216,7 +3218,6 @@ unsafe extern "C" fn xmlEncodeEntitiesInternal(
             }
         }
         cur = cur.offset(1);
-        cur;
     }
     match current_block {
         7604200392320157406 => {
@@ -3256,8 +3257,8 @@ pub unsafe extern "C" fn xmlEncodeSpecialChars(
 ) -> *mut xmlChar {
     let mut current_block: u64;
     let mut cur: *const xmlChar = input;
-    let mut buffer: *mut xmlChar = 0 as *mut xmlChar;
-    let mut out: *mut xmlChar = 0 as *mut xmlChar;
+    let mut buffer: *mut xmlChar = NULL as *mut xmlChar;
+    let mut out: *mut xmlChar = NULL as *mut xmlChar;
     let mut buffer_size: size_t = 0 as size_t;
     if input.is_null() {
         return 0 as *mut xmlChar;
@@ -3381,7 +3382,6 @@ pub unsafe extern "C" fn xmlEncodeSpecialChars(
             *fresh59 = *cur;
         }
         cur = cur.offset(1);
-        cur;
     }
     match current_block {
         104503387276464702 => {
@@ -3509,7 +3509,6 @@ unsafe extern "C" fn xmlDumpEntityContent(mut buf: xmlBufferPtr, mut content: *c
                     6 as std::ffi::c_int,
                 );
                 cur = cur.offset(1);
-                cur;
                 base = cur;
             } else if *cur as std::ffi::c_int == '%' as i32 {
                 if base != cur {
@@ -3525,11 +3524,9 @@ unsafe extern "C" fn xmlDumpEntityContent(mut buf: xmlBufferPtr, mut content: *c
                     6 as std::ffi::c_int,
                 );
                 cur = cur.offset(1);
-                cur;
                 base = cur;
             } else {
                 cur = cur.offset(1);
-                cur;
             }
         }
         if base != cur {

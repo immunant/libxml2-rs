@@ -2223,6 +2223,9 @@ pub mod xpath_h {
     #[c2rust::src_loc = "138:1"]
     pub type xmlXPathConvertFunc =
         Option<unsafe extern "C" fn(xmlXPathObjectPtr, std::ffi::c_int) -> std::ffi::c_int>;
+    #[c2rust::src_loc = "265:9"]
+    pub const XML_XPATH_CHECKNS: std::ffi::c_int =
+        unsafe { (1 as std::ffi::c_int) << 0 as std::ffi::c_int };
     use super::dict_h::xmlDictPtr;
     use super::hash_h::xmlHashTablePtr;
     use super::tree_h::{xmlDoc, xmlDocPtr, xmlNodePtr, xmlNsPtr};
@@ -2392,7 +2395,17 @@ pub mod xpathInternals_h {
         ) -> std::ffi::c_int;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:29"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 pub use self::__stddef_size_t_h::size_t;
+pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
+pub use self::types_h::{__off64_t, __off_t};
+pub use self::xmlstring_h::{xmlChar, xmlStrEqual, xmlStrcat, xmlStrdup, xmlStrlen};
+pub use self::FILE_h::FILE;
+pub use self::__stddef_null_h::NULL;
 pub use self::dict_h::{
     _xmlDict, xmlDict, xmlDictCreate, xmlDictFree, xmlDictLookup, xmlDictPtr, xmlDictReference,
 };
@@ -2422,7 +2435,6 @@ pub use self::schematron_h::{
 };
 use self::stdio_h::{fprintf, snprintf, stderr};
 use self::string_h::memset;
-pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
 pub use self::tree_h::{
     _xmlAttr, _xmlBuffer, _xmlDoc, _xmlDtd, _xmlNode, _xmlNs, xmlAttributeType, xmlBuffer,
     xmlBufferAllocationScheme, xmlBufferPtr, xmlDoc, xmlDocGetRootElement, xmlDocPtr,
@@ -2438,7 +2450,6 @@ pub use self::tree_h::{
     XML_ENTITY_REF_NODE, XML_HTML_DOCUMENT_NODE, XML_NAMESPACE_DECL, XML_NOTATION_NODE,
     XML_PI_NODE, XML_TEXT_NODE, XML_XINCLUDE_END, XML_XINCLUDE_START,
 };
-pub use self::types_h::{__off64_t, __off_t};
 pub use self::xmlIO_h::{xmlOutputCloseCallback, xmlOutputWriteCallback};
 pub use self::xmlerror_h::{
     C2RustUnnamed_0, __xmlRaiseError, __xmlSimpleError, _xmlError, xmlError, xmlErrorLevel,
@@ -2698,7 +2709,6 @@ pub use self::xmlerror_h::{
     XML_XPTR_SUB_RESOURCE_ERROR, XML_XPTR_SYNTAX_ERROR, XML_XPTR_UNKNOWN_SCHEME,
 };
 pub use self::xmlmemory_h::{xmlFreeFunc, xmlMallocFunc, xmlReallocFunc};
-pub use self::xmlstring_h::{xmlChar, xmlStrEqual, xmlStrcat, xmlStrdup, xmlStrlen};
 use self::xpathInternals_h::xmlXPathRegisterNs;
 pub use self::xpath_h::{
     _xmlNodeSet, _xmlXPathAxis, _xmlXPathCompExpr, _xmlXPathContext, _xmlXPathObject,
@@ -2708,11 +2718,10 @@ pub use self::xpath_h::{
     xmlXPathFreeCompExpr, xmlXPathFreeContext, xmlXPathFreeObject, xmlXPathFuncLookupFunc,
     xmlXPathFunction, xmlXPathIsNaN, xmlXPathNewContext, xmlXPathObject, xmlXPathObjectPtr,
     xmlXPathObjectType, xmlXPathParserContext, xmlXPathParserContextPtr, xmlXPathType,
-    xmlXPathTypePtr, xmlXPathVariableLookupFunc, XPATH_BOOLEAN, XPATH_LOCATIONSET, XPATH_NODESET,
-    XPATH_NUMBER, XPATH_POINT, XPATH_RANGE, XPATH_STRING, XPATH_UNDEFINED, XPATH_USERS,
-    XPATH_XSLT_TREE,
+    xmlXPathTypePtr, xmlXPathVariableLookupFunc, XML_XPATH_CHECKNS, XPATH_BOOLEAN,
+    XPATH_LOCATIONSET, XPATH_NODESET, XPATH_NUMBER, XPATH_POINT, XPATH_RANGE, XPATH_STRING,
+    XPATH_UNDEFINED, XPATH_USERS, XPATH_XSLT_TREE,
 };
-pub use self::FILE_h::FILE;
 #[derive(Copy, Clone)]
 #[repr(C)]
 #[c2rust::src_loc = "129:8"]
@@ -2828,6 +2837,8 @@ pub struct _xmlSchematronValidCtxt {
     pub warning: xmlSchematronValidityWarningFunc,
     pub serror: xmlStructuredErrorFunc,
 }
+#[c2rust::src_loc = "37:9"]
+pub const SCHEMATRON_PARSE_OPTIONS: std::ffi::c_int = unsafe { XML_PARSE_NOENT as std::ffi::c_int };
 #[c2rust::src_loc = "44:23"]
 static mut xmlSchematronNs: *const xmlChar = b"http://purl.oclc.org/dsdl/schematron\0" as *const u8
     as *const std::ffi::c_char as *mut xmlChar;
@@ -2835,9 +2846,9 @@ static mut xmlSchematronNs: *const xmlChar = b"http://purl.oclc.org/dsdl/schemat
 static mut xmlOldSchematronNs: *const xmlChar =
     b"http://www.ascc.net/xml/schematron\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar;
 #[c2rust::src_loc = "211:9"]
-pub const XML_STRON_CTXT_PARSER: std::ffi::c_int = 1 as std::ffi::c_int;
+pub const XML_STRON_CTXT_PARSER: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
 #[c2rust::src_loc = "212:9"]
-pub const XML_STRON_CTXT_VALIDATOR: std::ffi::c_int = 2 as std::ffi::c_int;
+pub const XML_STRON_CTXT_VALIDATOR: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
 #[c2rust::src_loc = "227:1"]
 unsafe extern "C" fn xmlSchematronPErrMemory(
     mut ctxt: xmlSchematronParserCtxtPtr,
@@ -2846,13 +2857,12 @@ unsafe extern "C" fn xmlSchematronPErrMemory(
 ) {
     if !ctxt.is_null() {
         (*ctxt).nberrors += 1;
-        (*ctxt).nberrors;
     }
     __xmlSimpleError(
         XML_FROM_SCHEMASP as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
         node,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         extra,
     );
 }
@@ -2865,12 +2875,13 @@ unsafe extern "C" fn xmlSchematronPErr(
     mut str1: *const xmlChar,
     mut str2: *const xmlChar,
 ) {
-    let mut channel: xmlGenericErrorFunc = None;
-    let mut schannel: xmlStructuredErrorFunc = None;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut channel: xmlGenericErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t);
+    let mut schannel: xmlStructuredErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t);
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if !ctxt.is_null() {
         (*ctxt).nberrors += 1;
-        (*ctxt).nberrors;
         channel = (*ctxt).error as xmlGenericErrorFunc;
         data = (*ctxt).userData;
         schannel = (*ctxt).serror;
@@ -2884,11 +2895,11 @@ unsafe extern "C" fn xmlSchematronPErr(
         XML_FROM_SCHEMASP as std::ffi::c_int,
         error,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         str1 as *const std::ffi::c_char,
         str2 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         msg,
@@ -2904,14 +2915,13 @@ unsafe extern "C" fn xmlSchematronVErrMemory(
 ) {
     if !ctxt.is_null() {
         (*ctxt).nberrors += 1;
-        (*ctxt).nberrors;
         (*ctxt).err = XML_SCHEMAV_INTERNAL as std::ffi::c_int;
     }
     __xmlSimpleError(
         XML_FROM_SCHEMASV as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
         node,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         extra,
     );
 }
@@ -2937,7 +2947,7 @@ unsafe extern "C" fn xmlSchematronAddTest(
             XML_SCHEMAP_NOROOT as std::ffi::c_int,
             b"Failed to compile test expression %s\0" as *const u8 as *const std::ffi::c_char,
             test,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlSchematronTestPtr;
     }
@@ -2962,7 +2972,7 @@ unsafe extern "C" fn xmlSchematronAddTest(
     (*ret).test = test;
     (*ret).comp = comp;
     (*ret).report = report;
-    (*ret).next = 0 as xmlSchematronTestPtr;
+    (*ret).next = NULL as xmlSchematronTestPtr;
     if ((*rule).tests).is_null() {
         (*rule).tests = ret;
     } else {
@@ -3019,7 +3029,7 @@ unsafe extern "C" fn xmlSchematronAddRule(
             XML_SCHEMAP_NOROOT as std::ffi::c_int,
             b"Failed to compile context expression %s\0" as *const u8 as *const std::ffi::c_char,
             context,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     ret = xmlMalloc.expect("non-null function pointer")(
@@ -3042,7 +3052,7 @@ unsafe extern "C" fn xmlSchematronAddRule(
     (*ret).context = context;
     (*ret).pattern = pattern;
     (*ret).report = report;
-    (*ret).next = 0 as xmlSchematronRulePtr;
+    (*ret).next = NULL as xmlSchematronRulePtr;
     if ((*schema).rules).is_null() {
         (*schema).rules = ret;
     } else {
@@ -3052,7 +3062,7 @@ unsafe extern "C" fn xmlSchematronAddRule(
         }
         (*prev).next = ret;
     }
-    (*ret).patnext = 0 as xmlSchematronRulePtr;
+    (*ret).patnext = NULL as xmlSchematronRulePtr;
     if ((*pat).rules).is_null() {
         (*pat).rules = ret;
     } else {
@@ -3113,7 +3123,7 @@ unsafe extern "C" fn xmlSchematronAddPattern(
         ::core::mem::size_of::<xmlSchematronPattern>() as size_t,
     );
     (*ret).name = name;
-    (*ret).next = 0 as xmlSchematronPatternPtr;
+    (*ret).next = NULL as xmlSchematronPatternPtr;
     if ((*schema).patterns).is_null() {
         (*schema).patterns = ret;
     } else {
@@ -3149,7 +3159,7 @@ unsafe extern "C" fn xmlSchematronNewSchematron(
         xmlSchematronPErrMemory(
             ctxt,
             b"allocating schema\0" as *const u8 as *const std::ffi::c_char,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
         );
         return 0 as xmlSchematronPtr;
     }
@@ -3195,9 +3205,9 @@ pub unsafe extern "C" fn xmlSchematronNewParserCtxt(
     >() as size_t) as xmlSchematronParserCtxtPtr;
     if ret.is_null() {
         xmlSchematronPErrMemory(
-            0 as xmlSchematronParserCtxtPtr,
+            NULL as xmlSchematronParserCtxtPtr,
             b"allocating schema parser context\0" as *const u8 as *const std::ffi::c_char,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
         );
         return 0 as xmlSchematronParserCtxtPtr;
     }
@@ -3209,18 +3219,18 @@ pub unsafe extern "C" fn xmlSchematronNewParserCtxt(
     (*ret).type_0 = XML_STRON_CTXT_PARSER;
     (*ret).dict = xmlDictCreate();
     (*ret).URL = xmlDictLookup((*ret).dict, URL as *const xmlChar, -(1 as std::ffi::c_int));
-    (*ret).includes = 0 as *mut xmlNodePtr;
-    (*ret).xctxt = xmlXPathNewContext(0 as xmlDocPtr);
+    (*ret).includes = NULL as *mut xmlNodePtr;
+    (*ret).xctxt = xmlXPathNewContext(NULL as xmlDocPtr);
     if ((*ret).xctxt).is_null() {
         xmlSchematronPErrMemory(
-            0 as xmlSchematronParserCtxtPtr,
+            NULL as xmlSchematronParserCtxtPtr,
             b"allocating schema parser XPath context\0" as *const u8 as *const std::ffi::c_char,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
         );
         xmlSchematronFreeParserCtxt(ret);
         return 0 as xmlSchematronParserCtxtPtr;
     }
-    (*(*ret).xctxt).flags = (1 as std::ffi::c_int) << 0 as std::ffi::c_int;
+    (*(*ret).xctxt).flags = XML_XPATH_CHECKNS;
     return ret;
 }
 #[no_mangle]
@@ -3238,9 +3248,9 @@ pub unsafe extern "C" fn xmlSchematronNewMemParserCtxt(
     >() as size_t) as xmlSchematronParserCtxtPtr;
     if ret.is_null() {
         xmlSchematronPErrMemory(
-            0 as xmlSchematronParserCtxtPtr,
+            NULL as xmlSchematronParserCtxtPtr,
             b"allocating schema parser context\0" as *const u8 as *const std::ffi::c_char,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
         );
         return 0 as xmlSchematronParserCtxtPtr;
     }
@@ -3252,12 +3262,12 @@ pub unsafe extern "C" fn xmlSchematronNewMemParserCtxt(
     (*ret).buffer = buffer;
     (*ret).size = size;
     (*ret).dict = xmlDictCreate();
-    (*ret).xctxt = xmlXPathNewContext(0 as xmlDocPtr);
+    (*ret).xctxt = xmlXPathNewContext(NULL as xmlDocPtr);
     if ((*ret).xctxt).is_null() {
         xmlSchematronPErrMemory(
-            0 as xmlSchematronParserCtxtPtr,
+            NULL as xmlSchematronParserCtxtPtr,
             b"allocating schema parser XPath context\0" as *const u8 as *const std::ffi::c_char,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
         );
         xmlSchematronFreeParserCtxt(ret);
         return 0 as xmlSchematronParserCtxtPtr;
@@ -3278,9 +3288,9 @@ pub unsafe extern "C" fn xmlSchematronNewDocParserCtxt(
     >() as size_t) as xmlSchematronParserCtxtPtr;
     if ret.is_null() {
         xmlSchematronPErrMemory(
-            0 as xmlSchematronParserCtxtPtr,
+            NULL as xmlSchematronParserCtxtPtr,
             b"allocating schema parser context\0" as *const u8 as *const std::ffi::c_char,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
         );
         return 0 as xmlSchematronParserCtxtPtr;
     }
@@ -3295,9 +3305,9 @@ pub unsafe extern "C" fn xmlSchematronNewDocParserCtxt(
     (*ret).xctxt = xmlXPathNewContext(doc);
     if ((*ret).xctxt).is_null() {
         xmlSchematronPErrMemory(
-            0 as xmlSchematronParserCtxtPtr,
+            NULL as xmlSchematronParserCtxtPtr,
             b"allocating schema parser XPath context\0" as *const u8 as *const std::ffi::c_char,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
         );
         xmlSchematronFreeParserCtxt(ret);
         return 0 as xmlSchematronParserCtxtPtr;
@@ -3338,9 +3348,9 @@ unsafe extern "C" fn xmlSchematronAddNamespace(
         ) as *mut *const xmlChar;
         if ((*ctxt).namespaces).is_null() {
             xmlSchematronPErrMemory(
-                0 as xmlSchematronParserCtxtPtr,
+                NULL as xmlSchematronParserCtxtPtr,
                 b"allocating parser namespaces\0" as *const u8 as *const std::ffi::c_char,
-                0 as xmlNodePtr,
+                NULL as xmlNodePtr,
             );
             return;
         }
@@ -3354,9 +3364,9 @@ unsafe extern "C" fn xmlSchematronAddNamespace(
         ) as *mut *const xmlChar;
         if tmp.is_null() {
             xmlSchematronPErrMemory(
-                0 as xmlSchematronParserCtxtPtr,
+                NULL as xmlSchematronParserCtxtPtr,
                 b"allocating parser namespaces\0" as *const u8 as *const std::ffi::c_char,
-                0 as xmlNodePtr,
+                NULL as xmlNodePtr,
             );
             return;
         }
@@ -3370,13 +3380,12 @@ unsafe extern "C" fn xmlSchematronAddNamespace(
         .offset((2 as std::ffi::c_int * (*ctxt).nbNamespaces + 1 as std::ffi::c_int) as isize);
     *fresh1 = xmlDictLookup((*ctxt).dict, prefix, -(1 as std::ffi::c_int));
     (*ctxt).nbNamespaces += 1;
-    (*ctxt).nbNamespaces;
     let ref mut fresh2 =
         *((*ctxt).namespaces).offset((2 as std::ffi::c_int * (*ctxt).nbNamespaces) as isize);
-    *fresh2 = 0 as *const xmlChar;
+    *fresh2 = NULL as *const xmlChar;
     let ref mut fresh3 = *((*ctxt).namespaces)
         .offset((2 as std::ffi::c_int * (*ctxt).nbNamespaces + 1 as std::ffi::c_int) as isize);
-    *fresh3 = 0 as *const xmlChar;
+    *fresh3 = NULL as *const xmlChar;
 }
 #[c2rust::src_loc = "848:1"]
 unsafe extern "C" fn xmlSchematronParseRule(
@@ -3404,8 +3413,8 @@ unsafe extern "C" fn xmlSchematronParseRule(
             rule,
             XML_SCHEMAP_NOROOT as std::ffi::c_int,
             b"rule has no context attribute\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return;
     } else if *context.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int
@@ -3416,8 +3425,8 @@ unsafe extern "C" fn xmlSchematronParseRule(
             rule,
             XML_SCHEMAP_NOROOT as std::ffi::c_int,
             b"rule has an empty context attribute\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         xmlFree.expect("non-null function pointer")(context as *mut std::ffi::c_void);
         return;
@@ -3428,7 +3437,7 @@ unsafe extern "C" fn xmlSchematronParseRule(
             pattern,
             rule,
             context,
-            0 as *mut xmlChar,
+            NULL as *mut xmlChar,
         );
         if ruleptr.is_null() {
             xmlFree.expect("non-null function pointer")(context as *mut std::ffi::c_void);
@@ -3460,7 +3469,6 @@ unsafe extern "C" fn xmlSchematronParseRule(
                 || xmlStrEqual((*(*cur).ns).href, xmlOldSchematronNs) != 0)
         {
             nbChecks += 1;
-            nbChecks;
             test = xmlGetNoNsProp(
                 cur as *const xmlNode,
                 b"test\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
@@ -3471,8 +3479,8 @@ unsafe extern "C" fn xmlSchematronParseRule(
                     cur,
                     XML_SCHEMAP_NOROOT as std::ffi::c_int,
                     b"assert has no test attribute\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else if *test.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int
                 == 0 as std::ffi::c_int
@@ -3482,8 +3490,8 @@ unsafe extern "C" fn xmlSchematronParseRule(
                     cur,
                     XML_SCHEMAP_NOROOT as std::ffi::c_int,
                     b"assert has an empty test attribute\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 xmlFree.expect("non-null function pointer")(test as *mut std::ffi::c_void);
             } else {
@@ -3506,7 +3514,6 @@ unsafe extern "C" fn xmlSchematronParseRule(
                 || xmlStrEqual((*(*cur).ns).href, xmlOldSchematronNs) != 0)
         {
             nbChecks += 1;
-            nbChecks;
             test = xmlGetNoNsProp(
                 cur as *const xmlNode,
                 b"test\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
@@ -3517,8 +3524,8 @@ unsafe extern "C" fn xmlSchematronParseRule(
                     cur,
                     XML_SCHEMAP_NOROOT as std::ffi::c_int,
                     b"assert has no test attribute\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else if *test.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int
                 == 0 as std::ffi::c_int
@@ -3528,8 +3535,8 @@ unsafe extern "C" fn xmlSchematronParseRule(
                     cur,
                     XML_SCHEMAP_NOROOT as std::ffi::c_int,
                     b"assert has an empty test attribute\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 xmlFree.expect("non-null function pointer")(test as *mut std::ffi::c_void);
             } else {
@@ -3548,7 +3555,7 @@ unsafe extern "C" fn xmlSchematronParseRule(
                 b"Expecting an assert or a report element instead of %s\0" as *const u8
                     as *const std::ffi::c_char,
                 (*cur).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         cur = (*cur).next as xmlNodePtr;
@@ -3570,8 +3577,8 @@ unsafe extern "C" fn xmlSchematronParseRule(
             rule,
             XML_SCHEMAP_NOROOT as std::ffi::c_int,
             b"rule has no assert nor report element\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
 }
@@ -3630,7 +3637,6 @@ unsafe extern "C" fn xmlSchematronParsePattern(
         {
             xmlSchematronParseRule(ctxt, pattern, cur);
             nbRules += 1;
-            nbRules;
         } else {
             xmlSchematronPErr(
                 ctxt,
@@ -3638,7 +3644,7 @@ unsafe extern "C" fn xmlSchematronParsePattern(
                 XML_SCHEMAP_NOROOT as std::ffi::c_int,
                 b"Expecting a rule element instead of %s\0" as *const u8 as *const std::ffi::c_char,
                 (*cur).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         cur = (*cur).next as xmlNodePtr;
@@ -3660,8 +3666,8 @@ unsafe extern "C" fn xmlSchematronParsePattern(
             pat,
             XML_SCHEMAP_NOROOT as std::ffi::c_int,
             b"Pattern has no rule element\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
 }
@@ -3670,7 +3676,7 @@ unsafe extern "C" fn xmlSchematronParsePattern(
 pub unsafe extern "C" fn xmlSchematronParse(
     mut ctxt: xmlSchematronParserCtxtPtr,
 ) -> xmlSchematronPtr {
-    let mut ret: xmlSchematronPtr = 0 as xmlSchematronPtr;
+    let mut ret: xmlSchematronPtr = NULL as xmlSchematronPtr;
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
     let mut root: xmlNodePtr = 0 as *mut xmlNode;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
@@ -3682,18 +3688,18 @@ pub unsafe extern "C" fn xmlSchematronParse(
     if !((*ctxt).URL).is_null() {
         doc = xmlReadFile(
             (*ctxt).URL as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            XML_PARSE_NOENT as std::ffi::c_int,
+            NULL as *const std::ffi::c_char,
+            SCHEMATRON_PARSE_OPTIONS,
         );
         if doc.is_null() {
             xmlSchematronPErr(
                 ctxt,
-                0 as xmlNodePtr,
+                NULL as xmlNodePtr,
                 XML_SCHEMAP_FAILED_LOAD as std::ffi::c_int,
                 b"xmlSchematronParse: could not load '%s'.\n\0" as *const u8
                     as *const std::ffi::c_char,
                 (*ctxt).URL,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as xmlSchematronPtr;
         }
@@ -3702,18 +3708,18 @@ pub unsafe extern "C" fn xmlSchematronParse(
         doc = xmlReadMemory(
             (*ctxt).buffer,
             (*ctxt).size,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            XML_PARSE_NOENT as std::ffi::c_int,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            SCHEMATRON_PARSE_OPTIONS,
         );
         if doc.is_null() {
             xmlSchematronPErr(
                 ctxt,
-                0 as xmlNodePtr,
+                NULL as xmlNodePtr,
                 XML_SCHEMAP_FAILED_PARSE as std::ffi::c_int,
                 b"xmlSchematronParse: could not parse.\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as xmlSchematronPtr;
         }
@@ -3733,11 +3739,11 @@ pub unsafe extern "C" fn xmlSchematronParse(
     } else {
         xmlSchematronPErr(
             ctxt,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             XML_SCHEMAP_NOTHING_TO_PARSE as std::ffi::c_int,
             b"xmlSchematronParse: could not parse.\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlSchematronPtr;
     }
@@ -3748,8 +3754,8 @@ pub unsafe extern "C" fn xmlSchematronParse(
             doc as xmlNodePtr,
             XML_SCHEMAP_NOROOT as std::ffi::c_int,
             b"The schema has no document element.\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         if preserve == 0 {
             xmlFreeDoc(doc);
@@ -3774,7 +3780,7 @@ pub unsafe extern "C" fn xmlSchematronParse(
             b"The XML document '%s' is not a XML schematron document\0" as *const u8
                 as *const std::ffi::c_char,
             (*ctxt).URL,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
     } else {
         ret = xmlSchematronNewSchematron(ctxt);
@@ -3849,8 +3855,8 @@ pub unsafe extern "C" fn xmlSchematronParse(
                         cur,
                         XML_SCHEMAP_NOROOT as std::ffi::c_int,
                         b"ns element has no uri\0" as *const u8 as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 if prefix.is_null()
@@ -3862,15 +3868,14 @@ pub unsafe extern "C" fn xmlSchematronParse(
                         cur,
                         XML_SCHEMAP_NOROOT as std::ffi::c_int,
                         b"ns element has no prefix\0" as *const u8 as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 if !prefix.is_null() && !uri.is_null() {
                     xmlXPathRegisterNs((*ctxt).xctxt, prefix, uri);
                     xmlSchematronAddNamespace(ctxt, prefix, uri);
                     (*ret).nbNs += 1;
-                    (*ret).nbNs;
                 }
                 if !uri.is_null() {
                     xmlFree.expect("non-null function pointer")(uri as *mut std::ffi::c_void);
@@ -3905,7 +3910,6 @@ pub unsafe extern "C" fn xmlSchematronParse(
                 {
                     xmlSchematronParsePattern(ctxt, cur);
                     (*ret).nbPattern += 1;
-                    (*ret).nbPattern;
                 } else {
                     xmlSchematronPErr(
                         ctxt,
@@ -3914,7 +3918,7 @@ pub unsafe extern "C" fn xmlSchematronParse(
                         b"Expecting a pattern element instead of %s\0" as *const u8
                             as *const std::ffi::c_char,
                         (*cur).name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 cur = (*cur).next as xmlNodePtr;
@@ -3938,7 +3942,7 @@ pub unsafe extern "C" fn xmlSchematronParse(
                     b"The schematron document '%s' has no pattern\0" as *const u8
                         as *const std::ffi::c_char,
                     (*ctxt).URL,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else {
                 (*ret).doc = doc;
@@ -3955,11 +3959,11 @@ pub unsafe extern "C" fn xmlSchematronParse(
     if !ret.is_null() {
         if (*ctxt).nberrors != 0 as std::ffi::c_int {
             xmlSchematronFree(ret);
-            ret = 0 as xmlSchematronPtr;
+            ret = NULL as xmlSchematronPtr;
         } else {
             (*ret).namespaces = (*ctxt).namespaces;
             (*ret).nbNamespaces = (*ctxt).nbNamespaces;
-            (*ctxt).namespaces = 0 as *mut *const xmlChar;
+            (*ctxt).namespaces = NULL as *mut *const xmlChar;
         }
     }
     return ret;
@@ -3970,7 +3974,7 @@ unsafe extern "C" fn xmlSchematronGetNode(
     mut cur: xmlNodePtr,
     mut xpath: *const xmlChar,
 ) -> xmlNodePtr {
-    let mut node: xmlNodePtr = 0 as xmlNodePtr;
+    let mut node: xmlNodePtr = NULL as xmlNodePtr;
     let mut ret: xmlXPathObjectPtr = 0 as *mut xmlXPathObject;
     if ctxt.is_null() || cur.is_null() || xpath.is_null() {
         return 0 as xmlNodePtr;
@@ -4004,7 +4008,7 @@ unsafe extern "C" fn xmlSchematronFormatReport(
     mut test: xmlNodePtr,
     mut cur: xmlNodePtr,
 ) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     let mut child: xmlNodePtr = 0 as *mut xmlNode;
     let mut node: xmlNodePtr = 0 as *mut xmlNode;
     if test.is_null() || cur.is_null() {
@@ -4072,7 +4076,6 @@ unsafe extern "C" fn xmlSchematronFormatReport(
                         || c as std::ffi::c_int == '\t' as i32
                     {
                         len -= 1;
-                        len;
                         if len == 0 as std::ffi::c_int {
                             break;
                         }
@@ -4116,7 +4119,7 @@ unsafe extern "C" fn xmlSchematronReportSuccess(
         let mut path: *mut xmlChar = 0 as *mut xmlChar;
         let mut msg: [std::ffi::c_char; 1000] = [0; 1000];
         let mut line: std::ffi::c_long = 0;
-        let mut report: *const xmlChar = 0 as *const xmlChar;
+        let mut report: *const xmlChar = NULL as *const xmlChar;
         if ((*test).type_0 as std::ffi::c_uint
             == XML_SCHEMATRON_REPORT as std::ffi::c_int as std::ffi::c_uint)
             as std::ffi::c_int
@@ -4162,9 +4165,15 @@ unsafe extern "C" fn xmlSchematronReportSuccess(
             report as *const std::ffi::c_char,
         );
         if (*ctxt).flags & XML_SCHEMATRON_OUT_ERROR as std::ffi::c_int != 0 {
-            let mut schannel: xmlStructuredErrorFunc = None;
-            let mut channel: xmlGenericErrorFunc = None;
-            let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+            let mut schannel: xmlStructuredErrorFunc = ::core::mem::transmute::<
+                libc::intptr_t,
+                xmlStructuredErrorFunc,
+            >(NULL as libc::intptr_t);
+            let mut channel: xmlGenericErrorFunc = ::core::mem::transmute::<
+                libc::intptr_t,
+                xmlGenericErrorFunc,
+            >(NULL as libc::intptr_t);
+            let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
             if !ctxt.is_null() {
                 if ((*ctxt).serror).is_some() {
                     schannel = (*ctxt).serror;
@@ -4177,7 +4186,7 @@ unsafe extern "C" fn xmlSchematronReportSuccess(
                 schannel,
                 channel,
                 data,
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
                 cur as *mut std::ffi::c_void,
                 XML_FROM_SCHEMATRONV as std::ffi::c_int,
                 if (*test).type_0 as std::ffi::c_uint
@@ -4188,10 +4197,10 @@ unsafe extern "C" fn xmlSchematronReportSuccess(
                     XML_SCHEMATRONV_REPORT as std::ffi::c_int
                 },
                 XML_ERR_ERROR,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
                 line as std::ffi::c_int,
                 if pattern.is_null() {
-                    0 as *const std::ffi::c_char
+                    NULL as *const std::ffi::c_char
                 } else {
                     (*pattern).name as *const std::ffi::c_char
                 },
@@ -4250,7 +4259,7 @@ unsafe extern "C" fn xmlSchematronReportPattern(
         );
         xmlSchematronReportOutput(
             ctxt,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             &mut *msg.as_mut_ptr().offset(0 as std::ffi::c_int as isize),
         );
     };
@@ -4266,8 +4275,12 @@ pub unsafe extern "C" fn xmlSchematronSetValidStructuredErrors(
         return;
     }
     (*ctxt).serror = serror;
-    (*ctxt).error = None;
-    (*ctxt).warning = None;
+    (*ctxt).error = ::core::mem::transmute::<libc::intptr_t, xmlSchematronValidityErrorFunc>(
+        NULL as libc::intptr_t,
+    );
+    (*ctxt).warning = ::core::mem::transmute::<libc::intptr_t, xmlSchematronValidityWarningFunc>(
+        NULL as libc::intptr_t,
+    );
     (*ctxt).userData = ctx;
 }
 #[no_mangle]
@@ -4283,9 +4296,9 @@ pub unsafe extern "C" fn xmlSchematronNewValidCtxt(
     ) as xmlSchematronValidCtxtPtr;
     if ret.is_null() {
         xmlSchematronVErrMemory(
-            0 as xmlSchematronValidCtxtPtr,
+            NULL as xmlSchematronValidCtxtPtr,
             b"allocating validation context\0" as *const u8 as *const std::ffi::c_char,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
         );
         return 0 as xmlSchematronValidCtxtPtr;
     }
@@ -4296,13 +4309,13 @@ pub unsafe extern "C" fn xmlSchematronNewValidCtxt(
     );
     (*ret).type_0 = XML_STRON_CTXT_VALIDATOR;
     (*ret).schema = schema;
-    (*ret).xctxt = xmlXPathNewContext(0 as xmlDocPtr);
+    (*ret).xctxt = xmlXPathNewContext(NULL as xmlDocPtr);
     (*ret).flags = options;
     if ((*ret).xctxt).is_null() {
         xmlSchematronPErrMemory(
-            0 as xmlSchematronParserCtxtPtr,
+            NULL as xmlSchematronParserCtxtPtr,
             b"allocating schema parser XPath context\0" as *const u8 as *const std::ffi::c_char,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
         );
         xmlSchematronFreeValidCtxt(ret);
         return 0 as xmlSchematronValidCtxtPtr;
@@ -4323,7 +4336,6 @@ pub unsafe extern "C" fn xmlSchematronNewValidCtxt(
             *((*schema).namespaces).offset((2 as std::ffi::c_int * i) as isize),
         );
         i += 1;
-        i;
     }
     return ret;
 }
@@ -4438,13 +4450,11 @@ unsafe extern "C" fn xmlSchematronRunTest(
             == XML_SCHEMATRON_ASSERT as std::ffi::c_int as std::ffi::c_uint
     {
         (*ctxt).nberrors += 1;
-        (*ctxt).nberrors;
     } else if failed == 0
         && (*test).type_0 as std::ffi::c_uint
             == XML_SCHEMATRON_REPORT as std::ffi::c_int as std::ffi::c_uint
     {
         (*ctxt).nberrors += 1;
-        (*ctxt).nberrors;
     }
     xmlSchematronReportSuccess(ctxt, test, cur, pattern, (failed == 0) as std::ffi::c_int);
     return (failed == 0) as std::ffi::c_int;
@@ -4477,7 +4487,6 @@ pub unsafe extern "C" fn xmlSchematronValidateDoc(
             1679 as std::ffi::c_int,
         );
         (*ctxt).nberrors += 1;
-        (*ctxt).nberrors;
         return 1 as std::ffi::c_int;
     }
     if (*ctxt).flags & XML_SCHEMATRON_OUT_QUIET as std::ffi::c_int != 0

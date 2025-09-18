@@ -214,6 +214,12 @@ pub mod tree_h {
     pub type xmlDoc = _xmlDoc;
     #[c2rust::src_loc = "388:1"]
     pub type xmlNsPtr = *mut xmlNs;
+    #[c2rust::src_loc = "140:9"]
+    pub const XML_XML_NAMESPACE: [std::ffi::c_char; 37] = unsafe {
+        *::core::mem::transmute::<&[u8; 37], &[std::ffi::c_char; 37]>(
+            b"http://www.w3.org/XML/1998/namespace\0",
+        )
+    };
     use super::__stddef_size_t_h::size_t;
     use super::dict_h::_xmlDict;
     use super::xmlIO_h::_xmlOutputBuffer;
@@ -2111,6 +2117,12 @@ pub mod buf_h {
         pub fn xmlBufWriteQuotedString(buf: xmlBufPtr, string: *const xmlChar) -> std::ffi::c_int;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:18"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 use self::buf_h::xmlBufWriteQuotedString;
 pub use self::c14n_h::{
@@ -2141,7 +2153,7 @@ pub use self::tree_h::{
     XML_DOCUMENT_NODE, XML_DOCUMENT_TYPE_NODE, XML_DTD_NODE, XML_ELEMENT_DECL, XML_ELEMENT_NODE,
     XML_ENTITY_DECL, XML_ENTITY_NODE, XML_ENTITY_REF_NODE, XML_HTML_DOCUMENT_NODE,
     XML_NAMESPACE_DECL, XML_NOTATION_NODE, XML_PI_NODE, XML_TEXT_NODE, XML_XINCLUDE_END,
-    XML_XINCLUDE_START,
+    XML_XINCLUDE_START, XML_XML_NAMESPACE,
 };
 pub use self::uri_h::{_xmlURI, xmlBuildURI, xmlFreeURI, xmlParseURI, xmlURI, xmlURIPtr};
 pub use self::xmlIO_h::{
@@ -2466,19 +2478,19 @@ pub type xmlC14NCtx = _xmlC14NCtx;
 #[c2rust::src_loc = "139:1"]
 unsafe extern "C" fn xmlC14NErrMemory(mut extra: *const std::ffi::c_char) {
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_C14N as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         extra,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2488,19 +2500,19 @@ unsafe extern "C" fn xmlC14NErrMemory(mut extra: *const std::ffi::c_char) {
 #[c2rust::src_loc = "154:1"]
 unsafe extern "C" fn xmlC14NErrParam(mut extra: *const std::ffi::c_char) {
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_C14N as std::ffi::c_int,
         XML_ERR_INTERNAL_ERROR as std::ffi::c_int,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         extra,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         b"Invalid parameter : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2510,19 +2522,19 @@ unsafe extern "C" fn xmlC14NErrParam(mut extra: *const std::ffi::c_char) {
 #[c2rust::src_loc = "169:1"]
 unsafe extern "C" fn xmlC14NErrInternal(mut extra: *const std::ffi::c_char) {
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_C14N as std::ffi::c_int,
         XML_ERR_INTERNAL_ERROR as std::ffi::c_int,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         extra,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         b"Internal error : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2535,19 +2547,19 @@ unsafe extern "C" fn xmlC14NErrInvalidNode(
     mut extra: *const std::ffi::c_char,
 ) {
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_C14N as std::ffi::c_int,
         XML_C14N_INVALID_NODE as std::ffi::c_int,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         extra,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         b"Node %s is invalid here : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2561,19 +2573,19 @@ unsafe extern "C" fn xmlC14NErrUnknownNode(
     mut extra: *const std::ffi::c_char,
 ) {
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_C14N as std::ffi::c_int,
         XML_C14N_UNKNOW_NODE as std::ffi::c_int,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         extra,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         b"Unknown node type %d found : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2584,19 +2596,19 @@ unsafe extern "C" fn xmlC14NErrUnknownNode(
 #[c2rust::src_loc = "214:1"]
 unsafe extern "C" fn xmlC14NErrRelativeNamespace(mut ns_uri: *const std::ffi::c_char) {
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_C14N as std::ffi::c_int,
         XML_C14N_RELATIVE_NAMESPACE as std::ffi::c_int,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         b"Relative namespace UR is invalid here : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2614,25 +2626,27 @@ unsafe extern "C" fn xmlC14NErr(
         (*ctxt).error = error;
     }
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
         ctxt as *mut std::ffi::c_void,
         node as *mut std::ffi::c_void,
         XML_FROM_C14N as std::ffi::c_int,
         error,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         b"%s\0" as *const u8 as *const std::ffi::c_char,
         msg,
     );
 }
+#[c2rust::src_loc = "252:9"]
+pub const XML_NAMESPACES_DEFAULT: std::ffi::c_int = unsafe { 16 as std::ffi::c_int };
 #[c2rust::src_loc = "254:1"]
 unsafe extern "C" fn xmlC14NIsNodeInNodeset(
     mut user_data: *mut std::ffi::c_void,
@@ -2685,7 +2699,7 @@ unsafe extern "C" fn xmlC14NVisibleNsStackCreate() -> xmlC14NVisibleNsStackPtr {
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlC14NVisibleNsStack>() as size_t,
+        ::core::mem::size_of::<xmlC14NVisibleNsStack>(),
     );
     return ret;
 }
@@ -2733,10 +2747,12 @@ unsafe extern "C" fn xmlC14NVisibleNsStackAdd(
     }
     if ((*cur).nsTab).is_null() && ((*cur).nodeTab).is_null() {
         (*cur).nsTab = xmlMalloc.expect("non-null function pointer")(
-            (16 as size_t).wrapping_mul(::core::mem::size_of::<xmlNsPtr>() as size_t),
+            (XML_NAMESPACES_DEFAULT as size_t)
+                .wrapping_mul(::core::mem::size_of::<xmlNsPtr>() as size_t),
         ) as *mut xmlNsPtr;
         (*cur).nodeTab = xmlMalloc.expect("non-null function pointer")(
-            (16 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+            (XML_NAMESPACES_DEFAULT as size_t)
+                .wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
         ) as *mut xmlNodePtr;
         if ((*cur).nsTab).is_null() || ((*cur).nodeTab).is_null() {
             xmlC14NErrMemory(b"adding node to stack\0" as *const u8 as *const std::ffi::c_char);
@@ -2745,14 +2761,16 @@ unsafe extern "C" fn xmlC14NVisibleNsStackAdd(
         memset(
             (*cur).nsTab as *mut std::ffi::c_void,
             0 as std::ffi::c_int,
-            (16 as size_t).wrapping_mul(::core::mem::size_of::<xmlNsPtr>() as size_t),
+            (XML_NAMESPACES_DEFAULT as size_t)
+                .wrapping_mul(::core::mem::size_of::<xmlNsPtr>() as size_t),
         );
         memset(
             (*cur).nodeTab as *mut std::ffi::c_void,
             0 as std::ffi::c_int,
-            (16 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+            (XML_NAMESPACES_DEFAULT as size_t)
+                .wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
         );
-        (*cur).nsMax = 16 as std::ffi::c_int;
+        (*cur).nsMax = XML_NAMESPACES_DEFAULT;
     } else if (*cur).nsMax == (*cur).nsCurEnd {
         let mut tmp: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
         let mut tmpSize: std::ffi::c_int = 0;
@@ -2782,7 +2800,6 @@ unsafe extern "C" fn xmlC14NVisibleNsStackAdd(
     let ref mut fresh1 = *((*cur).nodeTab).offset((*cur).nsCurEnd as isize);
     *fresh1 = node;
     (*cur).nsCurEnd += 1;
-    (*cur).nsCurEnd;
 }
 #[c2rust::src_loc = "360:1"]
 unsafe extern "C" fn xmlC14NVisibleNsStackSave(
@@ -2872,8 +2889,9 @@ unsafe extern "C" fn xmlC14NVisibleNsStackFind(
     } else {
         (*ns).href
     };
-    has_empty_ns = (xmlC14NStrEqual(prefix, 0 as *const xmlChar) != 0
-        && xmlC14NStrEqual(href, 0 as *const xmlChar) != 0) as std::ffi::c_int;
+    has_empty_ns = (xmlC14NStrEqual(prefix, NULL as *const xmlChar) != 0
+        && xmlC14NStrEqual(href, NULL as *const xmlChar) != 0)
+        as std::ffi::c_int;
     if !((*cur).nsTab).is_null() {
         let mut start: std::ffi::c_int = if has_empty_ns != 0 {
             0 as std::ffi::c_int
@@ -2888,7 +2906,7 @@ unsafe extern "C" fn xmlC14NVisibleNsStackFind(
                 if !ns1.is_null() {
                     (*ns1).prefix
                 } else {
-                    0 as *const xmlChar
+                    NULL as *const xmlChar
                 },
             ) != 0
             {
@@ -2897,12 +2915,11 @@ unsafe extern "C" fn xmlC14NVisibleNsStackFind(
                     if !ns1.is_null() {
                         (*ns1).href
                     } else {
-                        0 as *const xmlChar
+                        NULL as *const xmlChar
                     },
                 );
             }
             i -= 1;
-            i;
         }
     }
     return has_empty_ns;
@@ -2933,8 +2950,9 @@ unsafe extern "C" fn xmlExcC14NVisibleNsStackFind(
     } else {
         (*ns).href
     };
-    has_empty_ns = (xmlC14NStrEqual(prefix, 0 as *const xmlChar) != 0
-        && xmlC14NStrEqual(href, 0 as *const xmlChar) != 0) as std::ffi::c_int;
+    has_empty_ns = (xmlC14NStrEqual(prefix, NULL as *const xmlChar) != 0
+        && xmlC14NStrEqual(href, NULL as *const xmlChar) != 0)
+        as std::ffi::c_int;
     if !((*cur).nsTab).is_null() {
         let mut start: std::ffi::c_int = 0 as std::ffi::c_int;
         i = (*cur).nsCurEnd - 1 as std::ffi::c_int;
@@ -2945,7 +2963,7 @@ unsafe extern "C" fn xmlExcC14NVisibleNsStackFind(
                 if !ns1.is_null() {
                     (*ns1).prefix
                 } else {
-                    0 as *const xmlChar
+                    NULL as *const xmlChar
                 },
             ) != 0
             {
@@ -2954,7 +2972,7 @@ unsafe extern "C" fn xmlExcC14NVisibleNsStackFind(
                     if !ns1.is_null() {
                         (*ns1).href
                     } else {
-                        0 as *const xmlChar
+                        NULL as *const xmlChar
                     },
                 ) != 0
                 {
@@ -2972,7 +2990,6 @@ unsafe extern "C" fn xmlExcC14NVisibleNsStackFind(
                 }
             }
             i -= 1;
-            i;
         }
     }
     return has_empty_ns;
@@ -2984,11 +3001,8 @@ unsafe extern "C" fn xmlC14NIsXmlNs(mut ns: xmlNsPtr) -> std::ffi::c_int {
             (*ns).prefix,
             b"xml\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         ) != 0
-        && xmlStrEqual(
-            (*ns).href,
-            b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-                as *const xmlChar,
-        ) != 0) as std::ffi::c_int;
+        && xmlStrEqual((*ns).href, XML_XML_NAMESPACE.as_ptr() as *const xmlChar) != 0)
+        as std::ffi::c_int;
 }
 #[c2rust::src_loc = "516:1"]
 unsafe extern "C" fn xmlC14NNsCompare(
@@ -3070,7 +3084,7 @@ unsafe extern "C" fn xmlC14NProcessNamespacesAxis(
         return -(1 as std::ffi::c_int);
     }
     list = xmlListCreate(
-        None,
+        ::core::mem::transmute::<libc::intptr_t, xmlListDeallocator>(NULL as libc::intptr_t),
         Some(
             xmlC14NNsCompare
                 as unsafe extern "C" fn(
@@ -3181,7 +3195,7 @@ unsafe extern "C" fn xmlExcC14NProcessNamespacesAxis(
         return -(1 as std::ffi::c_int);
     }
     list = xmlListCreate(
-        None,
+        ::core::mem::transmute::<libc::intptr_t, xmlListDeallocator>(NULL as libc::intptr_t),
         Some(
             xmlC14NNsCompare
                 as unsafe extern "C" fn(
@@ -3211,7 +3225,7 @@ unsafe extern "C" fn xmlExcC14NProcessNamespacesAxis(
                     b"\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
                 ) != 0
             {
-                prefix = 0 as *mut xmlChar;
+                prefix = NULL as *mut xmlChar;
                 has_empty_ns_in_inclusive_list = 1 as std::ffi::c_int;
             }
             ns = xmlSearchNs((*cur).doc as xmlDocPtr, cur, prefix);
@@ -3239,13 +3253,12 @@ unsafe extern "C" fn xmlExcC14NProcessNamespacesAxis(
                 }
             }
             i += 1;
-            i;
         }
     }
     if !((*cur).ns).is_null() {
         ns = (*cur).ns as xmlNsPtr;
     } else {
-        ns = xmlSearchNs((*cur).doc as xmlDocPtr, cur, 0 as *const xmlChar);
+        ns = xmlSearchNs((*cur).doc as xmlDocPtr, cur, NULL as *const xmlChar);
         has_visibly_utilized_empty_ns = 1 as std::ffi::c_int;
     }
     if !ns.is_null() && xmlC14NIsXmlNs(ns) == 0 {
@@ -3462,14 +3475,14 @@ unsafe extern "C" fn xmlC14NFindHiddenParentAttr(
         }
         cur = (*cur).parent as xmlNodePtr;
     }
-    return 0 as xmlAttrPtr;
+    return NULL as xmlAttrPtr;
 }
 #[c2rust::src_loc = "1012:1"]
 unsafe extern "C" fn xmlC14NFixupBaseAttr(
     mut ctx: xmlC14NCtxPtr,
     mut xml_base_attr: xmlAttrPtr,
 ) -> xmlAttrPtr {
-    let mut res: *mut xmlChar = 0 as *mut xmlChar;
+    let mut res: *mut xmlChar = NULL as *mut xmlChar;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
     let mut attr: xmlAttrPtr = 0 as *mut xmlAttr;
     let mut tmp_str: *mut xmlChar = 0 as *mut xmlChar;
@@ -3502,8 +3515,7 @@ unsafe extern "C" fn xmlC14NFixupBaseAttr(
         attr = xmlHasNsProp(
             cur as *const xmlNode,
             b"base\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-            b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-                as *const xmlChar,
+            XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
         );
         if !attr.is_null() {
             tmp_str = xmlNodeListGetString((*ctx).doc, (*attr).children, 1 as std::ffi::c_int);
@@ -3561,7 +3573,7 @@ unsafe extern "C" fn xmlC14NFixupBaseAttr(
         return 0 as xmlAttrPtr;
     }
     attr = xmlNewNsProp(
-        0 as xmlNodePtr,
+        NULL as xmlNodePtr,
         (*xml_base_attr).ns as xmlNsPtr,
         b"base\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         res,
@@ -3585,10 +3597,10 @@ unsafe extern "C" fn xmlC14NProcessAttrsAxis(
 ) -> std::ffi::c_int {
     let mut attr: xmlAttrPtr = 0 as *mut xmlAttr;
     let mut list: xmlListPtr = 0 as *mut xmlList;
-    let mut attrs_to_delete: xmlAttrPtr = 0 as xmlAttrPtr;
-    let mut xml_base_attr: xmlAttrPtr = 0 as xmlAttrPtr;
-    let mut xml_lang_attr: xmlAttrPtr = 0 as xmlAttrPtr;
-    let mut xml_space_attr: xmlAttrPtr = 0 as xmlAttrPtr;
+    let mut attrs_to_delete: xmlAttrPtr = NULL as xmlAttrPtr;
+    let mut xml_base_attr: xmlAttrPtr = NULL as xmlAttrPtr;
+    let mut xml_lang_attr: xmlAttrPtr = NULL as xmlAttrPtr;
+    let mut xml_space_attr: xmlAttrPtr = NULL as xmlAttrPtr;
     if ctx.is_null()
         || cur.is_null()
         || (*cur).type_0 as std::ffi::c_uint
@@ -3598,7 +3610,7 @@ unsafe extern "C" fn xmlC14NProcessAttrsAxis(
         return -(1 as std::ffi::c_int);
     }
     list = xmlListCreate(
-        None,
+        ::core::mem::transmute::<libc::intptr_t, xmlListDeallocator>(NULL as libc::intptr_t),
         Some(
             xmlC14NAttrsCompare
                 as unsafe extern "C" fn(
@@ -3745,8 +3757,7 @@ unsafe extern "C" fn xmlC14NProcessAttrsAxis(
                         ctx,
                         (*cur).parent as xmlNodePtr,
                         b"lang\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                        b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                            as *const std::ffi::c_char as *const xmlChar,
+                        XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                     );
                 }
                 if !xml_lang_attr.is_null() {
@@ -3757,8 +3768,7 @@ unsafe extern "C" fn xmlC14NProcessAttrsAxis(
                         ctx,
                         (*cur).parent as xmlNodePtr,
                         b"space\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                        b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                            as *const std::ffi::c_char as *const xmlChar,
+                        XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                     );
                 }
                 if !xml_space_attr.is_null() {
@@ -3769,8 +3779,7 @@ unsafe extern "C" fn xmlC14NProcessAttrsAxis(
                         ctx,
                         (*cur).parent as xmlNodePtr,
                         b"base\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                        b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                            as *const std::ffi::c_char as *const xmlChar,
+                        XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                     );
                 }
                 if !xml_base_attr.is_null() {
@@ -4169,7 +4178,7 @@ unsafe extern "C" fn xmlC14NNewCtx(
     mut with_comments: std::ffi::c_int,
     mut buf: xmlOutputBufferPtr,
 ) -> xmlC14NCtxPtr {
-    let mut ctx: xmlC14NCtxPtr = 0 as xmlC14NCtxPtr;
+    let mut ctx: xmlC14NCtxPtr = NULL as xmlC14NCtxPtr;
     if doc.is_null() || buf.is_null() {
         xmlC14NErrParam(b"creating new context\0" as *const u8 as *const std::ffi::c_char);
         return 0 as xmlC14NCtxPtr;
@@ -4254,7 +4263,7 @@ pub unsafe extern "C" fn xmlC14NExecute(
     }
     if !((*buf).encoder).is_null() {
         xmlC14NErr(
-            0 as xmlC14NCtxPtr,
+            NULL as xmlC14NCtxPtr,
             doc as xmlNodePtr,
             XML_C14N_REQUIRES_UTF8 as std::ffi::c_int,
             b"xmlC14NExecute: output buffer encoder != NULL but C14N requires UTF8 output\n\0"
@@ -4273,7 +4282,7 @@ pub unsafe extern "C" fn xmlC14NExecute(
     );
     if ctx.is_null() {
         xmlC14NErr(
-            0 as xmlC14NCtxPtr,
+            NULL as xmlC14NCtxPtr,
             doc as xmlNodePtr,
             XML_C14N_CREATE_CTXT as std::ffi::c_int,
             b"xmlC14NExecute: unable to create C14N context\n\0" as *const u8
@@ -4343,8 +4352,8 @@ pub unsafe extern "C" fn xmlC14NDocDumpMemory(
         xmlC14NErrParam(b"dumping doc to memory\0" as *const u8 as *const std::ffi::c_char);
         return -(1 as std::ffi::c_int);
     }
-    *doc_txt_ptr = 0 as *mut xmlChar;
-    buf = xmlAllocOutputBuffer(0 as xmlCharEncodingHandlerPtr);
+    *doc_txt_ptr = NULL as *mut xmlChar;
+    buf = xmlAllocOutputBuffer(NULL as xmlCharEncodingHandlerPtr);
     if buf.is_null() {
         xmlC14NErrMemory(b"creating output buffer\0" as *const u8 as *const std::ffi::c_char);
         return -(1 as std::ffi::c_int);
@@ -4390,7 +4399,7 @@ pub unsafe extern "C" fn xmlC14NDocSave(
     if compression < 0 as std::ffi::c_int {
         compression = xmlGetCompressMode();
     }
-    buf = xmlOutputBufferCreateFilename(filename, 0 as xmlCharEncodingHandlerPtr, compression);
+    buf = xmlOutputBufferCreateFilename(filename, NULL as xmlCharEncodingHandlerPtr, compression);
     if buf.is_null() {
         xmlC14NErrInternal(
             b"creating temporary filename\0" as *const u8 as *const std::ffi::c_char,
@@ -4414,8 +4423,8 @@ unsafe extern "C" fn xmlC11NNormalizeString(
     mut mode: xmlC14NNormalizationMode,
 ) -> *mut xmlChar {
     let mut cur: *const xmlChar = input;
-    let mut buffer: *mut xmlChar = 0 as *mut xmlChar;
-    let mut out: *mut xmlChar = 0 as *mut xmlChar;
+    let mut buffer: *mut xmlChar = NULL as *mut xmlChar;
+    let mut out: *mut xmlChar = NULL as *mut xmlChar;
     let mut buffer_size: std::ffi::c_int = 0 as std::ffi::c_int;
     if input.is_null() {
         return 0 as *mut xmlChar;
@@ -4592,7 +4601,6 @@ unsafe extern "C" fn xmlC11NNormalizeString(
             *fresh38 = *cur;
         }
         cur = cur.offset(1);
-        cur;
     }
     *out = 0 as xmlChar;
     return buffer;

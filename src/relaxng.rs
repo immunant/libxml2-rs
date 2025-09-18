@@ -2730,9 +2730,22 @@ pub mod xmlschemastypes_h {
         pub fn xmlSchemaCompareValues(x: xmlSchemaValPtr, y: xmlSchemaValPtr) -> std::ffi::c_int;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:24"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
+pub use self::__stddef_ptrdiff_t_h::ptrdiff_t;
 pub use self::__stddef_size_t_h::size_t;
+use self::dict_h::_xmlDict;
 use self::globals_h::{
     __xmlGenericError, __xmlGenericErrorContext, xmlFree, xmlMalloc, xmlMallocAtomic, xmlRealloc,
+};
+pub use self::hash_h::{
+    _xmlHashTable, xmlHashAddEntry, xmlHashAddEntry2, xmlHashCreate, xmlHashDeallocator,
+    xmlHashFree, xmlHashLookup, xmlHashLookup2, xmlHashScan, xmlHashScanner, xmlHashTable,
+    xmlHashTablePtr,
 };
 use self::libxml_h::xmlEscapeFormatString;
 use self::parser_h::{xmlReadFile, xmlReadMemory};
@@ -2784,25 +2797,6 @@ pub use self::schemasInternals_h::{
 use self::stdio_h::{fprintf, snprintf, stderr};
 use self::string_h::{memcpy, memset};
 pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
-pub use self::types_h::{__off64_t, __off_t};
-pub use self::uri_h::{
-    _xmlURI, xmlBuildURI, xmlFreeURI, xmlParseURI, xmlURI, xmlURIEscapeStr, xmlURIPtr,
-};
-pub use self::xmlschemas_h::{_xmlSchemaParserCtxt, xmlSchemaParserCtxt, xmlSchemaParserCtxtPtr};
-use self::xmlschemastypes_h::{
-    xmlSchemaCheckFacet, xmlSchemaCleanupTypes, xmlSchemaCompareValues, xmlSchemaFreeFacet,
-    xmlSchemaFreeValue, xmlSchemaGetPredefinedType, xmlSchemaNewFacet, xmlSchemaValPredefTypeNode,
-    xmlSchemaValidateFacet,
-};
-pub use self::xmlstring_h::{xmlChar, xmlCharStrdup, xmlStrEqual, xmlStrcat, xmlStrdup, xmlStrlen};
-pub use self::FILE_h::FILE;
-pub use self::__stddef_ptrdiff_t_h::ptrdiff_t;
-use self::dict_h::_xmlDict;
-pub use self::hash_h::{
-    _xmlHashTable, xmlHashAddEntry, xmlHashAddEntry2, xmlHashCreate, xmlHashDeallocator,
-    xmlHashFree, xmlHashLookup, xmlHashLookup2, xmlHashScan, xmlHashScanner, xmlHashTable,
-    xmlHashTablePtr,
-};
 pub use self::tree_h::{
     _xmlAttr, _xmlDoc, _xmlDtd, _xmlNode, _xmlNs, xmlAddChild, xmlAddNextSibling,
     xmlAddPrevSibling, xmlAttr, xmlAttrPtr, xmlAttributeType, xmlCopyDoc, xmlDoc, xmlDocDump,
@@ -2818,6 +2812,10 @@ pub use self::tree_h::{
     XML_ELEMENT_DECL, XML_ELEMENT_NODE, XML_ENTITY_DECL, XML_ENTITY_NODE, XML_ENTITY_REF_NODE,
     XML_HTML_DOCUMENT_NODE, XML_NAMESPACE_DECL, XML_NOTATION_NODE, XML_PI_NODE, XML_TEXT_NODE,
     XML_XINCLUDE_END, XML_XINCLUDE_START,
+};
+pub use self::types_h::{__off64_t, __off_t};
+pub use self::uri_h::{
+    _xmlURI, xmlBuildURI, xmlFreeURI, xmlParseURI, xmlURI, xmlURIEscapeStr, xmlURIPtr,
 };
 pub use self::valid_h::{
     _xmlValidCtxt, _xmlValidState, xmlValidCtxt, xmlValidCtxtPtr, xmlValidState,
@@ -3092,6 +3090,14 @@ pub use self::xmlregexp_h::{
     xmlRegExecPushString, xmlRegExecPushString2, xmlRegFreeExecCtxt, xmlRegFreeRegexp,
     xmlRegNewExecCtxt, xmlRegexp, xmlRegexpIsDeterminist, xmlRegexpPtr,
 };
+pub use self::xmlschemas_h::{_xmlSchemaParserCtxt, xmlSchemaParserCtxt, xmlSchemaParserCtxtPtr};
+use self::xmlschemastypes_h::{
+    xmlSchemaCheckFacet, xmlSchemaCleanupTypes, xmlSchemaCompareValues, xmlSchemaFreeFacet,
+    xmlSchemaFreeValue, xmlSchemaGetPredefinedType, xmlSchemaNewFacet, xmlSchemaValPredefTypeNode,
+    xmlSchemaValidateFacet,
+};
+pub use self::xmlstring_h::{xmlChar, xmlCharStrdup, xmlStrEqual, xmlStrcat, xmlStrdup, xmlStrlen};
+pub use self::FILE_h::FILE;
 extern "C" {
     #[c2rust::src_loc = "2874:1"]
     pub fn xmlAutomataSetFlags(am: xmlAutomataPtr, flags: std::ffi::c_int);
@@ -3449,31 +3455,86 @@ pub const XML_RELAXNG_CONTENT_ERROR: xmlRelaxNGContentType = -1;
 static mut xmlRelaxNGNs: *const xmlChar = b"http://relaxng.org/ns/structure/1.0\0" as *const u8
     as *const std::ffi::c_char as *const xmlChar;
 #[c2rust::src_loc = "74:9"]
-pub const MAX_ERROR: std::ffi::c_int = 5 as std::ffi::c_int;
+pub const MAX_ERROR: std::ffi::c_int = unsafe { 5 as std::ffi::c_int };
+#[c2rust::src_loc = "146:9"]
+pub const IS_NULLABLE: std::ffi::c_int = unsafe { (1 as std::ffi::c_int) << 0 as std::ffi::c_int };
+#[c2rust::src_loc = "147:9"]
+pub const IS_NOT_NULLABLE: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 1 as std::ffi::c_int };
+#[c2rust::src_loc = "148:9"]
+pub const IS_INDETERMINIST: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 2 as std::ffi::c_int };
+#[c2rust::src_loc = "149:9"]
+pub const IS_MIXED: std::ffi::c_int = unsafe { (1 as std::ffi::c_int) << 3 as std::ffi::c_int };
+#[c2rust::src_loc = "150:9"]
+pub const IS_TRIABLE: std::ffi::c_int = unsafe { (1 as std::ffi::c_int) << 4 as std::ffi::c_int };
+#[c2rust::src_loc = "151:9"]
+pub const IS_PROCESSED: std::ffi::c_int = unsafe { (1 as std::ffi::c_int) << 5 as std::ffi::c_int };
+#[c2rust::src_loc = "152:9"]
+pub const IS_COMPILABLE: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 6 as std::ffi::c_int };
+#[c2rust::src_loc = "153:9"]
+pub const IS_NOT_COMPILABLE: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 7 as std::ffi::c_int };
+#[c2rust::src_loc = "154:9"]
+pub const IS_EXTERNAL_REF: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 8 as std::ffi::c_int };
+#[c2rust::src_loc = "195:9"]
+pub const XML_RELAXNG_IN_ATTRIBUTE: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 0 as std::ffi::c_int };
+#[c2rust::src_loc = "196:9"]
+pub const XML_RELAXNG_IN_ONEORMORE: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 1 as std::ffi::c_int };
+#[c2rust::src_loc = "197:9"]
+pub const XML_RELAXNG_IN_LIST: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 2 as std::ffi::c_int };
+#[c2rust::src_loc = "198:9"]
+pub const XML_RELAXNG_IN_DATAEXCEPT: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 3 as std::ffi::c_int };
+#[c2rust::src_loc = "199:9"]
+pub const XML_RELAXNG_IN_START: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 4 as std::ffi::c_int };
+#[c2rust::src_loc = "200:9"]
+pub const XML_RELAXNG_IN_OOMGROUP: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 5 as std::ffi::c_int };
+#[c2rust::src_loc = "201:9"]
+pub const XML_RELAXNG_IN_OOMINTERLEAVE: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 6 as std::ffi::c_int };
+#[c2rust::src_loc = "202:9"]
+pub const XML_RELAXNG_IN_EXTERNALREF: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 7 as std::ffi::c_int };
+#[c2rust::src_loc = "203:9"]
+pub const XML_RELAXNG_IN_ANYEXCEPT: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 8 as std::ffi::c_int };
+#[c2rust::src_loc = "204:9"]
+pub const XML_RELAXNG_IN_NSEXCEPT: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 9 as std::ffi::c_int };
 #[c2rust::src_loc = "259:9"]
-pub const FLAGS_IGNORABLE: std::ffi::c_int = 1 as std::ffi::c_int;
+pub const FLAGS_IGNORABLE: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
 #[c2rust::src_loc = "260:9"]
-pub const FLAGS_NEGATIVE: std::ffi::c_int = 2 as std::ffi::c_int;
+pub const FLAGS_NEGATIVE: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
 #[c2rust::src_loc = "261:9"]
-pub const FLAGS_MIXED_CONTENT: std::ffi::c_int = 4 as std::ffi::c_int;
+pub const FLAGS_MIXED_CONTENT: std::ffi::c_int = unsafe { 4 as std::ffi::c_int };
 #[c2rust::src_loc = "262:9"]
-pub const FLAGS_NOERROR: std::ffi::c_int = 8 as std::ffi::c_int;
+pub const FLAGS_NOERROR: std::ffi::c_int = unsafe { 8 as std::ffi::c_int };
 #[c2rust::src_loc = "277:9"]
-pub const IS_DETERMINIST: std::ffi::c_int = 1 as std::ffi::c_int;
+pub const IS_DETERMINIST: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
 #[c2rust::src_loc = "278:9"]
-pub const IS_NEEDCHECK: std::ffi::c_int = 2 as std::ffi::c_int;
+pub const IS_NEEDCHECK: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
 #[c2rust::src_loc = "300:9"]
-pub const MAX_ATTR: std::ffi::c_int = 20 as std::ffi::c_int;
+pub const MAX_ATTR: std::ffi::c_int = unsafe { 20 as std::ffi::c_int };
 #[c2rust::src_loc = "327:9"]
-pub const ERROR_IS_DUP: std::ffi::c_int = 1 as std::ffi::c_int;
+pub const ERROR_IS_DUP: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
 #[c2rust::src_loc = "437:1"]
 unsafe extern "C" fn xmlRngPErrMemory(
     mut ctxt: xmlRelaxNGParserCtxtPtr,
     mut extra: *const std::ffi::c_char,
 ) {
-    let mut schannel: xmlStructuredErrorFunc = None;
-    let mut channel: xmlGenericErrorFunc = None;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut schannel: xmlStructuredErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t);
+    let mut channel: xmlGenericErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t);
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if !ctxt.is_null() {
         if ((*ctxt).serror).is_some() {
             schannel = (*ctxt).serror;
@@ -3482,23 +3543,22 @@ unsafe extern "C" fn xmlRngPErrMemory(
         }
         data = (*ctxt).userData;
         (*ctxt).nbErrors += 1;
-        (*ctxt).nbErrors;
     }
     if !extra.is_null() {
         __xmlRaiseError(
             schannel,
             channel,
             data,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_RELAXNGP as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             extra,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3509,16 +3569,16 @@ unsafe extern "C" fn xmlRngPErrMemory(
             schannel,
             channel,
             data,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_RELAXNGP as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3530,9 +3590,11 @@ unsafe extern "C" fn xmlRngVErrMemory(
     mut ctxt: xmlRelaxNGValidCtxtPtr,
     mut extra: *const std::ffi::c_char,
 ) {
-    let mut schannel: xmlStructuredErrorFunc = None;
-    let mut channel: xmlGenericErrorFunc = None;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut schannel: xmlStructuredErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t);
+    let mut channel: xmlGenericErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t);
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if !ctxt.is_null() {
         if ((*ctxt).serror).is_some() {
             schannel = (*ctxt).serror;
@@ -3541,23 +3603,22 @@ unsafe extern "C" fn xmlRngVErrMemory(
         }
         data = (*ctxt).userData;
         (*ctxt).nbErrors += 1;
-        (*ctxt).nbErrors;
     }
     if !extra.is_null() {
         __xmlRaiseError(
             schannel,
             channel,
             data,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_RELAXNGV as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             extra,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3568,16 +3629,16 @@ unsafe extern "C" fn xmlRngVErrMemory(
             schannel,
             channel,
             data,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_RELAXNGV as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3593,9 +3654,11 @@ unsafe extern "C" fn xmlRngPErr(
     mut str1: *const xmlChar,
     mut str2: *const xmlChar,
 ) {
-    let mut schannel: xmlStructuredErrorFunc = None;
-    let mut channel: xmlGenericErrorFunc = None;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut schannel: xmlStructuredErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t);
+    let mut channel: xmlGenericErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t);
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if !ctxt.is_null() {
         if ((*ctxt).serror).is_some() {
             schannel = (*ctxt).serror;
@@ -3604,22 +3667,21 @@ unsafe extern "C" fn xmlRngPErr(
         }
         data = (*ctxt).userData;
         (*ctxt).nbErrors += 1;
-        (*ctxt).nbErrors;
     }
     __xmlRaiseError(
         schannel,
         channel,
         data,
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         node as *mut std::ffi::c_void,
         XML_FROM_RELAXNGP as std::ffi::c_int,
         error,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         str1 as *const std::ffi::c_char,
         str2 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         msg,
@@ -3636,9 +3698,11 @@ unsafe extern "C" fn xmlRngVErr(
     mut str1: *const xmlChar,
     mut str2: *const xmlChar,
 ) {
-    let mut schannel: xmlStructuredErrorFunc = None;
-    let mut channel: xmlGenericErrorFunc = None;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut schannel: xmlStructuredErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t);
+    let mut channel: xmlGenericErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t);
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if !ctxt.is_null() {
         if ((*ctxt).serror).is_some() {
             schannel = (*ctxt).serror;
@@ -3647,22 +3711,21 @@ unsafe extern "C" fn xmlRngVErr(
         }
         data = (*ctxt).userData;
         (*ctxt).nbErrors += 1;
-        (*ctxt).nbErrors;
     }
     __xmlRaiseError(
         schannel,
         channel,
         data,
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         node as *mut std::ffi::c_void,
         XML_FROM_RELAXNGV as std::ffi::c_int,
         error,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         str1 as *const std::ffi::c_char,
         str2 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         msg,
@@ -3727,7 +3790,7 @@ unsafe extern "C" fn xmlRelaxNGNewRelaxNG(mut ctxt: xmlRelaxNGParserCtxtPtr) -> 
         ::core::mem::size_of::<xmlRelaxNG>() as size_t
     ) as xmlRelaxNGPtr;
     if ret.is_null() {
-        xmlRngPErrMemory(ctxt, 0 as *const std::ffi::c_char);
+        xmlRngPErrMemory(ctxt, NULL as *const std::ffi::c_char);
         return 0 as xmlRelaxNGPtr;
     }
     memset(
@@ -3751,7 +3814,6 @@ unsafe extern "C" fn xmlRelaxNGFreeInnerSchema(mut schema: xmlRelaxNGPtr) {
         while i < (*schema).defNr {
             xmlRelaxNGFreeDefine(*((*schema).defTab).offset(i as isize));
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*schema).defTab as *mut std::ffi::c_void);
     }
@@ -3781,7 +3843,6 @@ pub unsafe extern "C" fn xmlRelaxNGFree(mut schema: xmlRelaxNGPtr) {
         while i < (*schema).defNr {
             xmlRelaxNGFreeDefine(*((*schema).defTab).offset(i as isize));
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*schema).defTab as *mut std::ffi::c_void);
     }
@@ -3796,7 +3857,7 @@ unsafe extern "C" fn xmlRelaxNGNewGrammar(
         ::core::mem::size_of::<xmlRelaxNGGrammar>() as size_t
     ) as xmlRelaxNGGrammarPtr;
     if ret.is_null() {
-        xmlRngPErrMemory(ctxt, 0 as *const std::ffi::c_char);
+        xmlRngPErrMemory(ctxt, NULL as *const std::ffi::c_char);
         return 0 as xmlRelaxNGGrammarPtr;
     }
     memset(
@@ -3818,10 +3879,16 @@ unsafe extern "C" fn xmlRelaxNGFreeGrammar(mut grammar: xmlRelaxNGGrammarPtr) {
         xmlRelaxNGFreeGrammar((*grammar).next);
     }
     if !((*grammar).refs).is_null() {
-        xmlHashFree((*grammar).refs, None);
+        xmlHashFree(
+            (*grammar).refs,
+            ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(NULL as libc::intptr_t),
+        );
     }
     if !((*grammar).defs).is_null() {
-        xmlHashFree((*grammar).defs, None);
+        xmlHashFree(
+            (*grammar).defs,
+            ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(NULL as libc::intptr_t),
+        );
     }
     xmlFree.expect("non-null function pointer")(grammar as *mut std::ffi::c_void);
 }
@@ -3908,14 +3975,18 @@ unsafe extern "C" fn xmlRelaxNGFreePartition(mut partitions: xmlRelaxNGPartition
                     xmlFree.expect("non-null function pointer")(group as *mut std::ffi::c_void);
                 }
                 j += 1;
-                j;
             }
             xmlFree.expect("non-null function pointer")(
                 (*partitions).groups as *mut std::ffi::c_void,
             );
         }
         if !((*partitions).triage).is_null() {
-            xmlHashFree((*partitions).triage, None);
+            xmlHashFree(
+                (*partitions).triage,
+                ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(
+                    NULL as libc::intptr_t,
+                ),
+            );
         }
         xmlFree.expect("non-null function pointer")(partitions as *mut std::ffi::c_void);
     }
@@ -3945,7 +4016,10 @@ unsafe extern "C" fn xmlRelaxNGFreeDefine(mut define: xmlRelaxNGDefinePtr) {
     if !((*define).data).is_null()
         && (*define).type_0 as std::ffi::c_int == XML_RELAXNG_CHOICE as std::ffi::c_int
     {
-        xmlHashFree((*define).data as xmlHashTablePtr, None);
+        xmlHashFree(
+            (*define).data as xmlHashTablePtr,
+            ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(NULL as libc::intptr_t),
+        );
     }
     if !((*define).name).is_null() {
         xmlFree.expect("non-null function pointer")((*define).name as *mut std::ffi::c_void);
@@ -3972,7 +4046,6 @@ unsafe extern "C" fn xmlRelaxNGNewStates(
         && (*ctxt).freeStatesNr > 0 as std::ffi::c_int
     {
         (*ctxt).freeStatesNr -= 1;
-        (*ctxt).freeStatesNr;
         ret = *((*ctxt).freeStates).offset((*ctxt).freeStatesNr as isize);
         (*ret).nbState = 0 as std::ffi::c_int;
         return ret;
@@ -4078,7 +4151,6 @@ unsafe extern "C" fn xmlRelaxNGAddStates(
             return 0 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     let fresh4 = (*states).nbState;
     (*states).nbState = (*states).nbState + 1;
@@ -4147,7 +4219,7 @@ unsafe extern "C" fn xmlRelaxNGNewValidState(
     let mut attr: xmlAttrPtr = 0 as *mut xmlAttr;
     let mut attrs: [xmlAttrPtr; 20] = [0 as *mut xmlAttr; 20];
     let mut nbAttrs: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut root: xmlNodePtr = 0 as xmlNodePtr;
+    let mut root: xmlNodePtr = NULL as xmlNodePtr;
     if node.is_null() {
         root = xmlDocGetRootElement((*ctxt).doc as *const xmlDoc);
         if root.is_null() {
@@ -4162,14 +4234,12 @@ unsafe extern "C" fn xmlRelaxNGNewValidState(
                 attrs[fresh8 as usize] = attr;
             } else {
                 nbAttrs += 1;
-                nbAttrs;
             }
             attr = (*attr).next as xmlAttrPtr;
         }
     }
     if !((*ctxt).freeState).is_null() && (*(*ctxt).freeState).nbState > 0 as std::ffi::c_int {
         (*(*ctxt).freeState).nbState -= 1;
-        (*(*ctxt).freeState).nbState;
         ret = *((*(*ctxt).freeState).tabState).offset((*(*ctxt).freeState).nbState as isize);
     } else {
         ret = xmlMalloc.expect("non-null function pointer")(::core::mem::size_of::<
@@ -4188,8 +4258,8 @@ unsafe extern "C" fn xmlRelaxNGNewValidState(
             ::core::mem::size_of::<xmlRelaxNGValidState>() as size_t,
         );
     }
-    (*ret).value = 0 as *mut xmlChar;
-    (*ret).endvalue = 0 as *mut xmlChar;
+    (*ret).value = NULL as *mut xmlChar;
+    (*ret).endvalue = NULL as *mut xmlChar;
     if node.is_null() {
         (*ret).node = (*ctxt).doc as xmlNodePtr;
         (*ret).seq = root;
@@ -4267,7 +4337,6 @@ unsafe extern "C" fn xmlRelaxNGCopyValidState(
     }
     if !((*ctxt).freeState).is_null() && (*(*ctxt).freeState).nbState > 0 as std::ffi::c_int {
         (*(*ctxt).freeState).nbState -= 1;
-        (*(*ctxt).freeState).nbState;
         ret = *((*(*ctxt).freeState).tabState).offset((*(*ctxt).freeState).nbState as isize);
     } else {
         ret = xmlMalloc.expect("non-null function pointer")(::core::mem::size_of::<
@@ -4374,7 +4443,6 @@ unsafe extern "C" fn xmlRelaxNGEqualValidState(
             return 0 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     return 1 as std::ffi::c_int;
 }
@@ -4471,15 +4539,14 @@ unsafe extern "C" fn xmlRelaxNGIncludePop(
         return 0 as xmlRelaxNGIncludePtr;
     }
     (*ctxt).incNr -= 1;
-    (*ctxt).incNr;
     if (*ctxt).incNr > 0 as std::ffi::c_int {
         (*ctxt).inc = *((*ctxt).incTab).offset(((*ctxt).incNr - 1 as std::ffi::c_int) as isize);
     } else {
-        (*ctxt).inc = 0 as xmlRelaxNGIncludePtr;
+        (*ctxt).inc = NULL as xmlRelaxNGIncludePtr;
     }
     ret = *((*ctxt).incTab).offset((*ctxt).incNr as isize);
     let ref mut fresh13 = *((*ctxt).incTab).offset((*ctxt).incNr as isize);
-    *fresh13 = 0 as xmlRelaxNGIncludePtr;
+    *fresh13 = NULL as xmlRelaxNGIncludePtr;
     return ret;
 }
 #[c2rust::src_loc = "1517:1"]
@@ -4544,7 +4611,7 @@ unsafe extern "C" fn xmlRelaxNGRemoveRedefine(
             ) != 0
             && xmlStrEqual((*(*tmp).ns).href, xmlRelaxNGNs) != 0
         {
-            let mut href: *mut xmlChar = 0 as *mut xmlChar;
+            let mut href: *mut xmlChar = NULL as *mut xmlChar;
             let mut inc: xmlRelaxNGDocumentPtr = (*tmp).psvi as xmlRelaxNGDocumentPtr;
             if !inc.is_null() && !((*inc).doc).is_null() && !((*(*inc).doc).children).is_null() {
                 if xmlStrEqual(
@@ -4580,7 +4647,7 @@ unsafe extern "C" fn xmlRelaxNGLoadInclude(
     mut node: xmlNodePtr,
     mut ns: *const xmlChar,
 ) -> xmlRelaxNGIncludePtr {
-    let mut ret: xmlRelaxNGIncludePtr = 0 as xmlRelaxNGIncludePtr;
+    let mut ret: xmlRelaxNGIncludePtr = NULL as xmlRelaxNGIncludePtr;
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
     let mut i: std::ffi::c_int = 0;
     let mut root: xmlNodePtr = 0 as *mut xmlNode;
@@ -4590,20 +4657,19 @@ unsafe extern "C" fn xmlRelaxNGLoadInclude(
         if xmlStrEqual((**((*ctxt).incTab).offset(i as isize)).href, URL) != 0 {
             xmlRngPErr(
                 ctxt,
-                0 as xmlNodePtr,
+                NULL as xmlNodePtr,
                 XML_RNGP_INCLUDE_RECURSE as std::ffi::c_int,
                 b"Detected an Include recursion for %s\n\0" as *const u8 as *const std::ffi::c_char,
                 URL,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as xmlRelaxNGIncludePtr;
         }
         i += 1;
-        i;
     }
     doc = xmlReadFile(
         URL as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
     );
     if doc.is_null() {
@@ -4613,7 +4679,7 @@ unsafe extern "C" fn xmlRelaxNGLoadInclude(
             XML_RNGP_PARSE_ERROR as std::ffi::c_int,
             b"xmlRelaxNG: could not load %s\n\0" as *const u8 as *const std::ffi::c_char,
             URL,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlRelaxNGIncludePtr;
     }
@@ -4657,7 +4723,7 @@ unsafe extern "C" fn xmlRelaxNGLoadInclude(
     xmlRelaxNGIncludePush(ctxt, ret);
     doc = xmlRelaxNGCleanupDoc(ctxt, doc);
     if doc.is_null() {
-        (*ctxt).inc = 0 as xmlRelaxNGIncludePtr;
+        (*ctxt).inc = NULL as xmlRelaxNGIncludePtr;
         return 0 as xmlRelaxNGIncludePtr;
     }
     xmlRelaxNGIncludePop(ctxt);
@@ -4670,7 +4736,7 @@ unsafe extern "C" fn xmlRelaxNGLoadInclude(
             b"xmlRelaxNG: included document is empty %s\n\0" as *const u8
                 as *const std::ffi::c_char,
             URL,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlRelaxNGIncludePtr;
     }
@@ -4691,7 +4757,7 @@ unsafe extern "C" fn xmlRelaxNGLoadInclude(
             b"xmlRelaxNG: included document %s root is not a grammar\n\0" as *const u8
                 as *const std::ffi::c_char,
             URL,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlRelaxNGIncludePtr;
     }
@@ -4712,7 +4778,7 @@ unsafe extern "C" fn xmlRelaxNGLoadInclude(
                 ctxt,
                 URL,
                 (*root).children as xmlNodePtr,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             if found == 0 {
                 xmlRngPErr(
@@ -4722,7 +4788,7 @@ unsafe extern "C" fn xmlRelaxNGLoadInclude(
                     b"xmlRelaxNG: include %s has a start but not the included grammar\n\0"
                         as *const u8 as *const std::ffi::c_char,
                     URL,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         } else if !cur.is_null()
@@ -4748,7 +4814,7 @@ unsafe extern "C" fn xmlRelaxNGLoadInclude(
                     b"xmlRelaxNG: include %s has define without name\n\0" as *const u8
                         as *const std::ffi::c_char,
                     URL,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else {
                 let mut found_0: std::ffi::c_int = 0;
@@ -4789,7 +4855,7 @@ unsafe extern "C" fn xmlRelaxNGLoadInclude(
             cur = (if (*cur).parent != node {
                 (*(*cur).parent).next
             } else {
-                0 as *mut _xmlNode
+                NULL as *mut _xmlNode
             }) as xmlNodePtr;
         }
     }
@@ -4818,7 +4884,7 @@ unsafe extern "C" fn xmlRelaxNGValidErrorPush(
             );
             return 0 as std::ffi::c_int;
         }
-        (*ctxt).err = 0 as xmlRelaxNGValidErrorPtr;
+        (*ctxt).err = NULL as xmlRelaxNGValidErrorPtr;
     }
     if (*ctxt).errNr >= (*ctxt).errMax {
         (*ctxt).errMax *= 2 as std::ffi::c_int;
@@ -4860,8 +4926,8 @@ unsafe extern "C" fn xmlRelaxNGValidErrorPush(
         (*cur).node = (*(*ctxt).state).node;
         (*cur).seq = (*(*ctxt).state).seq;
     } else {
-        (*cur).node = 0 as xmlNodePtr;
-        (*cur).seq = 0 as xmlNodePtr;
+        (*cur).node = NULL as xmlNodePtr;
+        (*cur).seq = NULL as xmlNodePtr;
     }
     (*ctxt).err = cur;
     let fresh14 = (*ctxt).errNr;
@@ -4872,16 +4938,15 @@ unsafe extern "C" fn xmlRelaxNGValidErrorPush(
 unsafe extern "C" fn xmlRelaxNGValidErrorPop(mut ctxt: xmlRelaxNGValidCtxtPtr) {
     let mut cur: xmlRelaxNGValidErrorPtr = 0 as *mut xmlRelaxNGValidError;
     if (*ctxt).errNr <= 0 as std::ffi::c_int {
-        (*ctxt).err = 0 as xmlRelaxNGValidErrorPtr;
+        (*ctxt).err = NULL as xmlRelaxNGValidErrorPtr;
         return;
     }
     (*ctxt).errNr -= 1;
-    (*ctxt).errNr;
     if (*ctxt).errNr > 0 as std::ffi::c_int {
         (*ctxt).err = &mut *((*ctxt).errTab).offset(((*ctxt).errNr - 1 as std::ffi::c_int) as isize)
             as *mut xmlRelaxNGValidError as xmlRelaxNGValidErrorPtr;
     } else {
-        (*ctxt).err = 0 as xmlRelaxNGValidErrorPtr;
+        (*ctxt).err = NULL as xmlRelaxNGValidErrorPtr;
     }
     cur = &mut *((*ctxt).errTab).offset((*ctxt).errNr as isize) as *mut xmlRelaxNGValidError
         as xmlRelaxNGValidErrorPtr;
@@ -4891,13 +4956,13 @@ unsafe extern "C" fn xmlRelaxNGValidErrorPop(mut ctxt: xmlRelaxNGValidCtxtPtr) {
                 (*cur).arg1 as *mut xmlChar as *mut std::ffi::c_void,
             );
         }
-        (*cur).arg1 = 0 as *const xmlChar;
+        (*cur).arg1 = NULL as *const xmlChar;
         if !((*cur).arg2).is_null() {
             xmlFree.expect("non-null function pointer")(
                 (*cur).arg2 as *mut xmlChar as *mut std::ffi::c_void,
             );
         }
-        (*cur).arg2 = 0 as *const xmlChar;
+        (*cur).arg2 = NULL as *const xmlChar;
         (*cur).flags = 0 as std::ffi::c_int;
     }
 }
@@ -4952,15 +5017,14 @@ unsafe extern "C" fn xmlRelaxNGDocumentPop(
         return 0 as xmlRelaxNGDocumentPtr;
     }
     (*ctxt).docNr -= 1;
-    (*ctxt).docNr;
     if (*ctxt).docNr > 0 as std::ffi::c_int {
         (*ctxt).doc = *((*ctxt).docTab).offset(((*ctxt).docNr - 1 as std::ffi::c_int) as isize);
     } else {
-        (*ctxt).doc = 0 as xmlRelaxNGDocumentPtr;
+        (*ctxt).doc = NULL as xmlRelaxNGDocumentPtr;
     }
     ret = *((*ctxt).docTab).offset((*ctxt).docNr as isize);
     let ref mut fresh17 = *((*ctxt).docTab).offset((*ctxt).docNr as isize);
-    *fresh17 = 0 as xmlRelaxNGDocumentPtr;
+    *fresh17 = NULL as xmlRelaxNGDocumentPtr;
     return ret;
 }
 #[c2rust::src_loc = "1946:1"]
@@ -4969,7 +5033,7 @@ unsafe extern "C" fn xmlRelaxNGLoadExternalRef(
     mut URL: *const xmlChar,
     mut ns: *const xmlChar,
 ) -> xmlRelaxNGDocumentPtr {
-    let mut ret: xmlRelaxNGDocumentPtr = 0 as xmlRelaxNGDocumentPtr;
+    let mut ret: xmlRelaxNGDocumentPtr = NULL as xmlRelaxNGDocumentPtr;
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
     let mut root: xmlNodePtr = 0 as *mut xmlNode;
     let mut i: std::ffi::c_int = 0;
@@ -4978,31 +5042,30 @@ unsafe extern "C" fn xmlRelaxNGLoadExternalRef(
         if xmlStrEqual((**((*ctxt).docTab).offset(i as isize)).href, URL) != 0 {
             xmlRngPErr(
                 ctxt,
-                0 as xmlNodePtr,
+                NULL as xmlNodePtr,
                 XML_RNGP_EXTERNALREF_RECURSE as std::ffi::c_int,
                 b"Detected an externalRef recursion for %s\n\0" as *const u8
                     as *const std::ffi::c_char,
                 URL,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as xmlRelaxNGDocumentPtr;
         }
         i += 1;
-        i;
     }
     doc = xmlReadFile(
         URL as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
     );
     if doc.is_null() {
         xmlRngPErr(
             ctxt,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             XML_RNGP_PARSE_ERROR as std::ffi::c_int,
             b"xmlRelaxNG: could not load %s\n\0" as *const u8 as *const std::ffi::c_char,
             URL,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlRelaxNGDocumentPtr;
     }
@@ -5016,7 +5079,7 @@ unsafe extern "C" fn xmlRelaxNGLoadExternalRef(
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             b"xmlRelaxNG: allocate memory for doc %s\n\0" as *const u8 as *const std::ffi::c_char,
             URL,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         xmlFreeDoc(doc);
         return 0 as xmlRelaxNGDocumentPtr;
@@ -5051,7 +5114,7 @@ unsafe extern "C" fn xmlRelaxNGLoadExternalRef(
     xmlRelaxNGDocumentPush(ctxt, ret);
     doc = xmlRelaxNGCleanupDoc(ctxt, doc);
     if doc.is_null() {
-        (*ctxt).doc = 0 as xmlRelaxNGDocumentPtr;
+        (*ctxt).doc = NULL as xmlRelaxNGDocumentPtr;
         return 0 as xmlRelaxNGDocumentPtr;
     }
     xmlRelaxNGDocumentPop(ctxt);
@@ -5424,21 +5487,20 @@ unsafe extern "C" fn xmlRelaxNGPopErrors(
                     (*err).arg1 as *mut xmlChar as *mut std::ffi::c_void,
                 );
             }
-            (*err).arg1 = 0 as *const xmlChar;
+            (*err).arg1 = NULL as *const xmlChar;
             if !((*err).arg2).is_null() {
                 xmlFree.expect("non-null function pointer")(
                     (*err).arg2 as *mut xmlChar as *mut std::ffi::c_void,
                 );
             }
-            (*err).arg2 = 0 as *const xmlChar;
+            (*err).arg2 = NULL as *const xmlChar;
             (*err).flags = 0 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     (*ctxt).errNr = level;
     if (*ctxt).errNr <= 0 as std::ffi::c_int {
-        (*ctxt).err = 0 as xmlRelaxNGValidErrorPtr;
+        (*ctxt).err = NULL as xmlRelaxNGValidErrorPtr;
     }
 }
 #[c2rust::src_loc = "2314:1"]
@@ -5472,7 +5534,6 @@ unsafe extern "C" fn xmlRelaxNGDumpValidError(mut ctxt: xmlRelaxNGValidCtxtPtr) 
                     break;
                 }
                 j += 1;
-                j;
             }
             match current_block_14 {
                 12559590392166771238 => {}
@@ -5486,7 +5547,6 @@ unsafe extern "C" fn xmlRelaxNGDumpValidError(mut ctxt: xmlRelaxNGValidCtxtPtr) 
                         (*err).arg2,
                     );
                     k += 1;
-                    k;
                 }
             }
         }
@@ -5496,17 +5556,16 @@ unsafe extern "C" fn xmlRelaxNGDumpValidError(mut ctxt: xmlRelaxNGValidCtxtPtr) 
                     (*err).arg1 as *mut xmlChar as *mut std::ffi::c_void,
                 );
             }
-            (*err).arg1 = 0 as *const xmlChar;
+            (*err).arg1 = NULL as *const xmlChar;
             if !((*err).arg2).is_null() {
                 xmlFree.expect("non-null function pointer")(
                     (*err).arg2 as *mut xmlChar as *mut std::ffi::c_void,
                 );
             }
-            (*err).arg2 = 0 as *const xmlChar;
+            (*err).arg2 = NULL as *const xmlChar;
             (*err).flags = 0 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     (*ctxt).errNr = 0 as std::ffi::c_int;
 }
@@ -5536,7 +5595,7 @@ unsafe extern "C" fn xmlRelaxNGAddValidError(
             node = (*(*ctxt).state).node;
             seq = (*(*ctxt).state).seq;
         } else {
-            seq = 0 as xmlNodePtr;
+            seq = NULL as xmlNodePtr;
             node = seq;
         }
         if node.is_null() && seq.is_null() {
@@ -5703,7 +5762,7 @@ unsafe extern "C" fn xmlRelaxNGSchemaFacetCheck(
         return -(1 as std::ffi::c_int);
     }
     (*facet).value = val;
-    ret = xmlSchemaCheckFacet(facet, typ, 0 as xmlSchemaParserCtxtPtr, type_0);
+    ret = xmlSchemaCheckFacet(facet, typ, NULL as xmlSchemaParserCtxtPtr, type_0);
     if ret != 0 as std::ffi::c_int {
         xmlSchemaFreeFacet(facet);
         return -(1 as std::ffi::c_int);
@@ -5734,8 +5793,8 @@ unsafe extern "C" fn xmlRelaxNGSchemaTypeCompare(
 ) -> std::ffi::c_int {
     let mut ret: std::ffi::c_int = 0;
     let mut typ: xmlSchemaTypePtr = 0 as *mut xmlSchemaType;
-    let mut res1: xmlSchemaValPtr = 0 as xmlSchemaValPtr;
-    let mut res2: xmlSchemaValPtr = 0 as xmlSchemaValPtr;
+    let mut res1: xmlSchemaValPtr = NULL as xmlSchemaValPtr;
+    let mut res2: xmlSchemaValPtr = NULL as xmlSchemaValPtr;
     if type_0.is_null() || value1.is_null() || value2.is_null() {
         return -(1 as std::ffi::c_int);
     }
@@ -5854,8 +5913,8 @@ unsafe extern "C" fn xmlRelaxNGDefaultTypeCompare(
         if xmlStrEqual(value1, value2) == 0 {
             let mut nval: *mut xmlChar = 0 as *mut xmlChar;
             let mut nvalue: *mut xmlChar = 0 as *mut xmlChar;
-            nval = xmlRelaxNGNormalize(0 as xmlRelaxNGValidCtxtPtr, value1);
-            nvalue = xmlRelaxNGNormalize(0 as xmlRelaxNGValidCtxtPtr, value2);
+            nval = xmlRelaxNGNormalize(NULL as xmlRelaxNGValidCtxtPtr, value1);
+            nvalue = xmlRelaxNGNormalize(NULL as xmlRelaxNGValidCtxtPtr, value2);
             if nval.is_null() || nvalue.is_null() {
                 ret = -(1 as std::ffi::c_int);
             } else if xmlStrEqual(nval, nvalue) != 0 {
@@ -5878,7 +5937,7 @@ unsafe extern "C" fn xmlRelaxNGDefaultTypeCompare(
 #[c2rust::src_loc = "2735:12"]
 static mut xmlRelaxNGTypeInitialized: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "2736:24"]
-static mut xmlRelaxNGRegisteredTypes: xmlHashTablePtr = 0 as *const xmlHashTable as xmlHashTablePtr;
+static mut xmlRelaxNGRegisteredTypes: xmlHashTablePtr = NULL as xmlHashTablePtr;
 #[c2rust::src_loc = "2745:1"]
 unsafe extern "C" fn xmlRelaxNGFreeTypeLibrary(
     mut payload: *mut std::ffi::c_void,
@@ -5928,7 +5987,7 @@ unsafe extern "C" fn xmlRelaxNGRegisterTypeLibrary(
     ) as xmlRelaxNGTypeLibraryPtr;
     if lib.is_null() {
         xmlRngVErrMemory(
-            0 as xmlRelaxNGValidCtxtPtr,
+            NULL as xmlRelaxNGValidCtxtPtr,
             b"adding types library\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return -(1 as std::ffi::c_int);
@@ -5980,7 +6039,7 @@ pub unsafe extern "C" fn xmlRelaxNGInitTypes() -> std::ffi::c_int {
     xmlRelaxNGRegisterTypeLibrary(
         b"http://www.w3.org/2001/XMLSchema-datatypes\0" as *const u8 as *const std::ffi::c_char
             as *mut xmlChar,
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         Some(
             xmlRelaxNGSchemaTypeHave
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> std::ffi::c_int,
@@ -6025,7 +6084,7 @@ pub unsafe extern "C" fn xmlRelaxNGInitTypes() -> std::ffi::c_int {
     );
     xmlRelaxNGRegisterTypeLibrary(
         xmlRelaxNGNs,
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         Some(
             xmlRelaxNGDefaultTypeHave
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> std::ffi::c_int,
@@ -6052,8 +6111,8 @@ pub unsafe extern "C" fn xmlRelaxNGInitTypes() -> std::ffi::c_int {
                     xmlNodePtr,
                 ) -> std::ffi::c_int,
         ),
-        None,
-        None,
+        ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGFacetCheck>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGTypeFree>(NULL as libc::intptr_t),
     );
     xmlRelaxNGTypeInitialized = 1 as std::ffi::c_int;
     return 0 as std::ffi::c_int;
@@ -6081,12 +6140,12 @@ unsafe extern "C" fn xmlRelaxNGIsCompileable(mut def: xmlRelaxNGDefinePtr) -> st
         return -(1 as std::ffi::c_int);
     }
     if (*def).type_0 as std::ffi::c_int != XML_RELAXNG_ELEMENT as std::ffi::c_int
-        && (*def).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 6 as std::ffi::c_int != 0
+        && (*def).dflags as std::ffi::c_int & IS_COMPILABLE != 0
     {
         return 1 as std::ffi::c_int;
     }
     if (*def).type_0 as std::ffi::c_int != XML_RELAXNG_ELEMENT as std::ffi::c_int
-        && (*def).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 7 as std::ffi::c_int != 0
+        && (*def).dflags as std::ffi::c_int & IS_NOT_COMPILABLE != 0
     {
         return 0 as std::ffi::c_int;
     }
@@ -6098,10 +6157,8 @@ unsafe extern "C" fn xmlRelaxNGIsCompileable(mut def: xmlRelaxNGDefinePtr) -> st
             ret = 1 as std::ffi::c_int;
         }
         4 => {
-            if (*def).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 7 as std::ffi::c_int
-                == 0 as std::ffi::c_int
-                && (*def).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 6 as std::ffi::c_int
-                    == 0 as std::ffi::c_int
+            if (*def).dflags as std::ffi::c_int & IS_NOT_COMPILABLE == 0 as std::ffi::c_int
+                && (*def).dflags as std::ffi::c_int & IS_COMPILABLE == 0 as std::ffi::c_int
             {
                 let mut list: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
                 list = (*def).content;
@@ -6113,22 +6170,18 @@ unsafe extern "C" fn xmlRelaxNGIsCompileable(mut def: xmlRelaxNGDefinePtr) -> st
                     list = (*list).next;
                 }
                 if ret == 0 as std::ffi::c_int {
-                    (*def).dflags = ((*def).dflags as std::ffi::c_int
-                        & !((1 as std::ffi::c_int) << 6 as std::ffi::c_int))
-                        as std::ffi::c_short;
-                    (*def).dflags = ((*def).dflags as std::ffi::c_int
-                        | (1 as std::ffi::c_int) << 7 as std::ffi::c_int)
-                        as std::ffi::c_short;
+                    (*def).dflags =
+                        ((*def).dflags as std::ffi::c_int & !IS_COMPILABLE) as std::ffi::c_short;
+                    (*def).dflags =
+                        ((*def).dflags as std::ffi::c_int | IS_NOT_COMPILABLE) as std::ffi::c_short;
                 }
                 if ret == 1 as std::ffi::c_int && {
-                    (*def).dflags = ((*def).dflags as std::ffi::c_int
-                        & (1 as std::ffi::c_int) << 7 as std::ffi::c_int)
-                        as std::ffi::c_short;
+                    (*def).dflags =
+                        ((*def).dflags as std::ffi::c_int & IS_NOT_COMPILABLE) as std::ffi::c_short;
                     (*def).dflags == 0
                 } {
-                    (*def).dflags = ((*def).dflags as std::ffi::c_int
-                        | (1 as std::ffi::c_int) << 6 as std::ffi::c_int)
-                        as std::ffi::c_short;
+                    (*def).dflags =
+                        ((*def).dflags as std::ffi::c_int | IS_COMPILABLE) as std::ffi::c_short;
                 }
             }
             if !((*def).nameClass).is_null() || ((*def).name).is_null() {
@@ -6171,14 +6224,10 @@ unsafe extern "C" fn xmlRelaxNGIsCompileable(mut def: xmlRelaxNGDefinePtr) -> st
         _ => {}
     }
     if ret == 0 as std::ffi::c_int {
-        (*def).dflags = ((*def).dflags as std::ffi::c_int
-            | (1 as std::ffi::c_int) << 7 as std::ffi::c_int)
-            as std::ffi::c_short;
+        (*def).dflags = ((*def).dflags as std::ffi::c_int | IS_NOT_COMPILABLE) as std::ffi::c_short;
     }
     if ret == 1 as std::ffi::c_int {
-        (*def).dflags = ((*def).dflags as std::ffi::c_int
-            | (1 as std::ffi::c_int) << 6 as std::ffi::c_int)
-            as std::ffi::c_short;
+        (*def).dflags = ((*def).dflags as std::ffi::c_int | IS_COMPILABLE) as std::ffi::c_short;
     }
     return ret;
 }
@@ -6225,14 +6274,13 @@ unsafe extern "C" fn xmlRelaxNGCompile(
                 (*ctxt).state = xmlAutomataNewTransition2(
                     (*ctxt).am,
                     (*ctxt).state,
-                    0 as xmlAutomataStatePtr,
+                    NULL as xmlAutomataStatePtr,
                     (*def).name,
                     (*def).ns,
                     def as *mut std::ffi::c_void,
                 );
             }
-            if (*def).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 6 as std::ffi::c_int
-                != 0
+            if (*def).dflags as std::ffi::c_int & IS_COMPILABLE != 0
                 && (*def).depth as std::ffi::c_int != -(25 as std::ffi::c_int)
             {
                 let mut oldam_0: xmlAutomataPtr = (*ctxt).am;
@@ -6253,7 +6301,7 @@ unsafe extern "C" fn xmlRelaxNGCompile(
                 (*def).contModel = xmlAutomataCompile((*ctxt).am);
                 if xmlRegexpIsDeterminist((*def).contModel) == 0 {
                     xmlRegFreeRegexp((*def).contModel);
-                    (*def).contModel = 0 as xmlRegexpPtr;
+                    (*def).contModel = NULL as xmlRegexpPtr;
                 }
                 xmlFreeAutomata((*ctxt).am);
                 (*ctxt).state = oldstate_0;
@@ -6279,7 +6327,7 @@ unsafe extern "C" fn xmlRelaxNGCompile(
         15 => {
             let mut oldstate_2: xmlAutomataStatePtr = 0 as *mut xmlAutomataState;
             (*ctxt).state =
-                xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, 0 as xmlAutomataStatePtr);
+                xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, NULL as xmlAutomataStatePtr);
             oldstate_2 = (*ctxt).state;
             list = (*def).content;
             while !list.is_null() {
@@ -6287,7 +6335,8 @@ unsafe extern "C" fn xmlRelaxNGCompile(
                 list = (*list).next;
             }
             xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, oldstate_2);
-            (*ctxt).state = xmlAutomataNewEpsilon((*ctxt).am, oldstate_2, 0 as xmlAutomataStatePtr);
+            (*ctxt).state =
+                xmlAutomataNewEpsilon((*ctxt).am, oldstate_2, NULL as xmlAutomataStatePtr);
         }
         16 => {
             let mut oldstate_3: xmlAutomataStatePtr = 0 as *mut xmlAutomataState;
@@ -6303,10 +6352,11 @@ unsafe extern "C" fn xmlRelaxNGCompile(
                 list = (*list).next;
             }
             xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, oldstate_3);
-            (*ctxt).state = xmlAutomataNewEpsilon((*ctxt).am, oldstate_3, 0 as xmlAutomataStatePtr);
+            (*ctxt).state =
+                xmlAutomataNewEpsilon((*ctxt).am, oldstate_3, NULL as xmlAutomataStatePtr);
         }
         17 => {
-            let mut target: xmlAutomataStatePtr = 0 as xmlAutomataStatePtr;
+            let mut target: xmlAutomataStatePtr = NULL as xmlAutomataStatePtr;
             let mut oldstate_4: xmlAutomataStatePtr = (*ctxt).state;
             list = (*def).content;
             while !list.is_null() {
@@ -6337,7 +6387,7 @@ unsafe extern "C" fn xmlRelaxNGCompile(
         3 => {
             let mut oldstate_5: xmlAutomataStatePtr = 0 as *mut xmlAutomataState;
             (*ctxt).state =
-                xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, 0 as xmlAutomataStatePtr);
+                xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, NULL as xmlAutomataStatePtr);
             oldstate_5 = (*ctxt).state;
             xmlRelaxNGCompile(ctxt, (*def).content);
             xmlAutomataNewTransition(
@@ -6345,13 +6395,14 @@ unsafe extern "C" fn xmlRelaxNGCompile(
                 (*ctxt).state,
                 (*ctxt).state,
                 b"#text\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
             );
-            (*ctxt).state = xmlAutomataNewEpsilon((*ctxt).am, oldstate_5, 0 as xmlAutomataStatePtr);
+            (*ctxt).state =
+                xmlAutomataNewEpsilon((*ctxt).am, oldstate_5, NULL as xmlAutomataStatePtr);
         }
         0 => {
             (*ctxt).state =
-                xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, 0 as xmlAutomataStatePtr);
+                xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, NULL as xmlAutomataStatePtr);
         }
         2 | 9 | 19 | 1 | 5 | 8 | 6 | 7 => {
             fprintf(
@@ -6379,10 +6430,10 @@ unsafe extern "C" fn xmlRelaxNGTryCompile(
         || (*def).type_0 as std::ffi::c_int == XML_RELAXNG_ELEMENT as std::ffi::c_int
     {
         ret = xmlRelaxNGIsCompileable(def);
-        if (*def).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 6 as std::ffi::c_int != 0
+        if (*def).dflags as std::ffi::c_int & IS_COMPILABLE != 0
             && (*def).depth as std::ffi::c_int != -(25 as std::ffi::c_int)
         {
-            (*ctxt).am = 0 as xmlAutomataPtr;
+            (*ctxt).am = NULL as xmlAutomataPtr;
             ret = xmlRelaxNGCompile(ctxt, def);
             return ret;
         }
@@ -6418,10 +6469,10 @@ unsafe extern "C" fn xmlRelaxNGIsNullable(mut define: xmlRelaxNGDefinePtr) -> st
     if define.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    if (*define).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 0 as std::ffi::c_int != 0 {
+    if (*define).dflags as std::ffi::c_int & IS_NULLABLE != 0 {
         return 1 as std::ffi::c_int;
     }
-    if (*define).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 1 as std::ffi::c_int != 0 {
+    if (*define).dflags as std::ffi::c_int & IS_NOT_NULLABLE != 0 {
         return 0 as std::ffi::c_int;
     }
     match (*define).type_0 as std::ffi::c_int {
@@ -6477,14 +6528,11 @@ unsafe extern "C" fn xmlRelaxNGIsNullable(mut define: xmlRelaxNGDefinePtr) -> st
         _ => return -(1 as std::ffi::c_int),
     }
     if ret == 0 as std::ffi::c_int {
-        (*define).dflags = ((*define).dflags as std::ffi::c_int
-            | (1 as std::ffi::c_int) << 1 as std::ffi::c_int)
-            as std::ffi::c_short;
+        (*define).dflags =
+            ((*define).dflags as std::ffi::c_int | IS_NOT_NULLABLE) as std::ffi::c_short;
     }
     if ret == 1 as std::ffi::c_int {
-        (*define).dflags = ((*define).dflags as std::ffi::c_int
-            | (1 as std::ffi::c_int) << 0 as std::ffi::c_int)
-            as std::ffi::c_short;
+        (*define).dflags = ((*define).dflags as std::ffi::c_int | IS_NULLABLE) as std::ffi::c_short;
     }
     return ret;
 }
@@ -6502,7 +6550,6 @@ unsafe extern "C" fn xmlRelaxNGIsBlank(mut str: *mut xmlChar) -> std::ffi::c_int
             return 0 as std::ffi::c_int;
         }
         str = str.offset(1);
-        str;
     }
     return 1 as std::ffi::c_int;
 }
@@ -6590,8 +6637,8 @@ unsafe extern "C" fn xmlRelaxNGParseValue(
     mut ctxt: xmlRelaxNGParserCtxtPtr,
     mut node: xmlNodePtr,
 ) -> xmlRelaxNGDefinePtr {
-    let mut def: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
-    let mut lib: xmlRelaxNGTypeLibraryPtr = 0 as xmlRelaxNGTypeLibraryPtr;
+    let mut def: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
+    let mut lib: xmlRelaxNGTypeLibraryPtr = NULL as xmlRelaxNGTypeLibraryPtr;
     let mut type_0: *mut xmlChar = 0 as *mut xmlChar;
     let mut library: *mut xmlChar = 0 as *mut xmlChar;
     let mut success: std::ffi::c_int = 0 as std::ffi::c_int;
@@ -6613,7 +6660,7 @@ unsafe extern "C" fn xmlRelaxNGParseValue(
                 XML_RNGP_TYPE_VALUE as std::ffi::c_int,
                 b"value type '%s' is not an NCName\n\0" as *const u8 as *const std::ffi::c_char,
                 type_0,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         library = xmlRelaxNGGetDataTypeLibrary(ctxt, node);
@@ -6634,9 +6681,9 @@ unsafe extern "C" fn xmlRelaxNGParseValue(
                 b"Use of unregistered type library '%s'\n\0" as *const u8
                     as *const std::ffi::c_char,
                 library,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
-            (*def).data = 0 as *mut std::ffi::c_void;
+            (*def).data = NULL as *mut std::ffi::c_void;
         } else {
             (*def).data = lib as *mut std::ffi::c_void;
             if ((*lib).have).is_none() {
@@ -6647,7 +6694,7 @@ unsafe extern "C" fn xmlRelaxNGParseValue(
                     b"Internal error with type library '%s': no 'have'\n\0" as *const u8
                         as *const std::ffi::c_char,
                     library,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else {
                 success =
@@ -6680,8 +6727,8 @@ unsafe extern "C" fn xmlRelaxNGParseValue(
             XML_RNGP_TEXT_EXPECTED as std::ffi::c_int,
             b"Expecting a single text value for <value>content\n\0" as *const u8
                 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     } else if !def.is_null() {
         (*def).value = xmlNodeGetContent(node as *const xmlNode);
@@ -6691,11 +6738,11 @@ unsafe extern "C" fn xmlRelaxNGParseValue(
                 node,
                 XML_RNGP_VALUE_NO_CONTENT as std::ffi::c_int,
                 b"Element <value> has no content\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else if !lib.is_null() && ((*lib).check).is_some() && success == 1 as std::ffi::c_int {
-            let mut val: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+            let mut val: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
             success = ((*lib).check).expect("non-null function pointer")(
                 (*lib).data,
                 (*def).name,
@@ -6725,10 +6772,10 @@ unsafe extern "C" fn xmlRelaxNGParseData(
     mut ctxt: xmlRelaxNGParserCtxtPtr,
     mut node: xmlNodePtr,
 ) -> xmlRelaxNGDefinePtr {
-    let mut def: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
+    let mut def: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
     let mut except: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
     let mut param: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
-    let mut lastparam: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
+    let mut lastparam: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
     let mut lib: xmlRelaxNGTypeLibraryPtr = 0 as *mut xmlRelaxNGTypeLibrary;
     let mut type_0: *mut xmlChar = 0 as *mut xmlChar;
     let mut library: *mut xmlChar = 0 as *mut xmlChar;
@@ -6744,8 +6791,8 @@ unsafe extern "C" fn xmlRelaxNGParseData(
             node,
             XML_RNGP_TYPE_MISSING as std::ffi::c_int,
             b"data has no type\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlRelaxNGDefinePtr;
     }
@@ -6757,7 +6804,7 @@ unsafe extern "C" fn xmlRelaxNGParseData(
             XML_RNGP_TYPE_VALUE as std::ffi::c_int,
             b"data type '%s' is not an NCName\n\0" as *const u8 as *const std::ffi::c_char,
             type_0,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     library = xmlRelaxNGGetDataTypeLibrary(ctxt, node);
@@ -6783,9 +6830,9 @@ unsafe extern "C" fn xmlRelaxNGParseData(
             XML_RNGP_UNKNOWN_TYPE_LIB as std::ffi::c_int,
             b"Use of unregistered type library '%s'\n\0" as *const u8 as *const std::ffi::c_char,
             library,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
-        (*def).data = 0 as *mut std::ffi::c_void;
+        (*def).data = NULL as *mut std::ffi::c_void;
     } else {
         (*def).data = lib as *mut std::ffi::c_void;
         if ((*lib).have).is_none() {
@@ -6796,7 +6843,7 @@ unsafe extern "C" fn xmlRelaxNGParseData(
                 b"Internal error with type library '%s': no 'have'\n\0" as *const u8
                     as *const std::ffi::c_char,
                 library,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             tmp = ((*lib).have).expect("non-null function pointer")((*lib).data, (*def).name);
@@ -6850,7 +6897,7 @@ unsafe extern "C" fn xmlRelaxNGParseData(
                 b"Type library '%s' does not allow type parameters\n\0" as *const u8
                     as *const std::ffi::c_char,
                 library,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             content = (*content).next as xmlNodePtr;
             while !content.is_null()
@@ -6875,8 +6922,8 @@ unsafe extern "C" fn xmlRelaxNGParseData(
                         node,
                         XML_RNGP_PARAM_NAME_MISSING as std::ffi::c_int,
                         b"param has no name\n\0" as *const u8 as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 (*param).value = xmlNodeGetContent(content as *const xmlNode);
@@ -6900,7 +6947,7 @@ unsafe extern "C" fn xmlRelaxNGParseData(
     {
         let mut child: xmlNodePtr = 0 as *mut xmlNode;
         let mut tmp2: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
-        let mut last: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
+        let mut last: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
         except = xmlRelaxNGNewDefine(ctxt, node);
         if except.is_null() {
             return def;
@@ -6914,8 +6961,8 @@ unsafe extern "C" fn xmlRelaxNGParseData(
                 content,
                 XML_RNGP_EXCEPT_NO_CONTENT as std::ffi::c_int,
                 b"except has no content\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         while !child.is_null() {
@@ -6940,7 +6987,7 @@ unsafe extern "C" fn xmlRelaxNGParseData(
             XML_RNGP_DATA_CONTENT as std::ffi::c_int,
             b"Element data has unexpected content %s\n\0" as *const u8 as *const std::ffi::c_char,
             (*content).name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     return def;
@@ -7032,13 +7079,13 @@ unsafe extern "C" fn xmlRelaxNGCompareNameClasses(
             if *((*def1).ns).offset(0 as std::ffi::c_int as isize) as std::ffi::c_int
                 == 0 as std::ffi::c_int
             {
-                node.ns = 0 as *mut xmlNs;
+                node.ns = NULL as *mut xmlNs;
             } else {
                 node.ns = &mut ns;
                 ns.href = (*def1).ns;
             }
         } else {
-            node.ns = 0 as *mut xmlNs;
+            node.ns = NULL as *mut xmlNs;
         }
         if xmlRelaxNGElementMatch(&mut ctxt, def2, &mut node) != 0 {
             if !((*def1).nameClass).is_null() {
@@ -7086,7 +7133,7 @@ unsafe extern "C" fn xmlRelaxNGCompareNameClasses(
             if *((*def2).ns).offset(0 as std::ffi::c_int as isize) as std::ffi::c_int
                 == 0 as std::ffi::c_int
             {
-                node.ns = 0 as *mut xmlNs;
+                node.ns = NULL as *mut xmlNs;
             } else {
                 ns.href = (*def2).ns;
             }
@@ -7132,11 +7179,9 @@ unsafe extern "C" fn xmlRelaxNGCompareElemDefLists(
                 return 0 as std::ffi::c_int;
             }
             def2 = def2.offset(1);
-            def2;
         }
         def2 = basedef2;
         def1 = def1.offset(1);
-        def1;
     }
     return 1 as std::ffi::c_int;
 }
@@ -7151,7 +7196,7 @@ unsafe extern "C" fn xmlRelaxNGGenerateAttributes(
     if (*ctxt).nbErrors != 0 as std::ffi::c_int {
         return -(1 as std::ffi::c_int);
     }
-    parent = 0 as xmlRelaxNGDefinePtr;
+    parent = NULL as xmlRelaxNGDefinePtr;
     cur = def;
     while !cur.is_null() {
         if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_ELEMENT as std::ffi::c_int
@@ -7217,7 +7262,7 @@ unsafe extern "C" fn xmlRelaxNGGetElements(
     mut def: xmlRelaxNGDefinePtr,
     mut eora: std::ffi::c_int,
 ) -> *mut xmlRelaxNGDefinePtr {
-    let mut ret: *mut xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefinePtr;
+    let mut ret: *mut xmlRelaxNGDefinePtr = NULL as *mut xmlRelaxNGDefinePtr;
     let mut parent: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
     let mut cur: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
     let mut tmp: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
@@ -7226,7 +7271,7 @@ unsafe extern "C" fn xmlRelaxNGGetElements(
     if (*ctxt).nbErrors != 0 as std::ffi::c_int {
         return 0 as *mut xmlRelaxNGDefinePtr;
     }
-    parent = 0 as xmlRelaxNGDefinePtr;
+    parent = NULL as xmlRelaxNGDefinePtr;
     cur = def;
     while !cur.is_null() {
         if eora == 0 as std::ffi::c_int
@@ -7277,7 +7322,7 @@ unsafe extern "C" fn xmlRelaxNGGetElements(
             let ref mut fresh19 = *ret.offset(fresh18 as isize);
             *fresh19 = cur;
             let ref mut fresh20 = *ret.offset(len as isize);
-            *fresh20 = 0 as xmlRelaxNGDefinePtr;
+            *fresh20 = NULL as xmlRelaxNGDefinePtr;
         } else if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_CHOICE as std::ffi::c_int
             || (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_INTERLEAVE as std::ffi::c_int
             || (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_GROUP as std::ffi::c_int
@@ -7338,12 +7383,12 @@ unsafe extern "C" fn xmlRelaxNGCheckChoiceDeterminism(
     let mut ret: std::ffi::c_int = 0;
     let mut is_nullable: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut is_indeterminist: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut triage: xmlHashTablePtr = 0 as xmlHashTablePtr;
+    let mut triage: xmlHashTablePtr = NULL as xmlHashTablePtr;
     let mut is_triable: std::ffi::c_int = 1 as std::ffi::c_int;
     if def.is_null() || (*def).type_0 as std::ffi::c_int != XML_RELAXNG_CHOICE as std::ffi::c_int {
         return;
     }
-    if (*def).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 5 as std::ffi::c_int != 0 {
+    if (*def).dflags as std::ffi::c_int & IS_PROCESSED != 0 {
         return;
     }
     if (*ctxt).nbErrors != 0 as std::ffi::c_int {
@@ -7353,7 +7398,6 @@ unsafe extern "C" fn xmlRelaxNGCheckChoiceDeterminism(
     cur = (*def).content;
     while !cur.is_null() {
         nbchild += 1;
-        nbchild;
         cur = (*cur).next;
     }
     list = xmlMalloc.expect("non-null function pointer")(
@@ -7390,7 +7434,7 @@ unsafe extern "C" fn xmlRelaxNGCheckChoiceDeterminism(
                     res = xmlHashAddEntry2(
                         triage,
                         b"#text\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                         cur as *mut std::ffi::c_void,
                     );
                     if res != 0 as std::ffi::c_int {
@@ -7407,7 +7451,7 @@ unsafe extern "C" fn xmlRelaxNGCheckChoiceDeterminism(
                         res = xmlHashAddEntry2(
                             triage,
                             (**tmp).name,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                             cur as *mut std::ffi::c_void,
                         );
                     } else {
@@ -7431,7 +7475,7 @@ unsafe extern "C" fn xmlRelaxNGCheckChoiceDeterminism(
                         res = xmlHashAddEntry2(
                             triage,
                             b"#any\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                             cur as *mut std::ffi::c_void,
                         );
                     } else {
@@ -7449,11 +7493,9 @@ unsafe extern "C" fn xmlRelaxNGCheckChoiceDeterminism(
                     is_triable = -(1 as std::ffi::c_int);
                 }
                 tmp = tmp.offset(1);
-                tmp;
             }
         }
         i += 1;
-        i;
         cur = (*cur).next;
     }
     i = 0 as std::ffi::c_int;
@@ -7472,11 +7514,9 @@ unsafe extern "C" fn xmlRelaxNGCheckChoiceDeterminism(
                     }
                 }
                 j += 1;
-                j;
             }
         }
         i += 1;
-        i;
     }
     i = 0 as std::ffi::c_int;
     while i < nbchild {
@@ -7486,24 +7526,21 @@ unsafe extern "C" fn xmlRelaxNGCheckChoiceDeterminism(
             );
         }
         i += 1;
-        i;
     }
     xmlFree.expect("non-null function pointer")(list as *mut std::ffi::c_void);
     if is_indeterminist != 0 {
-        (*def).dflags = ((*def).dflags as std::ffi::c_int
-            | (1 as std::ffi::c_int) << 2 as std::ffi::c_int)
-            as std::ffi::c_short;
+        (*def).dflags = ((*def).dflags as std::ffi::c_int | IS_INDETERMINIST) as std::ffi::c_short;
     }
     if is_triable == 1 as std::ffi::c_int {
-        (*def).dflags = ((*def).dflags as std::ffi::c_int
-            | (1 as std::ffi::c_int) << 4 as std::ffi::c_int)
-            as std::ffi::c_short;
+        (*def).dflags = ((*def).dflags as std::ffi::c_int | IS_TRIABLE) as std::ffi::c_short;
         (*def).data = triage as *mut std::ffi::c_void;
     } else if !triage.is_null() {
-        xmlHashFree(triage, None);
+        xmlHashFree(
+            triage,
+            ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(NULL as libc::intptr_t),
+        );
     }
-    (*def).dflags = ((*def).dflags as std::ffi::c_int
-        | (1 as std::ffi::c_int) << 5 as std::ffi::c_int) as std::ffi::c_short;
+    (*def).dflags = ((*def).dflags as std::ffi::c_int | IS_PROCESSED) as std::ffi::c_short;
 }
 #[c2rust::src_loc = "4240:1"]
 unsafe extern "C" fn xmlRelaxNGCheckGroupAttrs(
@@ -7522,7 +7559,7 @@ unsafe extern "C" fn xmlRelaxNGCheckGroupAttrs(
     {
         return;
     }
-    if (*def).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 5 as std::ffi::c_int != 0 {
+    if (*def).dflags as std::ffi::c_int & IS_PROCESSED != 0 {
         return;
     }
     if (*ctxt).nbErrors != 0 as std::ffi::c_int {
@@ -7531,13 +7568,11 @@ unsafe extern "C" fn xmlRelaxNGCheckGroupAttrs(
     cur = (*def).attrs;
     while !cur.is_null() {
         nbchild += 1;
-        nbchild;
         cur = (*cur).next;
     }
     cur = (*def).content;
     while !cur.is_null() {
         nbchild += 1;
-        nbchild;
         cur = (*cur).next;
     }
     list = xmlMalloc.expect("non-null function pointer")(
@@ -7557,7 +7592,6 @@ unsafe extern "C" fn xmlRelaxNGCheckGroupAttrs(
         let ref mut fresh22 = *list.offset(i as isize);
         *fresh22 = xmlRelaxNGGetElements(ctxt, cur, 1 as std::ffi::c_int);
         i += 1;
-        i;
         cur = (*cur).next;
     }
     cur = (*def).content;
@@ -7565,7 +7599,6 @@ unsafe extern "C" fn xmlRelaxNGCheckGroupAttrs(
         let ref mut fresh23 = *list.offset(i as isize);
         *fresh23 = xmlRelaxNGGetElements(ctxt, cur, 1 as std::ffi::c_int);
         i += 1;
-        i;
         cur = (*cur).next;
     }
     i = 0 as std::ffi::c_int;
@@ -7586,17 +7619,15 @@ unsafe extern "C" fn xmlRelaxNGCheckGroupAttrs(
                             XML_RNGP_GROUP_ATTR_CONFLICT as std::ffi::c_int,
                             b"Attributes conflicts in group\n\0" as *const u8
                                 as *const std::ffi::c_char,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                     }
                 }
                 j += 1;
-                j;
             }
         }
         i += 1;
-        i;
     }
     i = 0 as std::ffi::c_int;
     while i < nbchild {
@@ -7606,11 +7637,9 @@ unsafe extern "C" fn xmlRelaxNGCheckGroupAttrs(
             );
         }
         i += 1;
-        i;
     }
     xmlFree.expect("non-null function pointer")(list as *mut std::ffi::c_void);
-    (*def).dflags = ((*def).dflags as std::ffi::c_int
-        | (1 as std::ffi::c_int) << 5 as std::ffi::c_int) as std::ffi::c_short;
+    (*def).dflags = ((*def).dflags as std::ffi::c_int | IS_PROCESSED) as std::ffi::c_short;
 }
 #[c2rust::src_loc = "4332:1"]
 unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
@@ -7623,8 +7652,8 @@ unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
     let mut ctxt: xmlRelaxNGParserCtxtPtr = data as xmlRelaxNGParserCtxtPtr;
     let mut cur: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
     let mut tmp: *mut xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefinePtr;
-    let mut partitions: xmlRelaxNGPartitionPtr = 0 as xmlRelaxNGPartitionPtr;
-    let mut groups: *mut xmlRelaxNGInterleaveGroupPtr = 0 as *mut xmlRelaxNGInterleaveGroupPtr;
+    let mut partitions: xmlRelaxNGPartitionPtr = NULL as xmlRelaxNGPartitionPtr;
+    let mut groups: *mut xmlRelaxNGInterleaveGroupPtr = NULL as *mut xmlRelaxNGInterleaveGroupPtr;
     let mut group: xmlRelaxNGInterleaveGroupPtr = 0 as *mut xmlRelaxNGInterleaveGroup;
     let mut i: std::ffi::c_int = 0;
     let mut j: std::ffi::c_int = 0;
@@ -7640,7 +7669,6 @@ unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
     cur = (*def).content;
     while !cur.is_null() {
         nbchild += 1;
-        nbchild;
         cur = (*cur).next;
     }
     groups = xmlMalloc.expect("non-null function pointer")(
@@ -7664,7 +7692,6 @@ unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
             }
             if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_TEXT as std::ffi::c_int {
                 is_mixed += 1;
-                is_mixed;
             }
             let ref mut fresh25 = (**groups.offset(nbgroups as isize)).rule;
             *fresh25 = cur;
@@ -7673,7 +7700,6 @@ unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
             let ref mut fresh27 = (**groups.offset(nbgroups as isize)).attrs;
             *fresh27 = xmlRelaxNGGetElements(ctxt, cur, 1 as std::ffi::c_int);
             nbgroups += 1;
-            nbgroups;
             cur = (*cur).next;
         }
         match current_block {
@@ -7709,8 +7735,8 @@ unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
                                         XML_RNGP_ELEM_TEXT_CONFLICT as std::ffi::c_int,
                                         b"Element or text conflicts in interleave\n\0" as *const u8
                                             as *const std::ffi::c_char,
-                                        0 as *const xmlChar,
-                                        0 as *const xmlChar,
+                                        NULL as *const xmlChar,
+                                        NULL as *const xmlChar,
                                     );
                                 }
                                 ret = xmlRelaxNGCompareElemDefLists(
@@ -7725,13 +7751,12 @@ unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
                                         XML_RNGP_ATTR_CONFLICT as std::ffi::c_int,
                                         b"Attributes conflicts in interleave\n\0" as *const u8
                                             as *const std::ffi::c_char,
-                                        0 as *const xmlChar,
-                                        0 as *const xmlChar,
+                                        NULL as *const xmlChar,
+                                        NULL as *const xmlChar,
                                     );
                                 }
                             }
                             j += 1;
-                            j;
                         }
                         tmp = (*group).defs;
                         if !tmp.is_null() && !(*tmp).is_null() {
@@ -7743,7 +7768,7 @@ unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
                                         (*partitions).triage,
                                         b"#text\0" as *const u8 as *const std::ffi::c_char
                                             as *mut xmlChar,
-                                        0 as *const xmlChar,
+                                        NULL as *const xmlChar,
                                         (i + 1 as std::ffi::c_int) as ptrdiff_t
                                             as *mut std::ffi::c_void,
                                     );
@@ -7762,7 +7787,7 @@ unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
                                         res = xmlHashAddEntry2(
                                             (*partitions).triage,
                                             (**tmp).name,
-                                            0 as *const xmlChar,
+                                            NULL as *const xmlChar,
                                             (i + 1 as std::ffi::c_int) as ptrdiff_t
                                                 as *mut std::ffi::c_void,
                                         );
@@ -7790,7 +7815,7 @@ unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
                                             (*partitions).triage,
                                             b"#any\0" as *const u8 as *const std::ffi::c_char
                                                 as *mut xmlChar,
-                                            0 as *const xmlChar,
+                                            NULL as *const xmlChar,
                                             (i + 1 as std::ffi::c_int) as ptrdiff_t
                                                 as *mut std::ffi::c_void,
                                         );
@@ -7814,20 +7839,17 @@ unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
                                     is_determinist = -(1 as std::ffi::c_int);
                                 }
                                 tmp = tmp.offset(1);
-                                tmp;
                             }
                         } else {
                             is_determinist = 0 as std::ffi::c_int;
                         }
                         i += 1;
-                        i;
                     }
                     (*partitions).groups = groups;
                     (*def).data = partitions as *mut std::ffi::c_void;
                     if is_mixed != 0 as std::ffi::c_int {
-                        (*def).dflags = ((*def).dflags as std::ffi::c_int
-                            | (1 as std::ffi::c_int) << 3 as std::ffi::c_int)
-                            as std::ffi::c_short;
+                        (*def).dflags =
+                            ((*def).dflags as std::ffi::c_int | IS_MIXED) as std::ffi::c_short;
                     }
                     if is_determinist == 1 as std::ffi::c_int {
                         (*partitions).flags = IS_DETERMINIST;
@@ -7858,7 +7880,6 @@ unsafe extern "C" fn xmlRelaxNGComputeInterleaves(
                 );
             }
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")(groups as *mut std::ffi::c_void);
     }
@@ -7869,8 +7890,8 @@ unsafe extern "C" fn xmlRelaxNGParseInterleave(
     mut ctxt: xmlRelaxNGParserCtxtPtr,
     mut node: xmlNodePtr,
 ) -> xmlRelaxNGDefinePtr {
-    let mut def: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
-    let mut last: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
+    let mut def: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
+    let mut last: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
     let mut cur: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
     let mut child: xmlNodePtr = 0 as *mut xmlNode;
     def = xmlRelaxNGNewDefine(ctxt, node);
@@ -7908,7 +7929,7 @@ unsafe extern "C" fn xmlRelaxNGParseInterleave(
                 XML_RNGP_INTERLEAVE_ADD as std::ffi::c_int,
                 b"Failed to add %s to hash table\n\0" as *const u8 as *const std::ffi::c_char,
                 name.as_mut_ptr() as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
     }
@@ -7919,8 +7940,8 @@ unsafe extern "C" fn xmlRelaxNGParseInterleave(
             node,
             XML_RNGP_INTERLEAVE_NO_CONTENT as std::ffi::c_int,
             b"Element interleave is empty\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     while !child.is_null() {
@@ -7968,8 +7989,8 @@ unsafe extern "C" fn xmlRelaxNGParseInclude(
             node,
             XML_RNGP_INCLUDE_EMPTY as std::ffi::c_int,
             b"Include node has no data\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return -(1 as std::ffi::c_int);
     }
@@ -7980,8 +8001,8 @@ unsafe extern "C" fn xmlRelaxNGParseInclude(
             node,
             XML_RNGP_EMPTY as std::ffi::c_int,
             b"Include document is empty\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return -(1 as std::ffi::c_int);
     }
@@ -7995,8 +8016,8 @@ unsafe extern "C" fn xmlRelaxNGParseInclude(
             node,
             XML_RNGP_GRAMMAR_MISSING as std::ffi::c_int,
             b"Include document root is not a grammar\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return -(1 as std::ffi::c_int);
     }
@@ -8034,8 +8055,8 @@ unsafe extern "C" fn xmlRelaxNGParseDefine(
             node,
             XML_RNGP_DEFINE_NAME_MISSING as std::ffi::c_int,
             b"define has no name\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     } else {
         xmlRelaxNGNormExtSpace(name);
@@ -8046,7 +8067,7 @@ unsafe extern "C" fn xmlRelaxNGParseDefine(
                 XML_RNGP_INVALID_DEFINE_NAME as std::ffi::c_int,
                 b"define name '%s' is not an NCName\n\0" as *const u8 as *const std::ffi::c_char,
                 name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         def = xmlRelaxNGNewDefine(ctxt, node);
@@ -8062,8 +8083,8 @@ unsafe extern "C" fn xmlRelaxNGParseDefine(
                 node,
                 XML_RNGP_DEFINE_EMPTY as std::ffi::c_int,
                 b"define has no children\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             olddefine = (*ctxt).define;
@@ -8081,8 +8102,8 @@ unsafe extern "C" fn xmlRelaxNGParseDefine(
                 node,
                 XML_RNGP_DEFINE_CREATE_FAILED as std::ffi::c_int,
                 b"Could not create definition hash\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             ret = -(1 as std::ffi::c_int);
         } else {
@@ -8098,7 +8119,7 @@ unsafe extern "C" fn xmlRelaxNGParseDefine(
                         b"Internal error on define aggregation of %s\n\0" as *const u8
                             as *const std::ffi::c_char,
                         name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     ret = -(1 as std::ffi::c_int);
                 } else {
@@ -8121,8 +8142,7 @@ unsafe extern "C" fn xmlRelaxNGParseImportRef(
     let mut ctxt: xmlRelaxNGParserCtxtPtr = data as xmlRelaxNGParserCtxtPtr;
     let mut def: xmlRelaxNGDefinePtr = payload as xmlRelaxNGDefinePtr;
     let mut tmp: std::ffi::c_int = 0;
-    (*def).dflags = ((*def).dflags as std::ffi::c_int
-        | (1 as std::ffi::c_int) << 8 as std::ffi::c_int) as std::ffi::c_short;
+    (*def).dflags = ((*def).dflags as std::ffi::c_int | IS_EXTERNAL_REF) as std::ffi::c_short;
     tmp = xmlHashAddEntry((*(*ctxt).grammar).refs, name, def as *mut std::ffi::c_void);
     if tmp < 0 as std::ffi::c_int {
         let mut prev: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
@@ -8131,20 +8151,20 @@ unsafe extern "C" fn xmlRelaxNGParseImportRef(
             if !((*def).name).is_null() {
                 xmlRngPErr(
                     ctxt,
-                    0 as xmlNodePtr,
+                    NULL as xmlNodePtr,
                     XML_RNGP_REF_CREATE_FAILED as std::ffi::c_int,
                     b"Error refs definitions '%s'\n\0" as *const u8 as *const std::ffi::c_char,
                     (*def).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else {
                 xmlRngPErr(
                     ctxt,
-                    0 as xmlNodePtr,
+                    NULL as xmlNodePtr,
                     XML_RNGP_REF_CREATE_FAILED as std::ffi::c_int,
                     b"Error refs definitions\n\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         } else {
@@ -8170,11 +8190,11 @@ unsafe extern "C" fn xmlRelaxNGParseImportRefs(
     if ((*(*ctxt).grammar).refs).is_null() {
         xmlRngPErr(
             ctxt,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             XML_RNGP_REF_CREATE_FAILED as std::ffi::c_int,
             b"Could not create references hash\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return -(1 as std::ffi::c_int);
     }
@@ -8220,7 +8240,7 @@ unsafe extern "C" fn xmlRelaxNGProcessExternalRef(
                     XML_RNGP_EXTERNALREF_EMTPY as std::ffi::c_int,
                     b"xmlRelaxNGParse: %s is empty\n\0" as *const u8 as *const std::ffi::c_char,
                     (*ctxt).URL,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 return 0 as xmlRelaxNGDefinePtr;
             }
@@ -8256,7 +8276,7 @@ unsafe extern "C" fn xmlRelaxNGProcessExternalRef(
                 xmlFree.expect("non-null function pointer")(ns as *mut std::ffi::c_void);
             }
             oldflags = (*ctxt).flags;
-            (*ctxt).flags |= (1 as std::ffi::c_int) << 7 as std::ffi::c_int;
+            (*ctxt).flags |= XML_RELAXNG_IN_EXTERNALREF;
             (*docu).schema = xmlRelaxNGParseDocument(ctxt, root);
             (*ctxt).flags = oldflags;
             if !((*docu).schema).is_null() && !((*(*docu).schema).topgrammar).is_null() {
@@ -8274,7 +8294,7 @@ unsafe extern "C" fn xmlRelaxNGProcessExternalRef(
         }
         (*def).content = (*docu).content;
     } else {
-        def = 0 as xmlRelaxNGDefinePtr;
+        def = NULL as xmlRelaxNGDefinePtr;
     }
     return def;
 }
@@ -8283,7 +8303,7 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
     mut ctxt: xmlRelaxNGParserCtxtPtr,
     mut node: xmlNodePtr,
 ) -> xmlRelaxNGDefinePtr {
-    let mut def: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
+    let mut def: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
     if node.is_null() {
         return 0 as xmlRelaxNGDefinePtr;
     }
@@ -8330,8 +8350,8 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 node,
                 XML_RNGP_EMPTY_NOT_EMPTY as std::ffi::c_int,
                 b"empty: had a child node\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
     } else if !node.is_null()
@@ -8355,8 +8375,8 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 node,
                 XML_RNGP_TEXT_HAS_CHILD as std::ffi::c_int,
                 b"text: had a child node\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
     } else if !node.is_null()
@@ -8381,7 +8401,7 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 XML_RNGP_EMPTY_CONSTRUCT as std::ffi::c_int,
                 b"Element %s is empty\n\0" as *const u8 as *const std::ffi::c_char,
                 (*node).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             (*def).content =
@@ -8409,7 +8429,7 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 XML_RNGP_EMPTY_CONSTRUCT as std::ffi::c_int,
                 b"Element %s is empty\n\0" as *const u8 as *const std::ffi::c_char,
                 (*node).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             (*def).content =
@@ -8437,7 +8457,7 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 XML_RNGP_EMPTY_CONSTRUCT as std::ffi::c_int,
                 b"Element %s is empty\n\0" as *const u8 as *const std::ffi::c_char,
                 (*node).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             (*def).content =
@@ -8465,7 +8485,7 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 XML_RNGP_EMPTY_CONSTRUCT as std::ffi::c_int,
                 b"Element %s is empty\n\0" as *const u8 as *const std::ffi::c_char,
                 (*node).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             (*def).content =
@@ -8493,7 +8513,7 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 XML_RNGP_EMPTY_CONSTRUCT as std::ffi::c_int,
                 b"Element %s is empty\n\0" as *const u8 as *const std::ffi::c_char,
                 (*node).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             (*def).content =
@@ -8524,8 +8544,8 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 node,
                 XML_RNGP_REF_NO_NAME as std::ffi::c_int,
                 b"ref has no name\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             xmlRelaxNGNormExtSpace((*def).name);
@@ -8536,7 +8556,7 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                     XML_RNGP_REF_NAME_INVALID as std::ffi::c_int,
                     b"ref name '%s' is not an NCName\n\0" as *const u8 as *const std::ffi::c_char,
                     (*def).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         }
@@ -8546,8 +8566,8 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 node,
                 XML_RNGP_REF_NOT_EMPTY as std::ffi::c_int,
                 b"ref is not empty\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         if ((*(*ctxt).grammar).refs).is_null() {
@@ -8559,10 +8579,10 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 node,
                 XML_RNGP_REF_CREATE_FAILED as std::ffi::c_int,
                 b"Could not create references hash\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
-            def = 0 as xmlRelaxNGDefinePtr;
+            def = NULL as xmlRelaxNGDefinePtr;
         } else {
             let mut tmp: std::ffi::c_int = 0;
             tmp = xmlHashAddEntry(
@@ -8582,7 +8602,7 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                             b"Error refs definitions '%s'\n\0" as *const u8
                                 as *const std::ffi::c_char,
                             (*def).name,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                     } else {
                         xmlRngPErr(
@@ -8590,11 +8610,11 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                             node,
                             XML_RNGP_REF_CREATE_FAILED as std::ffi::c_int,
                             b"Error refs definitions\n\0" as *const u8 as *const std::ffi::c_char,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                     }
-                    def = 0 as xmlRelaxNGDefinePtr;
+                    def = NULL as xmlRelaxNGDefinePtr;
                 } else {
                     (*def).nextHash = (*prev).nextHash;
                     (*prev).nextHash = def;
@@ -8645,7 +8665,7 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 XML_RNGP_EMPTY_CONSTRUCT as std::ffi::c_int,
                 b"Element %s is empty\n\0" as *const u8 as *const std::ffi::c_char,
                 (*node).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             (*def).content =
@@ -8695,8 +8715,8 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 XML_RNGP_NOTALLOWED_NOT_EMPTY as std::ffi::c_int,
                 b"xmlRelaxNGParse: notAllowed element is not empty\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
     } else if !node.is_null()
@@ -8723,7 +8743,7 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
         if !grammar.is_null() {
             def = (*grammar).start;
         } else {
-            def = 0 as xmlRelaxNGDefinePtr;
+            def = NULL as xmlRelaxNGDefinePtr;
         }
     } else if !node.is_null()
         && !((*node).ns).is_null()
@@ -8742,8 +8762,8 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 XML_RNGP_PARENTREF_NO_PARENT as std::ffi::c_int,
                 b"Use of parentRef without a parent grammar\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as xmlRelaxNGDefinePtr;
         }
@@ -8762,8 +8782,8 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 node,
                 XML_RNGP_PARENTREF_NO_NAME as std::ffi::c_int,
                 b"parentRef has no name\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             xmlRelaxNGNormExtSpace((*def).name);
@@ -8775,7 +8795,7 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                     b"parentRef name '%s' is not an NCName\n\0" as *const u8
                         as *const std::ffi::c_char,
                     (*def).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         }
@@ -8785,8 +8805,8 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 node,
                 XML_RNGP_PARENTREF_NOT_EMPTY as std::ffi::c_int,
                 b"parentRef is not empty\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         if ((*(*ctxt).parentgrammar).refs).is_null() {
@@ -8798,10 +8818,10 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 node,
                 XML_RNGP_PARENTREF_CREATE_FAILED as std::ffi::c_int,
                 b"Could not create references hash\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
-            def = 0 as xmlRelaxNGDefinePtr;
+            def = NULL as xmlRelaxNGDefinePtr;
         } else if !((*def).name).is_null() {
             let mut tmp_0: std::ffi::c_int = 0;
             tmp_0 = xmlHashAddEntry(
@@ -8821,9 +8841,9 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                         b"Internal error parentRef definitions '%s'\n\0" as *const u8
                             as *const std::ffi::c_char,
                         (*def).name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
-                    def = 0 as xmlRelaxNGDefinePtr;
+                    def = NULL as xmlRelaxNGDefinePtr;
                 } else {
                     (*def).nextHash = (*prev_0).nextHash;
                     (*prev_0).nextHash = def;
@@ -8846,10 +8866,10 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
                 node,
                 XML_RNGP_EMPTY_CONSTRUCT as std::ffi::c_int,
                 b"Mixed is empty\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
-            def = 0 as xmlRelaxNGDefinePtr;
+            def = NULL as xmlRelaxNGDefinePtr;
         } else {
             def = xmlRelaxNGParseInterleave(ctxt, node);
             if !def.is_null() {
@@ -8878,9 +8898,9 @@ unsafe extern "C" fn xmlRelaxNGParsePattern(
             XML_RNGP_UNKNOWN_CONSTRUCT as std::ffi::c_int,
             b"Unexpected node %s is not a pattern\n\0" as *const u8 as *const std::ffi::c_char,
             (*node).name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
-        def = 0 as xmlRelaxNGDefinePtr;
+        def = NULL as xmlRelaxNGDefinePtr;
     }
     return def;
 }
@@ -8907,13 +8927,13 @@ unsafe extern "C" fn xmlRelaxNGParseAttribute(
             XML_RNGP_ATTRIBUTE_EMPTY as std::ffi::c_int,
             b"xmlRelaxNGParseattribute: attribute has no children\n\0" as *const u8
                 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return ret;
     }
     old_flags = (*ctxt).flags;
-    (*ctxt).flags |= (1 as std::ffi::c_int) << 0 as std::ffi::c_int;
+    (*ctxt).flags |= XML_RELAXNG_IN_ATTRIBUTE;
     cur = xmlRelaxNGParseNameClass(ctxt, child, ret);
     if !cur.is_null() {
         child = (*child).next as xmlNodePtr;
@@ -8933,8 +8953,8 @@ unsafe extern "C" fn xmlRelaxNGParseAttribute(
                         XML_RNGP_ATTRIBUTE_CONTENT as std::ffi::c_int,
                         b"attribute has invalid content\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 -1 => {
@@ -8944,8 +8964,8 @@ unsafe extern "C" fn xmlRelaxNGParseAttribute(
                         XML_RNGP_ATTRIBUTE_NOOP as std::ffi::c_int,
                         b"RNG Internal error, noop found in attribute\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 _ => {}
@@ -8959,8 +8979,8 @@ unsafe extern "C" fn xmlRelaxNGParseAttribute(
             node,
             XML_RNGP_ATTRIBUTE_CHILDREN as std::ffi::c_int,
             b"attribute has multiple children\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     (*ctxt).flags = old_flags;
@@ -8974,7 +8994,7 @@ unsafe extern "C" fn xmlRelaxNGParseExceptNameClass(
 ) -> xmlRelaxNGDefinePtr {
     let mut ret: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
     let mut cur: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
-    let mut last: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
+    let mut last: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
     let mut child: xmlNodePtr = 0 as *mut xmlNode;
     if !(!node.is_null()
         && !((*node).ns).is_null()
@@ -8991,8 +9011,8 @@ unsafe extern "C" fn xmlRelaxNGParseExceptNameClass(
             node,
             XML_RNGP_EXCEPT_MISSING as std::ffi::c_int,
             b"Expecting an except node\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlRelaxNGDefinePtr;
     }
@@ -9003,8 +9023,8 @@ unsafe extern "C" fn xmlRelaxNGParseExceptNameClass(
             XML_RNGP_EXCEPT_MULTIPLE as std::ffi::c_int,
             b"exceptNameClass allows only a single except node\n\0" as *const u8
                 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     if ((*node).children).is_null() {
@@ -9013,8 +9033,8 @@ unsafe extern "C" fn xmlRelaxNGParseExceptNameClass(
             node,
             XML_RNGP_EXCEPT_EMPTY as std::ffi::c_int,
             b"except has no content\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlRelaxNGDefinePtr;
     }
@@ -9092,7 +9112,7 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
                 return 0 as xmlRelaxNGDefinePtr;
             }
             (*ret).parent = def;
-            if (*ctxt).flags & (1 as std::ffi::c_int) << 0 as std::ffi::c_int != 0 {
+            if (*ctxt).flags & XML_RELAXNG_IN_ATTRIBUTE != 0 {
                 (*ret).type_0 = XML_RELAXNG_ATTRIBUTE;
             } else {
                 (*ret).type_0 = XML_RELAXNG_ELEMENT;
@@ -9129,7 +9149,7 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
                     XML_RNGP_ELEMENT_NAME as std::ffi::c_int,
                     b"name '%s' is not an NCName\n\0" as *const u8 as *const std::ffi::c_char,
                     val,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         }
@@ -9139,7 +9159,7 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
             b"ns\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         );
         (*ret).ns = val;
-        if (*ctxt).flags & (1 as std::ffi::c_int) << 0 as std::ffi::c_int != 0
+        if (*ctxt).flags & XML_RELAXNG_IN_ATTRIBUTE != 0
             && !val.is_null()
             && xmlStrEqual(
                 val,
@@ -9154,10 +9174,10 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
                 b"Attribute with namespace '%s' is not allowed\n\0" as *const u8
                     as *const std::ffi::c_char,
                 val,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
-        if (*ctxt).flags & (1 as std::ffi::c_int) << 0 as std::ffi::c_int != 0
+        if (*ctxt).flags & XML_RELAXNG_IN_ATTRIBUTE != 0
             && !val.is_null()
             && *val.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == 0 as std::ffi::c_int
             && xmlStrEqual(
@@ -9172,7 +9192,7 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
                 b"Attribute with QName 'xmlns' is not allowed\n\0" as *const u8
                     as *const std::ffi::c_char,
                 val,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
     } else if !node.is_null()
@@ -9185,8 +9205,8 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
         ) != 0
         && xmlStrEqual((*(*node).ns).href, xmlRelaxNGNs) != 0
     {
-        (*ret).name = 0 as *mut xmlChar;
-        (*ret).ns = 0 as *mut xmlChar;
+        (*ret).name = NULL as *mut xmlChar;
+        (*ret).ns = NULL as *mut xmlChar;
         if !((*node).children).is_null() {
             (*ret).nameClass = xmlRelaxNGParseExceptNameClass(
                 ctxt,
@@ -9205,7 +9225,7 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
         ) != 0
         && xmlStrEqual((*(*node).ns).href, xmlRelaxNGNs) != 0
     {
-        (*ret).name = 0 as *mut xmlChar;
+        (*ret).name = NULL as *mut xmlChar;
         (*ret).ns = xmlGetProp(
             node as *const xmlNode,
             b"ns\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
@@ -9216,11 +9236,11 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
                 node,
                 XML_RNGP_NSNAME_NO_NS as std::ffi::c_int,
                 b"nsName has no ns attribute\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
-        if (*ctxt).flags & (1 as std::ffi::c_int) << 0 as std::ffi::c_int != 0
+        if (*ctxt).flags & XML_RELAXNG_IN_ATTRIBUTE != 0
             && !((*ret).ns).is_null()
             && xmlStrEqual(
                 (*ret).ns,
@@ -9235,7 +9255,7 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
                 b"Attribute with namespace '%s' is not allowed\n\0" as *const u8
                     as *const std::ffi::c_char,
                 (*ret).ns,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         if !((*node).children).is_null() {
@@ -9257,7 +9277,7 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
         && xmlStrEqual((*(*node).ns).href, xmlRelaxNGNs) != 0
     {
         let mut child: xmlNodePtr = 0 as *mut xmlNode;
-        let mut last: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
+        let mut last: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
         if (*def).type_0 as std::ffi::c_int == XML_RELAXNG_CHOICE as std::ffi::c_int {
             ret = def;
         } else {
@@ -9274,8 +9294,8 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
                 node,
                 XML_RNGP_CHOICE_EMPTY as std::ffi::c_int,
                 b"Element choice is empty\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             child = (*node).children as xmlNodePtr;
@@ -9304,7 +9324,7 @@ unsafe extern "C" fn xmlRelaxNGParseNameClass(
             } else {
                 (*node).name
             },
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlRelaxNGDefinePtr;
     }
@@ -9345,8 +9365,8 @@ unsafe extern "C" fn xmlRelaxNGParseElement(
             XML_RNGP_ELEMENT_EMPTY as std::ffi::c_int,
             b"xmlRelaxNGParseElement: element has no children\n\0" as *const u8
                 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return ret;
     }
@@ -9361,14 +9381,14 @@ unsafe extern "C" fn xmlRelaxNGParseElement(
             XML_RNGP_ELEMENT_NO_CONTENT as std::ffi::c_int,
             b"xmlRelaxNGParseElement: element has no content\n\0" as *const u8
                 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return ret;
     }
     olddefine = (*ctxt).define;
-    (*ctxt).define = 0 as *const xmlChar;
-    last = 0 as xmlRelaxNGDefinePtr;
+    (*ctxt).define = NULL as *const xmlChar;
+    last = NULL as xmlRelaxNGDefinePtr;
     while !child.is_null() {
         cur = xmlRelaxNGParsePattern(ctxt, child);
         if !cur.is_null() {
@@ -9406,8 +9426,8 @@ unsafe extern "C" fn xmlRelaxNGParseElement(
                         XML_RNGP_ELEMENT_CONTENT as std::ffi::c_int,
                         b"RNG Internal error, start found in element\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 6 => {
@@ -9417,8 +9437,8 @@ unsafe extern "C" fn xmlRelaxNGParseElement(
                         XML_RNGP_ELEMENT_CONTENT as std::ffi::c_int,
                         b"RNG Internal error, param found in element\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 2 => {
@@ -9428,8 +9448,8 @@ unsafe extern "C" fn xmlRelaxNGParseElement(
                         XML_RNGP_ELEMENT_CONTENT as std::ffi::c_int,
                         b"RNG Internal error, except found in element\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 -1 => {
@@ -9439,8 +9459,8 @@ unsafe extern "C" fn xmlRelaxNGParseElement(
                         XML_RNGP_ELEMENT_CONTENT as std::ffi::c_int,
                         b"RNG Internal error, noop found in element\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 _ => {}
@@ -9457,8 +9477,8 @@ unsafe extern "C" fn xmlRelaxNGParsePatterns(
     mut nodes: xmlNodePtr,
     mut group: std::ffi::c_int,
 ) -> xmlRelaxNGDefinePtr {
-    let mut def: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
-    let mut last: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
+    let mut def: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
+    let mut last: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
     let mut cur: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
     let mut parent: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
     parent = (*ctxt).def;
@@ -9512,7 +9532,7 @@ unsafe extern "C" fn xmlRelaxNGParseStart(
     mut nodes: xmlNodePtr,
 ) -> std::ffi::c_int {
     let mut ret: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut def: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
+    let mut def: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
     let mut last: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
     if nodes.is_null() {
         xmlRngPErr(
@@ -9520,8 +9540,8 @@ unsafe extern "C" fn xmlRelaxNGParseStart(
             nodes,
             XML_RNGP_START_EMPTY as std::ffi::c_int,
             b"start has no children\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return -(1 as std::ffi::c_int);
     }
@@ -9546,8 +9566,8 @@ unsafe extern "C" fn xmlRelaxNGParseStart(
                 nodes,
                 XML_RNGP_EMPTY_CONTENT as std::ffi::c_int,
                 b"element empty is not empty\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
     } else if !nodes.is_null()
@@ -9571,8 +9591,8 @@ unsafe extern "C" fn xmlRelaxNGParseStart(
                 nodes,
                 XML_RNGP_NOTALLOWED_NOT_EMPTY as std::ffi::c_int,
                 b"element notAllowed is not empty\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
     } else {
@@ -9594,8 +9614,8 @@ unsafe extern "C" fn xmlRelaxNGParseStart(
             nodes,
             XML_RNGP_START_CONTENT as std::ffi::c_int,
             b"start more than one children\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return -(1 as std::ffi::c_int);
     }
@@ -9614,8 +9634,8 @@ unsafe extern "C" fn xmlRelaxNGParseGrammarContent(
             nodes,
             XML_RNGP_GRAMMAR_EMPTY as std::ffi::c_int,
             b"grammar has no children\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return -(1 as std::ffi::c_int);
     }
@@ -9636,8 +9656,8 @@ unsafe extern "C" fn xmlRelaxNGParseGrammarContent(
                     nodes,
                     XML_RNGP_START_EMPTY as std::ffi::c_int,
                     b"start has no children\n\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else {
                 tmp = xmlRelaxNGParseStart(ctxt, (*nodes).children as xmlNodePtr);
@@ -9680,7 +9700,7 @@ unsafe extern "C" fn xmlRelaxNGParseGrammarContent(
                 XML_RNGP_GRAMMAR_CONTENT as std::ffi::c_int,
                 b"grammar has unexpected child %s\n\0" as *const u8 as *const std::ffi::c_char,
                 (*nodes).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             ret = -(1 as std::ffi::c_int);
         }
@@ -9699,7 +9719,7 @@ unsafe extern "C" fn xmlRelaxNGCheckReference(
     let mut grammar: xmlRelaxNGGrammarPtr = 0 as *mut xmlRelaxNGGrammar;
     let mut def: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
     let mut cur: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
-    if (*ref_0).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 8 as std::ffi::c_int != 0 {
+    if (*ref_0).dflags as std::ffi::c_int & IS_EXTERNAL_REF != 0 {
         return;
     }
     grammar = (*ctxt).grammar;
@@ -9711,7 +9731,7 @@ unsafe extern "C" fn xmlRelaxNGCheckReference(
             b"Internal error: no grammar in CheckReference %s\n\0" as *const u8
                 as *const std::ffi::c_char,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return;
     }
@@ -9723,7 +9743,7 @@ unsafe extern "C" fn xmlRelaxNGCheckReference(
             b"Internal error: reference has content in CheckReference %s\n\0" as *const u8
                 as *const std::ffi::c_char,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return;
     }
@@ -9743,7 +9763,7 @@ unsafe extern "C" fn xmlRelaxNGCheckReference(
                 b"Reference %s has no matching definition\n\0" as *const u8
                     as *const std::ffi::c_char,
                 name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
     } else {
@@ -9753,7 +9773,7 @@ unsafe extern "C" fn xmlRelaxNGCheckReference(
             XML_RNGP_REF_NO_DEF as std::ffi::c_int,
             b"Reference %s has no matching definition\n\0" as *const u8 as *const std::ffi::c_char,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
     };
 }
@@ -9797,7 +9817,7 @@ unsafe extern "C" fn xmlRelaxNGCheckCombine(
                         b"Defines for %s use both 'choice' and 'interleave'\n\0" as *const u8
                             as *const std::ffi::c_char,
                         name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
             } else if xmlStrEqual(
@@ -9815,7 +9835,7 @@ unsafe extern "C" fn xmlRelaxNGCheckCombine(
                         b"Defines for %s use both 'choice' and 'interleave'\n\0" as *const u8
                             as *const std::ffi::c_char,
                         name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
             } else {
@@ -9840,7 +9860,7 @@ unsafe extern "C" fn xmlRelaxNGCheckCombine(
                 b"Some defines for %s needs the combine attribute\n\0" as *const u8
                     as *const std::ffi::c_char,
                 name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         cur = (*cur).nextHash;
@@ -9858,7 +9878,7 @@ unsafe extern "C" fn xmlRelaxNGCheckCombine(
         (*cur).type_0 = XML_RELAXNG_CHOICE;
     }
     tmp = define;
-    last = 0 as xmlRelaxNGDefinePtr;
+    last = NULL as xmlRelaxNGDefinePtr;
     while !tmp.is_null() {
         if !((*tmp).content).is_null() {
             if !((*(*tmp).content).next).is_null() {
@@ -9893,8 +9913,8 @@ unsafe extern "C" fn xmlRelaxNGCheckCombine(
                 XML_RNGP_INTERLEAVE_CREATE_FAILED as std::ffi::c_int,
                 b"Failed to create interleaves hash table\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             let mut tmpname: [std::ffi::c_char; 32] = [0; 32];
@@ -9918,7 +9938,7 @@ unsafe extern "C" fn xmlRelaxNGCheckCombine(
                     XML_RNGP_INTERLEAVE_CREATE_FAILED as std::ffi::c_int,
                     b"Failed to add %s to hash table\n\0" as *const u8 as *const std::ffi::c_char,
                     tmpname.as_mut_ptr() as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         }
@@ -9947,15 +9967,15 @@ unsafe extern "C" fn xmlRelaxNGCombineStart(
                 b"start\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
             ) == 0
         {
-            combine = 0 as *mut xmlChar;
+            combine = NULL as *mut xmlChar;
             xmlRngPErr(
                 ctxt,
                 (*cur).node,
                 XML_RNGP_START_MISSING as std::ffi::c_int,
                 b"Internal error: start element not found\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             combine = xmlGetProp(
@@ -9978,8 +9998,8 @@ unsafe extern "C" fn xmlRelaxNGCombineStart(
                         XML_RNGP_START_CHOICE_AND_INTERLEAVE as std::ffi::c_int,
                         b"<start> use both 'choice' and 'interleave'\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
             } else if xmlStrEqual(
@@ -9996,8 +10016,8 @@ unsafe extern "C" fn xmlRelaxNGCombineStart(
                         XML_RNGP_START_CHOICE_AND_INTERLEAVE as std::ffi::c_int,
                         b"<start> use both 'choice' and 'interleave'\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
             } else {
@@ -10008,7 +10028,7 @@ unsafe extern "C" fn xmlRelaxNGCombineStart(
                     b"<start> uses unknown combine value '%s''\n\0" as *const u8
                         as *const std::ffi::c_char,
                     combine,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             xmlFree.expect("non-null function pointer")(combine as *mut std::ffi::c_void);
@@ -10021,8 +10041,8 @@ unsafe extern "C" fn xmlRelaxNGCombineStart(
                 XML_RNGP_NEED_COMBINE as std::ffi::c_int,
                 b"Some <start> element miss the combine attribute\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         cur = (*cur).next;
@@ -10052,8 +10072,8 @@ unsafe extern "C" fn xmlRelaxNGCombineStart(
                 XML_RNGP_INTERLEAVE_CREATE_FAILED as std::ffi::c_int,
                 b"Failed to create interleaves hash table\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             let mut tmpname: [std::ffi::c_char; 32] = [0; 32];
@@ -10077,7 +10097,7 @@ unsafe extern "C" fn xmlRelaxNGCombineStart(
                     XML_RNGP_INTERLEAVE_CREATE_FAILED as std::ffi::c_int,
                     b"Failed to add %s to hash table\n\0" as *const u8 as *const std::ffi::c_char,
                     tmpname.as_mut_ptr() as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         }
@@ -10106,7 +10126,7 @@ unsafe extern "C" fn xmlRelaxNGCheckCycles(
                     b"Detected a cycle in %s references\n\0" as *const u8
                         as *const std::ffi::c_char,
                     (*cur).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 return -(1 as std::ffi::c_int);
             }
@@ -10148,7 +10168,7 @@ unsafe extern "C" fn xmlRelaxNGSimplify(
     mut cur: xmlRelaxNGDefinePtr,
     mut parent: xmlRelaxNGDefinePtr,
 ) {
-    let mut prev: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
+    let mut prev: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
     while !cur.is_null() {
         if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_REF as std::ffi::c_int
             || (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_PARENTREF as std::ffi::c_int
@@ -10375,15 +10395,15 @@ unsafe extern "C" fn xmlRelaxNGCheckRules(
         if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_REF as std::ffi::c_int
             || (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_PARENTREF as std::ffi::c_int
         {
-            if flags & (1 as std::ffi::c_int) << 3 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_DATAEXCEPT != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_DATA_EXCEPT_REF as std::ffi::c_int,
                     b"Found forbidden pattern data/except//ref\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             if ((*cur).content).is_null() {
@@ -10394,8 +10414,8 @@ unsafe extern "C" fn xmlRelaxNGCheckRules(
                         XML_RNGP_REF_NO_DEF as std::ffi::c_int,
                         b"Internal found no define for parent refs\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 } else {
                     xmlRngPErr(
@@ -10409,7 +10429,7 @@ unsafe extern "C" fn xmlRelaxNGCheckRules(
                         } else {
                             b"null\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar
                         },
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
             }
@@ -10426,48 +10446,48 @@ unsafe extern "C" fn xmlRelaxNGCheckRules(
             }
         } else if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_ELEMENT as std::ffi::c_int {
             xmlRelaxNGCheckGroupAttrs(ctxt, cur);
-            if flags & (1 as std::ffi::c_int) << 3 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_DATAEXCEPT != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_DATA_EXCEPT_ELEM as std::ffi::c_int,
                     b"Found forbidden pattern data/except//element(ref)\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 2 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_LIST != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_LIST_ELEM as std::ffi::c_int,
                     b"Found forbidden pattern list//element(ref)\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 0 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_ATTRIBUTE != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_ATTR_ELEM as std::ffi::c_int,
                     b"Found forbidden pattern attribute//element(ref)\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 0 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_ATTRIBUTE != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_ATTR_ELEM as std::ffi::c_int,
                     b"Found forbidden pattern attribute//element(ref)\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             nflags = 0 as std::ffi::c_int;
@@ -10480,7 +10500,7 @@ unsafe extern "C" fn xmlRelaxNGCheckRules(
                     b"Element %s attributes have a content type error\n\0" as *const u8
                         as *const std::ffi::c_char,
                     (*cur).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             ret = xmlRelaxNGCheckRules(ctxt, (*cur).content, nflags, (*cur).type_0);
@@ -10492,81 +10512,79 @@ unsafe extern "C" fn xmlRelaxNGCheckRules(
                     b"Element %s has a content type error\n\0" as *const u8
                         as *const std::ffi::c_char,
                     (*cur).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else {
                 ret = XML_RELAXNG_CONTENT_COMPLEX;
             }
         } else if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_ATTRIBUTE as std::ffi::c_int {
-            if flags & (1 as std::ffi::c_int) << 0 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_ATTRIBUTE != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_ATTR_ATTR as std::ffi::c_int,
                     b"Found forbidden pattern attribute//attribute\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 2 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_LIST != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_LIST_ATTR as std::ffi::c_int,
                     b"Found forbidden pattern list//attribute\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 5 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_OOMGROUP != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_ONEMORE_GROUP_ATTR as std::ffi::c_int,
                     b"Found forbidden pattern oneOrMore//group//attribute\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 6 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_OOMINTERLEAVE != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_ONEMORE_INTERLEAVE_ATTR as std::ffi::c_int,
                     b"Found forbidden pattern oneOrMore//interleave//attribute\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 3 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_DATAEXCEPT != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_DATA_EXCEPT_ATTR as std::ffi::c_int,
                     b"Found forbidden pattern data/except//attribute\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 4 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_START != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_START_ATTR as std::ffi::c_int,
                     b"Found forbidden pattern start//attribute\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 1 as std::ffi::c_int == 0
-                && ((*cur).name).is_null()
-            {
+            if flags & XML_RELAXNG_IN_ONEORMORE == 0 && ((*cur).name).is_null() {
                 if ((*cur).ns).is_null() {
                     xmlRngPErr(
                         ctxt,
@@ -10574,8 +10592,8 @@ unsafe extern "C" fn xmlRelaxNGCheckRules(
                         XML_RNGP_ANYNAME_ATTR_ANCESTOR as std::ffi::c_int,
                         b"Found anyName attribute without oneOrMore ancestor\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 } else {
                     xmlRngPErr(
@@ -10584,144 +10602,144 @@ unsafe extern "C" fn xmlRelaxNGCheckRules(
                         XML_RNGP_NSNAME_ATTR_ANCESTOR as std::ffi::c_int,
                         b"Found nsName attribute without oneOrMore ancestor\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
             }
-            nflags = flags | (1 as std::ffi::c_int) << 0 as std::ffi::c_int;
+            nflags = flags | XML_RELAXNG_IN_ATTRIBUTE;
             xmlRelaxNGCheckRules(ctxt, (*cur).content, nflags, (*cur).type_0);
             ret = XML_RELAXNG_CONTENT_EMPTY;
         } else if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_ONEORMORE as std::ffi::c_int
             || (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_ZEROORMORE as std::ffi::c_int
         {
-            if flags & (1 as std::ffi::c_int) << 3 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_DATAEXCEPT != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_DATA_EXCEPT_ONEMORE as std::ffi::c_int,
                     b"Found forbidden pattern data/except//oneOrMore\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 4 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_START != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_START_ONEMORE as std::ffi::c_int,
                     b"Found forbidden pattern start//oneOrMore\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            nflags = flags | (1 as std::ffi::c_int) << 1 as std::ffi::c_int;
+            nflags = flags | XML_RELAXNG_IN_ONEORMORE;
             ret = xmlRelaxNGCheckRules(ctxt, (*cur).content, nflags, (*cur).type_0);
             ret = xmlRelaxNGGroupContentType(ret, ret);
         } else if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_LIST as std::ffi::c_int {
-            if flags & (1 as std::ffi::c_int) << 2 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_LIST != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_LIST_LIST as std::ffi::c_int,
                     b"Found forbidden pattern list//list\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 3 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_DATAEXCEPT != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_DATA_EXCEPT_LIST as std::ffi::c_int,
                     b"Found forbidden pattern data/except//list\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 4 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_START != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_START_LIST as std::ffi::c_int,
                     b"Found forbidden pattern start//list\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            nflags = flags | (1 as std::ffi::c_int) << 2 as std::ffi::c_int;
+            nflags = flags | XML_RELAXNG_IN_LIST;
             ret = xmlRelaxNGCheckRules(ctxt, (*cur).content, nflags, (*cur).type_0);
         } else if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_GROUP as std::ffi::c_int {
-            if flags & (1 as std::ffi::c_int) << 3 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_DATAEXCEPT != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_DATA_EXCEPT_GROUP as std::ffi::c_int,
                     b"Found forbidden pattern data/except//group\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 4 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_START != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_START_GROUP as std::ffi::c_int,
                     b"Found forbidden pattern start//group\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 1 as std::ffi::c_int != 0 {
-                nflags = flags | (1 as std::ffi::c_int) << 5 as std::ffi::c_int;
+            if flags & XML_RELAXNG_IN_ONEORMORE != 0 {
+                nflags = flags | XML_RELAXNG_IN_OOMGROUP;
             } else {
                 nflags = flags;
             }
             ret = xmlRelaxNGCheckRules(ctxt, (*cur).content, nflags, (*cur).type_0);
             xmlRelaxNGCheckGroupAttrs(ctxt, cur);
         } else if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_INTERLEAVE as std::ffi::c_int {
-            if flags & (1 as std::ffi::c_int) << 2 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_LIST != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_LIST_INTERLEAVE as std::ffi::c_int,
                     b"Found forbidden pattern list//interleave\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 3 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_DATAEXCEPT != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_DATA_EXCEPT_INTERLEAVE as std::ffi::c_int,
                     b"Found forbidden pattern data/except//interleave\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 4 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_START != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_DATA_EXCEPT_INTERLEAVE as std::ffi::c_int,
                     b"Found forbidden pattern start//interleave\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 1 as std::ffi::c_int != 0 {
-                nflags = flags | (1 as std::ffi::c_int) << 6 as std::ffi::c_int;
+            if flags & XML_RELAXNG_IN_ONEORMORE != 0 {
+                nflags = flags | XML_RELAXNG_IN_OOMINTERLEAVE;
             } else {
                 nflags = flags;
             }
@@ -10731,95 +10749,95 @@ unsafe extern "C" fn xmlRelaxNGCheckRules(
                 && (*(*cur).parent).type_0 as std::ffi::c_int
                     == XML_RELAXNG_DATATYPE as std::ffi::c_int
             {
-                nflags = flags | (1 as std::ffi::c_int) << 3 as std::ffi::c_int;
+                nflags = flags | XML_RELAXNG_IN_DATAEXCEPT;
             } else {
                 nflags = flags;
             }
             ret = xmlRelaxNGCheckRules(ctxt, (*cur).content, nflags, (*cur).type_0);
         } else if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_DATATYPE as std::ffi::c_int {
-            if flags & (1 as std::ffi::c_int) << 4 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_START != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_START_DATA as std::ffi::c_int,
                     b"Found forbidden pattern start//data\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             xmlRelaxNGCheckRules(ctxt, (*cur).content, flags, (*cur).type_0);
             ret = XML_RELAXNG_CONTENT_SIMPLE;
         } else if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_VALUE as std::ffi::c_int {
-            if flags & (1 as std::ffi::c_int) << 4 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_START != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_START_VALUE as std::ffi::c_int,
                     b"Found forbidden pattern start//value\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             xmlRelaxNGCheckRules(ctxt, (*cur).content, flags, (*cur).type_0);
             ret = XML_RELAXNG_CONTENT_SIMPLE;
         } else if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_TEXT as std::ffi::c_int {
-            if flags & (1 as std::ffi::c_int) << 2 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_LIST != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_LIST_TEXT as std::ffi::c_int,
                     b"Found forbidden pattern list//text\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 3 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_DATAEXCEPT != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_DATA_EXCEPT_TEXT as std::ffi::c_int,
                     b"Found forbidden pattern data/except//text\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 4 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_START != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_START_TEXT as std::ffi::c_int,
                     b"Found forbidden pattern start//text\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             ret = XML_RELAXNG_CONTENT_COMPLEX;
         } else if (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_EMPTY as std::ffi::c_int {
-            if flags & (1 as std::ffi::c_int) << 3 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_DATAEXCEPT != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_DATA_EXCEPT_EMPTY as std::ffi::c_int,
                     b"Found forbidden pattern data/except//empty\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
-            if flags & (1 as std::ffi::c_int) << 4 as std::ffi::c_int != 0 {
+            if flags & XML_RELAXNG_IN_START != 0 {
                 xmlRngPErr(
                     ctxt,
                     (*cur).node,
                     XML_RNGP_PAT_START_EMPTY as std::ffi::c_int,
                     b"Found forbidden pattern start//empty\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             ret = XML_RELAXNG_CONTENT_EMPTY;
@@ -10887,8 +10905,8 @@ unsafe extern "C" fn xmlRelaxNGParseGrammar(
             nodes,
             XML_RNGP_GRAMMAR_CONTENT as std::ffi::c_int,
             b"Failed to parse <grammar> content\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     } else if ((*(*ctxt).grammar).start).is_null() {
         xmlRngPErr(
@@ -10896,8 +10914,8 @@ unsafe extern "C" fn xmlRelaxNGParseGrammar(
             nodes,
             XML_RNGP_GRAMMAR_NO_START as std::ffi::c_int,
             b"Element <grammar> has no <start>\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     xmlRelaxNGCombineStart(ctxt, ret);
@@ -10937,7 +10955,7 @@ unsafe extern "C" fn xmlRelaxNGParseDocument(
     mut ctxt: xmlRelaxNGParserCtxtPtr,
     mut node: xmlNodePtr,
 ) -> xmlRelaxNGPtr {
-    let mut schema: xmlRelaxNGPtr = 0 as xmlRelaxNGPtr;
+    let mut schema: xmlRelaxNGPtr = NULL as xmlRelaxNGPtr;
     let mut olddefine: *const xmlChar = 0 as *const xmlChar;
     let mut old: xmlRelaxNGGrammarPtr = 0 as *mut xmlRelaxNGGrammar;
     if ctxt.is_null() || node.is_null() {
@@ -10948,7 +10966,7 @@ unsafe extern "C" fn xmlRelaxNGParseDocument(
         return 0 as xmlRelaxNGPtr;
     }
     olddefine = (*ctxt).define;
-    (*ctxt).define = 0 as *const xmlChar;
+    (*ctxt).define = NULL as *const xmlChar;
     if !node.is_null()
         && !((*node).ns).is_null()
         && (*node).type_0 as std::ffi::c_uint
@@ -10995,11 +11013,11 @@ unsafe extern "C" fn xmlRelaxNGParseDocument(
     (*ctxt).define = olddefine;
     if !((*(*schema).topgrammar).start).is_null() {
         xmlRelaxNGCheckCycles(ctxt, (*(*schema).topgrammar).start, 0 as std::ffi::c_int);
-        if (*ctxt).flags & (1 as std::ffi::c_int) << 7 as std::ffi::c_int == 0 as std::ffi::c_int {
+        if (*ctxt).flags & XML_RELAXNG_IN_EXTERNALREF == 0 as std::ffi::c_int {
             xmlRelaxNGSimplify(
                 ctxt,
                 (*(*schema).topgrammar).start,
-                0 as xmlRelaxNGDefinePtr,
+                NULL as xmlRelaxNGDefinePtr,
             );
             while !((*(*schema).topgrammar).start).is_null()
                 && (*(*(*schema).topgrammar).start).type_0 as std::ffi::c_int
@@ -11011,7 +11029,7 @@ unsafe extern "C" fn xmlRelaxNGParseDocument(
             xmlRelaxNGCheckRules(
                 ctxt,
                 (*(*schema).topgrammar).start,
-                (1 as std::ffi::c_int) << 4 as std::ffi::c_int,
+                XML_RELAXNG_IN_START,
                 XML_RELAXNG_NOOP,
             );
         }
@@ -11032,7 +11050,7 @@ pub unsafe extern "C" fn xmlRelaxNGNewParserCtxt(
     ) as xmlRelaxNGParserCtxtPtr;
     if ret.is_null() {
         xmlRngPErrMemory(
-            0 as xmlRelaxNGParserCtxtPtr,
+            NULL as xmlRelaxNGParserCtxtPtr,
             b"building parser\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlRelaxNGParserCtxtPtr;
@@ -11062,7 +11080,7 @@ pub unsafe extern "C" fn xmlRelaxNGNewMemParserCtxt(
     ) as xmlRelaxNGParserCtxtPtr;
     if ret.is_null() {
         xmlRngPErrMemory(
-            0 as xmlRelaxNGParserCtxtPtr,
+            NULL as xmlRelaxNGParserCtxtPtr,
             b"building parser\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlRelaxNGParserCtxtPtr;
@@ -11095,7 +11113,7 @@ pub unsafe extern "C" fn xmlRelaxNGNewDocParserCtxt(mut doc: xmlDocPtr) -> xmlRe
     ) as xmlRelaxNGParserCtxtPtr;
     if ret.is_null() {
         xmlRngPErrMemory(
-            0 as xmlRelaxNGParserCtxtPtr,
+            NULL as xmlRelaxNGParserCtxtPtr,
             b"building parser\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlRelaxNGParserCtxtPtr;
@@ -11123,7 +11141,10 @@ pub unsafe extern "C" fn xmlRelaxNGFreeParserCtxt(mut ctxt: xmlRelaxNGParserCtxt
         xmlRelaxNGFreeDocument((*ctxt).doc);
     }
     if !((*ctxt).interleaves).is_null() {
-        xmlHashFree((*ctxt).interleaves, None);
+        xmlHashFree(
+            (*ctxt).interleaves,
+            ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(NULL as libc::intptr_t),
+        );
     }
     if !((*ctxt).documents).is_null() {
         xmlRelaxNGFreeDocumentList((*ctxt).documents);
@@ -11143,7 +11164,6 @@ pub unsafe extern "C" fn xmlRelaxNGFreeParserCtxt(mut ctxt: xmlRelaxNGParserCtxt
         while i < (*ctxt).defNr {
             xmlRelaxNGFreeDefine(*((*ctxt).defTab).offset(i as isize));
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*ctxt).defTab as *mut std::ffi::c_void);
     }
@@ -11165,7 +11185,6 @@ unsafe extern "C" fn xmlRelaxNGNormExtSpace(mut value: *mut xmlChar) {
         || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
     {
         cur = cur.offset(1);
-        cur;
     }
     if cur == start {
         loop {
@@ -11176,7 +11195,6 @@ unsafe extern "C" fn xmlRelaxNGNormExtSpace(mut value: *mut xmlChar) {
                     || *cur as std::ffi::c_int == 0xd as std::ffi::c_int)
             {
                 cur = cur.offset(1);
-                cur;
             }
             if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
                 return;
@@ -11188,7 +11206,6 @@ unsafe extern "C" fn xmlRelaxNGNormExtSpace(mut value: *mut xmlChar) {
                 || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 cur = cur.offset(1);
-                cur;
             }
             if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
                 *start = 0 as xmlChar;
@@ -11219,7 +11236,6 @@ unsafe extern "C" fn xmlRelaxNGNormExtSpace(mut value: *mut xmlChar) {
                 || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 cur = cur.offset(1);
-                cur;
             }
             if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
                 *start = 0 as xmlChar;
@@ -11437,13 +11453,13 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
     let mut current_block: u64;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
     let mut delete: xmlNodePtr = 0 as *mut xmlNode;
-    delete = 0 as xmlNodePtr;
+    delete = NULL as xmlNodePtr;
     cur = root;
     while !cur.is_null() {
         if !delete.is_null() {
             xmlUnlinkNode(delete);
             xmlFreeNode(delete);
-            delete = 0 as xmlNodePtr;
+            delete = NULL as xmlNodePtr;
         }
         if (*cur).type_0 as std::ffi::c_uint
             == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
@@ -11472,7 +11488,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                         b"element %s doesn't allow foreign elements\n\0" as *const u8
                             as *const std::ffi::c_char,
                         (*(*cur).parent).name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 delete = cur;
@@ -11522,8 +11538,8 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                             XML_RNGP_MISSING_HREF as std::ffi::c_int,
                             b"xmlRelaxNGParse: externalRef has no href attribute\n\0" as *const u8
                                 as *const std::ffi::c_char,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                         if !ns.is_null() {
                             xmlFree.expect("non-null function pointer")(
@@ -11542,7 +11558,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                                 b"Incorrect URI for externalRef %s\n\0" as *const u8
                                     as *const std::ffi::c_char,
                                 href,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             if !ns.is_null() {
                                 xmlFree.expect("non-null function pointer")(
@@ -11564,7 +11580,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                                 b"Fragment forbidden in URI for externalRef %s\n\0" as *const u8
                                     as *const std::ffi::c_char,
                                 href,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             if !ns.is_null() {
                                 xmlFree.expect("non-null function pointer")(
@@ -11591,7 +11607,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                                     b"Failed to compute URL for externalRef %s\n\0" as *const u8
                                         as *const std::ffi::c_char,
                                     href,
-                                    0 as *const xmlChar,
+                                    NULL as *const xmlChar,
                                 );
                                 if !ns.is_null() {
                                     xmlFree.expect("non-null function pointer")(
@@ -11630,7 +11646,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                                         b"Failed to load externalRef %s\n\0" as *const u8
                                             as *const std::ffi::c_char,
                                         URL,
-                                        0 as *const xmlChar,
+                                        NULL as *const xmlChar,
                                     );
                                     if !ns.is_null() {
                                         xmlFree.expect("non-null function pointer")(
@@ -11679,8 +11695,8 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                             XML_RNGP_MISSING_HREF as std::ffi::c_int,
                             b"xmlRelaxNGParse: include has no href attribute\n\0" as *const u8
                                 as *const std::ffi::c_char,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                         delete = cur;
                         current_block = 11110514607610869039;
@@ -11695,7 +11711,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                                 b"Failed to compute URL for include %s\n\0" as *const u8
                                     as *const std::ffi::c_char,
                                 href_0,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             if !href_0.is_null() {
                                 xmlFree.expect("non-null function pointer")(
@@ -11755,7 +11771,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                                     b"Failed to load include %s\n\0" as *const u8
                                         as *const std::ffi::c_char,
                                     URL_0,
-                                    0 as *const xmlChar,
+                                    NULL as *const xmlChar,
                                 );
                                 xmlFree.expect("non-null function pointer")(
                                     URL_0 as *mut std::ffi::c_void,
@@ -11782,7 +11798,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                 {
                     let mut name: *mut xmlChar = 0 as *mut xmlChar;
                     let mut ns_1: *mut xmlChar = 0 as *mut xmlChar;
-                    let mut text: xmlNodePtr = 0 as xmlNodePtr;
+                    let mut text: xmlNodePtr = NULL as xmlNodePtr;
                     name = xmlGetProp(
                         cur as *const xmlNode,
                         b"name\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
@@ -11801,7 +11817,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                                 (*cur).doc as xmlDocPtr,
                                 (*cur).ns as xmlNsPtr,
                                 b"name\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             if !node.is_null() {
                                 xmlAddPrevSibling((*cur).children as xmlNodePtr, node);
@@ -11818,7 +11834,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                                 b"Failed to create a name %s element\n\0" as *const u8
                                     as *const std::ffi::c_char,
                                 name,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                         }
                         xmlUnsetProp(
@@ -11874,7 +11890,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                     .is_null()
                     {
                         let mut node_0: xmlNodePtr = 0 as *mut xmlNode;
-                        let mut ns_2: *mut xmlChar = 0 as *mut xmlChar;
+                        let mut ns_2: *mut xmlChar = NULL as *mut xmlChar;
                         node_0 = (*cur).parent as xmlNodePtr;
                         while !node_0.is_null()
                             && (*node_0).type_0 as std::ffi::c_uint
@@ -11929,7 +11945,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                                             as *const u8
                                             as *const std::ffi::c_char,
                                         prefix,
-                                        0 as *const xmlChar,
+                                        NULL as *const xmlChar,
                                     );
                                 } else {
                                     xmlSetProp(
@@ -11957,15 +11973,15 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                         b"nsName\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
                     ) != 0
                     {
-                        if (*ctxt).flags & (1 as std::ffi::c_int) << 9 as std::ffi::c_int != 0 {
+                        if (*ctxt).flags & XML_RELAXNG_IN_NSEXCEPT != 0 {
                             xmlRngPErr(
                                 ctxt,
                                 cur,
                                 XML_RNGP_PAT_NSNAME_EXCEPT_NSNAME as std::ffi::c_int,
                                 b"Found nsName/except//nsName forbidden construct\n\0" as *const u8
                                     as *const std::ffi::c_char,
-                                0 as *const xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                         }
                     }
@@ -11983,7 +11999,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                             b"anyName\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
                         ) != 0
                     {
-                        (*ctxt).flags |= (1 as std::ffi::c_int) << 8 as std::ffi::c_int;
+                        (*ctxt).flags |= XML_RELAXNG_IN_ANYEXCEPT;
                         xmlRelaxNGCleanupTree(ctxt, cur);
                         (*ctxt).flags = oldflags;
                         current_block = 11110514607610869039;
@@ -11993,7 +12009,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                             b"nsName\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
                         ) != 0
                     {
-                        (*ctxt).flags |= (1 as std::ffi::c_int) << 9 as std::ffi::c_int;
+                        (*ctxt).flags |= XML_RELAXNG_IN_NSEXCEPT;
                         xmlRelaxNGCleanupTree(ctxt, cur);
                         (*ctxt).flags = oldflags;
                         current_block = 11110514607610869039;
@@ -12006,7 +12022,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                         b"anyName\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
                     ) != 0
                     {
-                        if (*ctxt).flags & (1 as std::ffi::c_int) << 8 as std::ffi::c_int != 0 {
+                        if (*ctxt).flags & XML_RELAXNG_IN_ANYEXCEPT != 0 {
                             xmlRngPErr(
                                 ctxt,
                                 cur,
@@ -12014,20 +12030,18 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                                 b"Found anyName/except//anyName forbidden construct\n\0"
                                     as *const u8
                                     as *const std::ffi::c_char,
-                                0 as *const xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
-                        } else if (*ctxt).flags & (1 as std::ffi::c_int) << 9 as std::ffi::c_int
-                            != 0
-                        {
+                        } else if (*ctxt).flags & XML_RELAXNG_IN_NSEXCEPT != 0 {
                             xmlRngPErr(
                                 ctxt,
                                 cur,
                                 XML_RNGP_PAT_NSNAME_EXCEPT_ANYNAME as std::ffi::c_int,
                                 b"Found nsName/except//anyName forbidden construct\n\0" as *const u8
                                     as *const std::ffi::c_char,
-                                0 as *const xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                         }
                     }
@@ -12085,7 +12099,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                                     parDef = (*parDef).next as xmlNsPtr;
                                 }
                                 (*parDef).next = (*cur).nsDef as *mut _xmlNs;
-                                (*cur).nsDef = 0 as *mut xmlNs;
+                                (*cur).nsDef = NULL as *mut xmlNs;
                             }
                             delete = cur;
                             current_block = 11110514607610869039;
@@ -12154,7 +12168,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
                     break;
                 }
                 if cur == root {
-                    cur = 0 as xmlNodePtr;
+                    cur = NULL as xmlNodePtr;
                     break;
                 } else if !((*cur).next).is_null() {
                     cur = (*cur).next as xmlNodePtr;
@@ -12168,7 +12182,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupTree(
     if !delete.is_null() {
         xmlUnlinkNode(delete);
         xmlFreeNode(delete);
-        delete = 0 as xmlNodePtr;
+        delete = NULL as xmlNodePtr;
     }
 }
 #[c2rust::src_loc = "7470:1"]
@@ -12185,7 +12199,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupDoc(
             XML_RNGP_EMPTY as std::ffi::c_int,
             b"xmlRelaxNGParse: %s is empty\n\0" as *const u8 as *const std::ffi::c_char,
             (*ctxt).URL,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlDocPtr;
     }
@@ -12195,7 +12209,7 @@ unsafe extern "C" fn xmlRelaxNGCleanupDoc(
 #[no_mangle]
 #[c2rust::src_loc = "7498:1"]
 pub unsafe extern "C" fn xmlRelaxNGParse(mut ctxt: xmlRelaxNGParserCtxtPtr) -> xmlRelaxNGPtr {
-    let mut ret: xmlRelaxNGPtr = 0 as xmlRelaxNGPtr;
+    let mut ret: xmlRelaxNGPtr = NULL as xmlRelaxNGPtr;
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
     let mut root: xmlNodePtr = 0 as *mut xmlNode;
     xmlRelaxNGInitTypes();
@@ -12205,17 +12219,17 @@ pub unsafe extern "C" fn xmlRelaxNGParse(mut ctxt: xmlRelaxNGParserCtxtPtr) -> x
     if !((*ctxt).URL).is_null() {
         doc = xmlReadFile(
             (*ctxt).URL as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
         );
         if doc.is_null() {
             xmlRngPErr(
                 ctxt,
-                0 as xmlNodePtr,
+                NULL as xmlNodePtr,
                 XML_RNGP_PARSE_ERROR as std::ffi::c_int,
                 b"xmlRelaxNGParse: could not load %s\n\0" as *const u8 as *const std::ffi::c_char,
                 (*ctxt).URL,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as xmlRelaxNGPtr;
         }
@@ -12223,19 +12237,19 @@ pub unsafe extern "C" fn xmlRelaxNGParse(mut ctxt: xmlRelaxNGParserCtxtPtr) -> x
         doc = xmlReadMemory(
             (*ctxt).buffer,
             (*ctxt).size,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
         );
         if doc.is_null() {
             xmlRngPErr(
                 ctxt,
-                0 as xmlNodePtr,
+                NULL as xmlNodePtr,
                 XML_RNGP_PARSE_ERROR as std::ffi::c_int,
                 b"xmlRelaxNGParse: could not parse schemas\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as xmlRelaxNGPtr;
         }
@@ -12250,11 +12264,11 @@ pub unsafe extern "C" fn xmlRelaxNGParse(mut ctxt: xmlRelaxNGParserCtxtPtr) -> x
     } else {
         xmlRngPErr(
             ctxt,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             XML_RNGP_EMPTY as std::ffi::c_int,
             b"xmlRelaxNGParse: nothing to parse\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlRelaxNGPtr;
     }
@@ -12262,7 +12276,7 @@ pub unsafe extern "C" fn xmlRelaxNGParse(mut ctxt: xmlRelaxNGParserCtxtPtr) -> x
     doc = xmlRelaxNGCleanupDoc(ctxt, doc);
     if doc.is_null() {
         xmlFreeDoc((*ctxt).document);
-        (*ctxt).document = 0 as xmlDocPtr;
+        (*ctxt).document = NULL as xmlDocPtr;
         return 0 as xmlRelaxNGPtr;
     }
     root = xmlDocGetRootElement(doc as *const xmlDoc);
@@ -12277,16 +12291,16 @@ pub unsafe extern "C" fn xmlRelaxNGParse(mut ctxt: xmlRelaxNGParserCtxtPtr) -> x
             } else {
                 b"schemas\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar
             },
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         xmlFreeDoc((*ctxt).document);
-        (*ctxt).document = 0 as xmlDocPtr;
+        (*ctxt).document = NULL as xmlDocPtr;
         return 0 as xmlRelaxNGPtr;
     }
     ret = xmlRelaxNGParseDocument(ctxt, root);
     if ret.is_null() {
         xmlFreeDoc((*ctxt).document);
-        (*ctxt).document = 0 as xmlDocPtr;
+        (*ctxt).document = NULL as xmlDocPtr;
         return 0 as xmlRelaxNGPtr;
     }
     if !((*ctxt).interleaves).is_null() {
@@ -12305,7 +12319,7 @@ pub unsafe extern "C" fn xmlRelaxNGParse(mut ctxt: xmlRelaxNGParserCtxtPtr) -> x
     }
     if (*ctxt).nbErrors > 0 as std::ffi::c_int {
         xmlRelaxNGFree(ret);
-        (*ctxt).document = 0 as xmlDocPtr;
+        (*ctxt).document = NULL as xmlDocPtr;
         xmlFreeDoc(doc);
         return 0 as xmlRelaxNGPtr;
     }
@@ -12314,7 +12328,7 @@ pub unsafe extern "C" fn xmlRelaxNGParse(mut ctxt: xmlRelaxNGParserCtxtPtr) -> x
             != XML_RELAXNG_START as std::ffi::c_int
         {
             let mut def: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
-            def = xmlRelaxNGNewDefine(ctxt, 0 as xmlNodePtr);
+            def = xmlRelaxNGNewDefine(ctxt, NULL as xmlNodePtr);
             if !def.is_null() {
                 (*def).type_0 = XML_RELAXNG_START;
                 (*def).content = (*(*ret).topgrammar).start;
@@ -12324,14 +12338,14 @@ pub unsafe extern "C" fn xmlRelaxNGParse(mut ctxt: xmlRelaxNGParserCtxtPtr) -> x
         xmlRelaxNGTryCompile(ctxt, (*(*ret).topgrammar).start);
     }
     (*ret).doc = doc;
-    (*ctxt).document = 0 as xmlDocPtr;
+    (*ctxt).document = NULL as xmlDocPtr;
     (*ret).documents = (*ctxt).documents;
-    (*ctxt).documents = 0 as xmlRelaxNGDocumentPtr;
+    (*ctxt).documents = NULL as xmlRelaxNGDocumentPtr;
     (*ret).includes = (*ctxt).includes;
-    (*ctxt).includes = 0 as xmlRelaxNGIncludePtr;
+    (*ctxt).includes = NULL as xmlRelaxNGIncludePtr;
     (*ret).defNr = (*ctxt).defNr;
     (*ret).defTab = (*ctxt).defTab;
-    (*ctxt).defTab = 0 as *mut xmlRelaxNGDefinePtr;
+    (*ctxt).defTab = NULL as *mut xmlRelaxNGDefinePtr;
     if (*ctxt).idref == 1 as std::ffi::c_int {
         (*ret).idref = 1 as std::ffi::c_int;
     }
@@ -12350,7 +12364,8 @@ pub unsafe extern "C" fn xmlRelaxNGSetParserErrors(
     }
     (*ctxt).error = err;
     (*ctxt).warning = warn;
-    (*ctxt).serror = None;
+    (*ctxt).serror =
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t);
     (*ctxt).userData = ctx;
 }
 #[no_mangle]
@@ -12386,8 +12401,12 @@ pub unsafe extern "C" fn xmlRelaxNGSetParserStructuredErrors(
         return;
     }
     (*ctxt).serror = serror;
-    (*ctxt).error = None;
-    (*ctxt).warning = None;
+    (*ctxt).error = ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGValidityErrorFunc>(
+        NULL as libc::intptr_t,
+    );
+    (*ctxt).warning = ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGValidityWarningFunc>(
+        NULL as libc::intptr_t,
+    );
     (*ctxt).userData = ctx;
 }
 #[c2rust::src_loc = "7713:1"]
@@ -12850,7 +12869,7 @@ unsafe extern "C" fn xmlRelaxNGValidateCompiledContent(
                             ctxt,
                             XML_RELAXNG_ERR_TEXTWRONG,
                             (*(*cur).parent).name,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                             0 as std::ffi::c_int,
                         );
                     }
@@ -12872,7 +12891,7 @@ unsafe extern "C" fn xmlRelaxNGValidateCompiledContent(
                         ctxt,
                         XML_RELAXNG_ERR_ELEMWRONG,
                         (*cur).name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                         0 as std::ffi::c_int,
                     );
                 }
@@ -12884,16 +12903,16 @@ unsafe extern "C" fn xmlRelaxNGValidateCompiledContent(
         }
         cur = (*cur).next as xmlNodePtr;
     }
-    ret = xmlRegExecPushString(exec, 0 as *const xmlChar, 0 as *mut std::ffi::c_void);
+    ret = xmlRegExecPushString(exec, NULL as *const xmlChar, NULL as *mut std::ffi::c_void);
     if ret == 1 as std::ffi::c_int {
         ret = 0 as std::ffi::c_int;
-        (*(*ctxt).state).seq = 0 as xmlNodePtr;
+        (*(*ctxt).state).seq = NULL as xmlNodePtr;
     } else if ret == 0 as std::ffi::c_int {
         xmlRelaxNGAddValidError(
             ctxt,
             XML_RELAXNG_ERR_NOELEM,
             b"\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         ret = -(1 as std::ffi::c_int);
@@ -12958,14 +12977,13 @@ unsafe extern "C" fn xmlRelaxNGElemPop(mut ctxt: xmlRelaxNGValidCtxtPtr) -> xmlR
         return 0 as xmlRegExecCtxtPtr;
     }
     (*ctxt).elemNr -= 1;
-    (*ctxt).elemNr;
     ret = *((*ctxt).elemTab).offset((*ctxt).elemNr as isize);
     let ref mut fresh37 = *((*ctxt).elemTab).offset((*ctxt).elemNr as isize);
-    *fresh37 = 0 as xmlRegExecCtxtPtr;
+    *fresh37 = NULL as xmlRegExecCtxtPtr;
     if (*ctxt).elemNr > 0 as std::ffi::c_int {
         (*ctxt).elem = *((*ctxt).elemTab).offset(((*ctxt).elemNr - 1 as std::ffi::c_int) as isize);
     } else {
-        (*ctxt).elem = 0 as xmlRegExecCtxtPtr;
+        (*ctxt).elem = NULL as xmlRegExecCtxtPtr;
     }
     return ret;
 }
@@ -13036,8 +13054,8 @@ unsafe extern "C" fn xmlRelaxNGValidateProgressiveCallback(
         xmlRelaxNGAddValidError(
             ctxt,
             XML_RELAXNG_ERR_NOTELEM,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         if (*ctxt).flags & FLAGS_IGNORABLE == 0 as std::ffi::c_int {
@@ -13084,13 +13102,13 @@ unsafe extern "C" fn xmlRelaxNGValidateProgressiveCallback(
                 ctxt,
                 XML_RELAXNG_ERR_ATTRVALID,
                 (*node).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
             );
         }
     }
     if !((*ctxt).state).is_null() {
-        (*(*ctxt).state).seq = 0 as xmlNodePtr;
+        (*(*ctxt).state).seq = NULL as xmlNodePtr;
         ret = xmlRelaxNGValidateElementEnd(ctxt, 1 as std::ffi::c_int);
         if ret != 0 as std::ffi::c_int {
             (*ctxt).pstate = -(1 as std::ffi::c_int);
@@ -13104,13 +13122,12 @@ unsafe extern "C" fn xmlRelaxNGValidateProgressiveCallback(
         while i < (*(*ctxt).states).nbState {
             state = *((*(*ctxt).states).tabState).offset(i as isize);
             (*ctxt).state = state;
-            (*(*ctxt).state).seq = 0 as xmlNodePtr;
+            (*(*ctxt).state).seq = NULL as xmlNodePtr;
             if xmlRelaxNGValidateElementEnd(ctxt, 0 as std::ffi::c_int) == 0 as std::ffi::c_int {
                 tmp = 0 as std::ffi::c_int;
                 break;
             } else {
                 i += 1;
-                i;
             }
         }
         if tmp != 0 as std::ffi::c_int {
@@ -13121,10 +13138,9 @@ unsafe extern "C" fn xmlRelaxNGValidateProgressiveCallback(
         while i < (*(*ctxt).states).nbState {
             xmlRelaxNGFreeValidState(ctxt, *((*(*ctxt).states).tabState).offset(i as isize));
             i += 1;
-            i;
         }
         xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
-        (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+        (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
         if ret == 0 as std::ffi::c_int && tmp == -(1 as std::ffi::c_int) {
             (*ctxt).pstate = -(1 as std::ffi::c_int);
         }
@@ -13158,8 +13174,8 @@ pub unsafe extern "C" fn xmlRelaxNGValidatePushElement(
             xmlRelaxNGAddValidError(
                 ctxt,
                 XML_RELAXNG_ERR_NOGRAMMAR,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
             );
             return -(1 as std::ffi::c_int);
@@ -13169,8 +13185,8 @@ pub unsafe extern "C" fn xmlRelaxNGValidatePushElement(
             xmlRelaxNGAddValidError(
                 ctxt,
                 XML_RELAXNG_ERR_NOGRAMMAR,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
             );
             return -(1 as std::ffi::c_int);
@@ -13215,7 +13231,7 @@ pub unsafe extern "C" fn xmlRelaxNGValidatePushElement(
             ctxt,
             XML_RELAXNG_ERR_ELEMWRONG,
             (*elem).name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
     } else if (*ctxt).pstate == 0 as std::ffi::c_int {
@@ -13247,7 +13263,6 @@ pub unsafe extern "C" fn xmlRelaxNGValidatePushCData(
             break;
         }
         data = data.offset(1);
-        data;
     }
     if *data as std::ffi::c_int == 0 as std::ffi::c_int {
         return 1 as std::ffi::c_int;
@@ -13262,7 +13277,7 @@ pub unsafe extern "C" fn xmlRelaxNGValidatePushCData(
             ctxt,
             XML_RELAXNG_ERR_TEXTWRONG,
             b" TODO \0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         return -(1 as std::ffi::c_int);
@@ -13282,13 +13297,13 @@ pub unsafe extern "C" fn xmlRelaxNGValidatePopElement(
         return -(1 as std::ffi::c_int);
     }
     exec = xmlRelaxNGElemPop(ctxt);
-    ret = xmlRegExecPushString(exec, 0 as *const xmlChar, 0 as *mut std::ffi::c_void);
+    ret = xmlRegExecPushString(exec, NULL as *const xmlChar, NULL as *mut std::ffi::c_void);
     if ret == 0 as std::ffi::c_int {
         xmlRelaxNGAddValidError(
             ctxt,
             XML_RELAXNG_ERR_NOELEM,
             b"\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         ret = -(1 as std::ffi::c_int);
@@ -13326,7 +13341,7 @@ pub unsafe extern "C" fn xmlRelaxNGValidateFullElement(
         ret = 1 as std::ffi::c_int;
     }
     xmlRelaxNGFreeValidState(ctxt, (*ctxt).state);
-    (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+    (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
     return ret;
 }
 #[c2rust::src_loc = "8532:1"]
@@ -13369,7 +13384,6 @@ unsafe extern "C" fn xmlRelaxNGNormalize(
     tmp = str;
     while *tmp as std::ffi::c_int != 0 as std::ffi::c_int {
         tmp = tmp.offset(1);
-        tmp;
     }
     len = tmp.offset_from(str) as std::ffi::c_long as std::ffi::c_int;
     ret = xmlMallocAtomic.expect("non-null function pointer")(
@@ -13390,7 +13404,6 @@ unsafe extern "C" fn xmlRelaxNGNormalize(
         || *str as std::ffi::c_int == 0xd as std::ffi::c_int
     {
         str = str.offset(1);
-        str;
     }
     while *str as std::ffi::c_int != 0 as std::ffi::c_int {
         if *str as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -13404,7 +13417,6 @@ unsafe extern "C" fn xmlRelaxNGNormalize(
                 || *str as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 str = str.offset(1);
-                str;
             }
             if *str as std::ffi::c_int == 0 as std::ffi::c_int {
                 break;
@@ -13433,7 +13445,7 @@ unsafe extern "C" fn xmlRelaxNGValidateDatatype(
     let mut ret: std::ffi::c_int = 0;
     let mut tmp: std::ffi::c_int = 0;
     let mut lib: xmlRelaxNGTypeLibraryPtr = 0 as *mut xmlRelaxNGTypeLibrary;
-    let mut result: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut result: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     let mut cur: xmlRelaxNGDefinePtr = 0 as *mut xmlRelaxNGDefine;
     if define.is_null() || ((*define).data).is_null() {
         return -(1 as std::ffi::c_int);
@@ -13455,7 +13467,7 @@ unsafe extern "C" fn xmlRelaxNGValidateDatatype(
                 (*lib).data,
                 (*define).name,
                 value,
-                0 as *mut *mut std::ffi::c_void,
+                NULL as *mut *mut std::ffi::c_void,
                 node,
             );
         }
@@ -13467,7 +13479,7 @@ unsafe extern "C" fn xmlRelaxNGValidateDatatype(
             ctxt,
             XML_RELAXNG_ERR_TYPE,
             (*define).name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         if !result.is_null() && !lib.is_null() && ((*lib).freef).is_some() {
@@ -13481,7 +13493,7 @@ unsafe extern "C" fn xmlRelaxNGValidateDatatype(
             ctxt,
             XML_RELAXNG_ERR_DUPID,
             value,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             1 as std::ffi::c_int,
         );
     } else {
@@ -13520,7 +13532,7 @@ unsafe extern "C" fn xmlRelaxNGValidateDatatype(
         oldvalue = (*(*ctxt).state).value;
         oldendvalue = (*(*ctxt).state).endvalue;
         (*(*ctxt).state).value = value as *mut xmlChar;
-        (*(*ctxt).state).endvalue = 0 as *mut xmlChar;
+        (*(*ctxt).state).endvalue = NULL as *mut xmlChar;
         ret = xmlRelaxNGValidateValue(ctxt, (*define).content);
         (*(*ctxt).state).value = oldvalue as *mut xmlChar;
         (*(*ctxt).state).endvalue = oldendvalue as *mut xmlChar;
@@ -13535,20 +13547,18 @@ unsafe extern "C" fn xmlRelaxNGNextValue(mut ctxt: xmlRelaxNGValidCtxtPtr) -> st
     let mut cur: *mut xmlChar = 0 as *mut xmlChar;
     cur = (*(*ctxt).state).value;
     if cur.is_null() || ((*(*ctxt).state).endvalue).is_null() {
-        (*(*ctxt).state).value = 0 as *mut xmlChar;
-        (*(*ctxt).state).endvalue = 0 as *mut xmlChar;
+        (*(*ctxt).state).value = NULL as *mut xmlChar;
+        (*(*ctxt).state).endvalue = NULL as *mut xmlChar;
         return 0 as std::ffi::c_int;
     }
     while *cur as std::ffi::c_int != 0 as std::ffi::c_int {
         cur = cur.offset(1);
-        cur;
     }
     while cur != (*(*ctxt).state).endvalue && *cur as std::ffi::c_int == 0 as std::ffi::c_int {
         cur = cur.offset(1);
-        cur;
     }
     if cur == (*(*ctxt).state).endvalue {
-        (*(*ctxt).state).value = 0 as *mut xmlChar;
+        (*(*ctxt).state).value = NULL as *mut xmlChar;
     } else {
         (*(*ctxt).state).value = cur;
     }
@@ -13592,7 +13602,6 @@ unsafe extern "C" fn xmlRelaxNGValidateValue(
                     || *value.offset(idx as isize) as std::ffi::c_int == 0xd as std::ffi::c_int
                 {
                     idx += 1;
-                    idx;
                 }
                 if *value.offset(idx as isize) as std::ffi::c_int != 0 as std::ffi::c_int {
                     ret = -(1 as std::ffi::c_int);
@@ -13626,7 +13635,7 @@ unsafe extern "C" fn xmlRelaxNGValidateValue(
                             ctxt,
                             XML_RELAXNG_ERR_TYPECMP,
                             (*define).name,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                             0 as std::ffi::c_int,
                         );
                         return -(1 as std::ffi::c_int);
@@ -13705,8 +13714,8 @@ unsafe extern "C" fn xmlRelaxNGValidateValue(
                 xmlRelaxNGAddValidError(
                     ctxt,
                     XML_RELAXNG_ERR_NOSTATE,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                 );
                 return -(1 as std::ffi::c_int);
@@ -13720,7 +13729,6 @@ unsafe extern "C" fn xmlRelaxNGValidateValue(
                 {
                     *cur = 0 as xmlChar;
                     cur = cur.offset(1);
-                    cur;
                     while *cur as std::ffi::c_int == 0x20 as std::ffi::c_int
                         || 0x9 as std::ffi::c_int <= *cur as std::ffi::c_int
                             && *cur as std::ffi::c_int <= 0xa as std::ffi::c_int
@@ -13732,7 +13740,6 @@ unsafe extern "C" fn xmlRelaxNGValidateValue(
                     }
                 } else {
                     cur = cur.offset(1);
-                    cur;
                 }
             }
             (*(*ctxt).state).endvalue = cur;
@@ -13741,12 +13748,11 @@ unsafe extern "C" fn xmlRelaxNGValidateValue(
                 && cur != (*(*ctxt).state).endvalue
             {
                 cur = cur.offset(1);
-                cur;
             }
             (*(*ctxt).state).value = cur;
             while !list_0.is_null() {
                 if (*(*ctxt).state).value == (*(*ctxt).state).endvalue {
-                    (*(*ctxt).state).value = 0 as *mut xmlChar;
+                    (*(*ctxt).state).value = NULL as *mut xmlChar;
                 }
                 ret = xmlRelaxNGValidateValue(ctxt, list_0);
                 if ret != 0 as std::ffi::c_int {
@@ -13762,7 +13768,7 @@ unsafe extern "C" fn xmlRelaxNGValidateValue(
                     ctxt,
                     XML_RELAXNG_ERR_LISTEXTRA,
                     (*(*ctxt).state).value,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                 );
                 ret = -(1 as std::ffi::c_int);
@@ -13842,8 +13848,8 @@ unsafe extern "C" fn xmlRelaxNGValidateValue(
                 xmlRelaxNGAddValidError(
                     ctxt,
                     XML_RELAXNG_ERR_NODEFINE,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                 );
                 ret = -(1 as std::ffi::c_int);
@@ -13875,7 +13881,7 @@ unsafe extern "C" fn xmlRelaxNGValidateValue(
                 oldflags = (*ctxt).flags;
                 (*ctxt).flags |= FLAGS_IGNORABLE;
                 cur_0 = (*(*ctxt).state).value;
-                temp = 0 as *mut xmlChar;
+                temp = NULL as *mut xmlChar;
                 while !cur_0.is_null() && cur_0 != (*(*ctxt).state).endvalue && temp != cur_0 {
                     temp = cur_0;
                     ret = xmlRelaxNGValidateValueList(ctxt, (*define).content);
@@ -13985,7 +13991,7 @@ unsafe extern "C" fn xmlRelaxNGValidateAttribute(
     let mut i: std::ffi::c_int = 0;
     let mut value: *mut xmlChar = 0 as *mut xmlChar;
     let mut oldvalue: *mut xmlChar = 0 as *mut xmlChar;
-    let mut prop: xmlAttrPtr = 0 as xmlAttrPtr;
+    let mut prop: xmlAttrPtr = NULL as xmlAttrPtr;
     let mut tmp: xmlAttrPtr = 0 as *mut xmlAttr;
     let mut oldseq: xmlNodePtr = 0 as *mut xmlNode;
     if (*(*ctxt).state).nbAttrLeft <= 0 as std::ffi::c_int {
@@ -14007,7 +14013,6 @@ unsafe extern "C" fn xmlRelaxNGValidateAttribute(
                 }
             }
             i += 1;
-            i;
         }
         if !prop.is_null() {
             value = xmlNodeListGetString(
@@ -14019,7 +14024,7 @@ unsafe extern "C" fn xmlRelaxNGValidateAttribute(
             oldseq = (*(*ctxt).state).seq;
             (*(*ctxt).state).seq = prop as xmlNodePtr;
             (*(*ctxt).state).value = value;
-            (*(*ctxt).state).endvalue = 0 as *mut xmlChar;
+            (*(*ctxt).state).endvalue = NULL as *mut xmlChar;
             ret = xmlRelaxNGValidateValueContent(ctxt, (*define).content);
             if !((*(*ctxt).state).value).is_null() {
                 value = (*(*ctxt).state).value;
@@ -14031,9 +14036,8 @@ unsafe extern "C" fn xmlRelaxNGValidateAttribute(
             (*(*ctxt).state).seq = oldseq;
             if ret == 0 as std::ffi::c_int {
                 let ref mut fresh42 = *((*(*ctxt).state).attrs).offset(i as isize);
-                *fresh42 = 0 as xmlAttrPtr;
+                *fresh42 = NULL as xmlAttrPtr;
                 (*(*ctxt).state).nbAttrLeft -= 1;
-                (*(*ctxt).state).nbAttrLeft;
             }
         } else {
             ret = -(1 as std::ffi::c_int);
@@ -14048,7 +14052,6 @@ unsafe extern "C" fn xmlRelaxNGValidateAttribute(
                 break;
             } else {
                 i += 1;
-                i;
             }
         }
         if !prop.is_null() {
@@ -14072,9 +14075,8 @@ unsafe extern "C" fn xmlRelaxNGValidateAttribute(
             (*(*ctxt).state).seq = oldseq;
             if ret == 0 as std::ffi::c_int {
                 let ref mut fresh43 = *((*(*ctxt).state).attrs).offset(i as isize);
-                *fresh43 = 0 as xmlAttrPtr;
+                *fresh43 = NULL as xmlAttrPtr;
                 (*(*ctxt).state).nbAttrLeft -= 1;
-                (*(*ctxt).state).nbAttrLeft;
             }
         } else {
             ret = -(1 as std::ffi::c_int);
@@ -14117,8 +14119,8 @@ unsafe extern "C" fn xmlRelaxNGValidateAttributeList(
                 xmlRelaxNGAddValidError(
                     ctxt,
                     XML_RELAXNG_ERR_NOSTATE,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                 );
                 return -(1 as std::ffi::c_int);
@@ -14150,7 +14152,7 @@ unsafe extern "C" fn xmlRelaxNGNodeMatchesList(
             == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
             && (*cur).type_0 as std::ffi::c_int == XML_RELAXNG_ELEMENT as std::ffi::c_int
         {
-            tmp = xmlRelaxNGElementMatch(0 as xmlRelaxNGValidCtxtPtr, cur, node);
+            tmp = xmlRelaxNGElementMatch(NULL as xmlRelaxNGValidCtxtPtr, cur, node);
             if tmp == 1 as std::ffi::c_int {
                 return 1 as std::ffi::c_int;
             }
@@ -14184,14 +14186,14 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
     let mut oldflags: std::ffi::c_int = 0;
     let mut oldstate: xmlRelaxNGValidStatePtr = 0 as *mut xmlRelaxNGValidState;
     let mut partitions: xmlRelaxNGPartitionPtr = 0 as *mut xmlRelaxNGPartition;
-    let mut group: xmlRelaxNGInterleaveGroupPtr = 0 as xmlRelaxNGInterleaveGroupPtr;
+    let mut group: xmlRelaxNGInterleaveGroupPtr = NULL as xmlRelaxNGInterleaveGroupPtr;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
     let mut start: xmlNodePtr = 0 as *mut xmlNode;
-    let mut last: xmlNodePtr = 0 as xmlNodePtr;
-    let mut lastchg: xmlNodePtr = 0 as xmlNodePtr;
+    let mut last: xmlNodePtr = NULL as xmlNodePtr;
+    let mut lastchg: xmlNodePtr = NULL as xmlNodePtr;
     let mut lastelem: xmlNodePtr = 0 as *mut xmlNode;
-    let mut list: *mut xmlNodePtr = 0 as *mut xmlNodePtr;
-    let mut lasts: *mut xmlNodePtr = 0 as *mut xmlNodePtr;
+    let mut list: *mut xmlNodePtr = NULL as *mut xmlNodePtr;
+    let mut lasts: *mut xmlNodePtr = NULL as *mut xmlNodePtr;
     if !((*define).data).is_null() {
         partitions = (*define).data as xmlRelaxNGPartitionPtr;
         nbgroups = (*partitions).nbgroups;
@@ -14199,14 +14201,14 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
         xmlRelaxNGAddValidError(
             ctxt,
             XML_RELAXNG_ERR_INTERNODATA,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         return -(1 as std::ffi::c_int);
     }
     oldflags = (*ctxt).flags;
-    if (*define).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 3 as std::ffi::c_int != 0 {
+    if (*define).dflags as std::ffi::c_int & IS_MIXED != 0 {
         (*ctxt).flags |= FLAGS_MIXED_CONTENT;
         if nbgroups == 2 as std::ffi::c_int {
             if !((*ctxt).state).is_null() {
@@ -14271,7 +14273,7 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
     while !cur.is_null() {
         (*(*ctxt).state).seq = cur;
         if !((*partitions).triage).is_null() && (*partitions).flags & IS_DETERMINIST != 0 {
-            let mut tmp: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+            let mut tmp: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
             if (*cur).type_0 as std::ffi::c_uint
                 == XML_TEXT_NODE as std::ffi::c_int as std::ffi::c_uint
                 || (*cur).type_0 as std::ffi::c_uint
@@ -14280,7 +14282,7 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                 tmp = xmlHashLookup2(
                     (*partitions).triage,
                     b"#text\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else if (*cur).type_0 as std::ffi::c_uint
                 == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
@@ -14295,13 +14297,13 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                         );
                     }
                 } else {
-                    tmp = xmlHashLookup2((*partitions).triage, (*cur).name, 0 as *const xmlChar);
+                    tmp = xmlHashLookup2((*partitions).triage, (*cur).name, NULL as *const xmlChar);
                 }
                 if tmp.is_null() {
                     tmp = xmlHashLookup2(
                         (*partitions).triage,
                         b"#any\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
             }
@@ -14326,7 +14328,6 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                     }
                 }
                 i += 1;
-                i;
             }
         }
         if i >= nbgroups {
@@ -14354,8 +14355,8 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
         xmlRelaxNGAddValidError(
             ctxt,
             XML_RELAXNG_ERR_INTERSEQ,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         ret = -(1 as std::ffi::c_int);
@@ -14378,7 +14379,7 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                 if !(*lasts.offset(i as isize)).is_null() {
                     last = (**lasts.offset(i as isize)).next as xmlNodePtr;
                     let ref mut fresh50 = (**lasts.offset(i as isize)).next;
-                    *fresh50 = 0 as *mut _xmlNode;
+                    *fresh50 = NULL as *mut _xmlNode;
                 }
                 (*(*ctxt).state).seq = *list.offset(i as isize);
                 ret = xmlRelaxNGValidateDefinition(ctxt, (*group).rule);
@@ -14391,13 +14392,13 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                     cur = xmlRelaxNGSkipIgnored(ctxt, cur);
                     xmlRelaxNGFreeValidState(ctxt, oldstate);
                     oldstate = (*ctxt).state;
-                    (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+                    (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
                     if !cur.is_null() {
                         xmlRelaxNGAddValidError(
                             ctxt,
                             XML_RELAXNG_ERR_INTEREXTRA,
                             (*cur).name,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                             0 as std::ffi::c_int,
                         );
                         ret = -(1 as std::ffi::c_int);
@@ -14445,7 +14446,6 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                             }
                         }
                         j += 1;
-                        j;
                     }
                     if (*(*ctxt).states).nbState > 0 as std::ffi::c_int {
                         xmlRelaxNGFreeValidState(ctxt, oldstate);
@@ -14453,7 +14453,7 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                             oldstate = *((*(*ctxt).states).tabState).offset(best as isize);
                             let ref mut fresh51 =
                                 *((*(*ctxt).states).tabState).offset(best as isize);
-                            *fresh51 = 0 as xmlRelaxNGValidStatePtr;
+                            *fresh51 = NULL as xmlRelaxNGValidStatePtr;
                         } else {
                             oldstate = *((*(*ctxt).states).tabState).offset(
                                 ((*(*ctxt).states).nbState - 1 as std::ffi::c_int) as isize,
@@ -14461,9 +14461,8 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                             let ref mut fresh52 = *((*(*ctxt).states).tabState).offset(
                                 ((*(*ctxt).states).nbState - 1 as std::ffi::c_int) as isize,
                             );
-                            *fresh52 = 0 as xmlRelaxNGValidStatePtr;
+                            *fresh52 = NULL as xmlRelaxNGValidStatePtr;
                             (*(*ctxt).states).nbState -= 1;
-                            (*(*ctxt).states).nbState;
                         }
                     }
                     j = 0 as std::ffi::c_int;
@@ -14473,10 +14472,9 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                             *((*(*ctxt).states).tabState).offset(j as isize),
                         );
                         j += 1;
-                        j;
                     }
                     xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
-                    (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+                    (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
                     if found == 0 as std::ffi::c_int {
                         if cur.is_null() {
                             xmlRelaxNGAddValidError(
@@ -14484,7 +14482,7 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                                 XML_RELAXNG_ERR_INTEREXTRA,
                                 b"noname\0" as *const u8 as *const std::ffi::c_char
                                     as *const xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                                 0 as std::ffi::c_int,
                             );
                         } else {
@@ -14492,7 +14490,7 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                                 ctxt,
                                 XML_RELAXNG_ERR_INTEREXTRA,
                                 (*cur).name,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                                 0 as std::ffi::c_int,
                             );
                         }
@@ -14511,7 +14509,6 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                     *fresh53 = last as *mut _xmlNode;
                 }
                 i += 1;
-                i;
             }
         }
         match current_block {
@@ -14526,8 +14523,8 @@ unsafe extern "C" fn xmlRelaxNGValidateInterleave(
                     xmlRelaxNGAddValidError(
                         ctxt,
                         XML_RELAXNG_ERR_INTERSEQ,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                         0 as std::ffi::c_int,
                     );
                     ret = -(1 as std::ffi::c_int);
@@ -14565,7 +14562,7 @@ unsafe extern "C" fn xmlRelaxNGValidateDefinitionList(
             ctxt,
             XML_RELAXNG_ERR_INTERNAL,
             b"NULL definition list\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         return -(1 as std::ffi::c_int);
@@ -14580,8 +14577,8 @@ unsafe extern "C" fn xmlRelaxNGValidateDefinitionList(
             xmlRelaxNGAddValidError(
                 ctxt,
                 XML_RELAXNG_ERR_NOSTATE,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
             );
             return -(1 as std::ffi::c_int);
@@ -14622,7 +14619,7 @@ unsafe extern "C" fn xmlRelaxNGElementMatch(
                 ctxt,
                 XML_RELAXNG_ERR_ELEMNONS,
                 (*elem).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
             );
             return 0 as std::ffi::c_int;
@@ -14641,7 +14638,7 @@ unsafe extern "C" fn xmlRelaxNGElementMatch(
             ctxt,
             XML_RELAXNG_ERR_ELEMEXTRANS,
             (*elem).name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         return 0 as std::ffi::c_int;
@@ -14650,7 +14647,7 @@ unsafe extern "C" fn xmlRelaxNGElementMatch(
             ctxt,
             XML_RELAXNG_ERR_ELEMEXTRANS,
             (*define).name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         return 0 as std::ffi::c_int;
@@ -14764,7 +14761,6 @@ unsafe extern "C" fn xmlRelaxNGBestState(mut ctxt: xmlRelaxNGValidCtxtPtr) -> st
             }
         }
         i += 1;
-        i;
     }
     return best;
 }
@@ -14821,7 +14817,6 @@ unsafe extern "C" fn xmlRelaxNGValidateElementEnd(
             return -(1 as std::ffi::c_int) - i;
         }
         i += 1;
-        i;
     }
     return 0 as std::ffi::c_int;
 }
@@ -14836,14 +14831,14 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
     let mut tmp: std::ffi::c_int = 0;
     let mut oldflags: std::ffi::c_int = 0;
     let mut errNr: std::ffi::c_int = 0;
-    let mut oldstate: xmlRelaxNGValidStatePtr = 0 as xmlRelaxNGValidStatePtr;
+    let mut oldstate: xmlRelaxNGValidStatePtr = NULL as xmlRelaxNGValidStatePtr;
     let mut state: xmlRelaxNGValidStatePtr = 0 as *mut xmlRelaxNGValidState;
     if define.is_null() {
         xmlRelaxNGAddValidError(
             ctxt,
             XML_RELAXNG_ERR_NODEFINE,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         return -(1 as std::ffi::c_int);
@@ -14851,10 +14846,9 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
     if !((*ctxt).state).is_null() {
         node = (*(*ctxt).state).seq;
     } else {
-        node = 0 as xmlNodePtr;
+        node = NULL as xmlNodePtr;
     }
     (*ctxt).depth += 1;
-    (*ctxt).depth;
     let mut current_block_441: u64;
     match (*define).type_0 as std::ffi::c_int {
         0 => {
@@ -14889,7 +14883,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                     ctxt,
                     XML_RELAXNG_ERR_NOELEM,
                     (*define).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                 );
                 ret = -(1 as std::ffi::c_int);
@@ -14902,8 +14896,8 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                 xmlRelaxNGAddValidError(
                     ctxt,
                     XML_RELAXNG_ERR_NOTELEM,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                 );
                 ret = -(1 as std::ffi::c_int);
@@ -14985,7 +14979,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                     ctxt,
                                     XML_RELAXNG_ERR_ATTRVALID,
                                     (*node).name,
-                                    0 as *const xmlChar,
+                                    NULL as *const xmlChar,
                                     0 as std::ffi::c_int,
                                 );
                             }
@@ -14998,7 +14992,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                             let mut nseq: xmlNodePtr = 0 as *mut xmlNode;
                             nstate = xmlRelaxNGNewValidState(ctxt, node);
                             (*ctxt).state = nstate;
-                            (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+                            (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
                             tmp = xmlRelaxNGValidateCompiledContent(
                                 ctxt,
                                 (*define).contModel,
@@ -15025,7 +15019,6 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                         break;
                                     } else {
                                         i += 1;
-                                        i;
                                     }
                                 }
                                 if tmp != 0 as std::ffi::c_int {
@@ -15039,11 +15032,10 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                         *((*(*ctxt).states).tabState).offset(i as isize),
                                     );
                                     i += 1;
-                                    i;
                                 }
                                 xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
                                 (*ctxt).flags = oldflags;
-                                (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+                                (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
                                 if ret == 0 as std::ffi::c_int && tmp == -(1 as std::ffi::c_int) {
                                     ret = -(1 as std::ffi::c_int);
                                 }
@@ -15068,16 +15060,16 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                             ctxt,
                                             XML_RELAXNG_ERR_CONTENTVALID,
                                             (*node).name,
-                                            0 as *const xmlChar,
+                                            NULL as *const xmlChar,
                                             0 as std::ffi::c_int,
                                         );
-                                        (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+                                        (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
                                     } else {
                                         xmlRelaxNGAddValidError(
                                             ctxt,
                                             XML_RELAXNG_ERR_CONTENTVALID,
                                             (*node).name,
-                                            0 as *const xmlChar,
+                                            NULL as *const xmlChar,
                                             0 as std::ffi::c_int,
                                         );
                                     }
@@ -15096,7 +15088,6 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                         break;
                                     } else {
                                         i += 1;
-                                        i;
                                     }
                                 }
                                 if tmp != 0 as std::ffi::c_int {
@@ -15111,13 +15102,12 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                     );
                                     let ref mut fresh54 =
                                         *((*(*ctxt).states).tabState).offset(i as isize);
-                                    *fresh54 = 0 as xmlRelaxNGValidStatePtr;
+                                    *fresh54 = NULL as xmlRelaxNGValidStatePtr;
                                     i += 1;
-                                    i;
                                 }
                                 xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
                                 (*ctxt).flags = oldflags;
-                                (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+                                (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
                                 if ret == 0 as std::ffi::c_int && tmp == -(1 as std::ffi::c_int) {
                                     ret = -(1 as std::ffi::c_int);
                                 }
@@ -15184,7 +15174,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                     } else {
                         xmlRelaxNGAddStates(ctxt, (*ctxt).states, oldstate);
                         xmlRelaxNGAddStates(ctxt, (*ctxt).states, (*ctxt).state);
-                        (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+                        (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
                         current_block_441 = 7848525887314104415;
                     }
                 }
@@ -15217,12 +15207,11 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
             current_block_441 = 14217554310789445237;
         }
         17 => {
-            let mut list: xmlRelaxNGDefinePtr = 0 as xmlRelaxNGDefinePtr;
-            let mut states_0: xmlRelaxNGStatesPtr = 0 as xmlRelaxNGStatesPtr;
+            let mut list: xmlRelaxNGDefinePtr = NULL as xmlRelaxNGDefinePtr;
+            let mut states_0: xmlRelaxNGStatesPtr = NULL as xmlRelaxNGStatesPtr;
             node = xmlRelaxNGSkipIgnored(ctxt, node);
             errNr = (*ctxt).errNr;
-            if (*define).dflags as std::ffi::c_int & (1 as std::ffi::c_int) << 4 as std::ffi::c_int
-                != 0
+            if (*define).dflags as std::ffi::c_int & IS_TRIABLE != 0
                 && !((*define).data).is_null()
                 && !node.is_null()
             {
@@ -15235,7 +15224,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                     list = xmlHashLookup2(
                         triage,
                         b"#text\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     ) as xmlRelaxNGDefinePtr;
                 } else if (*node).type_0 as std::ffi::c_uint
                     == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
@@ -15251,14 +15240,14 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                             ) as xmlRelaxNGDefinePtr;
                         }
                     } else {
-                        list = xmlHashLookup2(triage, (*node).name, 0 as *const xmlChar)
+                        list = xmlHashLookup2(triage, (*node).name, NULL as *const xmlChar)
                             as xmlRelaxNGDefinePtr;
                     }
                     if list.is_null() {
                         list = xmlHashLookup2(
                             triage,
                             b"#any\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                         ) as xmlRelaxNGDefinePtr;
                     }
                 }
@@ -15268,7 +15257,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                         ctxt,
                         XML_RELAXNG_ERR_ELEMWRONG,
                         (*node).name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                         0 as std::ffi::c_int,
                     );
                 } else {
@@ -15297,10 +15286,9 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                     *((*(*ctxt).states).tabState).offset(i as isize),
                                 );
                                 i += 1;
-                                i;
                             }
                             xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
-                            (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+                            (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
                         }
                     } else {
                         xmlRelaxNGFreeValidState(ctxt, (*ctxt).state);
@@ -15311,10 +15299,10 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                 if !states_0.is_null() {
                     xmlRelaxNGFreeValidState(ctxt, oldstate);
                     (*ctxt).states = states_0;
-                    (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+                    (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
                     ret = 0 as std::ffi::c_int;
                 } else {
-                    (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+                    (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
                 }
                 (*ctxt).flags = oldflags;
                 if ret != 0 as std::ffi::c_int {
@@ -15345,7 +15333,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
         }
         5 => {
             let mut child: xmlNodePtr = 0 as *mut xmlNode;
-            let mut content: *mut xmlChar = 0 as *mut xmlChar;
+            let mut content: *mut xmlChar = NULL as *mut xmlChar;
             child = node;
             while !child.is_null() {
                 if (*child).type_0 as std::ffi::c_uint
@@ -15355,7 +15343,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                         ctxt,
                         XML_RELAXNG_ERR_DATAELEM,
                         (*(*node).parent).name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                         0 as std::ffi::c_int,
                     );
                     ret = -(1 as std::ffi::c_int);
@@ -15402,11 +15390,11 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                 ctxt,
                                 XML_RELAXNG_ERR_DATATYPE,
                                 (*define).name,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                                 0 as std::ffi::c_int,
                             );
                         } else if ret == 0 as std::ffi::c_int {
-                            (*(*ctxt).state).seq = 0 as xmlNodePtr;
+                            (*(*ctxt).state).seq = NULL as xmlNodePtr;
                         }
                         if !content.is_null() {
                             xmlFree.expect("non-null function pointer")(
@@ -15419,7 +15407,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
             current_block_441 = 4865434634863145861;
         }
         7 => {
-            let mut content_0: *mut xmlChar = 0 as *mut xmlChar;
+            let mut content_0: *mut xmlChar = NULL as *mut xmlChar;
             let mut oldvalue: *mut xmlChar = 0 as *mut xmlChar;
             let mut child_0: xmlNodePtr = 0 as *mut xmlNode;
             child_0 = node;
@@ -15431,7 +15419,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                         ctxt,
                         XML_RELAXNG_ERR_VALELEM,
                         (*(*node).parent).name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                         0 as std::ffi::c_int,
                     );
                     ret = -(1 as std::ffi::c_int);
@@ -15480,11 +15468,11 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                 ctxt,
                                 XML_RELAXNG_ERR_VALUE,
                                 (*define).name,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                                 0 as std::ffi::c_int,
                             );
                         } else if ret == 0 as std::ffi::c_int {
-                            (*(*ctxt).state).seq = 0 as xmlNodePtr;
+                            (*(*ctxt).state).seq = NULL as xmlNodePtr;
                         }
                         if !content_0.is_null() {
                             xmlFree.expect("non-null function pointer")(
@@ -15502,7 +15490,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
             let mut oldvalue_0: *mut xmlChar = 0 as *mut xmlChar;
             let mut oldendvalue: *mut xmlChar = 0 as *mut xmlChar;
             let mut len: std::ffi::c_int = 0;
-            content_1 = 0 as *mut xmlChar;
+            content_1 = NULL as *mut xmlChar;
             child_1 = node;
             while !child_1.is_null() {
                 if (*child_1).type_0 as std::ffi::c_uint
@@ -15512,7 +15500,7 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                         ctxt,
                         XML_RELAXNG_ERR_LISTELEM,
                         (*(*node).parent).name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                         0 as std::ffi::c_int,
                     );
                     ret = -(1 as std::ffi::c_int);
@@ -15564,8 +15552,8 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                             xmlRelaxNGAddValidError(
                                 ctxt,
                                 XML_RELAXNG_ERR_LIST,
-                                0 as *const xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
+                                NULL as *const xmlChar,
                                 0 as std::ffi::c_int,
                             );
                         } else if ret == 0 as std::ffi::c_int && !node.is_null() {
@@ -15598,8 +15586,8 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
     match current_block_441 {
         14217554310789445237 => {
             let mut progress: std::ffi::c_int = 0;
-            let mut states: xmlRelaxNGStatesPtr = 0 as xmlRelaxNGStatesPtr;
-            let mut res: xmlRelaxNGStatesPtr = 0 as xmlRelaxNGStatesPtr;
+            let mut states: xmlRelaxNGStatesPtr = NULL as xmlRelaxNGStatesPtr;
+            let mut res: xmlRelaxNGStatesPtr = NULL as xmlRelaxNGStatesPtr;
             let mut base: std::ffi::c_int = 0;
             let mut j: std::ffi::c_int = 0;
             errNr = (*ctxt).errNr;
@@ -15621,7 +15609,6 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                             ),
                         );
                         j += 1;
-                        j;
                     }
                 }
                 oldflags = (*ctxt).flags;
@@ -15634,12 +15621,12 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                         i = 0 as std::ffi::c_int;
                         while i < (*states).nbState {
                             (*ctxt).state = *((*states).tabState).offset(i as isize);
-                            (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+                            (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
                             ret = xmlRelaxNGValidateDefinitionList(ctxt, (*define).content);
                             if ret == 0 as std::ffi::c_int {
                                 if !((*ctxt).state).is_null() {
                                     tmp = xmlRelaxNGAddStates(ctxt, res, (*ctxt).state);
-                                    (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+                                    (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
                                     if tmp == 1 as std::ffi::c_int {
                                         progress = 1 as std::ffi::c_int;
                                     }
@@ -15655,28 +15642,26 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                             progress = 1 as std::ffi::c_int;
                                         }
                                         j += 1;
-                                        j;
                                     }
                                     xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
-                                    (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+                                    (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
                                 }
                             } else if !((*ctxt).state).is_null() {
                                 xmlRelaxNGFreeValidState(ctxt, (*ctxt).state);
-                                (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+                                (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
                             }
                             i += 1;
-                            i;
                         }
                     } else {
                         ret = xmlRelaxNGValidateDefinitionList(ctxt, (*define).content);
                         if ret != 0 as std::ffi::c_int {
                             xmlRelaxNGFreeValidState(ctxt, (*ctxt).state);
-                            (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+                            (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
                         } else {
                             base = (*res).nbState;
                             if !((*ctxt).state).is_null() {
                                 tmp = xmlRelaxNGAddStates(ctxt, res, (*ctxt).state);
-                                (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+                                (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
                                 if tmp == 1 as std::ffi::c_int {
                                     progress = 1 as std::ffi::c_int;
                                 }
@@ -15692,14 +15677,13 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                         progress = 1 as std::ffi::c_int;
                                     }
                                     j += 1;
-                                    j;
                                 }
                                 if states.is_null() {
                                     states = (*ctxt).states;
                                 } else {
                                     xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
                                 }
-                                (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+                                (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
                             }
                         }
                     }
@@ -15730,7 +15714,6 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
                                     ),
                                 );
                                 i += 1;
-                                i;
                             }
                             (*ctxt).states = states;
                         }
@@ -15750,7 +15733,6 @@ unsafe extern "C" fn xmlRelaxNGValidateState(
         _ => {}
     }
     (*ctxt).depth -= 1;
-    (*ctxt).depth;
     return ret;
 }
 #[c2rust::src_loc = "10628:1"]
@@ -15773,13 +15755,13 @@ unsafe extern "C" fn xmlRelaxNGValidateDefinition(
             10639 as std::ffi::c_int,
         );
         xmlRelaxNGFreeValidState(ctxt, (*ctxt).state);
-        (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+        (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
     }
     if ((*ctxt).states).is_null() || (*(*ctxt).states).nbState == 1 as std::ffi::c_int {
         if !((*ctxt).states).is_null() {
             (*ctxt).state = *((*(*ctxt).states).tabState).offset(0 as std::ffi::c_int as isize);
             xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
-            (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+            (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
         }
         ret = xmlRelaxNGValidateState(ctxt, define);
         if !((*ctxt).state).is_null() && !((*ctxt).states).is_null() {
@@ -15790,25 +15772,25 @@ unsafe extern "C" fn xmlRelaxNGValidateDefinition(
                 10651 as std::ffi::c_int,
             );
             xmlRelaxNGFreeValidState(ctxt, (*ctxt).state);
-            (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+            (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
         }
         if !((*ctxt).states).is_null() && (*(*ctxt).states).nbState == 1 as std::ffi::c_int {
             (*ctxt).state = *((*(*ctxt).states).tabState).offset(0 as std::ffi::c_int as isize);
             xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
-            (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+            (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
         }
         return ret;
     }
     states = (*ctxt).states;
-    (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
-    res = 0 as xmlRelaxNGStatesPtr;
+    (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
+    res = NULL as xmlRelaxNGStatesPtr;
     j = 0 as std::ffi::c_int;
     oldflags = (*ctxt).flags;
     (*ctxt).flags |= FLAGS_IGNORABLE;
     i = 0 as std::ffi::c_int;
     while i < (*states).nbState {
         (*ctxt).state = *((*states).tabState).offset(i as isize);
-        (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+        (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
         ret = xmlRelaxNGValidateState(ctxt, define);
         if !((*ctxt).state).is_null() && !((*ctxt).states).is_null() {
             (*__xmlGenericError()).expect("non-null function pointer")(
@@ -15818,28 +15800,27 @@ unsafe extern "C" fn xmlRelaxNGValidateDefinition(
                 10676 as std::ffi::c_int,
             );
             xmlRelaxNGFreeValidState(ctxt, (*ctxt).state);
-            (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+            (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
         }
         if ret == 0 as std::ffi::c_int {
             if ((*ctxt).states).is_null() {
                 if !res.is_null() {
                     xmlRelaxNGAddStates(ctxt, res, (*ctxt).state);
-                    (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+                    (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
                 } else {
                     let fresh55 = j;
                     j = j + 1;
                     let ref mut fresh56 = *((*states).tabState).offset(fresh55 as isize);
                     *fresh56 = (*ctxt).state;
-                    (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+                    (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
                 }
             } else if res.is_null() {
                 res = (*ctxt).states;
-                (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+                (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
                 k = 0 as std::ffi::c_int;
                 while k < j {
                     xmlRelaxNGAddStates(ctxt, res, *((*states).tabState).offset(k as isize));
                     k += 1;
-                    k;
                 }
             } else {
                 k = 0 as std::ffi::c_int;
@@ -15850,26 +15831,23 @@ unsafe extern "C" fn xmlRelaxNGValidateDefinition(
                         *((*(*ctxt).states).tabState).offset(k as isize),
                     );
                     k += 1;
-                    k;
                 }
                 xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
-                (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+                (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
             }
         } else if !((*ctxt).state).is_null() {
             xmlRelaxNGFreeValidState(ctxt, (*ctxt).state);
-            (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+            (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
         } else if !((*ctxt).states).is_null() {
             k = 0 as std::ffi::c_int;
             while k < (*(*ctxt).states).nbState {
                 xmlRelaxNGFreeValidState(ctxt, *((*(*ctxt).states).tabState).offset(k as isize));
                 k += 1;
-                k;
             }
             xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
-            (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+            (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
         }
         i += 1;
-        i;
     }
     (*ctxt).flags = oldflags;
     if !res.is_null() {
@@ -15889,7 +15867,7 @@ unsafe extern "C" fn xmlRelaxNGValidateDefinition(
         xmlRelaxNGFreeStates(ctxt, states);
         if !((*ctxt).states).is_null() {
             xmlRelaxNGFreeStates(ctxt, (*ctxt).states);
-            (*ctxt).states = 0 as xmlRelaxNGStatesPtr;
+            (*ctxt).states = NULL as xmlRelaxNGStatesPtr;
         }
     }
     if !((*ctxt).state).is_null() && !((*ctxt).states).is_null() {
@@ -15900,7 +15878,7 @@ unsafe extern "C" fn xmlRelaxNGValidateDefinition(
             10742 as std::ffi::c_int,
         );
         xmlRelaxNGFreeValidState(ctxt, (*ctxt).state);
-        (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+        (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
     }
     return ret;
 }
@@ -15924,13 +15902,13 @@ unsafe extern "C" fn xmlRelaxNGValidateDocument(
         xmlRelaxNGAddValidError(
             ctxt,
             XML_RELAXNG_ERR_NOGRAMMAR,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
         );
         return -(1 as std::ffi::c_int);
     }
-    state = xmlRelaxNGNewValidState(ctxt, 0 as xmlNodePtr);
+    state = xmlRelaxNGNewValidState(ctxt, NULL as xmlNodePtr);
     (*ctxt).state = state;
     ret = xmlRelaxNGValidateDefinition(ctxt, (*grammar).start);
     if !((*ctxt).state).is_null() && !((*state).seq).is_null() {
@@ -15942,8 +15920,8 @@ unsafe extern "C" fn xmlRelaxNGValidateDocument(
                 xmlRelaxNGAddValidError(
                     ctxt,
                     XML_RELAXNG_ERR_EXTRADATA,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                 );
                 ret = -(1 as std::ffi::c_int);
@@ -15962,15 +15940,14 @@ unsafe extern "C" fn xmlRelaxNGValidateDocument(
             }
             xmlRelaxNGFreeValidState(ctxt, state);
             i += 1;
-            i;
         }
         if tmp == -(1 as std::ffi::c_int) {
             if ret != -(1 as std::ffi::c_int) {
                 xmlRelaxNGAddValidError(
                     ctxt,
                     XML_RELAXNG_ERR_EXTRADATA,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                 );
                 ret = -(1 as std::ffi::c_int);
@@ -15979,7 +15956,7 @@ unsafe extern "C" fn xmlRelaxNGValidateDocument(
     }
     if !((*ctxt).state).is_null() {
         xmlRelaxNGFreeValidState(ctxt, (*ctxt).state);
-        (*ctxt).state = 0 as xmlRelaxNGValidStatePtr;
+        (*ctxt).state = NULL as xmlRelaxNGValidStatePtr;
     }
     if ret != 0 as std::ffi::c_int {
         xmlRelaxNGDumpValidError(ctxt);
@@ -16036,14 +16013,14 @@ unsafe extern "C" fn xmlRelaxNGCleanPSVI(mut node: xmlNodePtr) {
     }
     if (*node).type_0 as std::ffi::c_uint == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
     {
-        (*node).psvi = 0 as *mut std::ffi::c_void;
+        (*node).psvi = NULL as *mut std::ffi::c_void;
     }
     cur = (*node).children as xmlNodePtr;
     while !cur.is_null() {
         if (*cur).type_0 as std::ffi::c_uint
             == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
         {
-            (*cur).psvi = 0 as *mut std::ffi::c_void;
+            (*cur).psvi = NULL as *mut std::ffi::c_void;
             if !((*cur).children).is_null() {
                 cur = (*cur).children as xmlNodePtr;
                 continue;
@@ -16058,7 +16035,7 @@ unsafe extern "C" fn xmlRelaxNGCleanPSVI(mut node: xmlNodePtr) {
                     break;
                 }
                 if cur == node {
-                    cur = 0 as xmlNodePtr;
+                    cur = NULL as xmlNodePtr;
                     break;
                 } else if !((*cur).next).is_null() {
                     cur = (*cur).next as xmlNodePtr;
@@ -16081,7 +16058,7 @@ pub unsafe extern "C" fn xmlRelaxNGNewValidCtxt(
     ) as xmlRelaxNGValidCtxtPtr;
     if ret.is_null() {
         xmlRngVErrMemory(
-            0 as xmlRelaxNGValidCtxtPtr,
+            NULL as xmlRelaxNGValidCtxtPtr,
             b"building context\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlRelaxNGValidCtxtPtr;
@@ -16096,14 +16073,14 @@ pub unsafe extern "C" fn xmlRelaxNGNewValidCtxt(
     (*ret).userData = *__xmlGenericErrorContext();
     (*ret).errNr = 0 as std::ffi::c_int;
     (*ret).errMax = 0 as std::ffi::c_int;
-    (*ret).err = 0 as xmlRelaxNGValidErrorPtr;
-    (*ret).errTab = 0 as xmlRelaxNGValidErrorPtr;
+    (*ret).err = NULL as xmlRelaxNGValidErrorPtr;
+    (*ret).errTab = NULL as xmlRelaxNGValidErrorPtr;
     if !schema.is_null() {
         (*ret).idref = (*schema).idref;
     }
-    (*ret).states = 0 as xmlRelaxNGStatesPtr;
-    (*ret).freeState = 0 as xmlRelaxNGStatesPtr;
-    (*ret).freeStates = 0 as *mut xmlRelaxNGStatesPtr;
+    (*ret).states = NULL as xmlRelaxNGStatesPtr;
+    (*ret).freeState = NULL as xmlRelaxNGStatesPtr;
+    (*ret).freeStates = NULL as *mut xmlRelaxNGStatesPtr;
     (*ret).errNo = XML_RELAXNG_OK as std::ffi::c_int;
     return ret;
 }
@@ -16115,29 +16092,27 @@ pub unsafe extern "C" fn xmlRelaxNGFreeValidCtxt(mut ctxt: xmlRelaxNGValidCtxtPt
         return;
     }
     if !((*ctxt).states).is_null() {
-        xmlRelaxNGFreeStates(0 as xmlRelaxNGValidCtxtPtr, (*ctxt).states);
+        xmlRelaxNGFreeStates(NULL as xmlRelaxNGValidCtxtPtr, (*ctxt).states);
     }
     if !((*ctxt).freeState).is_null() {
         k = 0 as std::ffi::c_int;
         while k < (*(*ctxt).freeState).nbState {
             xmlRelaxNGFreeValidState(
-                0 as xmlRelaxNGValidCtxtPtr,
+                NULL as xmlRelaxNGValidCtxtPtr,
                 *((*(*ctxt).freeState).tabState).offset(k as isize),
             );
             k += 1;
-            k;
         }
-        xmlRelaxNGFreeStates(0 as xmlRelaxNGValidCtxtPtr, (*ctxt).freeState);
+        xmlRelaxNGFreeStates(NULL as xmlRelaxNGValidCtxtPtr, (*ctxt).freeState);
     }
     if !((*ctxt).freeStates).is_null() {
         k = 0 as std::ffi::c_int;
         while k < (*ctxt).freeStatesNr {
             xmlRelaxNGFreeStates(
-                0 as xmlRelaxNGValidCtxtPtr,
+                NULL as xmlRelaxNGValidCtxtPtr,
                 *((*ctxt).freeStates).offset(k as isize),
             );
             k += 1;
-            k;
         }
         xmlFree.expect("non-null function pointer")((*ctxt).freeStates as *mut std::ffi::c_void);
     }
@@ -16169,7 +16144,8 @@ pub unsafe extern "C" fn xmlRelaxNGSetValidErrors(
     (*ctxt).error = err;
     (*ctxt).warning = warn;
     (*ctxt).userData = ctx;
-    (*ctxt).serror = None;
+    (*ctxt).serror =
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t);
 }
 #[no_mangle]
 #[c2rust::src_loc = "11009:1"]
@@ -16182,8 +16158,12 @@ pub unsafe extern "C" fn xmlRelaxNGSetValidStructuredErrors(
         return;
     }
     (*ctxt).serror = serror;
-    (*ctxt).error = None;
-    (*ctxt).warning = None;
+    (*ctxt).error = ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGValidityErrorFunc>(
+        NULL as libc::intptr_t,
+    );
+    (*ctxt).warning = ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGValidityWarningFunc>(
+        NULL as libc::intptr_t,
+    );
     (*ctxt).userData = ctx;
 }
 #[no_mangle]

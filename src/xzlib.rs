@@ -21,6 +21,8 @@ pub mod types_h {
 pub mod stdio_h {
     #[c2rust::src_loc = "78:1"]
     pub type ssize_t = __ssize_t;
+    #[c2rust::src_loc = "100:9"]
+    pub const BUFSIZ: std::ffi::c_int = unsafe { 8192 as std::ffi::c_int };
     use super::types_h::__ssize_t;
     extern "C" {
         #[c2rust::src_loc = "365:1"]
@@ -73,14 +75,25 @@ pub mod zlib_h {
     pub type z_stream = z_stream_s;
     #[c2rust::src_loc = "108:1"]
     pub type z_streamp = *mut z_stream;
+    #[c2rust::src_loc = "40:9"]
+    pub const ZLIB_VERSION: [std::ffi::c_char; 6] =
+        unsafe { *::core::mem::transmute::<&[u8; 6], &[std::ffi::c_char; 6]>(b"1.3.1\0") };
     #[c2rust::src_loc = "168:9"]
-    pub const Z_NO_FLUSH: std::ffi::c_int = 0 as std::ffi::c_int;
+    pub const Z_NO_FLUSH: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
     #[c2rust::src_loc = "177:9"]
-    pub const Z_OK: std::ffi::c_int = 0 as std::ffi::c_int;
+    pub const Z_OK: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
     #[c2rust::src_loc = "178:9"]
-    pub const Z_STREAM_END: std::ffi::c_int = 1 as std::ffi::c_int;
+    pub const Z_STREAM_END: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
     #[c2rust::src_loc = "179:9"]
-    pub const Z_NEED_DICT: std::ffi::c_int = 2 as std::ffi::c_int;
+    pub const Z_NEED_DICT: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
+    #[c2rust::src_loc = "181:9"]
+    pub const Z_STREAM_ERROR: std::ffi::c_int = unsafe { -(2 as std::ffi::c_int) };
+    #[c2rust::src_loc = "182:9"]
+    pub const Z_DATA_ERROR: std::ffi::c_int = unsafe { -(3 as std::ffi::c_int) };
+    #[c2rust::src_loc = "183:9"]
+    pub const Z_MEM_ERROR: std::ffi::c_int = unsafe { -(4 as std::ffi::c_int) };
+    #[c2rust::src_loc = "212:9"]
+    pub const Z_NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
     use super::zconf_h::{uInt, uLong, voidpf, Bytef};
     extern "C" {
         #[c2rust::src_loc = "84:8"]
@@ -356,7 +369,7 @@ pub mod errno_h {
 #[c2rust::header_src = "/usr/include/fcntl.h:26"]
 pub mod fcntl_h {
     #[c2rust::src_loc = "138:10"]
-    pub const SEEK_CUR: std::ffi::c_int = 1 as std::ffi::c_int;
+    pub const SEEK_CUR: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
     extern "C" {
         #[c2rust::src_loc = "212:1"]
         pub fn open(
@@ -398,9 +411,9 @@ pub mod stdlib_h {
 #[c2rust::header_src = "/usr/include/stdint.h:38"]
 pub mod stdint_h {
     #[c2rust::src_loc = "118:10"]
-    pub const UINT32_MAX: std::ffi::c_uint = 4294967295 as std::ffi::c_uint;
+    pub const UINT32_MAX: std::ffi::c_uint = unsafe { 4294967295 as std::ffi::c_uint };
     #[c2rust::src_loc = "119:10"]
-    pub const UINT64_MAX: std::ffi::c_ulong = 18446744073709551615 as std::ffi::c_ulong;
+    pub const UINT64_MAX: std::ffi::c_ulong = unsafe { 18446744073709551615 as std::ffi::c_ulong };
 }
 #[c2rust::header_src = "/usr/include/lzma/container.h:38"]
 pub mod container_h {
@@ -428,8 +441,14 @@ pub mod globals_h {
 #[c2rust::header_src = "/usr/include/bits/fcntl-linux.h:26"]
 pub mod fcntl_linux_h {
     #[c2rust::src_loc = "43:9"]
-    pub const O_RDONLY: std::ffi::c_int = 0 as std::ffi::c_int;
+    pub const O_RDONLY: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:32"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::base_h::{
     lzma_action, lzma_allocator, lzma_code, lzma_end, lzma_internal, lzma_internal_s,
@@ -453,7 +472,7 @@ pub use self::lzma12_h::{
 };
 pub use self::stdint_h::{UINT32_MAX, UINT64_MAX};
 pub use self::stdint_uintn_h::{uint32_t, uint64_t, uint8_t};
-pub use self::stdio_h::{sprintf, ssize_t};
+pub use self::stdio_h::{sprintf, ssize_t, BUFSIZ};
 use self::stdlib_h::free;
 use self::string_h::{memcmp, memcpy, strcat, strcpy, strerror, strlen};
 pub use self::types_h::{__off64_t, __ssize_t, __uint32_t, __uint64_t, __uint8_t};
@@ -464,7 +483,8 @@ pub use self::xzlib_h::xzFile;
 pub use self::zconf_h::{uInt, uLong, voidpf, Byte, Bytef};
 pub use self::zlib_h::{
     alloc_func, crc32, free_func, inflate, inflateEnd, inflateInit2_, inflateReset, internal_state,
-    z_stream, z_stream_s, z_streamp, Z_NEED_DICT, Z_NO_FLUSH, Z_OK, Z_STREAM_END,
+    z_stream, z_stream_s, z_streamp, ZLIB_VERSION, Z_DATA_ERROR, Z_MEM_ERROR, Z_NEED_DICT,
+    Z_NO_FLUSH, Z_NULL, Z_OK, Z_STREAM_END, Z_STREAM_ERROR,
 };
 #[c2rust::src_loc = "51:1"]
 pub type xz_statep = *mut xz_state;
@@ -498,7 +518,13 @@ pub struct xz_state {
     pub padding2: [std::ffi::c_char; 32],
 }
 #[c2rust::src_loc = "45:9"]
-pub const LOOK: std::ffi::c_int = 0 as std::ffi::c_int;
+pub const LOOK: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+#[c2rust::src_loc = "46:9"]
+pub const COPY: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
+#[c2rust::src_loc = "47:9"]
+pub const GZIP: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
+#[c2rust::src_loc = "48:9"]
+pub const LZMA: std::ffi::c_int = unsafe { 3 as std::ffi::c_int };
 #[c2rust::src_loc = "88:1"]
 unsafe extern "C" fn xz_error(
     mut state: xz_statep,
@@ -509,7 +535,7 @@ unsafe extern "C" fn xz_error(
         if (*state).err != LZMA_MEM_ERROR as std::ffi::c_int {
             xmlFree.expect("non-null function pointer")((*state).msg as *mut std::ffi::c_void);
         }
-        (*state).msg = 0 as *mut std::ffi::c_char;
+        (*state).msg = NULL as *mut std::ffi::c_char;
     }
     (*state).err = err;
     if msg.is_null() {
@@ -547,7 +573,7 @@ unsafe extern "C" fn xz_reset(mut state: xz_statep) {
     xz_error(
         state,
         LZMA_OK as std::ffi::c_int,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
     );
     (*state).pos = 0 as uint64_t;
     (*state).strm.avail_in = 0 as size_t;
@@ -564,18 +590,18 @@ unsafe extern "C" fn xz_open(
         xmlMalloc.expect("non-null function pointer")(::core::mem::size_of::<xz_state>() as size_t)
             as xz_statep;
     if state.is_null() {
-        return 0 as xzFile;
+        return NULL as xzFile;
     }
     (*state).size = 0 as std::ffi::c_uint;
-    (*state).want = 8192 as std::ffi::c_uint;
-    (*state).msg = 0 as *mut std::ffi::c_char;
+    (*state).want = BUFSIZ as std::ffi::c_uint;
+    (*state).msg = NULL as *mut std::ffi::c_char;
     (*state).init = 0 as std::ffi::c_int;
     (*state).path =
         xmlMalloc.expect("non-null function pointer")((strlen(path)).wrapping_add(1 as size_t))
             as *mut std::ffi::c_char;
     if ((*state).path).is_null() {
         xmlFree.expect("non-null function pointer")(state as *mut std::ffi::c_void);
-        return 0 as xzFile;
+        return NULL as xzFile;
     }
     strcpy((*state).path, path);
     (*state).fd = if fd != -(1 as std::ffi::c_int) {
@@ -586,7 +612,7 @@ unsafe extern "C" fn xz_open(
     if (*state).fd == -(1 as std::ffi::c_int) {
         xmlFree.expect("non-null function pointer")((*state).path as *mut std::ffi::c_void);
         xmlFree.expect("non-null function pointer")(state as *mut std::ffi::c_void);
-        return 0 as xzFile;
+        return NULL as xzFile;
     }
     (*state).start = lseek((*state).fd, 0 as __off64_t, SEEK_CUR) as uint64_t;
     if (*state).start == -(1 as std::ffi::c_int) as uint64_t {
@@ -606,8 +632,8 @@ unsafe extern "C" fn xz_compressed(mut f: xzFile) -> std::ffi::c_int {
         return -(1 as std::ffi::c_int);
     }
     match (*state).how {
-        1 => return 0 as std::ffi::c_int,
-        2 | 3 => return 1 as std::ffi::c_int,
+        COPY => return 0 as std::ffi::c_int,
+        GZIP | LZMA => return 1 as std::ffi::c_int,
         _ => {}
     }
     return -(1 as std::ffi::c_int);
@@ -639,7 +665,7 @@ pub unsafe extern "C" fn __libxml2_xzdopen(
         )) as *mut std::ffi::c_char;
         path.is_null()
     } {
-        return 0 as xzFile;
+        return NULL as xzFile;
     }
     sprintf(
         path,
@@ -740,7 +766,7 @@ unsafe extern "C" fn is_format_lzma(mut state: xz_statep) -> std::ffi::c_int {
     filter.id = 0x4000000000000001 as std::ffi::c_ulong as lzma_vli;
     if lzma_properties_decode(
         &mut filter,
-        0 as *const lzma_allocator,
+        NULL as *const lzma_allocator,
         (*state).in_0,
         5 as size_t,
     ) as std::ffi::c_uint
@@ -759,7 +785,6 @@ unsafe extern "C" fn is_format_lzma(mut state: xz_statep) -> std::ffi::c_int {
         d |= d >> 8 as std::ffi::c_int;
         d |= d >> 16 as std::ffi::c_int;
         d = d.wrapping_add(1);
-        d;
         if d != dict_size || dict_size == 0 as uint32_t {
             return 0 as std::ffi::c_int;
         }
@@ -771,7 +796,6 @@ unsafe extern "C" fn is_format_lzma(mut state: xz_statep) -> std::ffi::c_int {
             as uint64_t)
             << i.wrapping_mul(8 as size_t);
         i = i.wrapping_add(1);
-        i;
     }
     if uncompressed_size != UINT64_MAX as uint64_t
         && uncompressed_size > (1 as uint64_t) << 38 as std::ffi::c_int
@@ -794,7 +818,6 @@ unsafe extern "C" fn gz_next4(
         -(1 as std::ffi::c_int)
     } else {
         (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-        (*strm).avail_in;
         let fresh0 = (*strm).next_in;
         (*strm).next_in = ((*strm).next_in).offset(1);
         *fresh0 as std::ffi::c_int
@@ -807,7 +830,6 @@ unsafe extern "C" fn gz_next4(
                 -(1 as std::ffi::c_int)
             } else {
                 (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                (*strm).avail_in;
                 let fresh1 = (*strm).next_in;
                 (*strm).next_in = ((*strm).next_in).offset(1);
                 *fresh1 as std::ffi::c_int
@@ -823,7 +845,6 @@ unsafe extern "C" fn gz_next4(
                 -(1 as std::ffi::c_int)
             } else {
                 (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                (*strm).avail_in;
                 let fresh2 = (*strm).next_in;
                 (*strm).next_in = ((*strm).next_in).offset(1);
                 *fresh2 as std::ffi::c_int
@@ -837,7 +858,6 @@ unsafe extern "C" fn gz_next4(
         -(1 as std::ffi::c_int)
     } else {
         (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-        (*strm).avail_in;
         let fresh3 = (*strm).next_in;
         (*strm).next_in = ((*strm).next_in).offset(1);
         *fresh3 as std::ffi::c_int
@@ -854,18 +874,18 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
     let mut strm: *mut lzma_stream = &mut (*state).strm;
     let mut init: lzma_stream = {
         let mut init = lzma_stream {
-            next_in: 0 as *const uint8_t,
+            next_in: NULL as *const uint8_t,
             avail_in: 0 as size_t,
             total_in: 0 as uint64_t,
-            next_out: 0 as *mut uint8_t,
+            next_out: NULL as *mut uint8_t,
             avail_out: 0 as size_t,
             total_out: 0 as uint64_t,
-            allocator: 0 as *const lzma_allocator,
-            internal: 0 as *mut lzma_internal,
-            reserved_ptr1: 0 as *mut std::ffi::c_void,
-            reserved_ptr2: 0 as *mut std::ffi::c_void,
-            reserved_ptr3: 0 as *mut std::ffi::c_void,
-            reserved_ptr4: 0 as *mut std::ffi::c_void,
+            allocator: NULL as *const lzma_allocator,
+            internal: NULL as *mut lzma_internal,
+            reserved_ptr1: NULL as *mut std::ffi::c_void,
+            reserved_ptr2: NULL as *mut std::ffi::c_void,
+            reserved_ptr3: NULL as *mut std::ffi::c_void,
+            reserved_ptr4: NULL as *mut std::ffi::c_void,
             seek_pos: 0 as uint64_t,
             reserved_int2: 0 as uint64_t,
             reserved_int3: 0 as size_t,
@@ -900,7 +920,7 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
         (*state).size = (*state).want;
         (*state).strm = init;
         (*state).strm.avail_in = 0 as size_t;
-        (*state).strm.next_in = 0 as *const uint8_t;
+        (*state).strm.next_in = NULL as *const uint8_t;
         if lzma_auto_decoder(&mut (*state).strm, 100000000 as uint64_t, 0 as uint32_t)
             as std::ffi::c_uint
             != LZMA_OK as std::ffi::c_int as std::ffi::c_uint
@@ -915,16 +935,18 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
             );
             return -(1 as std::ffi::c_int);
         }
-        (*state).zstrm.zalloc = None;
-        (*state).zstrm.zfree = None;
-        (*state).zstrm.opaque = 0 as voidpf;
+        (*state).zstrm.zalloc =
+            ::core::mem::transmute::<libc::intptr_t, alloc_func>(Z_NULL as libc::intptr_t);
+        (*state).zstrm.zfree =
+            ::core::mem::transmute::<libc::intptr_t, free_func>(Z_NULL as libc::intptr_t);
+        (*state).zstrm.opaque = Z_NULL as voidpf;
         (*state).zstrm.avail_in = 0 as uInt;
-        (*state).zstrm.next_in = 0 as *mut Bytef;
+        (*state).zstrm.next_in = Z_NULL as *mut Bytef;
         if (*state).init == 0 as std::ffi::c_int {
             if inflateInit2_(
                 &mut (*state).zstrm,
                 -(15 as std::ffi::c_int),
-                b"1.3.1\0" as *const u8 as *const std::ffi::c_char,
+                ZLIB_VERSION.as_ptr(),
                 ::core::mem::size_of::<z_stream>() as std::ffi::c_int,
             ) != Z_OK
             {
@@ -950,7 +972,7 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
         }
     }
     if is_format_xz(state) != 0 || is_format_lzma(state) != 0 {
-        (*state).how = 3 as std::ffi::c_int;
+        (*state).how = LZMA;
         (*state).direct = 0 as std::ffi::c_int;
         return 0 as std::ffi::c_int;
     }
@@ -958,9 +980,7 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
         == 31 as std::ffi::c_int
     {
         (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-        (*strm).avail_in;
         (*strm).next_in = ((*strm).next_in).offset(1);
-        (*strm).next_in;
         if (*strm).avail_in == 0 as size_t && xz_avail(state) == -(1 as std::ffi::c_int) {
             return -(1 as std::ffi::c_int);
         }
@@ -969,9 +989,7 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                 == 139 as std::ffi::c_int
         {
             (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-            (*strm).avail_in;
             (*strm).next_in = ((*strm).next_in).offset(1);
-            (*strm).next_in;
             if (if (*strm).avail_in == 0 as size_t && xz_avail(state) == -(1 as std::ffi::c_int) {
                 -(1 as std::ffi::c_int)
             } else {
@@ -979,7 +997,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                     -(1 as std::ffi::c_int)
                 } else {
                     (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                    (*strm).avail_in;
                     let fresh4 = (*strm).next_in;
                     (*strm).next_in = ((*strm).next_in).offset(1);
                     *fresh4 as std::ffi::c_int
@@ -1000,7 +1017,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                 -(1 as std::ffi::c_int)
             } else {
                 (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                (*strm).avail_in;
                 let fresh5 = (*strm).next_in;
                 (*strm).next_in = ((*strm).next_in).offset(1);
                 *fresh5 as std::ffi::c_int
@@ -1020,7 +1036,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                     -(1 as std::ffi::c_int);
                 } else {
                     (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                    (*strm).avail_in;
                     let fresh6 = (*strm).next_in;
                     (*strm).next_in = ((*strm).next_in).offset(1);
                     *fresh6;
@@ -1033,7 +1048,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                     -(1 as std::ffi::c_int);
                 } else {
                     (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                    (*strm).avail_in;
                     let fresh7 = (*strm).next_in;
                     (*strm).next_in = ((*strm).next_in).offset(1);
                     *fresh7;
@@ -1046,7 +1060,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                     -(1 as std::ffi::c_int);
                 } else {
                     (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                    (*strm).avail_in;
                     let fresh8 = (*strm).next_in;
                     (*strm).next_in = ((*strm).next_in).offset(1);
                     *fresh8;
@@ -1059,7 +1072,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                     -(1 as std::ffi::c_int);
                 } else {
                     (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                    (*strm).avail_in;
                     let fresh9 = (*strm).next_in;
                     (*strm).next_in = ((*strm).next_in).offset(1);
                     *fresh9;
@@ -1072,7 +1084,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                     -(1 as std::ffi::c_int);
                 } else {
                     (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                    (*strm).avail_in;
                     let fresh10 = (*strm).next_in;
                     (*strm).next_in = ((*strm).next_in).offset(1);
                     *fresh10;
@@ -1085,7 +1096,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                     -(1 as std::ffi::c_int);
                 } else {
                     (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                    (*strm).avail_in;
                     let fresh11 = (*strm).next_in;
                     (*strm).next_in = ((*strm).next_in).offset(1);
                     *fresh11;
@@ -1100,7 +1110,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                     -(1 as std::ffi::c_int)
                 } else {
                     (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                    (*strm).avail_in;
                     let fresh12 = (*strm).next_in;
                     (*strm).next_in = ((*strm).next_in).offset(1);
                     *fresh12 as std::ffi::c_int
@@ -1115,7 +1124,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                             -(1 as std::ffi::c_int)
                         } else {
                             (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                            (*strm).avail_in;
                             let fresh13 = (*strm).next_in;
                             (*strm).next_in = ((*strm).next_in).offset(1);
                             *fresh13 as std::ffi::c_int
@@ -1138,7 +1146,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                             -(1 as std::ffi::c_int)
                         } else {
                             (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                            (*strm).avail_in;
                             let fresh15 = (*strm).next_in;
                             (*strm).next_in = ((*strm).next_in).offset(1);
                             *fresh15 as std::ffi::c_int
@@ -1159,7 +1166,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                         -(1 as std::ffi::c_int)
                     } else {
                         (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                        (*strm).avail_in;
                         let fresh16 = (*strm).next_in;
                         (*strm).next_in = ((*strm).next_in).offset(1);
                         *fresh16 as std::ffi::c_int
@@ -1177,7 +1183,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                         -(1 as std::ffi::c_int)
                     } else {
                         (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                        (*strm).avail_in;
                         let fresh17 = (*strm).next_in;
                         (*strm).next_in = ((*strm).next_in).offset(1);
                         *fresh17 as std::ffi::c_int
@@ -1193,7 +1198,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                         -(1 as std::ffi::c_int);
                     } else {
                         (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                        (*strm).avail_in;
                         let fresh18 = (*strm).next_in;
                         (*strm).next_in = ((*strm).next_in).offset(1);
                         *fresh18;
@@ -1206,7 +1210,6 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                         -(1 as std::ffi::c_int);
                     } else {
                         (*strm).avail_in = ((*strm).avail_in).wrapping_sub(1);
-                        (*strm).avail_in;
                         let fresh19 = (*strm).next_in;
                         (*strm).next_in = ((*strm).next_in).offset(1);
                         *fresh19;
@@ -1214,8 +1217,8 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
                 };
             }
             inflateReset(&mut (*state).zstrm);
-            (*state).zstrm.adler = crc32(0 as uLong, 0 as *const Bytef, 0 as uInt);
-            (*state).how = 2 as std::ffi::c_int;
+            (*state).zstrm.adler = crc32(0 as uLong, Z_NULL as *const Bytef, 0 as uInt);
+            (*state).how = GZIP;
             (*state).direct = 0 as std::ffi::c_int;
             return 0 as std::ffi::c_int;
         } else {
@@ -1235,7 +1238,7 @@ unsafe extern "C" fn xz_head(mut state: xz_statep) -> std::ffi::c_int {
             as std::ffi::c_uint;
         (*strm).avail_in = 0 as size_t;
     }
-    (*state).how = 1 as std::ffi::c_int;
+    (*state).how = COPY;
     (*state).direct = 1 as std::ffi::c_int;
     return 0 as std::ffi::c_int;
 }
@@ -1263,25 +1266,25 @@ unsafe extern "C" fn xz_decomp(mut state: xz_statep) -> std::ffi::c_int {
         if (*state).eof != 0 {
             action = LZMA_FINISH;
         }
-        if (*state).how == 2 as std::ffi::c_int {
+        if (*state).how == GZIP {
             (*state).zstrm.avail_in = (*state).strm.avail_in as uInt;
             (*state).zstrm.next_in = (*state).strm.next_in as *mut Bytef;
             (*state).zstrm.avail_out = (*state).strm.avail_out as uInt;
             (*state).zstrm.next_out = (*state).strm.next_out as *mut Bytef;
             ret = inflate(&mut (*state).zstrm, Z_NO_FLUSH);
-            if ret == -(2 as std::ffi::c_int) || ret == Z_NEED_DICT {
+            if ret == Z_STREAM_ERROR || ret == Z_NEED_DICT {
                 xz_error(
                     state,
-                    -(2 as std::ffi::c_int),
+                    Z_STREAM_ERROR,
                     b"internal error: inflate stream corrupt\0" as *const u8
                         as *const std::ffi::c_char,
                 );
                 return -(1 as std::ffi::c_int);
             }
-            if ret == -(4 as std::ffi::c_int) {
+            if ret == Z_MEM_ERROR {
                 ret = LZMA_MEM_ERROR as std::ffi::c_int;
             }
-            if ret == -(3 as std::ffi::c_int) {
+            if ret == Z_DATA_ERROR {
                 ret = LZMA_DATA_ERROR as std::ffi::c_int;
             }
             if ret == Z_STREAM_END {
@@ -1318,7 +1321,7 @@ unsafe extern "C" fn xz_decomp(mut state: xz_statep) -> std::ffi::c_int {
             );
             return -(1 as std::ffi::c_int);
         }
-        if (*state).how != 2 as std::ffi::c_int
+        if (*state).how != GZIP
             && ret != LZMA_OK as std::ffi::c_int
             && ret != LZMA_STREAM_END as std::ffi::c_int
         {
@@ -1337,7 +1340,7 @@ unsafe extern "C" fn xz_decomp(mut state: xz_statep) -> std::ffi::c_int {
     (*state).next = ((*strm).next_out).offset(-((*state).have as isize)) as *mut std::ffi::c_uchar;
     (*state).zstrm.adler = crc32((*state).zstrm.adler, (*state).next, (*state).have as uInt);
     if ret == LZMA_STREAM_END as std::ffi::c_int {
-        if (*state).how == 2 as std::ffi::c_int {
+        if (*state).how == GZIP {
             if gz_next4(state, &mut crc) == -(1 as std::ffi::c_int)
                 || gz_next4(state, &mut len) == -(1 as std::ffi::c_int)
             {
@@ -1365,9 +1368,9 @@ unsafe extern "C" fn xz_decomp(mut state: xz_statep) -> std::ffi::c_int {
                 return -(1 as std::ffi::c_int);
             }
             (*state).strm.avail_in = 0 as size_t;
-            (*state).strm.next_in = 0 as *const uint8_t;
+            (*state).strm.next_in = NULL as *const uint8_t;
             (*state).strm.avail_out = 0 as size_t;
-            (*state).strm.next_out = 0 as *mut uint8_t;
+            (*state).strm.next_out = NULL as *mut uint8_t;
         } else if (*strm).avail_in != 0 as size_t || (*state).eof == 0 {
             xz_error(
                 state,
@@ -1391,7 +1394,7 @@ unsafe extern "C" fn xz_make(mut state: xz_statep) -> std::ffi::c_int {
             return 0 as std::ffi::c_int;
         }
     }
-    if (*state).how == 1 as std::ffi::c_int {
+    if (*state).how == COPY {
         if xz_load(
             state,
             (*state).out,
@@ -1402,7 +1405,7 @@ unsafe extern "C" fn xz_make(mut state: xz_statep) -> std::ffi::c_int {
             return -(1 as std::ffi::c_int);
         }
         (*state).next = (*state).out;
-    } else if (*state).how == 3 as std::ffi::c_int || (*state).how == 2 as std::ffi::c_int {
+    } else if (*state).how == LZMA || (*state).how == GZIP {
         (*strm).avail_out = ((*state).size << 1 as std::ffi::c_int) as size_t;
         (*strm).next_out = (*state).out as *mut uint8_t;
         if xz_decomp(state) == -(1 as std::ffi::c_int) {
@@ -1495,7 +1498,7 @@ pub unsafe extern "C" fn __libxml2_xzread(
                 }
                 current_block_39 = 4166486009154926805;
             } else {
-                if (*state).how == 1 as std::ffi::c_int {
+                if (*state).how == COPY {
                     if xz_load(state, buf as *mut std::ffi::c_uchar, len, &mut n)
                         == -(1 as std::ffi::c_int)
                     {

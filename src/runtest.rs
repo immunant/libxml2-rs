@@ -1125,11 +1125,11 @@ pub mod parser_h {
     #[c2rust::src_loc = "1090:5"]
     pub const XML_PARSE_RECOVER: C2RustUnnamed_1 = 1;
     #[c2rust::src_loc = "139:9"]
-    pub const XML_DETECT_IDS: std::ffi::c_int = 2 as std::ffi::c_int;
+    pub const XML_DETECT_IDS: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
     #[c2rust::src_loc = "148:9"]
-    pub const XML_COMPLETE_ATTRS: std::ffi::c_int = 4 as std::ffi::c_int;
+    pub const XML_COMPLETE_ATTRS: std::ffi::c_int = unsafe { 4 as std::ffi::c_int };
     #[c2rust::src_loc = "671:9"]
-    pub const XML_SAX2_MAGIC: std::ffi::c_uint = 0xdeedbeaf as std::ffi::c_uint;
+    pub const XML_SAX2_MAGIC: std::ffi::c_uint = unsafe { 0xdeedbeaf as std::ffi::c_uint };
     use super::dict_h::xmlDictPtr;
     use super::hash_h::xmlHashTablePtr;
     use super::tree_h::{
@@ -3599,6 +3599,9 @@ pub mod glob_h {
             unsafe extern "C" fn(*const std::ffi::c_char, *mut std::ffi::c_void) -> std::ffi::c_int,
         >,
     }
+    #[c2rust::src_loc = "42:9"]
+    pub const GLOB_DOOFFS: std::ffi::c_int =
+        unsafe { (1 as std::ffi::c_int) << 3 as std::ffi::c_int };
     extern "C" {
         #[c2rust::src_loc = "163:1"]
         pub fn glob(
@@ -3806,16 +3809,28 @@ pub mod catalog_h {
         pub fn xmlCatalogCleanup();
     }
 }
+#[c2rust::header_src = "/usr/include/bits/stat.h:22"]
+pub mod bits_stat_h {
+    #[c2rust::src_loc = "29:9"]
+    pub const __S_IFMT: std::ffi::c_int = unsafe { 0o170000 as std::ffi::c_int };
+}
 #[c2rust::header_src = "/usr/include/bits/fcntl-linux.h:23"]
 pub mod fcntl_linux_h {
     #[c2rust::src_loc = "43:9"]
-    pub const O_RDONLY: std::ffi::c_int = 0 as std::ffi::c_int;
+    pub const O_RDONLY: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
     #[c2rust::src_loc = "44:9"]
-    pub const O_WRONLY: std::ffi::c_int = 0o1 as std::ffi::c_int;
+    pub const O_WRONLY: std::ffi::c_int = unsafe { 0o1 as std::ffi::c_int };
     #[c2rust::src_loc = "47:10"]
-    pub const O_CREAT: std::ffi::c_int = 0o100 as std::ffi::c_int;
+    pub const O_CREAT: std::ffi::c_int = unsafe { 0o100 as std::ffi::c_int };
     #[c2rust::src_loc = "56:10"]
-    pub const O_TRUNC: std::ffi::c_int = 0o1000 as std::ffi::c_int;
+    pub const O_TRUNC: std::ffi::c_int = unsafe { 0o1000 as std::ffi::c_int };
+}
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:25"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL_0: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
 }
 #[c2rust::header_src = "/usr/include/pthread.h:4160"]
 pub mod pthread_h {
@@ -3842,7 +3857,6 @@ pub use self::__stddef_size_t_h::size_t;
 pub use self::c14n_h::{
     xmlC14NDocDumpMemory, C2RustUnnamed_3, XML_C14N_1_0, XML_C14N_1_1, XML_C14N_EXCLUSIVE_1_0,
 };
-use self::catalog_h::{xmlCatalogCleanup, xmlLoadCatalog};
 pub use self::dict_h::{_xmlDict, xmlDict, xmlDictPtr};
 pub use self::encoding_h::{
     _xmlCharEncodingHandler, xmlCharEncCloseFunc, xmlCharEncoding, xmlCharEncodingHandler,
@@ -3863,8 +3877,7 @@ pub use self::entities_h::{
     XML_INTERNAL_GENERAL_ENTITY, XML_INTERNAL_PARAMETER_ENTITY, XML_INTERNAL_PREDEFINED_ENTITY,
 };
 use self::fcntl_h::open;
-pub use self::fcntl_linux_h::{O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY};
-pub use self::glob_h::{__size_t, glob, glob_t, globfree};
+pub use self::glob_h::{__size_t, glob, glob_t, globfree, GLOB_DOOFFS};
 use self::globals_h::{
     __xmlDoValidityCheckingDefaultValue, __xmlGenericError, __xmlGenericErrorContext,
     __xmlGetWarningsDefaultValue, __xmlLoadExtDtdDefaultValue, xmlFree, xmlMalloc, xmlRealloc,
@@ -3904,7 +3917,6 @@ pub use self::pattern_h::{
     xmlPatternGetStreamCtxt, xmlPatternMatch, xmlPatternPtr, xmlPatterncompile, xmlStreamCtxt,
     xmlStreamCtxtPtr, xmlStreamPop, xmlStreamPush,
 };
-use self::pthread_h::{pthread_create, pthread_join};
 pub use self::pthreadtypes_h::{pthread_attr_t, pthread_t};
 pub use self::relaxng_h::{
     _xmlRelaxNG, _xmlRelaxNGParserCtxt, _xmlRelaxNGValidCtxt, xmlRelaxNG, xmlRelaxNGFree,
@@ -4274,6 +4286,11 @@ pub use self::HTMLparser_h::{
     htmlReadFile, htmlSAXHandlerPtr, htmlSAXParseFile,
 };
 use self::HTMLtree_h::htmlDocDumpMemory;
+pub use self::__stddef_null_h::{NULL, NULL_0};
+pub use self::bits_stat_h::__S_IFMT;
+use self::catalog_h::{xmlCatalogCleanup, xmlLoadCatalog};
+pub use self::fcntl_linux_h::{O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY};
+use self::pthread_h::{pthread_create, pthread_join};
 #[c2rust::src_loc = "92:1"]
 pub type functest = Option<
     unsafe extern "C" fn(
@@ -4304,8 +4321,11 @@ pub struct xmlThreadParams {
     pub filename: *const std::ffi::c_char,
     pub okay: std::ffi::c_int,
 }
+#[c2rust::src_loc = "69:9"]
+pub const XML_PARSE_HTML: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 24 as std::ffi::c_int };
 #[c2rust::src_loc = "88:9"]
-pub const RD_FLAGS: std::ffi::c_int = O_RDONLY;
+pub const RD_FLAGS: std::ffi::c_int = unsafe { O_RDONLY };
 #[c2rust::src_loc = "107:12"]
 static mut update_results: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "210:12"]
@@ -4417,15 +4437,13 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
         && (*cur as std::ffi::c_int == '\n' as i32 || *cur as std::ffi::c_int == '\r' as i32)
     {
         cur = cur.offset(-1);
-        cur;
     }
     n = 0 as std::ffi::c_uint;
     loop {
         let fresh0 = n;
         n = n.wrapping_add(1);
-        if !((fresh0 as std::ffi::c_ulong)
-            < (::core::mem::size_of::<[xmlChar; 81]>() as std::ffi::c_ulong)
-                .wrapping_sub(1 as std::ffi::c_ulong)
+        if !((fresh0 as usize)
+            < (::core::mem::size_of::<[xmlChar; 81]>() as usize).wrapping_sub(1 as usize)
             && cur > base
             && *cur as std::ffi::c_int != '\n' as i32
             && *cur as std::ffi::c_int != '\r' as i32)
@@ -4433,11 +4451,9 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
             break;
         }
         cur = cur.offset(-1);
-        cur;
     }
     if *cur as std::ffi::c_int == '\n' as i32 || *cur as std::ffi::c_int == '\r' as i32 {
         cur = cur.offset(1);
-        cur;
     }
     col = ((*input).cur).offset_from(cur) as std::ffi::c_long as std::ffi::c_uint;
     n = 0 as std::ffi::c_uint;
@@ -4445,9 +4461,8 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
     while *cur as std::ffi::c_int != 0 as std::ffi::c_int
         && *cur as std::ffi::c_int != '\n' as i32
         && *cur as std::ffi::c_int != '\r' as i32
-        && (n as std::ffi::c_ulong)
-            < (::core::mem::size_of::<[xmlChar; 81]>() as std::ffi::c_ulong)
-                .wrapping_sub(1 as std::ffi::c_ulong)
+        && (n as usize)
+            < (::core::mem::size_of::<[xmlChar; 81]>() as usize).wrapping_sub(1 as usize)
     {
         let fresh1 = cur;
         cur = cur.offset(1);
@@ -4455,7 +4470,6 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
         ctnt = ctnt.offset(1);
         *fresh2 = *fresh1;
         n = n.wrapping_add(1);
-        n;
     }
     *ctnt = 0 as xmlChar;
     chanl.expect("non-null function pointer")(
@@ -4469,9 +4483,8 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
         && {
             let fresh3 = n;
             n = n.wrapping_add(1);
-            (fresh3 as std::ffi::c_ulong)
-                < (::core::mem::size_of::<[xmlChar; 81]>() as std::ffi::c_ulong)
-                    .wrapping_sub(2 as std::ffi::c_ulong)
+            (fresh3 as usize)
+                < (::core::mem::size_of::<[xmlChar; 81]>() as usize).wrapping_sub(2 as usize)
         }
         && *ctnt as std::ffi::c_int != 0 as std::ffi::c_int
     {
@@ -4479,7 +4492,6 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
             *ctnt = ' ' as i32 as xmlChar;
         }
         ctnt = ctnt.offset(1);
-        ctnt;
     }
     let fresh4 = ctnt;
     ctnt = ctnt.offset(1);
@@ -4496,18 +4508,18 @@ unsafe extern "C" fn testStructuredErrorHandler(
     mut ctx: *mut std::ffi::c_void,
     mut err: xmlErrorPtr,
 ) {
-    let mut file: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut file: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     let mut line: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut code: std::ffi::c_int = -(1 as std::ffi::c_int);
     let mut domain: std::ffi::c_int = 0;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     let mut str: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
-    let mut name: *const xmlChar = 0 as *const xmlChar;
+    let mut name: *const xmlChar = NULL as *const xmlChar;
     let mut node: xmlNodePtr = 0 as *mut xmlNode;
     let mut level: xmlErrorLevel = XML_ERR_NONE;
-    let mut input: xmlParserInputPtr = 0 as xmlParserInputPtr;
-    let mut cur: xmlParserInputPtr = 0 as xmlParserInputPtr;
-    let mut ctxt: xmlParserCtxtPtr = 0 as xmlParserCtxtPtr;
+    let mut input: xmlParserInputPtr = NULL as xmlParserInputPtr;
+    let mut cur: xmlParserInputPtr = NULL as xmlParserInputPtr;
+    let mut ctxt: xmlParserCtxtPtr = NULL as xmlParserCtxtPtr;
     if err.is_null() {
         return;
     }
@@ -4765,7 +4777,6 @@ unsafe extern "C" fn testStructuredErrorHandler(
         while i < (*err).int1 {
             buf[i as usize] = ' ' as i32 as xmlChar;
             i += 1;
-            i;
         }
         let fresh5 = i;
         i = i + 1;
@@ -4804,7 +4815,7 @@ unsafe extern "C" fn initializeLibxml2() {
             ) -> xmlParserInputPtr,
     ));
     xmlSetStructuredErrorFunc(
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         Some(
             testStructuredErrorHandler
                 as unsafe extern "C" fn(*mut std::ffi::c_void, xmlErrorPtr) -> (),
@@ -4826,7 +4837,6 @@ unsafe extern "C" fn baseFilename(
     ) as *const std::ffi::c_char;
     while cur > filename && *cur as std::ffi::c_int != '/' as i32 {
         cur = cur.offset(-1);
-        cur;
     }
     if *cur as std::ffi::c_int == '/' as i32 {
         return cur.offset(1 as std::ffi::c_int as isize);
@@ -4894,7 +4904,7 @@ unsafe extern "C" fn checkTestFile(mut filename: *const std::ffi::c_char) -> std
     if stat(filename, &mut buf) == -(1 as std::ffi::c_int) {
         return 0 as std::ffi::c_int;
     }
-    if !(buf.st_mode & 0o170000 as __mode_t == 0o100000 as __mode_t) {
+    if !(buf.st_mode & __S_IFMT as __mode_t == 0o100000 as __mode_t) {
         return 0 as std::ffi::c_int;
     }
     return 1 as std::ffi::c_int;
@@ -5093,7 +5103,6 @@ unsafe extern "C" fn compareFileMem(
                     break;
                 }
                 ix += 1;
-                ix;
             }
             fprintf(
                 stderr,
@@ -5191,44 +5200,105 @@ unsafe extern "C" fn unloadMem(mut mem: *const std::ffi::c_char) -> std::ffi::c_
     return 0 as std::ffi::c_int;
 }
 #[c2rust::src_loc = "772:14"]
-static mut SAXdebug: *mut FILE = 0 as *const FILE as *mut FILE;
+static mut SAXdebug: *mut FILE = NULL as *mut FILE;
 #[c2rust::src_loc = "777:22"]
-static mut emptySAXHandlerStruct: xmlSAXHandler = {
-    let mut init = _xmlSAXHandler {
-        internalSubset: None,
-        isStandalone: None,
-        hasInternalSubset: None,
-        hasExternalSubset: None,
-        resolveEntity: None,
-        getEntity: None,
-        entityDecl: None,
-        notationDecl: None,
-        attributeDecl: None,
-        elementDecl: None,
-        unparsedEntityDecl: None,
-        setDocumentLocator: None,
-        startDocument: None,
-        endDocument: None,
-        startElement: None,
-        endElement: None,
-        reference: None,
-        characters: None,
-        ignorableWhitespace: None,
-        processingInstruction: None,
-        comment: None,
-        warning: None,
-        error: None,
-        fatalError: None,
-        getParameterEntity: None,
-        cdataBlock: None,
-        externalSubset: None,
-        initialized: 1 as std::ffi::c_uint,
-        _private: 0 as *const std::ffi::c_void as *mut std::ffi::c_void,
-        startElementNs: None,
-        endElementNs: None,
-        serror: None,
-    };
-    init
+static mut emptySAXHandlerStruct: xmlSAXHandler = unsafe {
+    {
+        let mut init = _xmlSAXHandler {
+            internalSubset: ::core::mem::transmute::<libc::intptr_t, internalSubsetSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            isStandalone: ::core::mem::transmute::<libc::intptr_t, isStandaloneSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            hasInternalSubset: ::core::mem::transmute::<libc::intptr_t, hasInternalSubsetSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            hasExternalSubset: ::core::mem::transmute::<libc::intptr_t, hasExternalSubsetSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            resolveEntity: ::core::mem::transmute::<libc::intptr_t, resolveEntitySAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            getEntity: ::core::mem::transmute::<libc::intptr_t, getEntitySAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            entityDecl: ::core::mem::transmute::<libc::intptr_t, entityDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            notationDecl: ::core::mem::transmute::<libc::intptr_t, notationDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            attributeDecl: ::core::mem::transmute::<libc::intptr_t, attributeDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            elementDecl: ::core::mem::transmute::<libc::intptr_t, elementDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            unparsedEntityDecl: ::core::mem::transmute::<libc::intptr_t, unparsedEntityDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            setDocumentLocator: ::core::mem::transmute::<libc::intptr_t, setDocumentLocatorSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            startDocument: ::core::mem::transmute::<libc::intptr_t, startDocumentSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            endDocument: ::core::mem::transmute::<libc::intptr_t, endDocumentSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            startElement: ::core::mem::transmute::<libc::intptr_t, startElementSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            endElement: ::core::mem::transmute::<libc::intptr_t, endElementSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            reference: ::core::mem::transmute::<libc::intptr_t, referenceSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            characters: ::core::mem::transmute::<libc::intptr_t, charactersSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ignorableWhitespace: ::core::mem::transmute::<libc::intptr_t, ignorableWhitespaceSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            processingInstruction: ::core::mem::transmute::<
+                libc::intptr_t,
+                processingInstructionSAXFunc,
+            >(NULL as libc::intptr_t),
+            comment: ::core::mem::transmute::<libc::intptr_t, commentSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            warning: ::core::mem::transmute::<libc::intptr_t, warningSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            error: ::core::mem::transmute::<libc::intptr_t, errorSAXFunc>(NULL as libc::intptr_t),
+            fatalError: ::core::mem::transmute::<libc::intptr_t, fatalErrorSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            getParameterEntity: ::core::mem::transmute::<libc::intptr_t, getParameterEntitySAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            cdataBlock: ::core::mem::transmute::<libc::intptr_t, cdataBlockSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            externalSubset: ::core::mem::transmute::<libc::intptr_t, externalSubsetSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            initialized: 1 as std::ffi::c_uint,
+            _private: NULL as *mut std::ffi::c_void,
+            startElementNs: ::core::mem::transmute::<libc::intptr_t, startElementNsSAX2Func>(
+                NULL as libc::intptr_t,
+            ),
+            endElementNs: ::core::mem::transmute::<libc::intptr_t, endElementNsSAX2Func>(
+                NULL as libc::intptr_t,
+            ),
+            serror: ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+        };
+        init
+    }
 };
 #[c2rust::src_loc = "812:25"]
 static mut emptySAXHandler: xmlSAXHandlerPtr =
@@ -5240,7 +5310,6 @@ static mut quiet: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "824:1"]
 unsafe extern "C" fn isStandaloneDebug(mut ctx: *mut std::ffi::c_void) -> std::ffi::c_int {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return 0 as std::ffi::c_int;
     }
@@ -5253,7 +5322,6 @@ unsafe extern "C" fn isStandaloneDebug(mut ctx: *mut std::ffi::c_void) -> std::f
 #[c2rust::src_loc = "842:1"]
 unsafe extern "C" fn hasInternalSubsetDebug(mut ctx: *mut std::ffi::c_void) -> std::ffi::c_int {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return 0 as std::ffi::c_int;
     }
@@ -5266,7 +5334,6 @@ unsafe extern "C" fn hasInternalSubsetDebug(mut ctx: *mut std::ffi::c_void) -> s
 #[c2rust::src_loc = "860:1"]
 unsafe extern "C" fn hasExternalSubsetDebug(mut ctx: *mut std::ffi::c_void) -> std::ffi::c_int {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return 0 as std::ffi::c_int;
     }
@@ -5284,7 +5351,6 @@ unsafe extern "C" fn internalSubsetDebug(
     mut SystemID: *const xmlChar,
 ) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5320,7 +5386,6 @@ unsafe extern "C" fn externalSubsetDebug(
     mut SystemID: *const xmlChar,
 ) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5355,7 +5420,6 @@ unsafe extern "C" fn resolveEntityDebug(
     mut systemId: *const xmlChar,
 ) -> xmlParserInputPtr {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return 0 as xmlParserInputPtr;
     }
@@ -5389,7 +5453,6 @@ unsafe extern "C" fn getEntityDebug(
     mut name: *const xmlChar,
 ) -> xmlEntityPtr {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return 0 as xmlEntityPtr;
     }
@@ -5406,7 +5469,6 @@ unsafe extern "C" fn getParameterEntityDebug(
     mut name: *const xmlChar,
 ) -> xmlEntityPtr {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return 0 as xmlEntityPtr;
     }
@@ -5438,7 +5500,6 @@ unsafe extern "C" fn entityDeclDebug(
         content = nullstr as *mut xmlChar;
     }
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5463,7 +5524,6 @@ unsafe extern "C" fn attributeDeclDebug(
     mut tree: xmlEnumerationPtr,
 ) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5499,7 +5559,6 @@ unsafe extern "C" fn elementDeclDebug(
     mut content: xmlElementContentPtr,
 ) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5518,7 +5577,6 @@ unsafe extern "C" fn notationDeclDebug(
     mut systemId: *const xmlChar,
 ) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5550,7 +5608,6 @@ unsafe extern "C" fn unparsedEntityDeclDebug(
         notationName = nullstr;
     }
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5569,7 +5626,6 @@ unsafe extern "C" fn setDocumentLocatorDebug(
     mut loc: xmlSAXLocatorPtr,
 ) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5581,7 +5637,6 @@ unsafe extern "C" fn setDocumentLocatorDebug(
 #[c2rust::src_loc = "1146:1"]
 unsafe extern "C" fn startDocumentDebug(mut ctx: *mut std::ffi::c_void) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5593,7 +5648,6 @@ unsafe extern "C" fn startDocumentDebug(mut ctx: *mut std::ffi::c_void) {
 #[c2rust::src_loc = "1161:1"]
 unsafe extern "C" fn endDocumentDebug(mut ctx: *mut std::ffi::c_void) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5610,7 +5664,6 @@ unsafe extern "C" fn startElementDebug(
 ) {
     let mut i: std::ffi::c_int = 0;
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5637,7 +5690,6 @@ unsafe extern "C" fn startElementDebug(
                 );
             }
             i += 1;
-            i;
         }
     }
     fprintf(SAXdebug, b")\n\0" as *const u8 as *const std::ffi::c_char);
@@ -5645,7 +5697,6 @@ unsafe extern "C" fn startElementDebug(
 #[c2rust::src_loc = "1203:1"]
 unsafe extern "C" fn endElementDebug(mut ctx: *mut std::ffi::c_void, mut name: *const xmlChar) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5664,7 +5715,6 @@ unsafe extern "C" fn charactersDebug(
     let mut output: [std::ffi::c_char; 40] = [0; 40];
     let mut i: std::ffi::c_int = 0;
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5672,7 +5722,6 @@ unsafe extern "C" fn charactersDebug(
     while i < len && i < 30 as std::ffi::c_int {
         output[i as usize] = *ch.offset(i as isize) as std::ffi::c_char;
         i += 1;
-        i;
     }
     output[i as usize] = 0 as std::ffi::c_char;
     fprintf(
@@ -5685,7 +5734,6 @@ unsafe extern "C" fn charactersDebug(
 #[c2rust::src_loc = "1244:1"]
 unsafe extern "C" fn referenceDebug(mut ctx: *mut std::ffi::c_void, mut name: *const xmlChar) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5704,7 +5752,6 @@ unsafe extern "C" fn ignorableWhitespaceDebug(
     let mut output: [std::ffi::c_char; 40] = [0; 40];
     let mut i: std::ffi::c_int = 0;
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5712,7 +5759,6 @@ unsafe extern "C" fn ignorableWhitespaceDebug(
     while i < len && i < 30 as std::ffi::c_int {
         output[i as usize] = *ch.offset(i as isize) as std::ffi::c_char;
         i += 1;
-        i;
     }
     output[i as usize] = 0 as std::ffi::c_char;
     fprintf(
@@ -5729,7 +5775,6 @@ unsafe extern "C" fn processingInstructionDebug(
     mut data: *const xmlChar,
 ) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5755,7 +5800,6 @@ unsafe extern "C" fn cdataBlockDebug(
     mut len: std::ffi::c_int,
 ) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5769,7 +5813,6 @@ unsafe extern "C" fn cdataBlockDebug(
 #[c2rust::src_loc = "1327:1"]
 unsafe extern "C" fn commentDebug(mut ctx: *mut std::ffi::c_void, mut value: *const xmlChar) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5787,7 +5830,6 @@ unsafe extern "C" fn warningDebug(
 ) {
     let mut args_0: ::core::ffi::VaListImpl;
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5806,7 +5848,6 @@ unsafe extern "C" fn errorDebug(
 ) {
     let mut args_0: ::core::ffi::VaListImpl;
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -5825,7 +5866,6 @@ unsafe extern "C" fn fatalErrorDebug(
 ) {
     let mut args_0: ::core::ffi::VaListImpl;
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -6021,10 +6061,16 @@ static mut debugSAXHandlerStruct: xmlSAXHandler = unsafe {
                     ) -> (),
             ),
             initialized: 1 as std::ffi::c_uint,
-            _private: 0 as *const std::ffi::c_void as *mut std::ffi::c_void,
-            startElementNs: None,
-            endElementNs: None,
-            serror: None,
+            _private: NULL as *mut std::ffi::c_void,
+            startElementNs: ::core::mem::transmute::<libc::intptr_t, startElementNsSAX2Func>(
+                NULL as libc::intptr_t,
+            ),
+            endElementNs: ::core::mem::transmute::<libc::intptr_t, endElementNsSAX2Func>(
+                NULL as libc::intptr_t,
+            ),
+            serror: ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
         };
         init
     }
@@ -6046,7 +6092,6 @@ unsafe extern "C" fn startElementNsDebug(
 ) {
     let mut i: std::ffi::c_int = 0;
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -6099,14 +6144,12 @@ unsafe extern "C" fn startElementNsDebug(
                 );
             }
             i += 1;
-            i;
             fprintf(
                 SAXdebug,
                 b"='%s'\0" as *const u8 as *const std::ffi::c_char,
                 *namespaces.offset(i as isize),
             );
             i += 1;
-            i;
         }
     }
     fprintf(
@@ -6153,7 +6196,6 @@ unsafe extern "C" fn endElementNsDebug(
     mut URI: *const xmlChar,
 ) {
     callbacks += 1;
-    callbacks;
     if quiet != 0 {
         return;
     }
@@ -6284,8 +6326,12 @@ static mut debugSAX2HandlerStruct: xmlSAXHandler = unsafe {
             endDocument: Some(
                 endDocumentDebug as unsafe extern "C" fn(*mut std::ffi::c_void) -> (),
             ),
-            startElement: None,
-            endElement: None,
+            startElement: ::core::mem::transmute::<libc::intptr_t, startElementSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            endElement: ::core::mem::transmute::<libc::intptr_t, endElementSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
             reference: Some(
                 referenceDebug as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> (),
             ),
@@ -6362,7 +6408,7 @@ static mut debugSAX2HandlerStruct: xmlSAXHandler = unsafe {
                     ) -> (),
             ),
             initialized: XML_SAX2_MAGIC,
-            _private: 0 as *const std::ffi::c_void as *mut std::ffi::c_void,
+            _private: NULL as *mut std::ffi::c_void,
             startElementNs: Some(
                 startElementNsDebug
                     as unsafe extern "C" fn(
@@ -6386,7 +6432,9 @@ static mut debugSAX2HandlerStruct: xmlSAXHandler = unsafe {
                         *const xmlChar,
                     ) -> (),
             ),
-            serror: None,
+            serror: ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
         };
         init
     }
@@ -6427,10 +6475,8 @@ unsafe extern "C" fn htmlstartElementDebug(
                     if !(attlen > 0 as std::ffi::c_int) {
                         break;
                     }
-                    outlen = (::core::mem::size_of::<[std::ffi::c_uchar; 40]>()
-                        as std::ffi::c_ulong)
-                        .wrapping_sub(1 as std::ffi::c_ulong)
-                        as std::ffi::c_int;
+                    outlen = (::core::mem::size_of::<[std::ffi::c_uchar; 40]>() as usize)
+                        .wrapping_sub(1 as usize) as std::ffi::c_int;
                     htmlEncodeEntities(
                         output.as_mut_ptr(),
                         &mut outlen,
@@ -6449,7 +6495,6 @@ unsafe extern "C" fn htmlstartElementDebug(
                 fprintf(SAXdebug, b"'\0" as *const u8 as *const std::ffi::c_char);
             }
             i += 1;
-            i;
         }
     }
     fprintf(SAXdebug, b")\n\0" as *const u8 as *const std::ffi::c_char);
@@ -6687,10 +6732,16 @@ static mut debugHTMLSAXHandlerStruct: xmlSAXHandler = unsafe {
                     ) -> (),
             ),
             initialized: 1 as std::ffi::c_uint,
-            _private: 0 as *const std::ffi::c_void as *mut std::ffi::c_void,
-            startElementNs: None,
-            endElementNs: None,
-            serror: None,
+            _private: NULL as *mut std::ffi::c_void,
+            startElementNs: ::core::mem::transmute::<libc::intptr_t, startElementNsSAX2Func>(
+                NULL as libc::intptr_t,
+            ),
+            endElementNs: ::core::mem::transmute::<libc::intptr_t, endElementNsSAX2Func>(
+                NULL as libc::intptr_t,
+            ),
+            serror: ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
         };
         init
     }
@@ -6708,7 +6759,6 @@ unsafe extern "C" fn saxParseTest(
     let mut ret: std::ffi::c_int = 0;
     let mut temp: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
     nb_tests += 1;
-    nb_tests;
     temp = resultFilename(
         filename,
         b"\0" as *const u8 as *const std::ffi::c_char,
@@ -6731,20 +6781,23 @@ unsafe extern "C" fn saxParseTest(
         free(temp as *mut std::ffi::c_void);
         return -(1 as std::ffi::c_int);
     }
-    xmlSetStructuredErrorFunc(0 as *mut std::ffi::c_void, None);
+    xmlSetStructuredErrorFunc(
+        NULL as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+    );
     xmlSetGenericErrorFunc(
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         Some(
             testErrorHandler
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, ...) -> (),
         ),
     );
-    if options & (1 as std::ffi::c_int) << 24 as std::ffi::c_int != 0 {
+    if options & XML_PARSE_HTML != 0 {
         htmlSAXParseFile(
             filename,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             emptySAXHandler as htmlSAXHandlerPtr,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
         ret = 0 as std::ffi::c_int;
     } else {
@@ -6780,12 +6833,12 @@ unsafe extern "C" fn saxParseTest(
         );
         ret = 1 as std::ffi::c_int;
     } else {
-        if options & (1 as std::ffi::c_int) << 24 as std::ffi::c_int != 0 {
+        if options & XML_PARSE_HTML != 0 {
             htmlSAXParseFile(
                 filename,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
                 debugHTMLSAXHandler as htmlSAXHandlerPtr,
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
             );
             ret = 0 as std::ffi::c_int;
         } else {
@@ -6837,9 +6890,12 @@ unsafe extern "C" fn saxParseTest(
         unlink(temp);
         free(temp as *mut std::ffi::c_void);
     }
-    xmlSetGenericErrorFunc(0 as *mut std::ffi::c_void, None);
+    xmlSetGenericErrorFunc(
+        NULL as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+    );
     xmlSetStructuredErrorFunc(
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         Some(
             testStructuredErrorHandler
                 as unsafe extern "C" fn(*mut std::ffi::c_void, xmlErrorPtr) -> (),
@@ -6858,7 +6914,6 @@ unsafe extern "C" fn oldParseTest(
     let mut temp: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
     let mut res: std::ffi::c_int = 0 as std::ffi::c_int;
     nb_tests += 1;
-    nb_tests;
     doc = xmlParseFile(filename);
     if doc.is_null() {
         return 1 as std::ffi::c_int;
@@ -6910,7 +6965,6 @@ unsafe extern "C" fn pushParseTest(
     let mut cur: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut chunkSize: std::ffi::c_int = 4 as std::ffi::c_int;
     nb_tests += 1;
-    nb_tests;
     if loadMem(filename, &mut base, &mut size) != 0 as std::ffi::c_int {
         fprintf(
             stderr,
@@ -6922,10 +6976,10 @@ unsafe extern "C" fn pushParseTest(
     if chunkSize > size {
         chunkSize = size;
     }
-    if options & (1 as std::ffi::c_int) << 24 as std::ffi::c_int != 0 {
+    if options & XML_PARSE_HTML != 0 {
         ctxt = htmlCreatePushParserCtxt(
-            0 as htmlSAXHandlerPtr,
-            0 as *mut std::ffi::c_void,
+            NULL as htmlSAXHandlerPtr,
+            NULL as *mut std::ffi::c_void,
             base.offset(cur as isize),
             chunkSize,
             filename,
@@ -6933,8 +6987,8 @@ unsafe extern "C" fn pushParseTest(
         ) as xmlParserCtxtPtr;
     } else {
         ctxt = xmlCreatePushParserCtxt(
-            0 as xmlSAXHandlerPtr,
-            0 as *mut std::ffi::c_void,
+            NULL as xmlSAXHandlerPtr,
+            NULL as *mut std::ffi::c_void,
             base.offset(cur as isize),
             chunkSize,
             filename,
@@ -6945,7 +6999,7 @@ unsafe extern "C" fn pushParseTest(
     chunkSize = 1024 as std::ffi::c_int;
     loop {
         if cur + chunkSize >= size {
-            if options & (1 as std::ffi::c_int) << 24 as std::ffi::c_int != 0 {
+            if options & XML_PARSE_HTML != 0 {
                 htmlParseChunk(
                     ctxt as htmlParserCtxtPtr,
                     base.offset(cur as isize),
@@ -6962,7 +7016,7 @@ unsafe extern "C" fn pushParseTest(
             }
             break;
         } else {
-            if options & (1 as std::ffi::c_int) << 24 as std::ffi::c_int != 0 {
+            if options & XML_PARSE_HTML != 0 {
                 htmlParseChunk(
                     ctxt as htmlParserCtxtPtr,
                     base.offset(cur as isize),
@@ -6984,7 +7038,7 @@ unsafe extern "C" fn pushParseTest(
         }
     }
     doc = (*ctxt).myDoc;
-    if options & (1 as std::ffi::c_int) << 24 as std::ffi::c_int != 0 {
+    if options & XML_PARSE_HTML != 0 {
         res = 1 as std::ffi::c_int;
     } else {
         res = (*ctxt).wellFormed;
@@ -7000,7 +7054,7 @@ unsafe extern "C" fn pushParseTest(
         );
         return -(1 as std::ffi::c_int);
     }
-    if options & (1 as std::ffi::c_int) << 24 as std::ffi::c_int != 0 {
+    if options & XML_PARSE_HTML != 0 {
         htmlDocDumpMemory(
             doc,
             &mut base as *mut *const std::ffi::c_char as *mut *mut xmlChar,
@@ -7057,7 +7111,6 @@ unsafe extern "C" fn memParseTest(
     let mut size: std::ffi::c_int = 0;
     let mut res: std::ffi::c_int = 0;
     nb_tests += 1;
-    nb_tests;
     if loadMem(filename, &mut base, &mut size) != 0 as std::ffi::c_int {
         fprintf(
             stderr,
@@ -7070,7 +7123,7 @@ unsafe extern "C" fn memParseTest(
         base,
         size,
         filename,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
     );
     unloadMem(base);
@@ -7114,8 +7167,7 @@ unsafe extern "C" fn noentParseTest(
     let mut temp: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
     let mut res: std::ffi::c_int = 0 as std::ffi::c_int;
     nb_tests += 1;
-    nb_tests;
-    doc = xmlReadFile(filename, 0 as *const std::ffi::c_char, options);
+    doc = xmlReadFile(filename, NULL as *const std::ffi::c_char, options);
     if doc.is_null() {
         return 1 as std::ffi::c_int;
     }
@@ -7136,7 +7188,7 @@ unsafe extern "C" fn noentParseTest(
         res = 1 as std::ffi::c_int;
     }
     xmlFreeDoc(doc);
-    doc = xmlReadFile(filename, 0 as *const std::ffi::c_char, options);
+    doc = xmlReadFile(filename, NULL as *const std::ffi::c_char, options);
     if doc.is_null() {
         return 1 as std::ffi::c_int;
     }
@@ -7159,26 +7211,25 @@ unsafe extern "C" fn errParseTest(
     mut options: std::ffi::c_int,
 ) -> std::ffi::c_int {
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
-    let mut base: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+    let mut base: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
     let mut size: std::ffi::c_int = 0;
     let mut res: std::ffi::c_int = 0 as std::ffi::c_int;
     nb_tests += 1;
-    nb_tests;
-    if options & (1 as std::ffi::c_int) << 24 as std::ffi::c_int != 0 {
-        doc = htmlReadFile(filename, 0 as *const std::ffi::c_char, options) as xmlDocPtr;
+    if options & XML_PARSE_HTML != 0 {
+        doc = htmlReadFile(filename, NULL as *const std::ffi::c_char, options) as xmlDocPtr;
     } else if options & XML_PARSE_XINCLUDE as std::ffi::c_int != 0 {
-        doc = xmlReadFile(filename, 0 as *const std::ffi::c_char, options);
+        doc = xmlReadFile(filename, NULL as *const std::ffi::c_char, options);
         xmlXIncludeProcessFlags(doc, options);
     } else {
         *__xmlGetWarningsDefaultValue() = 1 as std::ffi::c_int;
-        doc = xmlReadFile(filename, 0 as *const std::ffi::c_char, options);
+        doc = xmlReadFile(filename, NULL as *const std::ffi::c_char, options);
     }
     *__xmlGetWarningsDefaultValue() = 0 as std::ffi::c_int;
     if !result.is_null() {
         if doc.is_null() {
             base = b"\0" as *const u8 as *const std::ffi::c_char;
             size = 0 as std::ffi::c_int;
-        } else if options & (1 as std::ffi::c_int) << 24 as std::ffi::c_int != 0 {
+        } else if options & XML_PARSE_HTML != 0 {
             htmlDocDumpMemory(
                 doc,
                 &mut base as *mut *const std::ffi::c_char as *mut *mut xmlChar,
@@ -7273,13 +7324,12 @@ unsafe extern "C" fn streamProcessTest(
     mut options: std::ffi::c_int,
 ) -> std::ffi::c_int {
     let mut ret: std::ffi::c_int = 0;
-    let mut temp: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
-    let mut t: *mut FILE = 0 as *mut FILE;
+    let mut temp: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
+    let mut t: *mut FILE = NULL as *mut FILE;
     if reader.is_null() {
         return -(1 as std::ffi::c_int);
     }
     nb_tests += 1;
-    nb_tests;
     if !result.is_null() {
         temp = resultFilename(
             filename,
@@ -7308,7 +7358,7 @@ unsafe extern "C" fn streamProcessTest(
         ret = xmlTextReaderRelaxNGValidate(reader, rng);
         if ret < 0 as std::ffi::c_int {
             testErrorHandler(
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
                 b"Relax-NG schema %s failed to compile\n\0" as *const u8 as *const std::ffi::c_char,
                 rng,
             );
@@ -7330,7 +7380,7 @@ unsafe extern "C" fn streamProcessTest(
     }
     if ret != 0 as std::ffi::c_int {
         testErrorHandler(
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             b"%s : failed to parse\n\0" as *const u8 as *const std::ffi::c_char,
             filename,
         );
@@ -7338,13 +7388,13 @@ unsafe extern "C" fn streamProcessTest(
     if !rng.is_null() {
         if xmlTextReaderIsValid(reader) != 1 as std::ffi::c_int {
             testErrorHandler(
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
                 b"%s fails to validate\n\0" as *const u8 as *const std::ffi::c_char,
                 filename,
             );
         } else {
             testErrorHandler(
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
                 b"%s validates\n\0" as *const u8 as *const std::ffi::c_char,
                 filename,
             );
@@ -7394,13 +7444,13 @@ unsafe extern "C" fn streamParseTest(
 ) -> std::ffi::c_int {
     let mut reader: xmlTextReaderPtr = 0 as *mut xmlTextReader;
     let mut ret: std::ffi::c_int = 0;
-    reader = xmlReaderForFile(filename, 0 as *const std::ffi::c_char, options);
+    reader = xmlReaderForFile(filename, NULL as *const std::ffi::c_char, options);
     ret = streamProcessTest(
         filename,
         result,
         err,
         reader,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         options,
     );
     xmlFreeTextReader(reader);
@@ -7416,7 +7466,7 @@ unsafe extern "C" fn walkerParseTest(
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
     let mut reader: xmlTextReaderPtr = 0 as *mut xmlTextReader;
     let mut ret: std::ffi::c_int = 0;
-    doc = xmlReadFile(filename, 0 as *const std::ffi::c_char, options);
+    doc = xmlReadFile(filename, NULL as *const std::ffi::c_char, options);
     if doc.is_null() {
         fprintf(
             stderr,
@@ -7431,7 +7481,7 @@ unsafe extern "C" fn walkerParseTest(
         result,
         err,
         reader,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         options,
     );
     xmlFreeTextReader(reader);
@@ -7457,13 +7507,19 @@ unsafe extern "C" fn streamMemParseTest(
         );
         return -(1 as std::ffi::c_int);
     }
-    reader = xmlReaderForMemory(base, size, filename, 0 as *const std::ffi::c_char, options);
+    reader = xmlReaderForMemory(
+        base,
+        size,
+        filename,
+        NULL as *const std::ffi::c_char,
+        options,
+    );
     ret = streamProcessTest(
         filename,
         result,
         err,
         reader,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         options,
     );
     free(base as *mut std::ffi::c_char as *mut std::ffi::c_void);
@@ -7495,9 +7551,8 @@ unsafe extern "C" fn testXPath(
     let mut ctxt: xmlXPathContextPtr = 0 as *mut xmlXPathContext;
     initGenericErrorDefaultFunc(&mut handler);
     nb_tests += 1;
-    nb_tests;
     if xptr != 0 {
-        ctxt = xmlXPtrNewContext(xpathDocument, 0 as xmlNodePtr, 0 as xmlNodePtr);
+        ctxt = xmlXPtrNewContext(xpathDocument, NULL as xmlNodePtr, NULL as xmlNodePtr);
         res = xmlXPtrEval(str as *mut xmlChar, ctxt);
     } else {
         ctxt = xmlXPathNewContext(xpathDocument);
@@ -7511,14 +7566,14 @@ unsafe extern "C" fn testXPath(
                 res = xmlXPathCompiledEval(comp, ctxt);
                 xmlXPathFreeCompExpr(comp);
             } else {
-                res = 0 as xmlXPathObjectPtr;
+                res = NULL as xmlXPathObjectPtr;
             }
         }
     }
     xmlXPathDebugDumpObject(xpathOutput, res, 0 as std::ffi::c_int);
     xmlXPathFreeObject(res);
     xmlXPathFreeContext(ctxt);
-    initGenericErrorDefaultFunc(0 as *mut xmlGenericErrorFunc);
+    initGenericErrorDefaultFunc(NULL as *mut xmlGenericErrorFunc);
 }
 #[c2rust::src_loc = "2399:1"]
 unsafe extern "C" fn xpathCommonTest(
@@ -7567,7 +7622,6 @@ unsafe extern "C" fn xpathCommonTest(
     while !(fgets(expression.as_mut_ptr(), 4500 as std::ffi::c_int, input)).is_null() {
         len = strlen(expression.as_mut_ptr()) as std::ffi::c_int;
         len -= 1;
-        len;
         while len >= 0 as std::ffi::c_int
             && (expression[len as usize] as std::ffi::c_int == '\n' as i32
                 || expression[len as usize] as std::ffi::c_int == '\t' as i32
@@ -7575,7 +7629,6 @@ unsafe extern "C" fn xpathCommonTest(
                 || expression[len as usize] as std::ffi::c_int == ' ' as i32)
         {
             len -= 1;
-            len;
         }
         expression[(len + 1 as std::ffi::c_int) as usize] = 0 as std::ffi::c_char;
         if len >= 0 as std::ffi::c_int {
@@ -7641,7 +7694,7 @@ unsafe extern "C" fn xpathDocTest(
     let mut res: std::ffi::c_int = 0;
     xpathDocument = xmlReadFile(
         filename,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         options | XML_PARSE_DTDATTR as std::ffi::c_int | XML_PARSE_NOENT as std::ffi::c_int,
     );
     if xpathDocument.is_null() {
@@ -7664,8 +7717,13 @@ unsafe extern "C" fn xpathDocTest(
     globbuf.gl_offs = 0 as __size_t;
     glob(
         pattern.as_mut_ptr(),
-        (1 as std::ffi::c_int) << 3 as std::ffi::c_int,
-        None,
+        GLOB_DOOFFS,
+        ::core::mem::transmute::<
+            libc::intptr_t,
+            Option<
+                unsafe extern "C" fn(*const std::ffi::c_char, std::ffi::c_int) -> std::ffi::c_int,
+            >,
+        >(NULL as libc::intptr_t),
         &mut globbuf,
     );
     i = 0 as size_t;
@@ -7689,7 +7747,6 @@ unsafe extern "C" fn xpathDocTest(
             ret = res;
         }
         i = i.wrapping_add(1);
-        i;
     }
     globfree(&mut globbuf);
     xmlFreeDoc(xpathDocument);
@@ -7720,7 +7777,7 @@ unsafe extern "C" fn xptrDocTest(
     let mut res: std::ffi::c_int = 0;
     xpathDocument = xmlReadFile(
         filename,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         options | XML_PARSE_DTDATTR as std::ffi::c_int | XML_PARSE_NOENT as std::ffi::c_int,
     );
     if xpathDocument.is_null() {
@@ -7743,8 +7800,13 @@ unsafe extern "C" fn xptrDocTest(
     globbuf.gl_offs = 0 as __size_t;
     glob(
         pattern.as_mut_ptr(),
-        (1 as std::ffi::c_int) << 3 as std::ffi::c_int,
-        None,
+        GLOB_DOOFFS,
+        ::core::mem::transmute::<
+            libc::intptr_t,
+            Option<
+                unsafe extern "C" fn(*const std::ffi::c_char, std::ffi::c_int) -> std::ffi::c_int,
+            >,
+        >(NULL as libc::intptr_t),
         &mut globbuf,
     );
     i = 0 as size_t;
@@ -7768,7 +7830,6 @@ unsafe extern "C" fn xptrDocTest(
             ret = res;
         }
         i = i.wrapping_add(1);
-        i;
     }
     globfree(&mut globbuf);
     xmlFreeDoc(xpathDocument);
@@ -7786,7 +7847,7 @@ unsafe extern "C" fn xmlidDocTest(
     let mut temp: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
     xpathDocument = xmlReadFile(
         filename,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         options | XML_PARSE_DTDATTR as std::ffi::c_int | XML_PARSE_NOENT as std::ffi::c_int,
     );
     if xpathDocument.is_null() {
@@ -7864,7 +7925,7 @@ unsafe extern "C" fn handleURI(
 ) {
     let mut ret: std::ffi::c_int = 0;
     let mut uri: xmlURIPtr = 0 as *mut xmlURI;
-    let mut res: *mut xmlChar = 0 as *mut xmlChar;
+    let mut res: *mut xmlChar = NULL as *mut xmlChar;
     uri = xmlCreateURI();
     if base.is_null() {
         ret = xmlParseURIReference(uri, str);
@@ -7949,8 +8010,8 @@ unsafe extern "C" fn uriCommonTest(
     }
     while !(fgets(
         &mut *str.as_mut_ptr().offset(0 as std::ffi::c_int as isize),
-        (::core::mem::size_of::<[std::ffi::c_char; 1024]>() as std::ffi::c_ulong)
-            .wrapping_sub(1 as std::ffi::c_ulong) as std::ffi::c_int,
+        (::core::mem::size_of::<[std::ffi::c_char; 1024]>() as usize).wrapping_sub(1 as usize)
+            as std::ffi::c_int,
         f,
     ))
     .is_null()
@@ -7963,11 +8024,9 @@ unsafe extern "C" fn uriCommonTest(
                 || str[(i - 1 as std::ffi::c_int) as usize] as std::ffi::c_int == '\t' as i32)
         {
             i -= 1;
-            i;
             str[i as usize] = 0 as std::ffi::c_char;
         }
         nb_tests += 1;
-        nb_tests;
         handleURI(str.as_mut_ptr(), base, o);
     }
     fclose(f);
@@ -8008,7 +8067,7 @@ unsafe extern "C" fn uriParseTest(
     mut err: *const std::ffi::c_char,
     mut options: std::ffi::c_int,
 ) -> std::ffi::c_int {
-    return uriCommonTest(filename, result, err, 0 as *const std::ffi::c_char);
+    return uriCommonTest(filename, result, err, NULL as *const std::ffi::c_char);
 }
 #[c2rust::src_loc = "2801:1"]
 unsafe extern "C" fn uriBaseTest(
@@ -8038,7 +8097,7 @@ static mut urip_testURLs: [*const std::ffi::c_char; 9] = [
     b"/path/to/a%20b.html\0" as *const u8 as *const std::ffi::c_char,
     b"urip://example.com/r\xE9sum\xE9.html\0" as *const u8 as *const std::ffi::c_char,
     b"urip://example.com/test?a=1&b=2%263&c=4#foo\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "2823:20"]
 static mut urip_rcvsURLs: [*const std::ffi::c_char; 9] = [
@@ -8050,12 +8109,12 @@ static mut urip_rcvsURLs: [*const std::ffi::c_char; 9] = [
     b"/path/to/a%20b.html\0" as *const u8 as *const std::ffi::c_char,
     b"urip://example.com/r%E9sum%E9.html\0" as *const u8 as *const std::ffi::c_char,
     b"urip://example.com/test?a=1&b=2%263&c=4#foo\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "2842:20"]
 static mut urip_res: *const std::ffi::c_char = b"<list/>\0" as *const u8 as *const std::ffi::c_char;
 #[c2rust::src_loc = "2843:20"]
-static mut urip_cur: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+static mut urip_cur: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
 #[c2rust::src_loc = "2844:12"]
 static mut urip_rlen: std::ffi::c_int = 0;
 #[c2rust::src_loc = "2854:1"]
@@ -8095,7 +8154,7 @@ unsafe extern "C" fn uripClose(mut context: *mut std::ffi::c_void) -> std::ffi::
     if context.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    urip_cur = 0 as *const std::ffi::c_char;
+    urip_cur = NULL as *const std::ffi::c_char;
     urip_rlen = 0 as std::ffi::c_int;
     return 0 as std::ffi::c_int;
 }
@@ -8123,7 +8182,7 @@ unsafe extern "C" fn uripRead(
 #[c2rust::src_loc = "2924:1"]
 unsafe extern "C" fn urip_checkURL(mut URL: *const std::ffi::c_char) -> std::ffi::c_int {
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
-    doc = xmlReadFile(URL, 0 as *const std::ffi::c_char, 0 as std::ffi::c_int);
+    doc = xmlReadFile(URL, NULL as *const std::ffi::c_char, 0 as std::ffi::c_int);
     if doc.is_null() {
         return -(1 as std::ffi::c_int);
     }
@@ -8170,7 +8229,6 @@ unsafe extern "C" fn uriPathTest(
                 urip_testURLs[urip_current as usize],
             );
             failures += 1;
-            failures;
         } else if parsed != 1 as std::ffi::c_int {
             fprintf(
                 stderr,
@@ -8178,12 +8236,9 @@ unsafe extern "C" fn uriPathTest(
                 urip_testURLs[urip_current as usize],
             );
             failures += 1;
-            failures;
         }
         nb_tests += 1;
-        nb_tests;
         urip_current += 1;
-        urip_current;
     }
     xmlPopInputCallbacks();
     return failures;
@@ -8203,7 +8258,7 @@ unsafe extern "C" fn schemasOneTest(
     let mut validResult: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut temp: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
     let mut schemasOutput: *mut FILE = 0 as *mut FILE;
-    doc = xmlReadFile(filename, 0 as *const std::ffi::c_char, options);
+    doc = xmlReadFile(filename, NULL as *const std::ffi::c_char, options);
     if doc.is_null() {
         fprintf(
             stderr,
@@ -8387,8 +8442,13 @@ unsafe extern "C" fn schemasTest(
     globbuf.gl_offs = 0 as __size_t;
     glob(
         pattern.as_mut_ptr(),
-        (1 as std::ffi::c_int) << 3 as std::ffi::c_int,
-        None,
+        GLOB_DOOFFS,
+        ::core::mem::transmute::<
+            libc::intptr_t,
+            Option<
+                unsafe extern "C" fn(*const std::ffi::c_char, std::ffi::c_int) -> std::ffi::c_int,
+            >,
+        >(NULL as libc::intptr_t),
         &mut globbuf,
     );
     i = 0 as size_t;
@@ -8424,7 +8484,6 @@ unsafe extern "C" fn schemasTest(
             }
             if !schemas.is_null() {
                 nb_tests += 1;
-                nb_tests;
                 ret = schemasOneTest(
                     filename,
                     instance,
@@ -8445,7 +8504,6 @@ unsafe extern "C" fn schemasTest(
             );
         }
         i = i.wrapping_add(1);
-        i;
     }
     globfree(&mut globbuf);
     xmlSchemaFree(schemas);
@@ -8465,7 +8523,7 @@ unsafe extern "C" fn rngOneTest(
     let mut ret: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut temp: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
     let mut schemasOutput: *mut FILE = 0 as *mut FILE;
-    doc = xmlReadFile(filename, 0 as *const std::ffi::c_char, options);
+    doc = xmlReadFile(filename, NULL as *const std::ffi::c_char, options);
     if doc.is_null() {
         fprintf(
             stderr,
@@ -8514,19 +8572,19 @@ unsafe extern "C" fn rngOneTest(
     ret = xmlRelaxNGValidateDoc(ctxt, doc);
     if ret == 0 as std::ffi::c_int {
         testErrorHandler(
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             b"%s validates\n\0" as *const u8 as *const std::ffi::c_char,
             filename,
         );
     } else if ret > 0 as std::ffi::c_int {
         testErrorHandler(
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             b"%s fails to validate\n\0" as *const u8 as *const std::ffi::c_char,
             filename,
         );
     } else {
         testErrorHandler(
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             b"%s validation generated an internal error\n\0" as *const u8
                 as *const std::ffi::c_char,
             filename,
@@ -8639,8 +8697,13 @@ unsafe extern "C" fn rngTest(
     globbuf.gl_offs = 0 as __size_t;
     glob(
         pattern.as_mut_ptr(),
-        (1 as std::ffi::c_int) << 3 as std::ffi::c_int,
-        None,
+        GLOB_DOOFFS,
+        ::core::mem::transmute::<
+            libc::intptr_t,
+            Option<
+                unsafe extern "C" fn(*const std::ffi::c_char, std::ffi::c_int) -> std::ffi::c_int,
+            >,
+        >(NULL as libc::intptr_t),
         &mut globbuf,
     );
     i = 0 as size_t;
@@ -8676,7 +8739,6 @@ unsafe extern "C" fn rngTest(
             }
             if !schemas.is_null() {
                 nb_tests += 1;
-                nb_tests;
                 res = rngOneTest(
                     filename,
                     instance,
@@ -8697,7 +8759,6 @@ unsafe extern "C" fn rngTest(
             );
         }
         i = i.wrapping_add(1);
-        i;
     }
     globfree(&mut globbuf);
     xmlRelaxNGFree(schemas);
@@ -8786,8 +8847,13 @@ unsafe extern "C" fn rngStreamTest(
     globbuf.gl_offs = 0 as __size_t;
     glob(
         pattern.as_mut_ptr(),
-        (1 as std::ffi::c_int) << 3 as std::ffi::c_int,
-        None,
+        GLOB_DOOFFS,
+        ::core::mem::transmute::<
+            libc::intptr_t,
+            Option<
+                unsafe extern "C" fn(*const std::ffi::c_char, std::ffi::c_int) -> std::ffi::c_int,
+            >,
+        >(NULL as libc::intptr_t),
         &mut globbuf,
     );
     i = 0 as size_t;
@@ -8821,7 +8887,7 @@ unsafe extern "C" fn rngStreamTest(
             if ret >= 499 as std::ffi::c_int {
                 err[499 as std::ffi::c_int as usize] = 0 as std::ffi::c_char;
             }
-            reader = xmlReaderForFile(instance, 0 as *const std::ffi::c_char, options);
+            reader = xmlReaderForFile(instance, NULL as *const std::ffi::c_char, options);
             if reader.is_null() {
                 fprintf(
                     stderr,
@@ -8833,7 +8899,7 @@ unsafe extern "C" fn rngStreamTest(
                 ret = streamProcessTest(
                     instance,
                     result.as_mut_ptr(),
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                     reader,
                     filename,
                     options,
@@ -8865,7 +8931,6 @@ unsafe extern "C" fn rngStreamTest(
             );
         }
         i = i.wrapping_add(1);
-        i;
     }
     globfree(&mut globbuf);
     return res;
@@ -8878,7 +8943,7 @@ unsafe extern "C" fn patternNode(
     mut patternc: xmlPatternPtr,
     mut patstream: xmlStreamCtxtPtr,
 ) {
-    let mut path: *mut xmlChar = 0 as *mut xmlChar;
+    let mut path: *mut xmlChar = NULL as *mut xmlChar;
     let mut match_0: std::ffi::c_int = -(1 as std::ffi::c_int);
     let mut type_0: std::ffi::c_int = 0;
     let mut empty: std::ffi::c_int = 0;
@@ -8910,7 +8975,7 @@ unsafe extern "C" fn patternNode(
                     b"xmlStreamPush() failure\n\0" as *const u8 as *const std::ffi::c_char,
                 );
                 xmlFreeStreamCtxt(patstream);
-                patstream = 0 as xmlStreamCtxtPtr;
+                patstream = NULL as xmlStreamCtxtPtr;
             } else if ret != match_0 {
                 if path.is_null() {
                     path = xmlGetNodePath(xmlTextReaderCurrentNode(reader) as *const xmlNode);
@@ -8938,7 +9003,7 @@ unsafe extern "C" fn patternNode(
                     b"xmlStreamPop() failure\n\0" as *const u8 as *const std::ffi::c_char,
                 );
                 xmlFreeStreamCtxt(patstream);
-                patstream = 0 as xmlStreamCtxtPtr;
+                patstream = NULL as xmlStreamCtxtPtr;
             }
         }
     }
@@ -8953,8 +9018,8 @@ unsafe extern "C" fn patternTest(
     mut err: *const std::ffi::c_char,
     mut options: std::ffi::c_int,
 ) -> std::ffi::c_int {
-    let mut patternc: xmlPatternPtr = 0 as xmlPatternPtr;
-    let mut patstream: xmlStreamCtxtPtr = 0 as xmlStreamCtxtPtr;
+    let mut patternc: xmlPatternPtr = NULL as xmlPatternPtr;
+    let mut patstream: xmlStreamCtxtPtr = NULL as xmlStreamCtxtPtr;
     let mut o: *mut FILE = 0 as *mut FILE;
     let mut f: *mut FILE = 0 as *mut FILE;
     let mut str: [std::ffi::c_char; 1024] = [0; 1024];
@@ -9039,8 +9104,8 @@ unsafe extern "C" fn patternTest(
     }
     while !(fgets(
         &mut *str.as_mut_ptr().offset(0 as std::ffi::c_int as isize),
-        (::core::mem::size_of::<[std::ffi::c_char; 1024]>() as std::ffi::c_ulong)
-            .wrapping_sub(1 as std::ffi::c_ulong) as std::ffi::c_int,
+        (::core::mem::size_of::<[std::ffi::c_char; 1024]>() as usize).wrapping_sub(1 as usize)
+            as std::ffi::c_int,
         f,
     ))
     .is_null()
@@ -9053,10 +9118,9 @@ unsafe extern "C" fn patternTest(
                 || str[(i - 1 as std::ffi::c_int) as usize] as std::ffi::c_int == '\t' as i32)
         {
             i -= 1;
-            i;
             str[i as usize] = 0 as std::ffi::c_char;
         }
-        doc = xmlReadFile(xml.as_mut_ptr(), 0 as *const std::ffi::c_char, options);
+        doc = xmlReadFile(xml.as_mut_ptr(), NULL as *const std::ffi::c_char, options);
         if doc.is_null() {
             fprintf(
                 stderr,
@@ -9083,8 +9147,8 @@ unsafe extern "C" fn patternTest(
             }
             let fresh10 = j;
             j = j + 1;
-            namespaces[fresh10 as usize] = 0 as *const xmlChar;
-            namespaces[j as usize] = 0 as *const xmlChar;
+            namespaces[fresh10 as usize] = NULL as *const xmlChar;
+            namespaces[j as usize] = NULL as *const xmlChar;
             patternc = xmlPatterncompile(
                 str.as_mut_ptr() as *const xmlChar,
                 (*doc).dict as *mut xmlDict,
@@ -9095,7 +9159,7 @@ unsafe extern "C" fn patternTest(
             );
             if patternc.is_null() {
                 testErrorHandler(
-                    0 as *mut std::ffi::c_void,
+                    NULL as *mut std::ffi::c_void,
                     b"Pattern %s failed to compile\n\0" as *const u8 as *const std::ffi::c_char,
                     str.as_mut_ptr(),
                 );
@@ -9104,18 +9168,17 @@ unsafe extern "C" fn patternTest(
             } else {
                 patstream = xmlPatternGetStreamCtxt(patternc);
                 if !patstream.is_null() {
-                    ret = xmlStreamPush(patstream, 0 as *const xmlChar, 0 as *const xmlChar);
+                    ret = xmlStreamPush(patstream, NULL as *const xmlChar, NULL as *const xmlChar);
                     if ret < 0 as std::ffi::c_int {
                         fprintf(
                             stderr,
                             b"xmlStreamPush() failure\n\0" as *const u8 as *const std::ffi::c_char,
                         );
                         xmlFreeStreamCtxt(patstream);
-                        patstream = 0 as xmlStreamCtxtPtr;
+                        patstream = NULL as xmlStreamCtxtPtr;
                     }
                 }
                 nb_tests += 1;
-                nb_tests;
                 reader = xmlReaderWalker(doc);
                 res = xmlTextReaderRead(reader);
                 while res == 1 as std::ffi::c_int {
@@ -9132,7 +9195,7 @@ unsafe extern "C" fn patternTest(
                 xmlFreeTextReader(reader);
                 xmlFreeDoc(doc);
                 xmlFreeStreamCtxt(patstream);
-                patstream = 0 as xmlStreamCtxtPtr;
+                patstream = NULL as xmlStreamCtxtPtr;
                 xmlFreePattern(patternc);
             }
         }
@@ -9170,7 +9233,7 @@ unsafe extern "C" fn load_xpath_expr(
     xmlSubstituteEntitiesDefault(1 as std::ffi::c_int);
     doc = xmlReadFile(
         filename,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         XML_PARSE_DTDATTR as std::ffi::c_int | XML_PARSE_NOENT as std::ffi::c_int,
     );
     if doc.is_null() {
@@ -9267,7 +9330,7 @@ unsafe extern "C" fn load_xpath_expr(
 #[c2rust::src_loc = "3740:1"]
 unsafe extern "C" fn parse_list(mut str: *mut xmlChar) -> *mut *mut xmlChar {
     let mut buffer: *mut *mut xmlChar = 0 as *mut *mut xmlChar;
-    let mut out: *mut *mut xmlChar = 0 as *mut *mut xmlChar;
+    let mut out: *mut *mut xmlChar = NULL as *mut *mut xmlChar;
     let mut buffer_size: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut len: std::ffi::c_int = 0;
     if str.is_null() {
@@ -9279,7 +9342,6 @@ unsafe extern "C" fn parse_list(mut str: *mut xmlChar) -> *mut *mut xmlChar {
     {
         *str.offset((len - 1 as std::ffi::c_int) as isize) = '\0' as i32 as xmlChar;
         str = str.offset(1);
-        str;
     }
     buffer_size = 1000 as std::ffi::c_int;
     buffer = xmlMalloc.expect("non-null function pointer")(
@@ -9313,7 +9375,6 @@ unsafe extern "C" fn parse_list(mut str: *mut xmlChar) -> *mut *mut xmlChar {
         *fresh11 = str;
         while *str as std::ffi::c_int != ',' as i32 && *str as std::ffi::c_int != '\0' as i32 {
             str = str.offset(1);
-            str;
         }
         if *str as std::ffi::c_int == ',' as i32 {
             let fresh12 = str;
@@ -9321,7 +9382,7 @@ unsafe extern "C" fn parse_list(mut str: *mut xmlChar) -> *mut *mut xmlChar {
             *fresh12 = '\0' as i32 as xmlChar;
         }
     }
-    *out = 0 as *mut xmlChar;
+    *out = NULL as *mut xmlChar;
     return buffer;
 }
 #[c2rust::src_loc = "3782:1"]
@@ -9334,17 +9395,17 @@ unsafe extern "C" fn c14nRunTest(
     mut result_file: *const std::ffi::c_char,
 ) -> std::ffi::c_int {
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
-    let mut xpath: xmlXPathObjectPtr = 0 as xmlXPathObjectPtr;
-    let mut result: *mut xmlChar = 0 as *mut xmlChar;
+    let mut xpath: xmlXPathObjectPtr = NULL as xmlXPathObjectPtr;
+    let mut result: *mut xmlChar = NULL as *mut xmlChar;
     let mut ret: std::ffi::c_int = 0;
-    let mut inclusive_namespaces: *mut *mut xmlChar = 0 as *mut *mut xmlChar;
-    let mut nslist: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+    let mut inclusive_namespaces: *mut *mut xmlChar = NULL as *mut *mut xmlChar;
+    let mut nslist: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
     let mut nssize: std::ffi::c_int = 0;
     *__xmlLoadExtDtdDefaultValue() = XML_DETECT_IDS | XML_COMPLETE_ATTRS;
     xmlSubstituteEntitiesDefault(1 as std::ffi::c_int);
     doc = xmlReadFile(
         xml_filename,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         XML_PARSE_DTDATTR as std::ffi::c_int | XML_PARSE_NOENT as std::ffi::c_int,
     );
     if doc.is_null() {
@@ -9396,7 +9457,7 @@ unsafe extern "C" fn c14nRunTest(
         if !xpath.is_null() {
             (*xpath).nodesetval
         } else {
-            0 as xmlNodeSetPtr
+            NULL as xmlNodeSetPtr
         },
         mode,
         inclusive_namespaces,
@@ -9455,9 +9516,9 @@ unsafe extern "C" fn c14nCommonTest(
     let mut prefix: [std::ffi::c_char; 500] = [0; 500];
     let mut base: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
     let mut len: std::ffi::c_int = 0;
-    let mut result: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
-    let mut xpath: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
-    let mut ns: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut result: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
+    let mut xpath: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
+    let mut ns: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     let mut ret: std::ffi::c_int = 0 as std::ffi::c_int;
     base = baseFilename(filename);
     len = strlen(base) as std::ffi::c_int;
@@ -9514,7 +9575,6 @@ unsafe extern "C" fn c14nCommonTest(
         ns = strdup(buf.as_mut_ptr());
     }
     nb_tests += 1;
-    nb_tests;
     if c14nRunTest(filename, with_comments, mode, xpath, ns, result) < 0 as std::ffi::c_int {
         ret = 1 as std::ffi::c_int;
     }
@@ -9721,12 +9781,10 @@ unsafe extern "C" fn testThread() -> std::ffi::c_int {
     while repeat < 500 as std::ffi::c_uint {
         xmlLoadCatalog(catalog);
         nb_tests += 1;
-        nb_tests;
         i = 0 as std::ffi::c_uint;
         while i < num_threads {
             tid[i as usize] = -(1 as std::ffi::c_int) as pthread_t;
             i = i.wrapping_add(1);
-            i;
         }
         i = 0 as std::ffi::c_uint;
         while i < num_threads {
@@ -9748,7 +9806,6 @@ unsafe extern "C" fn testThread() -> std::ffi::c_int {
                 return 1 as std::ffi::c_int;
             }
             i = i.wrapping_add(1);
-            i;
         }
         i = 0 as std::ffi::c_uint;
         while i < num_threads {
@@ -9762,7 +9819,6 @@ unsafe extern "C" fn testThread() -> std::ffi::c_int {
                 return 1 as std::ffi::c_int;
             }
             i = i.wrapping_add(1);
-            i;
         }
         xmlCatalogCleanup();
         i = 0 as std::ffi::c_uint;
@@ -9777,10 +9833,8 @@ unsafe extern "C" fn testThread() -> std::ffi::c_int {
                 res = 1 as std::ffi::c_int;
             }
             i = i.wrapping_add(1);
-            i;
         }
         repeat = repeat.wrapping_add(1);
-        repeat;
     }
     return res;
 }
@@ -9811,7 +9865,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b"\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -9831,7 +9885,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b"\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -9852,7 +9906,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/noent/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b"\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: XML_PARSE_NOENT as std::ffi::c_int,
             };
             init
@@ -9933,7 +9987,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 ),
                 in_0: b"./test/errors/*.xml\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/errors/\0" as *const u8 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
                 err: b".str\0" as *const u8 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
@@ -9954,7 +10008,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b".rdr\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -9975,7 +10029,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b".rde\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: XML_PARSE_NOENT as std::ffi::c_int,
             };
             init
@@ -9996,7 +10050,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b".rdr\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10016,7 +10070,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b".rdr\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10036,7 +10090,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b".sax\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: XML_PARSE_SAX1 as std::ffi::c_int,
             };
             init
@@ -10056,7 +10110,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b".sax2\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10077,7 +10131,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/noent/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b".sax2\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: XML_PARSE_NOENT as std::ffi::c_int,
             };
             init
@@ -10097,7 +10151,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b"\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10118,7 +10172,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 out: b"result/HTML/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b"\0" as *const u8 as *const std::ffi::c_char,
                 err: b".err\0" as *const u8 as *const std::ffi::c_char,
-                options: (1 as std::ffi::c_int) << 24 as std::ffi::c_int,
+                options: XML_PARSE_HTML,
             };
             init
         },
@@ -10138,7 +10192,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 out: b"result/HTML/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b"\0" as *const u8 as *const std::ffi::c_char,
                 err: b".err\0" as *const u8 as *const std::ffi::c_char,
-                options: (1 as std::ffi::c_int) << 24 as std::ffi::c_int,
+                options: XML_PARSE_HTML,
             };
             init
         },
@@ -10157,8 +10211,8 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/HTML/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/HTML/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b".sax\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
-                options: (1 as std::ffi::c_int) << 24 as std::ffi::c_int,
+                err: NULL_0 as *const std::ffi::c_char,
+                options: XML_PARSE_HTML,
             };
             init
         },
@@ -10175,9 +10229,9 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                         ) -> std::ffi::c_int,
                 ),
                 in_0: b"./test/VCM/*\0" as *const u8 as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: XML_PARSE_DTDVALID as std::ffi::c_int,
             };
             init
@@ -10197,7 +10251,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 ),
                 in_0: b"./test/VC/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/VC/\0" as *const u8 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
                 err: b"\0" as *const u8 as *const std::ffi::c_char,
                 options: XML_PARSE_DTDVALID as std::ffi::c_int,
             };
@@ -10218,7 +10272,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 ),
                 in_0: b"./test/valid/*.xml\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/valid/\0" as *const u8 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
                 err: b".err.rdr\0" as *const u8 as *const std::ffi::c_char,
                 options: XML_PARSE_DTDVALID as std::ffi::c_int,
             };
@@ -10239,7 +10293,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 ),
                 in_0: b"./test/VC/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/VC/\0" as *const u8 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
                 err: b".rdr\0" as *const u8 as *const std::ffi::c_char,
                 options: XML_PARSE_DTDVALID as std::ffi::c_int,
             };
@@ -10281,7 +10335,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/XInclude/docs/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/XInclude/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b"\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: XML_PARSE_XINCLUDE as std::ffi::c_int,
             };
             init
@@ -10302,7 +10356,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/XInclude/docs/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/XInclude/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b".rdr\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: XML_PARSE_XINCLUDE as std::ffi::c_int,
             };
             init
@@ -10323,7 +10377,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/XInclude/docs/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/XInclude/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b"\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: XML_PARSE_XINCLUDE as std::ffi::c_int
                     | XML_PARSE_NOXINCNODE as std::ffi::c_int,
             };
@@ -10345,7 +10399,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/XInclude/docs/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/XInclude/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b".rdr\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: XML_PARSE_XINCLUDE as std::ffi::c_int
                     | XML_PARSE_NOXINCNODE as std::ffi::c_int,
             };
@@ -10367,7 +10421,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/XPath/expr/*\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/XPath/expr/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b"\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10386,9 +10440,9 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                         ) -> std::ffi::c_int,
                 ),
                 in_0: b"./test/XPath/docs/*\0" as *const u8 as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10407,9 +10461,9 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                         ) -> std::ffi::c_int,
                 ),
                 in_0: b"./test/XPath/docs/*\0" as *const u8 as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10449,7 +10503,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/URI/*.uri\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/URI/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b"\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10469,7 +10523,7 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 in_0: b"./test/URI/*.data\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/URI/\0" as *const u8 as *const std::ffi::c_char,
                 suffix: b"\0" as *const u8 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10486,10 +10540,10 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                             std::ffi::c_int,
                         ) -> std::ffi::c_int,
                 ),
-                in_0: 0 as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                in_0: NULL_0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10507,9 +10561,9 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                         ) -> std::ffi::c_int,
                 ),
                 in_0: b"./test/schemas/*_*.xsd\0" as *const u8 as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10527,9 +10581,9 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                         ) -> std::ffi::c_int,
                 ),
                 in_0: b"./test/relaxng/*.rng\0" as *const u8 as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: XML_PARSE_DTDATTR as std::ffi::c_int | XML_PARSE_NOENT as std::ffi::c_int,
             };
             init
@@ -10548,9 +10602,9 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                         ) -> std::ffi::c_int,
                 ),
                 in_0: b"./test/relaxng/*.rng\0" as *const u8 as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: XML_PARSE_DTDATTR as std::ffi::c_int | XML_PARSE_NOENT as std::ffi::c_int,
             };
             init
@@ -10569,8 +10623,8 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 ),
                 in_0: b"./test/pattern/*.pat\0" as *const u8 as *const std::ffi::c_char,
                 out: b"result/pattern/\0" as *const u8 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10589,9 +10643,9 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                         ) -> std::ffi::c_int,
                 ),
                 in_0: b"./test/c14n/with-comments/*.xml\0" as *const u8 as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10611,9 +10665,9 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 ),
                 in_0: b"./test/c14n/without-comments/*.xml\0" as *const u8
                     as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10633,9 +10687,9 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 ),
                 in_0: b"./test/c14n/exc-without-comments/*.xml\0" as *const u8
                     as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10655,9 +10709,9 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                 ),
                 in_0: b"./test/c14n/1-1-without-comments/*.xml\0" as *const u8
                     as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10675,22 +10729,22 @@ static mut testDescriptions: [testDesc; 44] = unsafe {
                             std::ffi::c_int,
                         ) -> std::ffi::c_int,
                 ),
-                in_0: 0 as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                in_0: NULL_0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
         },
         {
             let mut init = testDesc {
-                desc: 0 as *const std::ffi::c_char,
-                func: None,
-                in_0: 0 as *const std::ffi::c_char,
-                out: 0 as *const std::ffi::c_char,
-                suffix: 0 as *const std::ffi::c_char,
-                err: 0 as *const std::ffi::c_char,
+                desc: NULL_0 as *const std::ffi::c_char,
+                func: ::core::mem::transmute::<libc::intptr_t, functest>(NULL_0 as libc::intptr_t),
+                in_0: NULL_0 as *const std::ffi::c_char,
+                out: NULL_0 as *const std::ffi::c_char,
+                suffix: NULL_0 as *const std::ffi::c_char,
+                err: NULL_0 as *const std::ffi::c_char,
                 options: 0 as std::ffi::c_int,
             };
             init
@@ -10727,8 +10781,16 @@ unsafe extern "C" fn launchTests(mut tst: testDescPtr) -> std::ffi::c_int {
         globbuf.gl_offs = 0 as __size_t;
         glob(
             (*tst).in_0,
-            (1 as std::ffi::c_int) << 3 as std::ffi::c_int,
-            None,
+            GLOB_DOOFFS,
+            ::core::mem::transmute::<
+                libc::intptr_t,
+                Option<
+                    unsafe extern "C" fn(
+                        *const std::ffi::c_char,
+                        std::ffi::c_int,
+                    ) -> std::ffi::c_int,
+                >,
+            >(NULL_0 as libc::intptr_t),
             &mut globbuf,
         );
         i = 0 as size_t;
@@ -10761,7 +10823,7 @@ unsafe extern "C" fn launchTests(mut tst: testDescPtr) -> std::ffi::c_int {
                             fatalError();
                         }
                     } else {
-                        result = 0 as *mut std::ffi::c_char;
+                        result = NULL_0 as *mut std::ffi::c_char;
                     }
                     if !((*tst).err).is_null() {
                         error = resultFilename(
@@ -10777,7 +10839,7 @@ unsafe extern "C" fn launchTests(mut tst: testDescPtr) -> std::ffi::c_int {
                             fatalError();
                         }
                     } else {
-                        error = 0 as *mut std::ffi::c_char;
+                        error = NULL_0 as *mut std::ffi::c_char;
                     }
                     if !result.is_null() && checkTestFile(result) == 0 && update_results == 0 {
                         fprintf(
@@ -10811,9 +10873,7 @@ unsafe extern "C" fn launchTests(mut tst: testDescPtr) -> std::ffi::c_int {
                                 *(globbuf.gl_pathv).offset(i as isize),
                             );
                             nb_errors += 1;
-                            nb_errors;
                             err += 1;
-                            err;
                         } else if xmlMemUsed() != mem {
                             if xmlMemUsed() != mem
                                 && extraMemoryFromResolver == 0 as std::ffi::c_int
@@ -10826,9 +10886,7 @@ unsafe extern "C" fn launchTests(mut tst: testDescPtr) -> std::ffi::c_int {
                                     xmlMemUsed() - mem,
                                 );
                                 nb_leaks += 1;
-                                nb_leaks;
                                 err += 1;
-                                err;
                             }
                         }
                         testErrorsSize = 0 as std::ffi::c_int;
@@ -10842,7 +10900,6 @@ unsafe extern "C" fn launchTests(mut tst: testDescPtr) -> std::ffi::c_int {
                 }
             }
             i = i.wrapping_add(1);
-            i;
         }
         globfree(&mut globbuf);
     } else {
@@ -10850,16 +10907,14 @@ unsafe extern "C" fn launchTests(mut tst: testDescPtr) -> std::ffi::c_int {
         testErrors[0 as std::ffi::c_int as usize] = 0 as std::ffi::c_char;
         extraMemoryFromResolver = 0 as std::ffi::c_int;
         res = ((*tst).func).expect("non-null function pointer")(
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL_0 as *const std::ffi::c_char,
+            NULL_0 as *const std::ffi::c_char,
+            NULL_0 as *const std::ffi::c_char,
             (*tst).options,
         );
         if res != 0 as std::ffi::c_int {
             nb_errors += 1;
-            nb_errors;
             err += 1;
-            err;
         }
     }
     xmlCharEncCloseFunc(ebcdicHandler as *mut xmlCharEncodingHandler);
@@ -10889,7 +10944,6 @@ unsafe extern "C" fn runtest(mut i: std::ffi::c_int) -> std::ffi::c_int {
     res = launchTests(&mut *testDescriptions.as_mut_ptr().offset(i as isize));
     if res != 0 as std::ffi::c_int {
         ret += 1;
-        ret;
     }
     if verbose != 0 {
         if nb_errors == old_errors && nb_leaks == old_leaks {
@@ -10945,21 +10999,17 @@ unsafe fn main_0(
                 {
                     ret += runtest(i);
                     subset += 1;
-                    subset;
                 }
                 i += 1;
-                i;
             }
         }
         a += 1;
-        a;
     }
     if subset == 0 as std::ffi::c_int {
         i = 0 as std::ffi::c_int;
         while (testDescriptions[i as usize].func).is_some() {
             ret += runtest(i);
             i += 1;
-            i;
         }
     }
     if nb_errors == 0 as std::ffi::c_int && nb_leaks == 0 as std::ffi::c_int {
@@ -10999,8 +11049,8 @@ pub fn main() {
     }
 }
 unsafe extern "C" fn run_static_initializers() {
-    num_threads = (::core::mem::size_of::<[xmlThreadParams; 7]>() as std::ffi::c_ulong)
-        .wrapping_div(::core::mem::size_of::<xmlThreadParams>() as std::ffi::c_ulong)
+    num_threads = (::core::mem::size_of::<[xmlThreadParams; 7]>() as usize)
+        .wrapping_div(::core::mem::size_of::<xmlThreadParams>() as usize)
         as std::ffi::c_uint;
 }
 #[used]

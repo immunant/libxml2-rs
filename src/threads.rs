@@ -114,7 +114,7 @@ pub mod pthread_h {
     #[c2rust::src_loc = "50:3"]
     pub const PTHREAD_MUTEX_RECURSIVE_NP: C2RustUnnamed_0 = 1;
     #[c2rust::src_loc = "186:9"]
-    pub const PTHREAD_ONCE_INIT: std::ffi::c_int = 0 as std::ffi::c_int;
+    pub const PTHREAD_ONCE_INIT: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
     #[inline]
     #[c2rust::src_loc = "1339:1"]
     pub unsafe extern "C" fn pthread_equal(
@@ -1048,6 +1048,12 @@ pub mod stdlib_h {
         pub fn free(__ptr: *mut std::ffi::c_void);
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:15"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::atomic_wide_counter_h::{C2RustUnnamed, __atomic_wide_counter};
 use self::dict_h::_xmlDict;
@@ -1173,8 +1179,8 @@ static mut global_init_lock: pthread_mutex_t = pthread_mutex_t {
             __elision: 0 as std::ffi::c_short,
             __list: {
                 let mut init = __pthread_internal_list {
-                    __prev: 0 as *const __pthread_internal_list as *mut __pthread_internal_list,
-                    __next: 0 as *const __pthread_internal_list as *mut __pthread_internal_list,
+                    __prev: NULL as *mut __pthread_internal_list,
+                    __next: NULL as *mut __pthread_internal_list,
                 };
                 init
             },
@@ -1183,7 +1189,7 @@ static mut global_init_lock: pthread_mutex_t = pthread_mutex_t {
     },
 };
 #[c2rust::src_loc = "162:21"]
-static mut xmlLibraryLock: xmlRMutexPtr = 0 as *const xmlRMutex as xmlRMutexPtr;
+static mut xmlLibraryLock: xmlRMutexPtr = NULL as xmlRMutexPtr;
 #[no_mangle]
 #[c2rust::src_loc = "176:1"]
 pub unsafe extern "C" fn xmlNewMutex() -> xmlMutexPtr {
@@ -1193,7 +1199,7 @@ pub unsafe extern "C" fn xmlNewMutex() -> xmlMutexPtr {
         return 0 as xmlMutexPtr;
     }
     if libxml_is_threaded != 0 as std::ffi::c_int {
-        pthread_mutex_init(&mut (*tok).lock, 0 as *const pthread_mutexattr_t);
+        pthread_mutex_init(&mut (*tok).lock, NULL as *const pthread_mutexattr_t);
     }
     return tok;
 }
@@ -1237,10 +1243,10 @@ pub unsafe extern "C" fn xmlNewRMutex() -> xmlRMutexPtr {
         return 0 as xmlRMutexPtr;
     }
     if libxml_is_threaded != 0 as std::ffi::c_int {
-        pthread_mutex_init(&mut (*tok).lock, 0 as *const pthread_mutexattr_t);
+        pthread_mutex_init(&mut (*tok).lock, NULL as *const pthread_mutexattr_t);
         (*tok).held = 0 as std::ffi::c_uint;
         (*tok).waiters = 0 as std::ffi::c_uint;
-        pthread_cond_init(&mut (*tok).cv, 0 as *const pthread_condattr_t);
+        pthread_cond_init(&mut (*tok).cv, NULL as *const pthread_condattr_t);
     }
     return tok;
 }
@@ -1269,17 +1275,14 @@ pub unsafe extern "C" fn xmlRMutexLock(mut tok: xmlRMutexPtr) {
     if (*tok).held != 0 {
         if pthread_equal((*tok).tid, pthread_self()) != 0 {
             (*tok).held = ((*tok).held).wrapping_add(1);
-            (*tok).held;
             pthread_mutex_unlock(&mut (*tok).lock);
             return;
         } else {
             (*tok).waiters = ((*tok).waiters).wrapping_add(1);
-            (*tok).waiters;
             while (*tok).held != 0 {
                 pthread_cond_wait(&mut (*tok).cv, &mut (*tok).lock);
             }
             (*tok).waiters = ((*tok).waiters).wrapping_sub(1);
-            (*tok).waiters;
         }
     }
     (*tok).tid = pthread_self();
@@ -1297,7 +1300,6 @@ pub unsafe extern "C" fn xmlRMutexUnlock(mut tok: xmlRMutexPtr) {
     }
     pthread_mutex_lock(&mut (*tok).lock);
     (*tok).held = ((*tok).held).wrapping_sub(1);
-    (*tok).held;
     if (*tok).held == 0 as std::ffi::c_uint {
         if (*tok).waiters != 0 {
             pthread_cond_signal(&mut (*tok).cv);

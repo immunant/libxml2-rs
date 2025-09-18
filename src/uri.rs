@@ -1781,12 +1781,23 @@ pub mod globals_h {
         pub static mut xmlMemStrdup: xmlStrdupFunc;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:16"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 pub use self::__stddef_size_t_h::size_t;
+pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
+pub use self::types_h::{__off64_t, __off_t};
+pub use self::xmlstring_h::{
+    xmlChar, xmlStrEqual, xmlStrcat, xmlStrchr, xmlStrcmp, xmlStrdup, xmlStrlen, xmlStrndup,
+    xmlStrstr,
+};
+pub use self::FILE_h::FILE;
+pub use self::__stddef_null_h::NULL;
 use self::globals_h::{xmlFree, xmlMalloc, xmlMallocAtomic, xmlMemStrdup, xmlRealloc};
 use self::stdio_h::{fprintf, snprintf};
 use self::string_h::{memcpy, memset, strlen};
-pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
-pub use self::types_h::{__off64_t, __off_t};
 pub use self::uri_h::{_xmlURI, xmlURI, xmlURIPtr};
 pub use self::xmlerror_h::{
     C2RustUnnamed_0, __xmlRaiseError, _xmlError, xmlError, xmlErrorLevel, xmlErrorPtr,
@@ -2046,28 +2057,28 @@ pub use self::xmlerror_h::{
     XML_XPTR_SUB_RESOURCE_ERROR, XML_XPTR_SYNTAX_ERROR, XML_XPTR_UNKNOWN_SCHEME,
 };
 pub use self::xmlmemory_h::{xmlFreeFunc, xmlMallocFunc, xmlReallocFunc, xmlStrdupFunc};
-pub use self::xmlstring_h::{
-    xmlChar, xmlStrEqual, xmlStrcat, xmlStrchr, xmlStrcmp, xmlStrdup, xmlStrlen, xmlStrndup,
-    xmlStrstr,
-};
-pub use self::FILE_h::FILE;
+#[c2rust::src_loc = "33:9"]
+pub const MAX_URI_LENGTH: std::ffi::c_int =
+    unsafe { 1024 as std::ffi::c_int * 1024 as std::ffi::c_int };
 #[c2rust::src_loc = "35:1"]
 unsafe extern "C" fn xmlURIErrMemory(mut extra: *const std::ffi::c_char) {
     if !extra.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_URI as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             extra,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2075,19 +2086,21 @@ unsafe extern "C" fn xmlURIErrMemory(mut extra: *const std::ffi::c_char) {
         );
     } else {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_URI as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2110,7 +2123,6 @@ unsafe extern "C" fn xmlParse3986Scheme(
         return 2 as std::ffi::c_int;
     }
     cur = cur.offset(1);
-    cur;
     while *cur as std::ffi::c_int >= 'a' as i32 && *cur as std::ffi::c_int <= 'z' as i32
         || *cur as std::ffi::c_int >= 'A' as i32 && *cur as std::ffi::c_int <= 'Z' as i32
         || *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32
@@ -2119,7 +2131,6 @@ unsafe extern "C" fn xmlParse3986Scheme(
         || *cur as std::ffi::c_int == '.' as i32
     {
         cur = cur.offset(1);
-        cur;
     }
     if !uri.is_null() {
         if !((*uri).scheme).is_null() {
@@ -2195,7 +2206,6 @@ unsafe extern "C" fn xmlParse3986Fragment(
             cur = cur.offset(3 as std::ffi::c_int as isize);
         } else {
             cur = cur.offset(1);
-            cur;
         };
     }
     if !uri.is_null() {
@@ -2211,7 +2221,7 @@ unsafe extern "C" fn xmlParse3986Fragment(
             (*uri).fragment = xmlURIUnescapeString(
                 *str,
                 cur.offset_from(*str) as std::ffi::c_long as std::ffi::c_int,
-                0 as *mut std::ffi::c_char,
+                NULL as *mut std::ffi::c_char,
             );
         }
     }
@@ -2278,7 +2288,6 @@ unsafe extern "C" fn xmlParse3986Query(
             cur = cur.offset(3 as std::ffi::c_int as isize);
         } else {
             cur = cur.offset(1);
-            cur;
         };
     }
     if !uri.is_null() {
@@ -2294,7 +2303,7 @@ unsafe extern "C" fn xmlParse3986Query(
             (*uri).query = xmlURIUnescapeString(
                 *str,
                 cur.offset_from(*str) as std::ffi::c_long as std::ffi::c_int,
-                0 as *mut std::ffi::c_char,
+                NULL as *mut std::ffi::c_char,
             );
         }
         if !((*uri).query_raw).is_null() {
@@ -2322,7 +2331,6 @@ unsafe extern "C" fn xmlParse3986Port(
                 port = 99999999 as std::ffi::c_int;
             }
             cur = cur.offset(1);
-            cur;
         }
         if !uri.is_null() {
             (*uri).port = port;
@@ -2376,7 +2384,6 @@ unsafe extern "C" fn xmlParse3986Userinfo(
             cur = cur.offset(3 as std::ffi::c_int as isize);
         } else {
             cur = cur.offset(1);
-            cur;
         };
     }
     if *cur as std::ffi::c_int == '@' as i32 {
@@ -2393,7 +2400,7 @@ unsafe extern "C" fn xmlParse3986Userinfo(
                 (*uri).user = xmlURIUnescapeString(
                     *str,
                     cur.offset_from(*str) as std::ffi::c_long as std::ffi::c_int,
-                    0 as *mut std::ffi::c_char,
+                    NULL as *mut std::ffi::c_char,
                 );
             }
         }
@@ -2414,7 +2421,6 @@ unsafe extern "C" fn xmlParse3986DecOctet(
         && *cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int <= '9' as i32)
     {
         cur = cur.offset(1);
-        cur;
     } else if *cur as std::ffi::c_int != '0' as i32
         && (*cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int >= '0' as i32
             && *cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int <= '9' as i32)
@@ -2459,18 +2465,15 @@ unsafe extern "C" fn xmlParse3986Host(
     host = cur;
     if *cur as std::ffi::c_int == '[' as i32 {
         cur = cur.offset(1);
-        cur;
         while *cur as std::ffi::c_int != ']' as i32
             && *cur as std::ffi::c_int != 0 as std::ffi::c_int
         {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int != ']' as i32 {
             return 1 as std::ffi::c_int;
         }
         cur = cur.offset(1);
-        cur;
     } else {
         if *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32 {
             if xmlParse3986DecOctet(&mut cur) != 0 as std::ffi::c_int {
@@ -2479,7 +2482,6 @@ unsafe extern "C" fn xmlParse3986Host(
                 current_block = 4998740838481351284;
             } else {
                 cur = cur.offset(1);
-                cur;
                 if xmlParse3986DecOctet(&mut cur) != 0 as std::ffi::c_int {
                     current_block = 4998740838481351284;
                 } else if *cur as std::ffi::c_int != '.' as i32 {
@@ -2557,7 +2559,6 @@ unsafe extern "C" fn xmlParse3986Host(
                         cur = cur.offset(3 as std::ffi::c_int as isize);
                     } else {
                         cur = cur.offset(1);
-                        cur;
                     };
                 }
             }
@@ -2567,7 +2568,7 @@ unsafe extern "C" fn xmlParse3986Host(
         if !((*uri).authority).is_null() {
             xmlFree.expect("non-null function pointer")((*uri).authority as *mut std::ffi::c_void);
         }
-        (*uri).authority = 0 as *mut std::ffi::c_char;
+        (*uri).authority = NULL as *mut std::ffi::c_char;
         if !((*uri).server).is_null() {
             xmlFree.expect("non-null function pointer")((*uri).server as *mut std::ffi::c_void);
         }
@@ -2581,11 +2582,11 @@ unsafe extern "C" fn xmlParse3986Host(
                 (*uri).server = xmlURIUnescapeString(
                     host,
                     cur.offset_from(host) as std::ffi::c_long as std::ffi::c_int,
-                    0 as *mut std::ffi::c_char,
+                    NULL as *mut std::ffi::c_char,
                 );
             }
         } else {
-            (*uri).server = 0 as *mut std::ffi::c_char;
+            (*uri).server = NULL as *mut std::ffi::c_char;
         }
     }
     *str = cur;
@@ -2604,7 +2605,6 @@ unsafe extern "C" fn xmlParse3986Authority(
         cur = *str;
     } else {
         cur = cur.offset(1);
-        cur;
     }
     ret = xmlParse3986Host(uri, &mut cur);
     if ret != 0 as std::ffi::c_int {
@@ -2612,7 +2612,6 @@ unsafe extern "C" fn xmlParse3986Authority(
     }
     if *cur as std::ffi::c_int == ':' as i32 {
         cur = cur.offset(1);
-        cur;
         ret = xmlParse3986Port(uri, &mut cur);
         if ret != 0 as std::ffi::c_int {
             return ret;
@@ -2707,7 +2706,6 @@ unsafe extern "C" fn xmlParse3986Segment(
             cur = cur.offset(3 as std::ffi::c_int as isize);
         } else {
             cur = cur.offset(1);
-            cur;
         };
     }
     *str = cur;
@@ -2723,7 +2721,6 @@ unsafe extern "C" fn xmlParse3986PathAbEmpty(
     cur = *str;
     while *cur as std::ffi::c_int == '/' as i32 {
         cur = cur.offset(1);
-        cur;
         ret = xmlParse3986Segment(&mut cur, 0 as std::ffi::c_char, 1 as std::ffi::c_int);
         if ret != 0 as std::ffi::c_int {
             return ret;
@@ -2743,11 +2740,11 @@ unsafe extern "C" fn xmlParse3986PathAbEmpty(
                 (*uri).path = xmlURIUnescapeString(
                     *str,
                     cur.offset_from(*str) as std::ffi::c_long as std::ffi::c_int,
-                    0 as *mut std::ffi::c_char,
+                    NULL as *mut std::ffi::c_char,
                 );
             }
         } else {
-            (*uri).path = 0 as *mut std::ffi::c_char;
+            (*uri).path = NULL as *mut std::ffi::c_char;
         }
     }
     *str = cur;
@@ -2765,12 +2762,10 @@ unsafe extern "C" fn xmlParse3986PathAbsolute(
         return 1 as std::ffi::c_int;
     }
     cur = cur.offset(1);
-    cur;
     ret = xmlParse3986Segment(&mut cur, 0 as std::ffi::c_char, 0 as std::ffi::c_int);
     if ret == 0 as std::ffi::c_int {
         while *cur as std::ffi::c_int == '/' as i32 {
             cur = cur.offset(1);
-            cur;
             ret = xmlParse3986Segment(&mut cur, 0 as std::ffi::c_char, 1 as std::ffi::c_int);
             if ret != 0 as std::ffi::c_int {
                 return ret;
@@ -2791,11 +2786,11 @@ unsafe extern "C" fn xmlParse3986PathAbsolute(
                 (*uri).path = xmlURIUnescapeString(
                     *str,
                     cur.offset_from(*str) as std::ffi::c_long as std::ffi::c_int,
-                    0 as *mut std::ffi::c_char,
+                    NULL as *mut std::ffi::c_char,
                 );
             }
         } else {
-            (*uri).path = 0 as *mut std::ffi::c_char;
+            (*uri).path = NULL as *mut std::ffi::c_char;
         }
     }
     *str = cur;
@@ -2815,7 +2810,6 @@ unsafe extern "C" fn xmlParse3986PathRootless(
     }
     while *cur as std::ffi::c_int == '/' as i32 {
         cur = cur.offset(1);
-        cur;
         ret = xmlParse3986Segment(&mut cur, 0 as std::ffi::c_char, 1 as std::ffi::c_int);
         if ret != 0 as std::ffi::c_int {
             return ret;
@@ -2835,11 +2829,11 @@ unsafe extern "C" fn xmlParse3986PathRootless(
                 (*uri).path = xmlURIUnescapeString(
                     *str,
                     cur.offset_from(*str) as std::ffi::c_long as std::ffi::c_int,
-                    0 as *mut std::ffi::c_char,
+                    NULL as *mut std::ffi::c_char,
                 );
             }
         } else {
-            (*uri).path = 0 as *mut std::ffi::c_char;
+            (*uri).path = NULL as *mut std::ffi::c_char;
         }
     }
     *str = cur;
@@ -2863,7 +2857,6 @@ unsafe extern "C" fn xmlParse3986PathNoScheme(
     }
     while *cur as std::ffi::c_int == '/' as i32 {
         cur = cur.offset(1);
-        cur;
         ret = xmlParse3986Segment(&mut cur, 0 as std::ffi::c_char, 1 as std::ffi::c_int);
         if ret != 0 as std::ffi::c_int {
             return ret;
@@ -2883,11 +2876,11 @@ unsafe extern "C" fn xmlParse3986PathNoScheme(
                 (*uri).path = xmlURIUnescapeString(
                     *str,
                     cur.offset_from(*str) as std::ffi::c_long as std::ffi::c_int,
-                    0 as *mut std::ffi::c_char,
+                    NULL as *mut std::ffi::c_char,
                 );
             }
         } else {
-            (*uri).path = 0 as *mut std::ffi::c_char;
+            (*uri).path = NULL as *mut std::ffi::c_char;
         }
     }
     *str = cur;
@@ -2965,7 +2958,7 @@ unsafe extern "C" fn xmlParse3986HierPart(
         if !((*uri).path).is_null() {
             xmlFree.expect("non-null function pointer")((*uri).path as *mut std::ffi::c_void);
         }
-        (*uri).path = 0 as *mut std::ffi::c_char;
+        (*uri).path = NULL as *mut std::ffi::c_char;
     }
     *str = cur;
     return 0 as std::ffi::c_int;
@@ -3035,11 +3028,10 @@ unsafe extern "C" fn xmlParse3986RelativeRef(
         if !((*uri).path).is_null() {
             xmlFree.expect("non-null function pointer")((*uri).path as *mut std::ffi::c_void);
         }
-        (*uri).path = 0 as *mut std::ffi::c_char;
+        (*uri).path = NULL as *mut std::ffi::c_char;
     }
     if *str as std::ffi::c_int == '?' as i32 {
         str = str.offset(1);
-        str;
         ret = xmlParse3986Query(uri, &mut str);
         if ret != 0 as std::ffi::c_int {
             return ret;
@@ -3047,7 +3039,6 @@ unsafe extern "C" fn xmlParse3986RelativeRef(
     }
     if *str as std::ffi::c_int == '#' as i32 {
         str = str.offset(1);
-        str;
         ret = xmlParse3986Fragment(uri, &mut str);
         if ret != 0 as std::ffi::c_int {
             return ret;
@@ -3073,14 +3064,12 @@ unsafe extern "C" fn xmlParse3986URI(
         return 1 as std::ffi::c_int;
     }
     str = str.offset(1);
-    str;
     ret = xmlParse3986HierPart(uri, &mut str);
     if ret != 0 as std::ffi::c_int {
         return ret;
     }
     if *str as std::ffi::c_int == '?' as i32 {
         str = str.offset(1);
-        str;
         ret = xmlParse3986Query(uri, &mut str);
         if ret != 0 as std::ffi::c_int {
             return ret;
@@ -3088,7 +3077,6 @@ unsafe extern "C" fn xmlParse3986URI(
     }
     if *str as std::ffi::c_int == '#' as i32 {
         str = str.offset(1);
-        str;
         ret = xmlParse3986Fragment(uri, &mut str);
         if ret != 0 as std::ffi::c_int {
             return ret;
@@ -3195,7 +3183,7 @@ unsafe extern "C" fn xmlSaveUriRealloc(
 ) -> *mut xmlChar {
     let mut temp: *mut xmlChar = 0 as *mut xmlChar;
     let mut tmp: std::ffi::c_int = 0;
-    if *max > 1024 as std::ffi::c_int * 1024 as std::ffi::c_int {
+    if *max > MAX_URI_LENGTH {
         xmlURIErrMemory(
             b"reaching arbitrary MAX_URI_LENGTH limit\n\0" as *const u8 as *const std::ffi::c_char,
         );
@@ -3217,7 +3205,7 @@ unsafe extern "C" fn xmlSaveUriRealloc(
 #[c2rust::src_loc = "1059:1"]
 pub unsafe extern "C" fn xmlSaveUri(mut uri: xmlURIPtr) -> *mut xmlChar {
     let mut current_block: u64;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     let mut temp: *mut xmlChar = 0 as *mut xmlChar;
     let mut p: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
     let mut len: std::ffi::c_int = 0;
@@ -4118,39 +4106,39 @@ unsafe extern "C" fn xmlCleanURI(mut uri: xmlURIPtr) {
     if !((*uri).scheme).is_null() {
         xmlFree.expect("non-null function pointer")((*uri).scheme as *mut std::ffi::c_void);
     }
-    (*uri).scheme = 0 as *mut std::ffi::c_char;
+    (*uri).scheme = NULL as *mut std::ffi::c_char;
     if !((*uri).server).is_null() {
         xmlFree.expect("non-null function pointer")((*uri).server as *mut std::ffi::c_void);
     }
-    (*uri).server = 0 as *mut std::ffi::c_char;
+    (*uri).server = NULL as *mut std::ffi::c_char;
     if !((*uri).user).is_null() {
         xmlFree.expect("non-null function pointer")((*uri).user as *mut std::ffi::c_void);
     }
-    (*uri).user = 0 as *mut std::ffi::c_char;
+    (*uri).user = NULL as *mut std::ffi::c_char;
     if !((*uri).path).is_null() {
         xmlFree.expect("non-null function pointer")((*uri).path as *mut std::ffi::c_void);
     }
-    (*uri).path = 0 as *mut std::ffi::c_char;
+    (*uri).path = NULL as *mut std::ffi::c_char;
     if !((*uri).fragment).is_null() {
         xmlFree.expect("non-null function pointer")((*uri).fragment as *mut std::ffi::c_void);
     }
-    (*uri).fragment = 0 as *mut std::ffi::c_char;
+    (*uri).fragment = NULL as *mut std::ffi::c_char;
     if !((*uri).opaque).is_null() {
         xmlFree.expect("non-null function pointer")((*uri).opaque as *mut std::ffi::c_void);
     }
-    (*uri).opaque = 0 as *mut std::ffi::c_char;
+    (*uri).opaque = NULL as *mut std::ffi::c_char;
     if !((*uri).authority).is_null() {
         xmlFree.expect("non-null function pointer")((*uri).authority as *mut std::ffi::c_void);
     }
-    (*uri).authority = 0 as *mut std::ffi::c_char;
+    (*uri).authority = NULL as *mut std::ffi::c_char;
     if !((*uri).query).is_null() {
         xmlFree.expect("non-null function pointer")((*uri).query as *mut std::ffi::c_void);
     }
-    (*uri).query = 0 as *mut std::ffi::c_char;
+    (*uri).query = NULL as *mut std::ffi::c_char;
     if !((*uri).query_raw).is_null() {
         xmlFree.expect("non-null function pointer")((*uri).query_raw as *mut std::ffi::c_void);
     }
-    (*uri).query_raw = 0 as *mut std::ffi::c_char;
+    (*uri).query_raw = NULL as *mut std::ffi::c_char;
 }
 #[no_mangle]
 #[c2rust::src_loc = "1380:1"]
@@ -4198,7 +4186,6 @@ pub unsafe extern "C" fn xmlNormalizeURIPath(mut path: *mut std::ffi::c_char) ->
     cur = path;
     while *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == '/' as i32 {
         cur = cur.offset(1);
-        cur;
     }
     if *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == '\0' as i32 {
         return 0 as std::ffi::c_int;
@@ -4211,7 +4198,6 @@ pub unsafe extern "C" fn xmlNormalizeURIPath(mut path: *mut std::ffi::c_char) ->
             cur = cur.offset(2 as std::ffi::c_int as isize);
             while *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == '/' as i32 {
                 cur = cur.offset(1);
-                cur;
             }
         } else {
             if *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == '.' as i32
@@ -4234,7 +4220,6 @@ pub unsafe extern "C" fn xmlNormalizeURIPath(mut path: *mut std::ffi::c_char) ->
                 && *cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int == '/' as i32
             {
                 cur = cur.offset(1);
-                cur;
             }
             let fresh59 = cur;
             cur = cur.offset(1);
@@ -4248,7 +4233,6 @@ pub unsafe extern "C" fn xmlNormalizeURIPath(mut path: *mut std::ffi::c_char) ->
     cur = path;
     while *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == '/' as i32 {
         cur = cur.offset(1);
-        cur;
     }
     if *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == '\0' as i32 {
         return 0 as std::ffi::c_int;
@@ -4261,13 +4245,11 @@ pub unsafe extern "C" fn xmlNormalizeURIPath(mut path: *mut std::ffi::c_char) ->
             && *segp.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int != '\0' as i32
         {
             segp = segp.offset(1);
-            segp;
         }
         if *segp.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == '\0' as i32 {
             break;
         }
         segp = segp.offset(1);
-        segp;
         if *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == '.' as i32
             && *cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int == '.' as i32
             && segp == cur.offset(3 as std::ffi::c_int as isize)
@@ -4307,7 +4289,6 @@ pub unsafe extern "C" fn xmlNormalizeURIPath(mut path: *mut std::ffi::c_char) ->
                 && *cur.offset(-(1 as std::ffi::c_int) as isize) as std::ffi::c_int != '/' as i32
             {
                 cur = cur.offset(-1);
-                cur;
             }
         }
     }
@@ -4386,7 +4367,6 @@ pub unsafe extern "C" fn xmlURIUnescapeString(
             && is_hex(*in_0.offset(2 as std::ffi::c_int as isize)) != 0
         {
             in_0 = in_0.offset(1);
-            in_0;
             if *in_0 as std::ffi::c_int >= '0' as i32 && *in_0 as std::ffi::c_int <= '9' as i32 {
                 *out = (*in_0 as std::ffi::c_int - '0' as i32) as std::ffi::c_char;
             } else if *in_0 as std::ffi::c_int >= 'a' as i32
@@ -4401,7 +4381,6 @@ pub unsafe extern "C" fn xmlURIUnescapeString(
                     as std::ffi::c_char;
             }
             in_0 = in_0.offset(1);
-            in_0;
             if *in_0 as std::ffi::c_int >= '0' as i32 && *in_0 as std::ffi::c_int <= '9' as i32 {
                 *out = (*out as std::ffi::c_int * 16 as std::ffi::c_int
                     + (*in_0 as std::ffi::c_int - '0' as i32))
@@ -4420,10 +4399,8 @@ pub unsafe extern "C" fn xmlURIUnescapeString(
                     + 10 as std::ffi::c_int) as std::ffi::c_char;
             }
             in_0 = in_0.offset(1);
-            in_0;
             len -= 3 as std::ffi::c_int;
             out = out.offset(1);
-            out;
         } else {
             let fresh65 = in_0;
             in_0 = in_0.offset(1);
@@ -4431,7 +4408,6 @@ pub unsafe extern "C" fn xmlURIUnescapeString(
             out = out.offset(1);
             *fresh66 = *fresh65;
             len -= 1;
-            len;
         }
     }
     *out = 0 as std::ffi::c_char;
@@ -4520,7 +4496,6 @@ pub unsafe extern "C" fn xmlURIEscapeStr(
                     ('A' as i32 + val as std::ffi::c_int - 0xa as std::ffi::c_int) as xmlChar;
             }
             in_0 = in_0.offset(1);
-            in_0;
         } else {
             let fresh72 = in_0;
             in_0 = in_0.offset(1);
@@ -4536,7 +4511,7 @@ pub unsafe extern "C" fn xmlURIEscapeStr(
 #[c2rust::src_loc = "1744:1"]
 pub unsafe extern "C" fn xmlURIEscape(mut str: *const xmlChar) -> *mut xmlChar {
     let mut ret: *mut xmlChar = 0 as *mut xmlChar;
-    let mut segment: *mut xmlChar = 0 as *mut xmlChar;
+    let mut segment: *mut xmlChar = NULL as *mut xmlChar;
     let mut uri: xmlURIPtr = 0 as *mut xmlURI;
     let mut ret2: std::ffi::c_int = 0;
     if str.is_null() {
@@ -4552,9 +4527,9 @@ pub unsafe extern "C" fn xmlURIEscape(mut str: *const xmlChar) -> *mut xmlChar {
         }
     }
     if uri.is_null() {
-        return 0 as *mut xmlChar;
+        return NULL as *mut xmlChar;
     }
-    ret = 0 as *mut xmlChar;
+    ret = NULL as *mut xmlChar;
     if !((*uri).scheme).is_null() {
         segment = xmlURIEscapeStr(
             (*uri).scheme as *mut xmlChar,
@@ -4563,7 +4538,7 @@ pub unsafe extern "C" fn xmlURIEscape(mut str: *const xmlChar) -> *mut xmlChar {
         if segment.is_null() {
             xmlURIErrMemory(b"escaping URI value\n\0" as *const u8 as *const std::ffi::c_char);
             xmlFreeURI(uri);
-            return 0 as *mut xmlChar;
+            return NULL as *mut xmlChar;
         }
         ret = xmlStrcat(ret, segment);
         ret = xmlStrcat(
@@ -4580,7 +4555,7 @@ pub unsafe extern "C" fn xmlURIEscape(mut str: *const xmlChar) -> *mut xmlChar {
         if segment.is_null() {
             xmlURIErrMemory(b"escaping URI value\n\0" as *const u8 as *const std::ffi::c_char);
             xmlFreeURI(uri);
-            return 0 as *mut xmlChar;
+            return NULL as *mut xmlChar;
         }
         ret = xmlStrcat(
             ret,
@@ -4597,7 +4572,7 @@ pub unsafe extern "C" fn xmlURIEscape(mut str: *const xmlChar) -> *mut xmlChar {
         if segment.is_null() {
             xmlURIErrMemory(b"escaping URI value\n\0" as *const u8 as *const std::ffi::c_char);
             xmlFreeURI(uri);
-            return 0 as *mut xmlChar;
+            return NULL as *mut xmlChar;
         }
         ret = xmlStrcat(
             ret,
@@ -4618,7 +4593,7 @@ pub unsafe extern "C" fn xmlURIEscape(mut str: *const xmlChar) -> *mut xmlChar {
         if segment.is_null() {
             xmlURIErrMemory(b"escaping URI value\n\0" as *const u8 as *const std::ffi::c_char);
             xmlFreeURI(uri);
-            return 0 as *mut xmlChar;
+            return NULL as *mut xmlChar;
         }
         if ((*uri).user).is_null() {
             ret = xmlStrcat(
@@ -4651,7 +4626,7 @@ pub unsafe extern "C" fn xmlURIEscape(mut str: *const xmlChar) -> *mut xmlChar {
         if segment.is_null() {
             xmlURIErrMemory(b"escaping URI value\n\0" as *const u8 as *const std::ffi::c_char);
             xmlFreeURI(uri);
-            return 0 as *mut xmlChar;
+            return NULL as *mut xmlChar;
         }
         ret = xmlStrcat(ret, segment);
         xmlFree.expect("non-null function pointer")(segment as *mut std::ffi::c_void);
@@ -4670,7 +4645,7 @@ pub unsafe extern "C" fn xmlURIEscape(mut str: *const xmlChar) -> *mut xmlChar {
         if segment.is_null() {
             xmlURIErrMemory(b"escaping URI value\n\0" as *const u8 as *const std::ffi::c_char);
             xmlFreeURI(uri);
-            return 0 as *mut xmlChar;
+            return NULL as *mut xmlChar;
         }
         ret = xmlStrcat(
             ret,
@@ -4687,7 +4662,7 @@ pub unsafe extern "C" fn xmlURIEscape(mut str: *const xmlChar) -> *mut xmlChar {
         if segment.is_null() {
             xmlURIErrMemory(b"escaping URI value\n\0" as *const u8 as *const std::ffi::c_char);
             xmlFreeURI(uri);
-            return 0 as *mut xmlChar;
+            return NULL as *mut xmlChar;
         }
         ret = xmlStrcat(ret, segment);
         xmlFree.expect("non-null function pointer")(segment as *mut std::ffi::c_void);
@@ -4700,7 +4675,7 @@ pub unsafe extern "C" fn xmlURIEscape(mut str: *const xmlChar) -> *mut xmlChar {
         if segment.is_null() {
             xmlURIErrMemory(b"escaping URI value\n\0" as *const u8 as *const std::ffi::c_char);
             xmlFreeURI(uri);
-            return 0 as *mut xmlChar;
+            return NULL as *mut xmlChar;
         }
         ret = xmlStrcat(
             ret,
@@ -4719,15 +4694,15 @@ pub unsafe extern "C" fn xmlBuildURI(
     mut base: *const xmlChar,
 ) -> *mut xmlChar {
     let mut current_block: u64;
-    let mut val: *mut xmlChar = 0 as *mut xmlChar;
+    let mut val: *mut xmlChar = NULL as *mut xmlChar;
     let mut ret: std::ffi::c_int = 0;
     let mut len: std::ffi::c_int = 0;
     let mut indx: std::ffi::c_int = 0;
     let mut cur: std::ffi::c_int = 0;
     let mut out: std::ffi::c_int = 0;
-    let mut ref_0: xmlURIPtr = 0 as xmlURIPtr;
-    let mut bas: xmlURIPtr = 0 as xmlURIPtr;
-    let mut res: xmlURIPtr = 0 as xmlURIPtr;
+    let mut ref_0: xmlURIPtr = NULL as xmlURIPtr;
+    let mut bas: xmlURIPtr = NULL as xmlURIPtr;
+    let mut res: xmlURIPtr = NULL as xmlURIPtr;
     if URI.is_null() {
         ret = -(1 as std::ffi::c_int);
         current_block = 17216689946888361452;
@@ -4773,7 +4748,7 @@ pub unsafe extern "C" fn xmlBuildURI(
                                     xmlFree.expect("non-null function pointer")(
                                         (*bas).fragment as *mut std::ffi::c_void,
                                     );
-                                    (*bas).fragment = 0 as *mut std::ffi::c_char;
+                                    (*bas).fragment = NULL as *mut std::ffi::c_char;
                                 }
                                 val = xmlSaveUri(bas);
                             } else {
@@ -4982,7 +4957,6 @@ pub unsafe extern "C" fn xmlBuildURI(
                                                                     != '/' as i32
                                                             {
                                                                 cur += 1;
-                                                                cur;
                                                             }
                                                             if *((*bas).path).offset(cur as isize)
                                                                 as std::ffi::c_int
@@ -4991,14 +4965,12 @@ pub unsafe extern "C" fn xmlBuildURI(
                                                                 break;
                                                             }
                                                             cur += 1;
-                                                            cur;
                                                             while out < cur {
                                                                 *((*res).path)
                                                                     .offset(out as isize) =
                                                                     *((*bas).path)
                                                                         .offset(out as isize);
                                                                 out += 1;
-                                                                out;
                                                             }
                                                         }
                                                     }
@@ -5075,23 +5047,23 @@ pub unsafe extern "C" fn xmlBuildRelativeURI(
     mut base: *const xmlChar,
 ) -> *mut xmlChar {
     let mut current_block: u64;
-    let mut val: *mut xmlChar = 0 as *mut xmlChar;
+    let mut val: *mut xmlChar = NULL as *mut xmlChar;
     let mut ret: std::ffi::c_int = 0;
     let mut ix: std::ffi::c_int = 0;
     let mut nbslash: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut len: std::ffi::c_int = 0;
-    let mut ref_0: xmlURIPtr = 0 as xmlURIPtr;
-    let mut bas: xmlURIPtr = 0 as xmlURIPtr;
+    let mut ref_0: xmlURIPtr = NULL as xmlURIPtr;
+    let mut bas: xmlURIPtr = NULL as xmlURIPtr;
     let mut bptr: *mut xmlChar = 0 as *mut xmlChar;
     let mut uptr: *mut xmlChar = 0 as *mut xmlChar;
     let mut vptr: *mut xmlChar = 0 as *mut xmlChar;
     let mut remove_path: std::ffi::c_int = 0 as std::ffi::c_int;
     if URI.is_null() || *URI as std::ffi::c_int == 0 as std::ffi::c_int {
-        return 0 as *mut xmlChar;
+        return NULL as *mut xmlChar;
     }
     ref_0 = xmlCreateURI();
     if ref_0.is_null() {
-        return 0 as *mut xmlChar;
+        return NULL as *mut xmlChar;
     }
     if *URI.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int != '.' as i32 {
         ret = xmlParseURIReference(ref_0, URI as *const std::ffi::c_char);
@@ -5174,7 +5146,6 @@ pub unsafe extern "C" fn xmlBuildRelativeURI(
                                     && *rptr as std::ffi::c_int != '/' as i32
                                 {
                                     bptr = bptr.offset(1);
-                                    bptr;
                                 }
                                 while *bptr.offset(pos as isize) as std::ffi::c_int
                                     == *rptr.offset(pos as isize) as std::ffi::c_int
@@ -5182,7 +5153,6 @@ pub unsafe extern "C" fn xmlBuildRelativeURI(
                                         != 0 as std::ffi::c_int
                                 {
                                     pos += 1;
-                                    pos;
                                 }
                                 if *bptr.offset(pos as isize) as std::ffi::c_int
                                     == *rptr.offset(pos as isize) as std::ffi::c_int
@@ -5201,7 +5171,6 @@ pub unsafe extern "C" fn xmlBuildRelativeURI(
                                             break;
                                         }
                                         ix -= 1;
-                                        ix;
                                     }
                                     uptr = &mut *rptr.offset(ix as isize) as *mut xmlChar;
                                     while *bptr.offset(ix as isize) as std::ffi::c_int
@@ -5211,10 +5180,8 @@ pub unsafe extern "C" fn xmlBuildRelativeURI(
                                             == '/' as i32
                                         {
                                             nbslash += 1;
-                                            nbslash;
                                         }
                                         ix += 1;
-                                        ix;
                                     }
                                     if nbslash == 0 as std::ffi::c_int
                                         && *uptr.offset(0 as std::ffi::c_int as isize) == 0
@@ -5257,7 +5224,6 @@ pub unsafe extern "C" fn xmlBuildRelativeURI(
                                                     vptr = vptr.offset(1);
                                                     *fresh79 = '/' as i32 as xmlChar;
                                                     nbslash -= 1;
-                                                    nbslash;
                                                 }
                                                 if !uptr.is_null() {
                                                     if vptr > val
@@ -5321,7 +5287,7 @@ pub unsafe extern "C" fn xmlBuildRelativeURI(
         _ => {}
     }
     if remove_path != 0 as std::ffi::c_int {
-        (*ref_0).path = 0 as *mut std::ffi::c_char;
+        (*ref_0).path = NULL as *mut std::ffi::c_char;
     }
     if !ref_0.is_null() {
         xmlFreeURI(ref_0);
@@ -5346,7 +5312,6 @@ pub unsafe extern "C" fn xmlCanonicPath(mut path: *const xmlChar) -> *mut xmlCha
         && *path.offset(2 as std::ffi::c_int as isize) as std::ffi::c_int != '/' as i32
     {
         path = path.offset(1);
-        path;
     }
     uri = xmlParseURI(path as *const std::ffi::c_char);
     if !uri.is_null() {
@@ -5378,7 +5343,6 @@ pub unsafe extern "C" fn xmlCanonicPath(mut path: *const xmlChar) -> *mut xmlCha
                     break;
                 }
                 j += 1;
-                j;
             }
             match current_block {
                 2320467769145942290 => {}

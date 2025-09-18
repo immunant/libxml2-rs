@@ -33,6 +33,12 @@ pub mod chvalid_h {
     #[c2rust::src_loc = "42:1"]
     pub type xmlChRangeGroup = _xmlChRangeGroup;
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:14"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::chvalid_h::{
     _xmlChLRange, _xmlChRangeGroup, _xmlChSRange, xmlChLRange, xmlChLRangePtr, xmlChRangeGroup,
     xmlChSRange,

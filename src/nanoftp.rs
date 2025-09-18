@@ -73,6 +73,9 @@ pub mod select_h {
     pub struct fd_set {
         pub __fds_bits: [__fd_mask; 16],
     }
+    #[c2rust::src_loc = "54:9"]
+    pub const __NFDBITS: std::ffi::c_int =
+        unsafe { 8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int };
     use super::struct_timeval_h::timeval;
     extern "C" {
         #[c2rust::src_loc = "102:1"]
@@ -117,6 +120,8 @@ pub mod socket_type_h {
     pub const SOCK_DGRAM: __socket_type = 2;
     #[c2rust::src_loc = "26:3"]
     pub const SOCK_STREAM: __socket_type = 1;
+    #[c2rust::src_loc = "28:9"]
+    pub const SOCK_STREAM_0: std::ffi::c_int = unsafe { SOCK_STREAM as std::ffi::c_int };
 }
 #[c2rust::header_src = "/usr/include/bits/sockaddr.h:30"]
 pub mod sockaddr_h {
@@ -140,6 +145,14 @@ pub mod socket_h {
         pub __ss_padding: [std::ffi::c_char; 118],
         pub __ss_align: std::ffi::c_ulong,
     }
+    #[c2rust::src_loc = "45:9"]
+    pub const PF_INET: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
+    #[c2rust::src_loc = "53:9"]
+    pub const PF_INET6: std::ffi::c_int = unsafe { 10 as std::ffi::c_int };
+    #[c2rust::src_loc = "97:9"]
+    pub const AF_INET: std::ffi::c_int = unsafe { PF_INET };
+    #[c2rust::src_loc = "105:9"]
+    pub const AF_INET6: std::ffi::c_int = unsafe { PF_INET6 };
     use super::sockaddr_h::sa_family_t;
 }
 #[c2rust::header_src = "/usr/include/bits/stdint-uintn.h:33"]
@@ -259,6 +272,10 @@ pub mod in_h {
         pub sin6_addr: in6_addr,
         pub sin6_scope_id: uint32_t,
     }
+    #[c2rust::src_loc = "51:9"]
+    pub const IPPROTO_TCP_0: std::ffi::c_int = unsafe { IPPROTO_TCP as std::ffi::c_int };
+    #[c2rust::src_loc = "245:9"]
+    pub const INET6_ADDRSTRLEN: std::ffi::c_int = unsafe { 46 as std::ffi::c_int };
     use super::sockaddr_h::sa_family_t;
     use super::stdint_uintn_h::{uint16_t, uint32_t, uint8_t};
 }
@@ -2105,6 +2122,8 @@ pub mod nanoftp_h {
     pub type ftpDataCallback = Option<
         unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, std::ffi::c_int) -> (),
     >;
+    #[c2rust::src_loc = "35:9"]
+    pub const INVALID_SOCKET: std::ffi::c_int = unsafe { -(1 as std::ffi::c_int) };
 }
 #[c2rust::header_src = "/mnt/ssd1/ahomescu/development/immunant/c2rust-testsuite/tests/libxml2/repo/libxml.h:18"]
 pub mod libxml_h {
@@ -2248,28 +2267,35 @@ pub mod globals_h {
         pub static mut xmlMemStrdup: xmlStrdupFunc;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:24"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::byteswap_h::__bswap_16;
 use self::dict_h::_xmlDict;
 use self::globals_h::{xmlFree, xmlMalloc, xmlMemStrdup};
 pub use self::in_h::{
     in6_addr, in_addr, in_addr_t, in_port_t, sockaddr_in, sockaddr_in6, C2RustUnnamed,
-    C2RustUnnamed_0, IPPROTO_AH, IPPROTO_BEETPH, IPPROTO_COMP, IPPROTO_DCCP, IPPROTO_EGP,
-    IPPROTO_ENCAP, IPPROTO_ESP, IPPROTO_ETHERNET, IPPROTO_GRE, IPPROTO_ICMP, IPPROTO_IDP,
-    IPPROTO_IGMP, IPPROTO_IP, IPPROTO_IPIP, IPPROTO_IPV6, IPPROTO_L2TP, IPPROTO_MAX, IPPROTO_MPLS,
-    IPPROTO_MPTCP, IPPROTO_MTP, IPPROTO_PIM, IPPROTO_PUP, IPPROTO_RAW, IPPROTO_RSVP, IPPROTO_SCTP,
-    IPPROTO_SMC, IPPROTO_TCP, IPPROTO_TP, IPPROTO_UDP, IPPROTO_UDPLITE,
+    C2RustUnnamed_0, INET6_ADDRSTRLEN, IPPROTO_AH, IPPROTO_BEETPH, IPPROTO_COMP, IPPROTO_DCCP,
+    IPPROTO_EGP, IPPROTO_ENCAP, IPPROTO_ESP, IPPROTO_ETHERNET, IPPROTO_GRE, IPPROTO_ICMP,
+    IPPROTO_IDP, IPPROTO_IGMP, IPPROTO_IP, IPPROTO_IPIP, IPPROTO_IPV6, IPPROTO_L2TP, IPPROTO_MAX,
+    IPPROTO_MPLS, IPPROTO_MPTCP, IPPROTO_MTP, IPPROTO_PIM, IPPROTO_PUP, IPPROTO_RAW, IPPROTO_RSVP,
+    IPPROTO_SCTP, IPPROTO_SMC, IPPROTO_TCP, IPPROTO_TCP_0, IPPROTO_TP, IPPROTO_UDP,
+    IPPROTO_UDPLITE,
 };
 use self::inet_h::inet_ntop;
 use self::libxml_h::__xmlIOErr;
-pub use self::nanoftp_h::{ftpDataCallback, ftpListCallback};
+pub use self::nanoftp_h::{ftpDataCallback, ftpListCallback, INVALID_SOCKET};
 pub use self::netdb_h::{addrinfo, freeaddrinfo, getaddrinfo, gethostbyname, hostent};
-pub use self::select_h::{__fd_mask, fd_set, select};
+pub use self::select_h::{__fd_mask, fd_set, select, __NFDBITS};
 pub use self::sockaddr_h::sa_family_t;
-pub use self::socket_h::{sockaddr, sockaddr_storage};
+pub use self::socket_h::{sockaddr, sockaddr_storage, AF_INET, AF_INET6, PF_INET, PF_INET6};
 pub use self::socket_type_h::{
     __socket_type, SOCK_CLOEXEC, SOCK_DCCP, SOCK_DGRAM, SOCK_NONBLOCK, SOCK_PACKET, SOCK_RAW,
-    SOCK_RDM, SOCK_SEQPACKET, SOCK_STREAM,
+    SOCK_RDM, SOCK_SEQPACKET, SOCK_STREAM, SOCK_STREAM_0,
 };
 pub use self::stdint_uintn_h::{uint16_t, uint32_t, uint8_t};
 pub use self::stdio_h::{snprintf, sscanf, ssize_t};
@@ -2576,28 +2602,23 @@ pub struct xmlNanoFTPCtxt {
     pub controlBufAnswer: std::ffi::c_int,
 }
 #[c2rust::src_loc = "110:9"]
-pub const FTP_BUF_SIZE: std::ffi::c_int = 1024 as std::ffi::c_int;
+pub const FTP_BUF_SIZE: std::ffi::c_int = unsafe { 1024 as std::ffi::c_int };
 #[c2rust::src_loc = "138:12"]
 static mut initialized: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "139:14"]
-static mut proxy: *mut std::ffi::c_char = 0 as *const std::ffi::c_char as *mut std::ffi::c_char;
+static mut proxy: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
 #[c2rust::src_loc = "140:12"]
 static mut proxyPort: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "141:14"]
-static mut proxyUser: *mut std::ffi::c_char = 0 as *const std::ffi::c_char as *mut std::ffi::c_char;
+static mut proxyUser: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
 #[c2rust::src_loc = "142:14"]
-static mut proxyPasswd: *mut std::ffi::c_char =
-    0 as *const std::ffi::c_char as *mut std::ffi::c_char;
+static mut proxyPasswd: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
 #[c2rust::src_loc = "143:12"]
 static mut proxyType: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "146:1"]
 unsafe extern "C" fn have_ipv6() -> std::ffi::c_int {
     let mut s: std::ffi::c_int = 0;
-    s = socket(
-        10 as std::ffi::c_int,
-        SOCK_STREAM as std::ffi::c_int,
-        0 as std::ffi::c_int,
-    );
+    s = socket(AF_INET6, SOCK_STREAM_0, 0 as std::ffi::c_int);
     if s != -(1 as std::ffi::c_int) {
         close(s);
         return 1 as std::ffi::c_int;
@@ -2609,8 +2630,8 @@ unsafe extern "C" fn xmlFTPErrMemory(mut extra: *const std::ffi::c_char) {
     __xmlSimpleError(
         XML_FROM_FTP as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
-        0 as xmlNodePtr,
-        0 as *const std::ffi::c_char,
+        NULL as xmlNodePtr,
+        NULL as *const std::ffi::c_char,
         extra,
     );
 }
@@ -2654,15 +2675,15 @@ pub unsafe extern "C" fn xmlNanoFTPInit() {
 pub unsafe extern "C" fn xmlNanoFTPCleanup() {
     if !proxy.is_null() {
         xmlFree.expect("non-null function pointer")(proxy as *mut std::ffi::c_void);
-        proxy = 0 as *mut std::ffi::c_char;
+        proxy = NULL as *mut std::ffi::c_char;
     }
     if !proxyUser.is_null() {
         xmlFree.expect("non-null function pointer")(proxyUser as *mut std::ffi::c_void);
-        proxyUser = 0 as *mut std::ffi::c_char;
+        proxyUser = NULL as *mut std::ffi::c_char;
     }
     if !proxyPasswd.is_null() {
         xmlFree.expect("non-null function pointer")(proxyPasswd as *mut std::ffi::c_void);
-        proxyPasswd = 0 as *mut std::ffi::c_char;
+        proxyPasswd = NULL as *mut std::ffi::c_char;
     }
     initialized = 0 as std::ffi::c_int;
 }
@@ -2677,15 +2698,15 @@ pub unsafe extern "C" fn xmlNanoFTPProxy(
 ) {
     if !proxy.is_null() {
         xmlFree.expect("non-null function pointer")(proxy as *mut std::ffi::c_void);
-        proxy = 0 as *mut std::ffi::c_char;
+        proxy = NULL as *mut std::ffi::c_char;
     }
     if !proxyUser.is_null() {
         xmlFree.expect("non-null function pointer")(proxyUser as *mut std::ffi::c_void);
-        proxyUser = 0 as *mut std::ffi::c_char;
+        proxyUser = NULL as *mut std::ffi::c_char;
     }
     if !proxyPasswd.is_null() {
         xmlFree.expect("non-null function pointer")(proxyPasswd as *mut std::ffi::c_void);
-        proxyPasswd = 0 as *mut std::ffi::c_char;
+        proxyPasswd = NULL as *mut std::ffi::c_char;
     }
     if !host.is_null() {
         proxy = xmlMemStrdup.expect("non-null function pointer")(host);
@@ -2708,15 +2729,15 @@ unsafe extern "C" fn xmlNanoFTPScanURL(
     let mut uri: xmlURIPtr = 0 as *mut xmlURI;
     if !((*ctxt).protocol).is_null() {
         xmlFree.expect("non-null function pointer")((*ctxt).protocol as *mut std::ffi::c_void);
-        (*ctxt).protocol = 0 as *mut std::ffi::c_char;
+        (*ctxt).protocol = NULL as *mut std::ffi::c_char;
     }
     if !((*ctxt).hostname).is_null() {
         xmlFree.expect("non-null function pointer")((*ctxt).hostname as *mut std::ffi::c_void);
-        (*ctxt).hostname = 0 as *mut std::ffi::c_char;
+        (*ctxt).hostname = NULL as *mut std::ffi::c_char;
     }
     if !((*ctxt).path).is_null() {
         xmlFree.expect("non-null function pointer")((*ctxt).path as *mut std::ffi::c_void);
-        (*ctxt).path = 0 as *mut std::ffi::c_char;
+        (*ctxt).path = NULL as *mut std::ffi::c_char;
     }
     if URL.is_null() {
         return;
@@ -2798,7 +2819,7 @@ pub unsafe extern "C" fn xmlNanoFTPUpdateURL(
     }
     if !((*ctxt).path).is_null() {
         xmlFree.expect("non-null function pointer")((*ctxt).path as *mut std::ffi::c_void);
-        (*ctxt).path = 0 as *mut std::ffi::c_char;
+        (*ctxt).path = NULL as *mut std::ffi::c_char;
     }
     if ((*uri).path).is_null() {
         (*ctxt).path = xmlMemStrdup.expect("non-null function pointer")(
@@ -2816,7 +2837,7 @@ pub unsafe extern "C" fn xmlNanoFTPScanProxy(mut URL: *const std::ffi::c_char) {
     let mut uri: xmlURIPtr = 0 as *mut xmlURI;
     if !proxy.is_null() {
         xmlFree.expect("non-null function pointer")(proxy as *mut std::ffi::c_void);
-        proxy = 0 as *mut std::ffi::c_char;
+        proxy = NULL as *mut std::ffi::c_char;
     }
     proxyPort = 0 as std::ffi::c_int;
     if URL.is_null() {
@@ -2871,8 +2892,8 @@ pub unsafe extern "C" fn xmlNanoFTPNewCtxt(
     (*ret).returnValue = 0 as std::ffi::c_int;
     (*ret).controlBufIndex = 0 as std::ffi::c_int;
     (*ret).controlBufUsed = 0 as std::ffi::c_int;
-    (*ret).controlFd = -(1 as std::ffi::c_int);
-    unescaped = xmlURIUnescapeString(URL, 0 as std::ffi::c_int, 0 as *mut std::ffi::c_char);
+    (*ret).controlFd = INVALID_SOCKET;
+    unescaped = xmlURIUnescapeString(URL, 0 as std::ffi::c_int, NULL as *mut std::ffi::c_char);
     if !unescaped.is_null() {
         xmlNanoFTPScanURL(ret as *mut std::ffi::c_void, unescaped);
         xmlFree.expect("non-null function pointer")(unescaped as *mut std::ffi::c_void);
@@ -2904,10 +2925,10 @@ pub unsafe extern "C" fn xmlNanoFTPFreeCtxt(mut ctx: *mut std::ffi::c_void) {
         xmlFree.expect("non-null function pointer")((*ctxt).passwd as *mut std::ffi::c_void);
     }
     (*ctxt).passive = 1 as std::ffi::c_int;
-    if (*ctxt).controlFd != -(1 as std::ffi::c_int) {
+    if (*ctxt).controlFd != INVALID_SOCKET {
         close((*ctxt).controlFd);
     }
-    (*ctxt).controlFd = -(1 as std::ffi::c_int);
+    (*ctxt).controlFd = INVALID_SOCKET;
     (*ctxt).controlBufIndex = -(1 as std::ffi::c_int);
     (*ctxt).controlBufUsed = -(1 as std::ffi::c_int);
     xmlFree.expect("non-null function pointer")(ctxt as *mut std::ffi::c_void);
@@ -2927,21 +2948,18 @@ unsafe extern "C" fn xmlNanoFTPParseResponse(
         return 0 as std::ffi::c_int;
     }
     buf = buf.offset(1);
-    buf;
     if *buf as std::ffi::c_int >= '0' as i32 && *buf as std::ffi::c_int <= '9' as i32 {
         val = val * 10 as std::ffi::c_int + (*buf as std::ffi::c_int - '0' as i32);
     } else {
         return 0 as std::ffi::c_int;
     }
     buf = buf.offset(1);
-    buf;
     if *buf as std::ffi::c_int >= '0' as i32 && *buf as std::ffi::c_int <= '9' as i32 {
         val = val * 10 as std::ffi::c_int + (*buf as std::ffi::c_int - '0' as i32);
     } else {
         return 0 as std::ffi::c_int;
     }
     buf = buf.offset(1);
-    buf;
     if *buf as std::ffi::c_int == '-' as i32 {
         return -val;
     }
@@ -2952,7 +2970,7 @@ unsafe extern "C" fn xmlNanoFTPGetMore(mut ctx: *mut std::ffi::c_void) -> std::f
     let mut ctxt: xmlNanoFTPCtxtPtr = ctx as xmlNanoFTPCtxtPtr;
     let mut len: std::ffi::c_int = 0;
     let mut size: std::ffi::c_int = 0;
-    if ctxt.is_null() || (*ctxt).controlFd == -(1 as std::ffi::c_int) {
+    if ctxt.is_null() || (*ctxt).controlFd == INVALID_SOCKET {
         return -(1 as std::ffi::c_int);
     }
     if (*ctxt).controlBufIndex < 0 as std::ffi::c_int || (*ctxt).controlBufIndex > FTP_BUF_SIZE {
@@ -2999,8 +3017,8 @@ unsafe extern "C" fn xmlNanoFTPGetMore(mut ctx: *mut std::ffi::c_void) -> std::f
             b"recv failed\0" as *const u8 as *const std::ffi::c_char,
         );
         close((*ctxt).controlFd);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+        (*ctxt).controlFd = INVALID_SOCKET;
+        (*ctxt).controlFd = INVALID_SOCKET;
         return -(1 as std::ffi::c_int);
     }
     (*ctxt).controlBufUsed += len;
@@ -3015,7 +3033,7 @@ unsafe extern "C" fn xmlNanoFTPReadResponse(mut ctx: *mut std::ffi::c_void) -> s
     let mut len: std::ffi::c_int = 0;
     let mut res: std::ffi::c_int = -(1 as std::ffi::c_int);
     let mut cur: std::ffi::c_int = -(1 as std::ffi::c_int);
-    if ctxt.is_null() || (*ctxt).controlFd == -(1 as std::ffi::c_int) {
+    if ctxt.is_null() || (*ctxt).controlFd == INVALID_SOCKET {
         return -(1 as std::ffi::c_int);
     }
     '_get_more: loop {
@@ -3045,28 +3063,23 @@ unsafe extern "C" fn xmlNanoFTPReadResponse(mut ctx: *mut std::ffi::c_void) -> s
                     as std::ffi::c_int;
                 while ptr < end && *ptr as std::ffi::c_int != '\n' as i32 {
                     ptr = ptr.offset(1);
-                    ptr;
                 }
                 if *ptr as std::ffi::c_int == '\n' as i32 {
                     ptr = ptr.offset(1);
-                    ptr;
                 }
                 if *ptr as std::ffi::c_int == '\r' as i32 {
                     ptr = ptr.offset(1);
-                    ptr;
                 }
                 break;
             } else {
                 while ptr < end && *ptr as std::ffi::c_int != '\n' as i32 {
                     ptr = ptr.offset(1);
-                    ptr;
                 }
                 if ptr >= end {
                     (*ctxt).controlBufIndex = (*ctxt).controlBufUsed;
                     continue '_get_more;
                 } else if *ptr as std::ffi::c_int != '\r' as i32 {
                     ptr = ptr.offset(1);
-                    ptr;
                 }
             }
         }
@@ -3098,7 +3111,7 @@ pub unsafe extern "C" fn xmlNanoFTPCheckResponse(
         tv_sec: 0,
         tv_usec: 0,
     };
-    if ctxt.is_null() || (*ctxt).controlFd == -(1 as std::ffi::c_int) {
+    if ctxt.is_null() || (*ctxt).controlFd == INVALID_SOCKET {
         return -(1 as std::ffi::c_int);
     }
     tv.tv_sec = 0 as __time_t;
@@ -3106,25 +3119,20 @@ pub unsafe extern "C" fn xmlNanoFTPCheckResponse(
     let mut __i: std::ffi::c_uint = 0;
     let mut __arr: *mut fd_set = &mut rfd;
     __i = 0 as std::ffi::c_uint;
-    while (__i as std::ffi::c_ulong)
-        < (::core::mem::size_of::<fd_set>() as std::ffi::c_ulong)
-            .wrapping_div(::core::mem::size_of::<__fd_mask>() as std::ffi::c_ulong)
+    while (__i as usize)
+        < (::core::mem::size_of::<fd_set>() as usize)
+            .wrapping_div(::core::mem::size_of::<__fd_mask>() as usize)
     {
         (*__arr).__fds_bits[__i as usize] = 0 as __fd_mask;
         __i = __i.wrapping_add(1);
-        __i;
     }
-    rfd.__fds_bits[((*ctxt).controlFd
-        / (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-        as usize] |= ((1 as std::ffi::c_ulong)
-        << (*ctxt).controlFd
-            % (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-        as __fd_mask;
+    rfd.__fds_bits[((*ctxt).controlFd / __NFDBITS) as usize] |=
+        ((1 as std::ffi::c_ulong) << (*ctxt).controlFd % __NFDBITS) as __fd_mask;
     match select(
         (*ctxt).controlFd + 1 as std::ffi::c_int,
         &mut rfd,
-        0 as *mut fd_set,
-        0 as *mut fd_set,
+        NULL as *mut fd_set,
+        NULL as *mut fd_set,
         &mut tv,
     ) {
         0 => return 0 as std::ffi::c_int,
@@ -3160,8 +3168,8 @@ unsafe extern "C" fn xmlNanoFTPSendUser(mut ctx: *mut std::ffi::c_void) -> std::
             (*ctxt).user,
         );
     }
-    buf[(::core::mem::size_of::<[std::ffi::c_char; 200]>() as std::ffi::c_ulong)
-        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+    buf[(::core::mem::size_of::<[std::ffi::c_char; 200]>() as usize).wrapping_sub(1 as usize)
+        as usize] = 0 as std::ffi::c_char;
     len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
     res = send(
         (*ctxt).controlFd,
@@ -3199,8 +3207,8 @@ unsafe extern "C" fn xmlNanoFTPSendPasswd(mut ctx: *mut std::ffi::c_void) -> std
             (*ctxt).passwd,
         );
     }
-    buf[(::core::mem::size_of::<[std::ffi::c_char; 200]>() as std::ffi::c_ulong)
-        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+    buf[(::core::mem::size_of::<[std::ffi::c_char; 200]>() as usize).wrapping_sub(1 as usize)
+        as usize] = 0 as std::ffi::c_char;
     len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
     res = send(
         (*ctxt).controlFd,
@@ -3225,7 +3233,7 @@ pub unsafe extern "C" fn xmlNanoFTPQuit(mut ctx: *mut std::ffi::c_void) -> std::
     let mut buf: [std::ffi::c_char; 200] = [0; 200];
     let mut len: std::ffi::c_int = 0;
     let mut res: std::ffi::c_int = 0;
-    if ctxt.is_null() || (*ctxt).controlFd == -(1 as std::ffi::c_int) {
+    if ctxt.is_null() || (*ctxt).controlFd == INVALID_SOCKET {
         return -(1 as std::ffi::c_int);
     }
     snprintf(
@@ -3290,16 +3298,20 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
         };
         let mut tmp: *mut addrinfo = 0 as *mut addrinfo;
         let mut result: *mut addrinfo = 0 as *mut addrinfo;
-        result = 0 as *mut addrinfo;
+        result = NULL as *mut addrinfo;
         memset(
             &mut hints as *mut addrinfo as *mut std::ffi::c_void,
             0 as std::ffi::c_int,
             ::core::mem::size_of::<addrinfo>() as size_t,
         );
-        hints.ai_socktype = SOCK_STREAM as std::ffi::c_int;
+        hints.ai_socktype = SOCK_STREAM_0;
         if !proxy.is_null() {
-            if getaddrinfo(proxy, 0 as *const std::ffi::c_char, &mut hints, &mut result)
-                != 0 as std::ffi::c_int
+            if getaddrinfo(
+                proxy,
+                NULL as *const std::ffi::c_char,
+                &mut hints,
+                &mut result,
+            ) != 0 as std::ffi::c_int
             {
                 __xmlIOErr(
                     XML_FROM_FTP as std::ffi::c_int,
@@ -3310,7 +3322,7 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
             }
         } else if getaddrinfo(
             (*ctxt).hostname,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             &mut hints,
             &mut result,
         ) != 0 as std::ffi::c_int
@@ -3324,8 +3336,7 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
         }
         tmp = result;
         while !tmp.is_null() {
-            if (*tmp).ai_family == 2 as std::ffi::c_int || (*tmp).ai_family == 10 as std::ffi::c_int
-            {
+            if (*tmp).ai_family == AF_INET || (*tmp).ai_family == AF_INET6 {
                 break;
             }
             tmp = (*tmp).ai_next;
@@ -3341,7 +3352,7 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
             );
             return -(1 as std::ffi::c_int);
         }
-        if (*tmp).ai_addrlen as size_t > ::core::mem::size_of::<sockaddr_storage>() as size_t {
+        if (*tmp).ai_addrlen as size_t > ::core::mem::size_of::<sockaddr_storage>() as usize {
             if !result.is_null() {
                 freeaddrinfo(result);
             }
@@ -3352,7 +3363,7 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
             );
             return -(1 as std::ffi::c_int);
         }
-        if (*tmp).ai_family == 10 as std::ffi::c_int {
+        if (*tmp).ai_family == AF_INET6 {
             memcpy(
                 &mut (*ctxt).ftpAddr as *mut sockaddr_storage as *mut std::ffi::c_void,
                 (*tmp).ai_addr as *const std::ffi::c_void,
@@ -3360,11 +3371,7 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
             );
             (*(&mut (*ctxt).ftpAddr as *mut sockaddr_storage as *mut sockaddr_in6)).sin6_port =
                 __bswap_16(port as __uint16_t) as in_port_t;
-            (*ctxt).controlFd = socket(
-                10 as std::ffi::c_int,
-                SOCK_STREAM as std::ffi::c_int,
-                0 as std::ffi::c_int,
-            );
+            (*ctxt).controlFd = socket(AF_INET6, SOCK_STREAM_0, 0 as std::ffi::c_int);
         } else {
             memcpy(
                 &mut (*ctxt).ftpAddr as *mut sockaddr_storage as *mut std::ffi::c_void,
@@ -3373,11 +3380,7 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
             );
             (*(&mut (*ctxt).ftpAddr as *mut sockaddr_storage as *mut sockaddr_in)).sin_port =
                 __bswap_16(port as __uint16_t) as in_port_t;
-            (*ctxt).controlFd = socket(
-                2 as std::ffi::c_int,
-                SOCK_STREAM as std::ffi::c_int,
-                0 as std::ffi::c_int,
-            );
+            (*ctxt).controlFd = socket(AF_INET, SOCK_STREAM_0, 0 as std::ffi::c_int);
         }
         addrlen = (*tmp).ai_addrlen as std::ffi::c_int;
         freeaddrinfo(result);
@@ -3395,8 +3398,7 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
             );
             return -(1 as std::ffi::c_int);
         }
-        if (*hp).h_length as std::ffi::c_uint as std::ffi::c_ulong
-            > ::core::mem::size_of::<in_addr>() as std::ffi::c_ulong
+        if (*hp).h_length as std::ffi::c_uint as usize > ::core::mem::size_of::<in_addr>() as usize
         {
             __xmlIOErr(
                 XML_FROM_FTP as std::ffi::c_int,
@@ -3406,7 +3408,7 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
             return -(1 as std::ffi::c_int);
         }
         (*(&mut (*ctxt).ftpAddr as *mut sockaddr_storage as *mut sockaddr_in)).sin_family =
-            2 as sa_family_t;
+            AF_INET as sa_family_t;
         memcpy(
             &mut (*(&mut (*ctxt).ftpAddr as *mut sockaddr_storage as *mut sockaddr_in)).sin_addr
                 as *mut in_addr as *mut std::ffi::c_void,
@@ -3415,14 +3417,10 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
         );
         (*(&mut (*ctxt).ftpAddr as *mut sockaddr_storage as *mut sockaddr_in)).sin_port =
             __bswap_16(port as __uint16_t) as std::ffi::c_ushort as in_port_t;
-        (*ctxt).controlFd = socket(
-            2 as std::ffi::c_int,
-            SOCK_STREAM as std::ffi::c_int,
-            0 as std::ffi::c_int,
-        );
+        (*ctxt).controlFd = socket(AF_INET, SOCK_STREAM_0, 0 as std::ffi::c_int);
         addrlen = ::core::mem::size_of::<sockaddr_in>() as std::ffi::c_int;
     }
-    if (*ctxt).controlFd == -(1 as std::ffi::c_int) {
+    if (*ctxt).controlFd == INVALID_SOCKET {
         __xmlIOErr(
             XML_FROM_FTP as std::ffi::c_int,
             0 as std::ffi::c_int,
@@ -3442,15 +3440,15 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
             b"Failed to create a connection\0" as *const u8 as *const std::ffi::c_char,
         );
         close((*ctxt).controlFd);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+        (*ctxt).controlFd = INVALID_SOCKET;
+        (*ctxt).controlFd = INVALID_SOCKET;
         return -(1 as std::ffi::c_int);
     }
     res = xmlNanoFTPGetResponse(ctxt as *mut std::ffi::c_void);
     if res != 2 as std::ffi::c_int {
         close((*ctxt).controlFd);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+        (*ctxt).controlFd = INVALID_SOCKET;
+        (*ctxt).controlFd = INVALID_SOCKET;
         return -(1 as std::ffi::c_int);
     }
     if !proxy.is_null() {
@@ -3463,8 +3461,8 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                 b"USER %s\r\n\0" as *const u8 as *const std::ffi::c_char,
                 proxyUser,
             );
-            buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as std::ffi::c_ulong)
-                .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+            buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as usize)
+                .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
             len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
             res = send(
                 (*ctxt).controlFd,
@@ -3479,7 +3477,7 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                     b"send failed\0" as *const u8 as *const std::ffi::c_char,
                 );
                 close((*ctxt).controlFd);
-                (*ctxt).controlFd = -(1 as std::ffi::c_int);
+                (*ctxt).controlFd = INVALID_SOCKET;
                 return res;
             }
             res = xmlNanoFTPGetResponse(ctxt as *mut std::ffi::c_void);
@@ -3500,7 +3498,7 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                 }
                 4 | 5 | -1 | _ => {
                     close((*ctxt).controlFd);
-                    (*ctxt).controlFd = -(1 as std::ffi::c_int);
+                    (*ctxt).controlFd = INVALID_SOCKET;
                     return -(1 as std::ffi::c_int);
                 }
             }
@@ -3520,8 +3518,8 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                             b"PASS anonymous@\r\n\0" as *const u8 as *const std::ffi::c_char,
                         );
                     }
-                    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as std::ffi::c_ulong)
-                        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+                    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as usize)
+                        .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
                     len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
                     res = send(
                         (*ctxt).controlFd,
@@ -3536,13 +3534,13 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                             b"send failed\0" as *const u8 as *const std::ffi::c_char,
                         );
                         close((*ctxt).controlFd);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+                        (*ctxt).controlFd = INVALID_SOCKET;
                         return res;
                     }
                     res = xmlNanoFTPGetResponse(ctxt as *mut std::ffi::c_void);
                     if res > 3 as std::ffi::c_int {
                         close((*ctxt).controlFd);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+                        (*ctxt).controlFd = INVALID_SOCKET;
                         return -(1 as std::ffi::c_int);
                     }
                 }
@@ -3559,8 +3557,8 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                         b"SITE %s\r\n\0" as *const u8 as *const std::ffi::c_char,
                         (*ctxt).hostname,
                     );
-                    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as std::ffi::c_ulong)
-                        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+                    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as usize)
+                        .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
                     len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
                     res = send(
                         (*ctxt).controlFd,
@@ -3575,8 +3573,8 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                             b"send failed\0" as *const u8 as *const std::ffi::c_char,
                         );
                         close((*ctxt).controlFd);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+                        (*ctxt).controlFd = INVALID_SOCKET;
+                        (*ctxt).controlFd = INVALID_SOCKET;
                         return res;
                     }
                     res = xmlNanoFTPGetResponse(ctxt as *mut std::ffi::c_void);
@@ -3585,8 +3583,8 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                         break 's_698;
                     } else if proxyType == 1 as std::ffi::c_int {
                         close((*ctxt).controlFd);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+                        (*ctxt).controlFd = INVALID_SOCKET;
+                        (*ctxt).controlFd = INVALID_SOCKET;
                         return -(1 as std::ffi::c_int);
                     }
                     current_block_186 = 15824976786099333667;
@@ -3616,8 +3614,8 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                             (*ctxt).hostname,
                         );
                     }
-                    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as std::ffi::c_ulong)
-                        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+                    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as usize)
+                        .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
                     len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
                     res = send(
                         (*ctxt).controlFd,
@@ -3632,8 +3630,8 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                             b"send failed\0" as *const u8 as *const std::ffi::c_char,
                         );
                         close((*ctxt).controlFd);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+                        (*ctxt).controlFd = INVALID_SOCKET;
+                        (*ctxt).controlFd = INVALID_SOCKET;
                         return res;
                     }
                     res = xmlNanoFTPGetResponse(ctxt as *mut std::ffi::c_void);
@@ -3655,8 +3653,8 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                             (*ctxt).passwd,
                         );
                     }
-                    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as std::ffi::c_ulong)
-                        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+                    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as usize)
+                        .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
                     len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
                     res = send(
                         (*ctxt).controlFd,
@@ -3671,8 +3669,8 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                             b"send failed\0" as *const u8 as *const std::ffi::c_char,
                         );
                         close((*ctxt).controlFd);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+                        (*ctxt).controlFd = INVALID_SOCKET;
+                        (*ctxt).controlFd = INVALID_SOCKET;
                         return res;
                     }
                     res = xmlNanoFTPGetResponse(ctxt as *mut std::ffi::c_void);
@@ -3682,24 +3680,24 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
                     }
                     if proxyType == 2 as std::ffi::c_int {
                         close((*ctxt).controlFd);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
-                        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+                        (*ctxt).controlFd = INVALID_SOCKET;
+                        (*ctxt).controlFd = INVALID_SOCKET;
                         return -(1 as std::ffi::c_int);
                     }
                 }
                 _ => {}
             }
             close((*ctxt).controlFd);
-            (*ctxt).controlFd = -(1 as std::ffi::c_int);
-            (*ctxt).controlFd = -(1 as std::ffi::c_int);
+            (*ctxt).controlFd = INVALID_SOCKET;
+            (*ctxt).controlFd = INVALID_SOCKET;
             return -(1 as std::ffi::c_int);
         }
     }
     res = xmlNanoFTPSendUser(ctxt as *mut std::ffi::c_void);
     if res < 0 as std::ffi::c_int {
         close((*ctxt).controlFd);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+        (*ctxt).controlFd = INVALID_SOCKET;
+        (*ctxt).controlFd = INVALID_SOCKET;
         return -(1 as std::ffi::c_int);
     }
     res = xmlNanoFTPGetResponse(ctxt as *mut std::ffi::c_void);
@@ -3708,16 +3706,16 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
         3 => {}
         1 | 4 | 5 | -1 | _ => {
             close((*ctxt).controlFd);
-            (*ctxt).controlFd = -(1 as std::ffi::c_int);
-            (*ctxt).controlFd = -(1 as std::ffi::c_int);
+            (*ctxt).controlFd = INVALID_SOCKET;
+            (*ctxt).controlFd = INVALID_SOCKET;
             return -(1 as std::ffi::c_int);
         }
     }
     res = xmlNanoFTPSendPasswd(ctxt as *mut std::ffi::c_void);
     if res < 0 as std::ffi::c_int {
         close((*ctxt).controlFd);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+        (*ctxt).controlFd = INVALID_SOCKET;
+        (*ctxt).controlFd = INVALID_SOCKET;
         return -(1 as std::ffi::c_int);
     }
     res = xmlNanoFTPGetResponse(ctxt as *mut std::ffi::c_void);
@@ -3737,8 +3735,8 @@ pub unsafe extern "C" fn xmlNanoFTPConnect(mut ctx: *mut std::ffi::c_void) -> st
             1 | 4 | 5 | -1 | _ => {}
         }
         close((*ctxt).controlFd);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+        (*ctxt).controlFd = INVALID_SOCKET;
+        (*ctxt).controlFd = INVALID_SOCKET;
         return -(1 as std::ffi::c_int);
     }
     return 0 as std::ffi::c_int;
@@ -3758,7 +3756,7 @@ pub unsafe extern "C" fn xmlNanoFTPConnectTo(
     if port <= 0 as std::ffi::c_int {
         return 0 as *mut std::ffi::c_void;
     }
-    ctxt = xmlNanoFTPNewCtxt(0 as *const std::ffi::c_char) as xmlNanoFTPCtxtPtr;
+    ctxt = xmlNanoFTPNewCtxt(NULL as *const std::ffi::c_char) as xmlNanoFTPCtxtPtr;
     if ctxt.is_null() {
         return 0 as *mut std::ffi::c_void;
     }
@@ -3787,7 +3785,7 @@ pub unsafe extern "C" fn xmlNanoFTPCwd(
     let mut buf: [std::ffi::c_char; 400] = [0; 400];
     let mut len: std::ffi::c_int = 0;
     let mut res: std::ffi::c_int = 0;
-    if ctxt.is_null() || (*ctxt).controlFd == -(1 as std::ffi::c_int) {
+    if ctxt.is_null() || (*ctxt).controlFd == INVALID_SOCKET {
         return -(1 as std::ffi::c_int);
     }
     if directory.is_null() {
@@ -3799,8 +3797,8 @@ pub unsafe extern "C" fn xmlNanoFTPCwd(
         b"CWD %s\r\n\0" as *const u8 as *const std::ffi::c_char,
         directory,
     );
-    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as std::ffi::c_ulong)
-        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as usize).wrapping_sub(1 as usize)
+        as usize] = 0 as std::ffi::c_char;
     len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
     res = send(
         (*ctxt).controlFd,
@@ -3838,7 +3836,7 @@ pub unsafe extern "C" fn xmlNanoFTPDele(
     let mut buf: [std::ffi::c_char; 400] = [0; 400];
     let mut len: std::ffi::c_int = 0;
     let mut res: std::ffi::c_int = 0;
-    if ctxt.is_null() || (*ctxt).controlFd == -(1 as std::ffi::c_int) || file.is_null() {
+    if ctxt.is_null() || (*ctxt).controlFd == INVALID_SOCKET || file.is_null() {
         return -(1 as std::ffi::c_int);
     }
     snprintf(
@@ -3847,8 +3845,8 @@ pub unsafe extern "C" fn xmlNanoFTPDele(
         b"DELE %s\r\n\0" as *const u8 as *const std::ffi::c_char,
         file,
     );
-    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as std::ffi::c_ulong)
-        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+    buf[(::core::mem::size_of::<[std::ffi::c_char; 400]>() as usize).wrapping_sub(1 as usize)
+        as usize] = 0 as std::ffi::c_char;
     len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
     res = send(
         (*ctxt).controlFd,
@@ -3898,42 +3896,34 @@ pub unsafe extern "C" fn xmlNanoFTPGetConnection(
     };
     let mut dataAddrLen: socklen_t = 0;
     if ctxt.is_null() {
-        return -(1 as std::ffi::c_int);
+        return INVALID_SOCKET;
     }
     memset(
         &mut dataAddr as *mut sockaddr_storage as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
         ::core::mem::size_of::<sockaddr_storage>() as size_t,
     );
-    if (*ctxt).ftpAddr.ss_family as std::ffi::c_int == 10 as std::ffi::c_int {
-        (*ctxt).dataFd = socket(
-            10 as std::ffi::c_int,
-            SOCK_STREAM as std::ffi::c_int,
-            IPPROTO_TCP as std::ffi::c_int,
-        );
+    if (*ctxt).ftpAddr.ss_family as std::ffi::c_int == AF_INET6 {
+        (*ctxt).dataFd = socket(AF_INET6, SOCK_STREAM_0, IPPROTO_TCP_0);
         (*(&mut dataAddr as *mut sockaddr_storage as *mut sockaddr_in6)).sin6_family =
-            10 as sa_family_t;
+            AF_INET6 as sa_family_t;
         dataAddrLen = ::core::mem::size_of::<sockaddr_in6>() as socklen_t;
     } else {
-        (*ctxt).dataFd = socket(
-            2 as std::ffi::c_int,
-            SOCK_STREAM as std::ffi::c_int,
-            IPPROTO_TCP as std::ffi::c_int,
-        );
+        (*ctxt).dataFd = socket(AF_INET, SOCK_STREAM_0, IPPROTO_TCP_0);
         (*(&mut dataAddr as *mut sockaddr_storage as *mut sockaddr_in)).sin_family =
-            2 as sa_family_t;
+            AF_INET as sa_family_t;
         dataAddrLen = ::core::mem::size_of::<sockaddr_in>() as socklen_t;
     }
-    if (*ctxt).dataFd == -(1 as std::ffi::c_int) {
+    if (*ctxt).dataFd == INVALID_SOCKET {
         __xmlIOErr(
             XML_FROM_FTP as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"socket failed\0" as *const u8 as *const std::ffi::c_char,
         );
-        return -(1 as std::ffi::c_int);
+        return INVALID_SOCKET;
     }
     if (*ctxt).passive != 0 {
-        if (*ctxt).ftpAddr.ss_family as std::ffi::c_int == 10 as std::ffi::c_int {
+        if (*ctxt).ftpAddr.ss_family as std::ffi::c_int == AF_INET6 {
             snprintf(
                 buf.as_mut_ptr(),
                 ::core::mem::size_of::<[std::ffi::c_char; 200]>() as size_t,
@@ -3960,18 +3950,18 @@ pub unsafe extern "C" fn xmlNanoFTPGetConnection(
                 b"send failed\0" as *const u8 as *const std::ffi::c_char,
             );
             close((*ctxt).dataFd);
-            (*ctxt).dataFd = -(1 as std::ffi::c_int);
-            return -(1 as std::ffi::c_int);
+            (*ctxt).dataFd = INVALID_SOCKET;
+            return INVALID_SOCKET;
         }
         res = xmlNanoFTPReadResponse(ctx);
         if res != 2 as std::ffi::c_int {
             if res == 5 as std::ffi::c_int {
                 close((*ctxt).dataFd);
-                (*ctxt).dataFd = -(1 as std::ffi::c_int);
-                return -(1 as std::ffi::c_int);
+                (*ctxt).dataFd = INVALID_SOCKET;
+                return INVALID_SOCKET;
             } else {
                 close((*ctxt).dataFd);
-                (*ctxt).dataFd = -(1 as std::ffi::c_int);
+                (*ctxt).dataFd = INVALID_SOCKET;
                 (*ctxt).passive = 0 as std::ffi::c_int;
             }
         }
@@ -3982,9 +3972,8 @@ pub unsafe extern "C" fn xmlNanoFTPGetConnection(
             && *cur as std::ffi::c_int != '\0' as i32
         {
             cur = cur.offset(1);
-            cur;
         }
-        if (*ctxt).ftpAddr.ss_family as std::ffi::c_int == 10 as std::ffi::c_int {
+        if (*ctxt).ftpAddr.ss_family as std::ffi::c_int == AF_INET6 {
             if sscanf(
                 cur,
                 b"%u\0" as *const u8 as *const std::ffi::c_char,
@@ -3997,11 +3986,11 @@ pub unsafe extern "C" fn xmlNanoFTPGetConnection(
                     XML_FTP_EPSV_ANSWER as std::ffi::c_int,
                     b"Invalid answer to EPSV\n\0" as *const u8 as *const std::ffi::c_char,
                 );
-                if (*ctxt).dataFd != -(1 as std::ffi::c_int) {
+                if (*ctxt).dataFd != INVALID_SOCKET {
                     close((*ctxt).dataFd);
-                    (*ctxt).dataFd = -(1 as std::ffi::c_int);
+                    (*ctxt).dataFd = INVALID_SOCKET;
                 }
-                return -(1 as std::ffi::c_int);
+                return INVALID_SOCKET;
             }
             memcpy(
                 &mut (*(&mut dataAddr as *mut sockaddr_storage as *mut sockaddr_in6)).sin6_addr
@@ -4035,17 +4024,16 @@ pub unsafe extern "C" fn xmlNanoFTPGetConnection(
                     XML_FTP_PASV_ANSWER as std::ffi::c_int,
                     b"Invalid answer to PASV\n\0" as *const u8 as *const std::ffi::c_char,
                 );
-                if (*ctxt).dataFd != -(1 as std::ffi::c_int) {
+                if (*ctxt).dataFd != INVALID_SOCKET {
                     close((*ctxt).dataFd);
-                    (*ctxt).dataFd = -(1 as std::ffi::c_int);
+                    (*ctxt).dataFd = INVALID_SOCKET;
                 }
-                return -(1 as std::ffi::c_int);
+                return INVALID_SOCKET;
             }
             i = 0 as std::ffi::c_int;
             while i < 6 as std::ffi::c_int {
                 ad[i as usize] = (temp[i as usize] & 0xff as std::ffi::c_uint) as std::ffi::c_uchar;
                 i += 1;
-                i;
             }
             memcpy(
                 &mut (*(&mut dataAddr as *mut sockaddr_storage as *mut sockaddr_in)).sin_addr
@@ -4074,8 +4062,8 @@ pub unsafe extern "C" fn xmlNanoFTPGetConnection(
                 b"Failed to create a data connection\0" as *const u8 as *const std::ffi::c_char,
             );
             close((*ctxt).dataFd);
-            (*ctxt).dataFd = -(1 as std::ffi::c_int);
-            return -(1 as std::ffi::c_int);
+            (*ctxt).dataFd = INVALID_SOCKET;
+            return INVALID_SOCKET;
         }
     } else {
         getsockname(
@@ -4083,7 +4071,7 @@ pub unsafe extern "C" fn xmlNanoFTPGetConnection(
             &mut dataAddr as *mut sockaddr_storage as *mut sockaddr,
             &mut dataAddrLen,
         );
-        if (*ctxt).ftpAddr.ss_family as std::ffi::c_int == 10 as std::ffi::c_int {
+        if (*ctxt).ftpAddr.ss_family as std::ffi::c_int == AF_INET6 {
             (*(&mut dataAddr as *mut sockaddr_storage as *mut sockaddr_in6)).sin6_port =
                 0 as in_port_t;
         } else {
@@ -4102,8 +4090,8 @@ pub unsafe extern "C" fn xmlNanoFTPGetConnection(
                 b"bind failed\0" as *const u8 as *const std::ffi::c_char,
             );
             close((*ctxt).dataFd);
-            (*ctxt).dataFd = -(1 as std::ffi::c_int);
-            return -(1 as std::ffi::c_int);
+            (*ctxt).dataFd = INVALID_SOCKET;
+            return INVALID_SOCKET;
         }
         getsockname(
             (*ctxt).dataFd,
@@ -4117,17 +4105,17 @@ pub unsafe extern "C" fn xmlNanoFTPGetConnection(
                 b"listen failed\0" as *const u8 as *const std::ffi::c_char,
             );
             close((*ctxt).dataFd);
-            (*ctxt).dataFd = -(1 as std::ffi::c_int);
-            return -(1 as std::ffi::c_int);
+            (*ctxt).dataFd = INVALID_SOCKET;
+            return INVALID_SOCKET;
         }
-        if (*ctxt).ftpAddr.ss_family as std::ffi::c_int == 10 as std::ffi::c_int {
+        if (*ctxt).ftpAddr.ss_family as std::ffi::c_int == AF_INET6 {
             let mut buf6: [std::ffi::c_char; 46] = [0; 46];
             inet_ntop(
-                10 as std::ffi::c_int,
+                AF_INET6,
                 &mut (*(&mut dataAddr as *mut sockaddr_storage as *mut sockaddr_in6)).sin6_addr
                     as *mut in6_addr as *const std::ffi::c_void,
                 buf6.as_mut_ptr(),
-                46 as socklen_t,
+                INET6_ADDRSTRLEN as socklen_t,
             );
             adp = buf6.as_mut_ptr() as *mut std::ffi::c_uchar;
             portp = &mut (*(&mut dataAddr as *mut sockaddr_storage as *mut sockaddr_in6)).sin6_port
@@ -4162,8 +4150,8 @@ pub unsafe extern "C" fn xmlNanoFTPGetConnection(
                     & 0xff as std::ffi::c_int,
             );
         }
-        buf[(::core::mem::size_of::<[std::ffi::c_char; 200]>() as std::ffi::c_ulong)
-            .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+        buf[(::core::mem::size_of::<[std::ffi::c_char; 200]>() as usize).wrapping_sub(1 as usize)
+            as usize] = 0 as std::ffi::c_char;
         len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
         res = send(
             (*ctxt).controlFd,
@@ -4178,14 +4166,14 @@ pub unsafe extern "C" fn xmlNanoFTPGetConnection(
                 b"send failed\0" as *const u8 as *const std::ffi::c_char,
             );
             close((*ctxt).dataFd);
-            (*ctxt).dataFd = -(1 as std::ffi::c_int);
-            return -(1 as std::ffi::c_int);
+            (*ctxt).dataFd = INVALID_SOCKET;
+            return INVALID_SOCKET;
         }
         res = xmlNanoFTPGetResponse(ctxt as *mut std::ffi::c_void);
         if res != 2 as std::ffi::c_int {
             close((*ctxt).dataFd);
-            (*ctxt).dataFd = -(1 as std::ffi::c_int);
-            return -(1 as std::ffi::c_int);
+            (*ctxt).dataFd = INVALID_SOCKET;
+            return INVALID_SOCKET;
         }
     }
     return (*ctxt).dataFd;
@@ -4207,67 +4195,57 @@ pub unsafe extern "C" fn xmlNanoFTPCloseConnection(
         tv_sec: 0,
         tv_usec: 0,
     };
-    if ctxt.is_null() || (*ctxt).controlFd == -(1 as std::ffi::c_int) {
+    if ctxt.is_null() || (*ctxt).controlFd == INVALID_SOCKET {
         return -(1 as std::ffi::c_int);
     }
     close((*ctxt).dataFd);
-    (*ctxt).dataFd = -(1 as std::ffi::c_int);
+    (*ctxt).dataFd = INVALID_SOCKET;
     tv.tv_sec = 15 as __time_t;
     tv.tv_usec = 0 as __suseconds_t;
     let mut __i: std::ffi::c_uint = 0;
     let mut __arr: *mut fd_set = &mut rfd;
     __i = 0 as std::ffi::c_uint;
-    while (__i as std::ffi::c_ulong)
-        < (::core::mem::size_of::<fd_set>() as std::ffi::c_ulong)
-            .wrapping_div(::core::mem::size_of::<__fd_mask>() as std::ffi::c_ulong)
+    while (__i as usize)
+        < (::core::mem::size_of::<fd_set>() as usize)
+            .wrapping_div(::core::mem::size_of::<__fd_mask>() as usize)
     {
         (*__arr).__fds_bits[__i as usize] = 0 as __fd_mask;
         __i = __i.wrapping_add(1);
-        __i;
     }
-    rfd.__fds_bits[((*ctxt).controlFd
-        / (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-        as usize] |= ((1 as std::ffi::c_ulong)
-        << (*ctxt).controlFd
-            % (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-        as __fd_mask;
+    rfd.__fds_bits[((*ctxt).controlFd / __NFDBITS) as usize] |=
+        ((1 as std::ffi::c_ulong) << (*ctxt).controlFd % __NFDBITS) as __fd_mask;
     let mut __i_0: std::ffi::c_uint = 0;
     let mut __arr_0: *mut fd_set = &mut efd;
     __i_0 = 0 as std::ffi::c_uint;
-    while (__i_0 as std::ffi::c_ulong)
-        < (::core::mem::size_of::<fd_set>() as std::ffi::c_ulong)
-            .wrapping_div(::core::mem::size_of::<__fd_mask>() as std::ffi::c_ulong)
+    while (__i_0 as usize)
+        < (::core::mem::size_of::<fd_set>() as usize)
+            .wrapping_div(::core::mem::size_of::<__fd_mask>() as usize)
     {
         (*__arr_0).__fds_bits[__i_0 as usize] = 0 as __fd_mask;
         __i_0 = __i_0.wrapping_add(1);
-        __i_0;
     }
-    efd.__fds_bits[((*ctxt).controlFd
-        / (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-        as usize] |= ((1 as std::ffi::c_ulong)
-        << (*ctxt).controlFd
-            % (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-        as __fd_mask;
+    efd.__fds_bits[((*ctxt).controlFd / __NFDBITS) as usize] |=
+        ((1 as std::ffi::c_ulong) << (*ctxt).controlFd % __NFDBITS) as __fd_mask;
     res = select(
         (*ctxt).controlFd + 1 as std::ffi::c_int,
         &mut rfd,
-        0 as *mut fd_set,
+        NULL as *mut fd_set,
         &mut efd,
         &mut tv,
     );
     if res < 0 as std::ffi::c_int {
         close((*ctxt).controlFd);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+        (*ctxt).controlFd = INVALID_SOCKET;
         return -(1 as std::ffi::c_int);
     }
     if res == 0 as std::ffi::c_int {
         close((*ctxt).controlFd);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+        (*ctxt).controlFd = INVALID_SOCKET;
     } else {
         res = xmlNanoFTPGetResponse(ctxt as *mut std::ffi::c_void);
         if res != 2 as std::ffi::c_int {
             close((*ctxt).controlFd);
-            (*ctxt).controlFd = -(1 as std::ffi::c_int);
+            (*ctxt).controlFd = INVALID_SOCKET;
             return -(1 as std::ffi::c_int);
         }
     }
@@ -4301,7 +4279,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
         cur = cur.offset(5 as std::ffi::c_int as isize);
         while *cur as std::ffi::c_int == ' ' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         while *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32 {
             let fresh0 = cur;
@@ -4313,7 +4290,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
             || *cur as std::ffi::c_int == '\r' as i32
         {
             cur = cur.offset(1);
-            cur;
         }
         return cur.offset_from(list) as std::ffi::c_long as std::ffi::c_int;
     } else if *list as std::ffi::c_int == '+' as i32 {
@@ -4324,7 +4300,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
             || *cur as std::ffi::c_int == '\r' as i32
         {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
             return 0 as std::ffi::c_int;
@@ -4337,7 +4312,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
                 attrib[fresh1 as usize] = *cur;
             }
             cur = cur.offset(1);
-            cur;
             if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
                 return 0 as std::ffi::c_int;
             }
@@ -4345,7 +4319,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
         attrib[10 as std::ffi::c_int as usize] = 0 as std::ffi::c_char;
         while *cur as std::ffi::c_int == ' ' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
             return 0 as std::ffi::c_int;
@@ -4357,7 +4330,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
         }
         while *cur as std::ffi::c_int == ' ' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
             return 0 as std::ffi::c_int;
@@ -4370,7 +4342,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
                 owner[fresh3 as usize] = *cur;
             }
             cur = cur.offset(1);
-            cur;
             if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
                 return 0 as std::ffi::c_int;
             }
@@ -4378,7 +4349,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
         owner[i as usize] = 0 as std::ffi::c_char;
         while *cur as std::ffi::c_int == ' ' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
             return 0 as std::ffi::c_int;
@@ -4391,7 +4361,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
                 group[fresh4 as usize] = *cur;
             }
             cur = cur.offset(1);
-            cur;
             if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
                 return 0 as std::ffi::c_int;
             }
@@ -4399,7 +4368,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
         group[i as usize] = 0 as std::ffi::c_char;
         while *cur as std::ffi::c_int == ' ' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
             return 0 as std::ffi::c_int;
@@ -4413,7 +4381,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
         }
         while *cur as std::ffi::c_int == ' ' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
             return 0 as std::ffi::c_int;
@@ -4426,7 +4393,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
                 month[fresh6 as usize] = *cur;
             }
             cur = cur.offset(1);
-            cur;
             if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
                 return 0 as std::ffi::c_int;
             }
@@ -4434,7 +4400,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
         month[i as usize] = 0 as std::ffi::c_char;
         while *cur as std::ffi::c_int == ' ' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
             return 0 as std::ffi::c_int;
@@ -4446,7 +4411,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
         }
         while *cur as std::ffi::c_int == ' ' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
             return 0 as std::ffi::c_int;
@@ -4466,7 +4430,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
             }
             if *cur as std::ffi::c_int == ':' as i32 {
                 cur = cur.offset(1);
-                cur;
             }
             while *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32 {
                 let fresh9 = cur;
@@ -4482,7 +4445,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
         }
         while *cur as std::ffi::c_int == ' ' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
             return 0 as std::ffi::c_int;
@@ -4495,7 +4457,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
                 filename[fresh11 as usize] = *cur;
             }
             cur = cur.offset(1);
-            cur;
             if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
                 return 0 as std::ffi::c_int;
             }
@@ -4506,7 +4467,6 @@ unsafe extern "C" fn xmlNanoFTPParseList(
         }
         while *cur as std::ffi::c_int == '\n' as i32 || *cur as std::ffi::c_int == '\r' as i32 {
             cur = cur.offset(1);
-            cur;
         }
     }
     if callback.is_some() {
@@ -4559,7 +4519,7 @@ pub unsafe extern "C" fn xmlNanoFTPList(
             return -(1 as std::ffi::c_int);
         }
         (*ctxt).dataFd = xmlNanoFTPGetConnection(ctxt as *mut std::ffi::c_void);
-        if (*ctxt).dataFd == -(1 as std::ffi::c_int) {
+        if (*ctxt).dataFd == INVALID_SOCKET {
             return -(1 as std::ffi::c_int);
         }
         snprintf(
@@ -4574,7 +4534,7 @@ pub unsafe extern "C" fn xmlNanoFTPList(
             }
         }
         (*ctxt).dataFd = xmlNanoFTPGetConnection(ctxt as *mut std::ffi::c_void);
-        if (*ctxt).dataFd == -(1 as std::ffi::c_int) {
+        if (*ctxt).dataFd == INVALID_SOCKET {
             return -(1 as std::ffi::c_int);
         }
         snprintf(
@@ -4584,8 +4544,8 @@ pub unsafe extern "C" fn xmlNanoFTPList(
             filename,
         );
     }
-    buf[(::core::mem::size_of::<[std::ffi::c_char; 4097]>() as std::ffi::c_ulong)
-        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+    buf[(::core::mem::size_of::<[std::ffi::c_char; 4097]>() as usize).wrapping_sub(1 as usize)
+        as usize] = 0 as std::ffi::c_char;
     len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
     res = send(
         (*ctxt).controlFd,
@@ -4600,13 +4560,13 @@ pub unsafe extern "C" fn xmlNanoFTPList(
             b"send failed\0" as *const u8 as *const std::ffi::c_char,
         );
         close((*ctxt).dataFd);
-        (*ctxt).dataFd = -(1 as std::ffi::c_int);
+        (*ctxt).dataFd = INVALID_SOCKET;
         return res;
     }
     res = xmlNanoFTPReadResponse(ctxt as *mut std::ffi::c_void);
     if res != 1 as std::ffi::c_int {
         close((*ctxt).dataFd);
-        (*ctxt).dataFd = -(1 as std::ffi::c_int);
+        (*ctxt).dataFd = INVALID_SOCKET;
         return -res;
     }
     loop {
@@ -4615,60 +4575,50 @@ pub unsafe extern "C" fn xmlNanoFTPList(
         let mut __i: std::ffi::c_uint = 0;
         let mut __arr: *mut fd_set = &mut rfd;
         __i = 0 as std::ffi::c_uint;
-        while (__i as std::ffi::c_ulong)
-            < (::core::mem::size_of::<fd_set>() as std::ffi::c_ulong)
-                .wrapping_div(::core::mem::size_of::<__fd_mask>() as std::ffi::c_ulong)
+        while (__i as usize)
+            < (::core::mem::size_of::<fd_set>() as usize)
+                .wrapping_div(::core::mem::size_of::<__fd_mask>() as usize)
         {
             (*__arr).__fds_bits[__i as usize] = 0 as __fd_mask;
             __i = __i.wrapping_add(1);
-            __i;
         }
-        rfd.__fds_bits[((*ctxt).dataFd
-            / (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-            as usize] |= ((1 as std::ffi::c_ulong)
-            << (*ctxt).dataFd
-                % (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-            as __fd_mask;
+        rfd.__fds_bits[((*ctxt).dataFd / __NFDBITS) as usize] |=
+            ((1 as std::ffi::c_ulong) << (*ctxt).dataFd % __NFDBITS) as __fd_mask;
         let mut __i_0: std::ffi::c_uint = 0;
         let mut __arr_0: *mut fd_set = &mut efd;
         __i_0 = 0 as std::ffi::c_uint;
-        while (__i_0 as std::ffi::c_ulong)
-            < (::core::mem::size_of::<fd_set>() as std::ffi::c_ulong)
-                .wrapping_div(::core::mem::size_of::<__fd_mask>() as std::ffi::c_ulong)
+        while (__i_0 as usize)
+            < (::core::mem::size_of::<fd_set>() as usize)
+                .wrapping_div(::core::mem::size_of::<__fd_mask>() as usize)
         {
             (*__arr_0).__fds_bits[__i_0 as usize] = 0 as __fd_mask;
             __i_0 = __i_0.wrapping_add(1);
-            __i_0;
         }
-        efd.__fds_bits[((*ctxt).dataFd
-            / (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-            as usize] |= ((1 as std::ffi::c_ulong)
-            << (*ctxt).dataFd
-                % (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-            as __fd_mask;
+        efd.__fds_bits[((*ctxt).dataFd / __NFDBITS) as usize] |=
+            ((1 as std::ffi::c_ulong) << (*ctxt).dataFd % __NFDBITS) as __fd_mask;
         res = select(
             (*ctxt).dataFd + 1 as std::ffi::c_int,
             &mut rfd,
-            0 as *mut fd_set,
+            NULL as *mut fd_set,
             &mut efd,
             &mut tv,
         );
         if res < 0 as std::ffi::c_int {
             close((*ctxt).dataFd);
-            (*ctxt).dataFd = -(1 as std::ffi::c_int);
+            (*ctxt).dataFd = INVALID_SOCKET;
             return -(1 as std::ffi::c_int);
         }
         if res == 0 as std::ffi::c_int {
             res = xmlNanoFTPCheckResponse(ctxt as *mut std::ffi::c_void);
             if res < 0 as std::ffi::c_int {
                 close((*ctxt).dataFd);
-                (*ctxt).dataFd = -(1 as std::ffi::c_int);
-                (*ctxt).dataFd = -(1 as std::ffi::c_int);
+                (*ctxt).dataFd = INVALID_SOCKET;
+                (*ctxt).dataFd = INVALID_SOCKET;
                 return -(1 as std::ffi::c_int);
             }
             if res == 2 as std::ffi::c_int {
                 close((*ctxt).dataFd);
-                (*ctxt).dataFd = -(1 as std::ffi::c_int);
+                (*ctxt).dataFd = INVALID_SOCKET;
                 return 0 as std::ffi::c_int;
             }
         } else {
@@ -4687,8 +4637,8 @@ pub unsafe extern "C" fn xmlNanoFTPList(
                     b"recv\0" as *const u8 as *const std::ffi::c_char,
                 );
                 close((*ctxt).dataFd);
-                (*ctxt).dataFd = -(1 as std::ffi::c_int);
-                (*ctxt).dataFd = -(1 as std::ffi::c_int);
+                (*ctxt).dataFd = INVALID_SOCKET;
+                (*ctxt).dataFd = INVALID_SOCKET;
                 return -(1 as std::ffi::c_int);
             }
             indx += len;
@@ -4732,14 +4682,14 @@ pub unsafe extern "C" fn xmlNanoFTPGetSocket(
     let mut res: std::ffi::c_int = 0;
     let mut len: std::ffi::c_int = 0;
     if ctx.is_null() {
-        return -(1 as std::ffi::c_int);
+        return INVALID_SOCKET;
     }
     if filename.is_null() && ((*ctxt).path).is_null() {
-        return -(1 as std::ffi::c_int);
+        return INVALID_SOCKET;
     }
     (*ctxt).dataFd = xmlNanoFTPGetConnection(ctxt as *mut std::ffi::c_void);
-    if (*ctxt).dataFd == -(1 as std::ffi::c_int) {
-        return -(1 as std::ffi::c_int);
+    if (*ctxt).dataFd == INVALID_SOCKET {
+        return INVALID_SOCKET;
     }
     snprintf(
         buf.as_mut_ptr(),
@@ -4760,14 +4710,14 @@ pub unsafe extern "C" fn xmlNanoFTPGetSocket(
             b"send failed\0" as *const u8 as *const std::ffi::c_char,
         );
         close((*ctxt).dataFd);
-        (*ctxt).dataFd = -(1 as std::ffi::c_int);
-        return -(1 as std::ffi::c_int);
+        (*ctxt).dataFd = INVALID_SOCKET;
+        return INVALID_SOCKET;
     }
     res = xmlNanoFTPReadResponse(ctxt as *mut std::ffi::c_void);
     if res != 2 as std::ffi::c_int {
         close((*ctxt).dataFd);
-        (*ctxt).dataFd = -(1 as std::ffi::c_int);
-        return -(1 as std::ffi::c_int);
+        (*ctxt).dataFd = INVALID_SOCKET;
+        return INVALID_SOCKET;
     }
     if filename.is_null() {
         snprintf(
@@ -4784,8 +4734,8 @@ pub unsafe extern "C" fn xmlNanoFTPGetSocket(
             filename,
         );
     }
-    buf[(::core::mem::size_of::<[std::ffi::c_char; 300]>() as std::ffi::c_ulong)
-        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+    buf[(::core::mem::size_of::<[std::ffi::c_char; 300]>() as usize).wrapping_sub(1 as usize)
+        as usize] = 0 as std::ffi::c_char;
     len = strlen(buf.as_mut_ptr()) as std::ffi::c_int;
     res = send(
         (*ctxt).controlFd,
@@ -4800,14 +4750,14 @@ pub unsafe extern "C" fn xmlNanoFTPGetSocket(
             b"send failed\0" as *const u8 as *const std::ffi::c_char,
         );
         close((*ctxt).dataFd);
-        (*ctxt).dataFd = -(1 as std::ffi::c_int);
-        return -(1 as std::ffi::c_int);
+        (*ctxt).dataFd = INVALID_SOCKET;
+        return INVALID_SOCKET;
     }
     res = xmlNanoFTPReadResponse(ctxt as *mut std::ffi::c_void);
     if res != 1 as std::ffi::c_int {
         close((*ctxt).dataFd);
-        (*ctxt).dataFd = -(1 as std::ffi::c_int);
-        return -(1 as std::ffi::c_int);
+        (*ctxt).dataFd = INVALID_SOCKET;
+        return INVALID_SOCKET;
     }
     return (*ctxt).dataFd;
 }
@@ -4839,7 +4789,7 @@ pub unsafe extern "C" fn xmlNanoFTPGet(
     if callback.is_none() {
         return -(1 as std::ffi::c_int);
     }
-    if xmlNanoFTPGetSocket(ctxt as *mut std::ffi::c_void, filename) == -(1 as std::ffi::c_int) {
+    if xmlNanoFTPGetSocket(ctxt as *mut std::ffi::c_void, filename) == INVALID_SOCKET {
         return -(1 as std::ffi::c_int);
     }
     loop {
@@ -4848,43 +4798,38 @@ pub unsafe extern "C" fn xmlNanoFTPGet(
         let mut __i: std::ffi::c_uint = 0;
         let mut __arr: *mut fd_set = &mut rfd;
         __i = 0 as std::ffi::c_uint;
-        while (__i as std::ffi::c_ulong)
-            < (::core::mem::size_of::<fd_set>() as std::ffi::c_ulong)
-                .wrapping_div(::core::mem::size_of::<__fd_mask>() as std::ffi::c_ulong)
+        while (__i as usize)
+            < (::core::mem::size_of::<fd_set>() as usize)
+                .wrapping_div(::core::mem::size_of::<__fd_mask>() as usize)
         {
             (*__arr).__fds_bits[__i as usize] = 0 as __fd_mask;
             __i = __i.wrapping_add(1);
-            __i;
         }
-        rfd.__fds_bits[((*ctxt).dataFd
-            / (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-            as usize] |= ((1 as std::ffi::c_ulong)
-            << (*ctxt).dataFd
-                % (8 as std::ffi::c_int * ::core::mem::size_of::<__fd_mask>() as std::ffi::c_int))
-            as __fd_mask;
+        rfd.__fds_bits[((*ctxt).dataFd / __NFDBITS) as usize] |=
+            ((1 as std::ffi::c_ulong) << (*ctxt).dataFd % __NFDBITS) as __fd_mask;
         res = select(
             (*ctxt).dataFd + 1 as std::ffi::c_int,
             &mut rfd,
-            0 as *mut fd_set,
-            0 as *mut fd_set,
+            NULL as *mut fd_set,
+            NULL as *mut fd_set,
             &mut tv,
         );
         if res < 0 as std::ffi::c_int {
             close((*ctxt).dataFd);
-            (*ctxt).dataFd = -(1 as std::ffi::c_int);
+            (*ctxt).dataFd = INVALID_SOCKET;
             return -(1 as std::ffi::c_int);
         }
         if res == 0 as std::ffi::c_int {
             res = xmlNanoFTPCheckResponse(ctxt as *mut std::ffi::c_void);
             if res < 0 as std::ffi::c_int {
                 close((*ctxt).dataFd);
-                (*ctxt).dataFd = -(1 as std::ffi::c_int);
-                (*ctxt).dataFd = -(1 as std::ffi::c_int);
+                (*ctxt).dataFd = INVALID_SOCKET;
+                (*ctxt).dataFd = INVALID_SOCKET;
                 return -(1 as std::ffi::c_int);
             }
             if res == 2 as std::ffi::c_int {
                 close((*ctxt).dataFd);
-                (*ctxt).dataFd = -(1 as std::ffi::c_int);
+                (*ctxt).dataFd = INVALID_SOCKET;
                 return 0 as std::ffi::c_int;
             }
         } else {
@@ -4902,7 +4847,7 @@ pub unsafe extern "C" fn xmlNanoFTPGet(
                 );
                 callback.expect("non-null function pointer")(userData, buf.as_mut_ptr(), len);
                 close((*ctxt).dataFd);
-                (*ctxt).dataFd = -(1 as std::ffi::c_int);
+                (*ctxt).dataFd = INVALID_SOCKET;
                 return -(1 as std::ffi::c_int);
             }
             callback.expect("non-null function pointer")(userData, buf.as_mut_ptr(), len);
@@ -4924,7 +4869,7 @@ pub unsafe extern "C" fn xmlNanoFTPRead(
     if ctx.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    if (*ctxt).dataFd == -(1 as std::ffi::c_int) {
+    if (*ctxt).dataFd == INVALID_SOCKET {
         return 0 as std::ffi::c_int;
     }
     if dest.is_null() {
@@ -4972,7 +4917,7 @@ pub unsafe extern "C" fn xmlNanoFTPOpen(mut URL: *const std::ffi::c_char) -> *mu
         return 0 as *mut std::ffi::c_void;
     }
     sock = xmlNanoFTPGetSocket(ctxt as *mut std::ffi::c_void, (*ctxt).path);
-    if sock == -(1 as std::ffi::c_int) {
+    if sock == INVALID_SOCKET {
         xmlNanoFTPFreeCtxt(ctxt as *mut std::ffi::c_void);
         return 0 as *mut std::ffi::c_void;
     }
@@ -4985,14 +4930,14 @@ pub unsafe extern "C" fn xmlNanoFTPClose(mut ctx: *mut std::ffi::c_void) -> std:
     if ctxt.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    if (*ctxt).dataFd != -(1 as std::ffi::c_int) {
+    if (*ctxt).dataFd != INVALID_SOCKET {
         close((*ctxt).dataFd);
-        (*ctxt).dataFd = -(1 as std::ffi::c_int);
+        (*ctxt).dataFd = INVALID_SOCKET;
     }
-    if (*ctxt).controlFd != -(1 as std::ffi::c_int) {
+    if (*ctxt).controlFd != INVALID_SOCKET {
         xmlNanoFTPQuit(ctxt as *mut std::ffi::c_void);
         close((*ctxt).controlFd);
-        (*ctxt).controlFd = -(1 as std::ffi::c_int);
+        (*ctxt).controlFd = INVALID_SOCKET;
     }
     xmlNanoFTPFreeCtxt(ctxt as *mut std::ffi::c_void);
     return 0 as std::ffi::c_int;

@@ -2709,7 +2709,7 @@ pub mod valid_h {
     pub type xmlValidityErrorFunc =
         Option<unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, ...) -> ()>;
     #[c2rust::src_loc = "67:9"]
-    pub const XML_CTXT_FINISH_DTD_0: std::ffi::c_uint = 0xabcd1234 as std::ffi::c_uint;
+    pub const XML_CTXT_FINISH_DTD_0: std::ffi::c_uint = unsafe { 0xabcd1234 as std::ffi::c_uint };
     use super::tree_h::{xmlDocPtr, xmlNodePtr};
     use super::xmlautomata_h::{xmlAutomataPtr, xmlAutomataStatePtr};
     extern "C" {
@@ -2821,7 +2821,7 @@ pub mod chvalid_h {
 #[c2rust::header_src = "/mnt/ssd1/ahomescu/development/immunant/c2rust-testsuite/tests/libxml2/repo/include/libxml/xmlversion.h:11"]
 pub mod xmlversion_h {
     #[c2rust::src_loc = "39:9"]
-    pub const LIBXML_VERSION: std::ffi::c_int = 20909 as std::ffi::c_int;
+    pub const LIBXML_VERSION: std::ffi::c_int = unsafe { 20909 as std::ffi::c_int };
 }
 #[c2rust::header_src = "/usr/include/stdio.h:11"]
 pub mod stdio_h {
@@ -2931,6 +2931,10 @@ pub mod globals_h {
 }
 #[c2rust::header_src = "/mnt/ssd1/ahomescu/development/immunant/c2rust-testsuite/tests/libxml2/repo/include/libxml/parserInternals.h:42"]
 pub mod parserInternals_h {
+    #[c2rust::src_loc = "63:9"]
+    pub const XML_MAX_DICTIONARY_LIMIT: std::ffi::c_int = unsafe { 10000000 as std::ffi::c_int };
+    #[c2rust::src_loc = "89:9"]
+    pub const INPUT_CHUNK: std::ffi::c_int = unsafe { 250 as std::ffi::c_int };
     use super::tree_h::{xmlParserCtxt, xmlParserCtxtPtr, xmlParserInputPtr};
     extern "C" {
         #[c2rust::src_loc = "545:11"]
@@ -2980,8 +2984,11 @@ pub mod enc_h {
         ) -> std::ffi::c_int;
     }
 }
-use self::buf_h::{xmlBufCreate, xmlBufIsEmpty, xmlBufResetInput};
-use self::catalog_h::xmlCatalogFreeLocal;
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:24"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 pub use self::chvalid_h::{
     _xmlChLRange, _xmlChRangeGroup, _xmlChSRange, xmlChLRange, xmlChRangeGroup, xmlChSRange,
     xmlCharInRange, xmlIsBaseCharGroup,
@@ -2989,31 +2996,10 @@ pub use self::chvalid_h::{
 pub use self::dict_h::{
     _xmlDict, xmlDict, xmlDictCreate, xmlDictFree, xmlDictPtr, xmlDictSetLimit,
 };
-use self::enc_h::{xmlCharEncFirstLineInput, xmlCharEncInput};
-pub use self::encoding_h::{
-    _xmlCharEncodingHandler, xmlCharEncCloseFunc, xmlCharEncoding, xmlCharEncodingHandler,
-    xmlCharEncodingHandlerPtr, xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc,
-    xmlGetCharEncodingHandler, XML_CHAR_ENCODING_2022_JP, XML_CHAR_ENCODING_8859_1,
-    XML_CHAR_ENCODING_8859_2, XML_CHAR_ENCODING_8859_3, XML_CHAR_ENCODING_8859_4,
-    XML_CHAR_ENCODING_8859_5, XML_CHAR_ENCODING_8859_6, XML_CHAR_ENCODING_8859_7,
-    XML_CHAR_ENCODING_8859_8, XML_CHAR_ENCODING_8859_9, XML_CHAR_ENCODING_ASCII,
-    XML_CHAR_ENCODING_EBCDIC, XML_CHAR_ENCODING_ERROR, XML_CHAR_ENCODING_EUC_JP,
-    XML_CHAR_ENCODING_NONE, XML_CHAR_ENCODING_SHIFT_JIS, XML_CHAR_ENCODING_UCS2,
-    XML_CHAR_ENCODING_UCS4BE, XML_CHAR_ENCODING_UCS4LE, XML_CHAR_ENCODING_UCS4_2143,
-    XML_CHAR_ENCODING_UCS4_3412, XML_CHAR_ENCODING_UTF16BE, XML_CHAR_ENCODING_UTF16LE,
-    XML_CHAR_ENCODING_UTF8,
-};
 pub use self::entities_h::{
     _xmlEntity, xmlEntityType, XML_EXTERNAL_GENERAL_PARSED_ENTITY,
     XML_EXTERNAL_GENERAL_UNPARSED_ENTITY, XML_EXTERNAL_PARAMETER_ENTITY,
     XML_INTERNAL_GENERAL_ENTITY, XML_INTERNAL_PARAMETER_ENTITY, XML_INTERNAL_PREDEFINED_ENTITY,
-};
-use self::globals_h::{
-    __xmlDefaultSAXHandler, __xmlDoValidityCheckingDefaultValue, __xmlGenericError,
-    __xmlGenericErrorContext, __xmlGetWarningsDefaultValue, __xmlIndentTreeOutput,
-    __xmlKeepBlanksDefaultValue, __xmlLineNumbersDefaultValue, __xmlLoadExtDtdDefaultValue,
-    __xmlParserDebugEntities, __xmlPedanticParserDefaultValue, __xmlSubstituteEntitiesDefaultValue,
-    xmlFree, xmlMalloc, xmlRealloc,
 };
 pub use self::hash_h::{
     _xmlHashTable, xmlHashDeallocator, xmlHashDefaultDeallocator, xmlHashFree, xmlHashTable,
@@ -3021,7 +3007,6 @@ pub use self::hash_h::{
 };
 pub use self::iconv_h::iconv_t;
 use self::libxml_h::__xmlLoaderErr;
-use self::parserInternals_h::inputPop;
 pub use self::parser_h::{
     _xmlParserCtxt, _xmlParserInput, _xmlParserNodeInfo, _xmlParserNodeInfoSeq, _xmlSAXHandler,
     _xmlSAXHandlerV1, _xmlSAXLocator, attributeDeclSAXFunc, cdataBlockSAXFunc, charactersSAXFunc,
@@ -3048,7 +3033,6 @@ pub use self::parser_h::{
 };
 use self::stdio_h::{fprintf, snprintf, stderr};
 use self::string_h::{memset, strcmp};
-use self::uri_h::xmlCanonicPath;
 pub use self::valid_h::{
     _xmlValidCtxt, _xmlValidState, xmlValidCtxt, xmlValidState, xmlValidityErrorFunc,
     xmlValidityWarningFunc, XML_CTXT_FINISH_DTD_0,
@@ -3317,7 +3301,32 @@ pub use self::xmlerror_h::{
 pub use self::xmlversion_h::LIBXML_VERSION;
 pub use self::FILE_h::FILE;
 use self::SAX2_h::{xmlDefaultSAXHandlerInit, xmlSAX2IgnorableWhitespace, xmlSAXVersion};
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
+use self::buf_h::{xmlBufCreate, xmlBufIsEmpty, xmlBufResetInput};
+use self::catalog_h::xmlCatalogFreeLocal;
+use self::enc_h::{xmlCharEncFirstLineInput, xmlCharEncInput};
+pub use self::encoding_h::{
+    _xmlCharEncodingHandler, xmlCharEncCloseFunc, xmlCharEncoding, xmlCharEncodingHandler,
+    xmlCharEncodingHandlerPtr, xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc,
+    xmlGetCharEncodingHandler, XML_CHAR_ENCODING_2022_JP, XML_CHAR_ENCODING_8859_1,
+    XML_CHAR_ENCODING_8859_2, XML_CHAR_ENCODING_8859_3, XML_CHAR_ENCODING_8859_4,
+    XML_CHAR_ENCODING_8859_5, XML_CHAR_ENCODING_8859_6, XML_CHAR_ENCODING_8859_7,
+    XML_CHAR_ENCODING_8859_8, XML_CHAR_ENCODING_8859_9, XML_CHAR_ENCODING_ASCII,
+    XML_CHAR_ENCODING_EBCDIC, XML_CHAR_ENCODING_ERROR, XML_CHAR_ENCODING_EUC_JP,
+    XML_CHAR_ENCODING_NONE, XML_CHAR_ENCODING_SHIFT_JIS, XML_CHAR_ENCODING_UCS2,
+    XML_CHAR_ENCODING_UCS4BE, XML_CHAR_ENCODING_UCS4LE, XML_CHAR_ENCODING_UCS4_2143,
+    XML_CHAR_ENCODING_UCS4_3412, XML_CHAR_ENCODING_UTF16BE, XML_CHAR_ENCODING_UTF16LE,
+    XML_CHAR_ENCODING_UTF8,
+};
+use self::globals_h::{
+    __xmlDefaultSAXHandler, __xmlDoValidityCheckingDefaultValue, __xmlGenericError,
+    __xmlGenericErrorContext, __xmlGetWarningsDefaultValue, __xmlIndentTreeOutput,
+    __xmlKeepBlanksDefaultValue, __xmlLineNumbersDefaultValue, __xmlLoadExtDtdDefaultValue,
+    __xmlParserDebugEntities, __xmlPedanticParserDefaultValue, __xmlSubstituteEntitiesDefaultValue,
+    xmlFree, xmlMalloc, xmlRealloc,
+};
+pub use self::parserInternals_h::{inputPop, INPUT_CHUNK, XML_MAX_DICTIONARY_LIMIT};
 pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
 pub use self::tree_h::{
     _xmlAttr, _xmlBuf, _xmlDoc, _xmlDtd, _xmlElementContent, _xmlEnumeration, _xmlNode, _xmlNs,
@@ -3339,6 +3348,7 @@ pub use self::tree_h::{
     XML_PI_NODE, XML_TEXT_NODE, XML_XINCLUDE_END, XML_XINCLUDE_START,
 };
 pub use self::types_h::{__off64_t, __off_t};
+use self::uri_h::xmlCanonicPath;
 pub use self::xmlIO_h::{
     _xmlParserInputBuffer, xmlCheckHTTPInput, xmlFreeParserInputBuffer, xmlInputCloseCallback,
     xmlInputReadCallback, xmlParserGetDirectory, xmlParserInputBufferCreateFilename,
@@ -3396,19 +3406,21 @@ pub unsafe extern "C" fn xmlErrMemory(
     }
     if !extra.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
             ctxt as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_PARSER as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             extra,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3416,19 +3428,21 @@ pub unsafe extern "C" fn xmlErrMemory(
         );
     } else {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
             ctxt as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_PARSER as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3454,19 +3468,19 @@ pub unsafe extern "C" fn __xmlErrEncoding(
         (*ctxt).errNo = xmlerr as std::ffi::c_int;
     }
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
         ctxt as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_PARSER as std::ffi::c_int,
         xmlerr as std::ffi::c_int,
         XML_ERR_FATAL,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         str1 as *const std::ffi::c_char,
         str2 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         msg,
@@ -3496,19 +3510,19 @@ unsafe extern "C" fn xmlErrInternal(
         (*ctxt).errNo = XML_ERR_INTERNAL_ERROR as std::ffi::c_int;
     }
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
         ctxt as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_PARSER as std::ffi::c_int,
         XML_ERR_INTERNAL_ERROR as std::ffi::c_int,
         XML_ERR_FATAL,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         str as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         msg,
@@ -3538,19 +3552,19 @@ unsafe extern "C" fn xmlErrEncodingInt(
         (*ctxt).errNo = error as std::ffi::c_int;
     }
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
         ctxt as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_PARSER as std::ffi::c_int,
         error as std::ffi::c_int,
         XML_ERR_FATAL,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         val,
         0 as std::ffi::c_int,
         msg,
@@ -3584,6 +3598,8 @@ pub unsafe extern "C" fn xmlIsLetter(mut c: std::ffi::c_int) -> std::ffi::c_int 
                 as std::ffi::c_int
         }) != 0) as std::ffi::c_int;
 }
+#[c2rust::src_loc = "245:9"]
+pub const LINE_LEN: std::ffi::c_int = unsafe { 80 as std::ffi::c_int };
 #[no_mangle]
 #[c2rust::src_loc = "283:1"]
 pub unsafe extern "C" fn xmlParserInputRead(
@@ -3618,7 +3634,7 @@ pub unsafe extern "C" fn xmlParserInputGrow(
     }
     indx = ((*in_0).cur).offset_from((*in_0).base) as std::ffi::c_long as size_t;
     if xmlBufUse((*(*in_0).buf).buffer)
-        > (indx as std::ffi::c_uint).wrapping_add(250 as std::ffi::c_uint) as size_t
+        > (indx as std::ffi::c_uint).wrapping_add(INPUT_CHUNK as std::ffi::c_uint) as size_t
     {
         return 0 as std::ffi::c_int;
     }
@@ -3660,18 +3676,18 @@ pub unsafe extern "C" fn xmlParserInputShrink(mut in_0: xmlParserInputPtr) {
     }
     used = ((*in_0).cur).offset_from(xmlBufContent((*(*in_0).buf).buffer as *const xmlBuf))
         as std::ffi::c_long as size_t;
-    if used > 250 as size_t {
-        ret = xmlBufShrink((*(*in_0).buf).buffer, used.wrapping_sub(80 as size_t));
+    if used > INPUT_CHUNK as size_t {
+        ret = xmlBufShrink((*(*in_0).buf).buffer, used.wrapping_sub(LINE_LEN as size_t));
         if ret > 0 as size_t {
             (*in_0).cur = ((*in_0).cur).offset(-(ret as isize));
             (*in_0).consumed = ((*in_0).consumed).wrapping_add(ret as std::ffi::c_ulong);
         }
         (*in_0).end = xmlBufEnd((*(*in_0).buf).buffer);
     }
-    if xmlBufUse((*(*in_0).buf).buffer) > 250 as size_t {
+    if xmlBufUse((*(*in_0).buf).buffer) > INPUT_CHUNK as size_t {
         return;
     }
-    xmlParserInputBufferRead((*in_0).buf, 2 as std::ffi::c_int * 250 as std::ffi::c_int);
+    xmlParserInputBufferRead((*in_0).buf, 2 as std::ffi::c_int * INPUT_CHUNK);
     content = xmlBufContent((*(*in_0).buf).buffer as *const xmlBuf);
     if (*in_0).base != content {
         indx = ((*in_0).cur).offset_from((*in_0).base) as std::ffi::c_long as size_t;
@@ -3694,14 +3710,14 @@ pub unsafe extern "C" fn xmlNextChar(mut ctxt: xmlParserCtxtPtr) {
         xmlErrInternal(
             ctxt,
             b"Parser input data memory error\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         (*ctxt).errNo = XML_ERR_INTERNAL_ERROR as std::ffi::c_int;
         xmlStopParser(ctxt);
         return;
     }
     if *(*(*ctxt).input).cur as std::ffi::c_int == 0 as std::ffi::c_int
-        && xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int) <= 0 as std::ffi::c_int
+        && xmlParserInputGrow((*ctxt).input, INPUT_CHUNK) <= 0 as std::ffi::c_int
     {
         return;
     }
@@ -3710,11 +3726,9 @@ pub unsafe extern "C" fn xmlNextChar(mut ctxt: xmlParserCtxtPtr) {
         let mut c: std::ffi::c_uchar = 0;
         if *(*(*ctxt).input).cur as std::ffi::c_int == '\n' as i32 {
             (*(*ctxt).input).line += 1;
-            (*(*ctxt).input).line;
             (*(*ctxt).input).col = 1 as std::ffi::c_int;
         } else {
             (*(*ctxt).input).col += 1;
-            (*(*ctxt).input).col;
         }
         cur = (*(*ctxt).input).cur as *const std::ffi::c_uchar;
         c = *cur;
@@ -3725,7 +3739,7 @@ pub unsafe extern "C" fn xmlNextChar(mut ctxt: xmlParserCtxtPtr) {
                 if *cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int
                     == 0 as std::ffi::c_int
                 {
-                    xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                    xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                     cur = (*(*ctxt).input).cur as *const std::ffi::c_uchar;
                 }
                 if *cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int
@@ -3739,7 +3753,7 @@ pub unsafe extern "C" fn xmlNextChar(mut ctxt: xmlParserCtxtPtr) {
                     if *cur.offset(2 as std::ffi::c_int as isize) as std::ffi::c_int
                         == 0 as std::ffi::c_int
                     {
-                        xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                        xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                         cur = (*(*ctxt).input).cur as *const std::ffi::c_uchar;
                     }
                     if *cur.offset(2 as std::ffi::c_int as isize) as std::ffi::c_int
@@ -3753,7 +3767,7 @@ pub unsafe extern "C" fn xmlNextChar(mut ctxt: xmlParserCtxtPtr) {
                             if *cur.offset(3 as std::ffi::c_int as isize) as std::ffi::c_int
                                 == 0 as std::ffi::c_int
                             {
-                                xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                                xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                                 cur = (*(*ctxt).input).cur as *const std::ffi::c_uchar;
                             }
                             if c as std::ffi::c_int & 0xf8 as std::ffi::c_int
@@ -3844,8 +3858,8 @@ pub unsafe extern "C" fn xmlNextChar(mut ctxt: xmlParserCtxtPtr) {
                             XML_ERR_INVALID_CHAR,
                             b"Input is not proper UTF-8, indicate encoding !\n\0" as *const u8
                                 as *const std::ffi::c_char,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                     } else {
                         let mut buffer: [std::ffi::c_char; 150] = [0; 150];
@@ -3869,37 +3883,30 @@ pub unsafe extern "C" fn xmlNextChar(mut ctxt: xmlParserCtxtPtr) {
                             b"Input is not proper UTF-8, indicate encoding !\n%s\0" as *const u8
                                 as *const std::ffi::c_char,
                             buffer.as_mut_ptr() as *mut xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                     }
                     (*ctxt).charset = XML_CHAR_ENCODING_8859_1 as std::ffi::c_int;
                     (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(1);
-                    (*(*ctxt).input).cur;
                     return;
                 }
             }
         } else {
             (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(1);
-            (*(*ctxt).input).cur;
         }
         (*ctxt).nbChars += 1;
-        (*ctxt).nbChars;
     } else {
         if *(*(*ctxt).input).cur as std::ffi::c_int == '\n' as i32 {
             (*(*ctxt).input).line += 1;
-            (*(*ctxt).input).line;
             (*(*ctxt).input).col = 1 as std::ffi::c_int;
         } else {
             (*(*ctxt).input).col += 1;
-            (*(*ctxt).input).col;
         }
         (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(1);
-        (*(*ctxt).input).cur;
         (*ctxt).nbChars += 1;
-        (*ctxt).nbChars;
     }
     if *(*(*ctxt).input).cur as std::ffi::c_int == 0 as std::ffi::c_int {
-        xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+        xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
     }
 }
 #[no_mangle]
@@ -3933,7 +3940,7 @@ pub unsafe extern "C" fn xmlCurrentChar(
                 if *cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int
                     == 0 as std::ffi::c_int
                 {
-                    xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                    xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                     cur = (*(*ctxt).input).cur as *const std::ffi::c_uchar;
                 }
                 if !(*cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int
@@ -3944,7 +3951,7 @@ pub unsafe extern "C" fn xmlCurrentChar(
                         if *cur.offset(2 as std::ffi::c_int as isize) as std::ffi::c_int
                             == 0 as std::ffi::c_int
                         {
-                            xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                            xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                             cur = (*(*ctxt).input).cur as *const std::ffi::c_uchar;
                         }
                         if *cur.offset(2 as std::ffi::c_int as isize) as std::ffi::c_int
@@ -3958,7 +3965,7 @@ pub unsafe extern "C" fn xmlCurrentChar(
                             if *cur.offset(3 as std::ffi::c_int as isize) as std::ffi::c_int
                                 == 0 as std::ffi::c_int
                             {
-                                xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                                xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                                 cur = (*(*ctxt).input).cur as *const std::ffi::c_uchar;
                             }
                             if c as std::ffi::c_int & 0xf8 as std::ffi::c_int
@@ -4083,7 +4090,7 @@ pub unsafe extern "C" fn xmlCurrentChar(
                 b"Input is not proper UTF-8, indicate encoding !\n%s\0" as *const u8
                     as *const std::ffi::c_char,
                 buffer.as_mut_ptr() as *mut xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             (*ctxt).charset = XML_CHAR_ENCODING_8859_1 as std::ffi::c_int;
             *len = 1 as std::ffi::c_int;
@@ -4091,7 +4098,7 @@ pub unsafe extern "C" fn xmlCurrentChar(
         } else {
             *len = 1 as std::ffi::c_int;
             if *(*(*ctxt).input).cur as std::ffi::c_int == 0 as std::ffi::c_int {
-                xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
             }
             if *(*(*ctxt).input).cur as std::ffi::c_int == 0 as std::ffi::c_int
                 && (*(*ctxt).input).end > (*(*ctxt).input).cur
@@ -4108,9 +4115,7 @@ pub unsafe extern "C" fn xmlCurrentChar(
                     == 0xa as std::ffi::c_int
                 {
                     (*ctxt).nbChars += 1;
-                    (*ctxt).nbChars;
                     (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(1);
-                    (*(*ctxt).input).cur;
                 }
                 return 0xa as std::ffi::c_int;
             }
@@ -4123,9 +4128,7 @@ pub unsafe extern "C" fn xmlCurrentChar(
                 == 0xa as std::ffi::c_int
             {
                 (*ctxt).nbChars += 1;
-                (*ctxt).nbChars;
                 (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(1);
-                (*(*ctxt).input).cur;
             }
             return 0xa as std::ffi::c_int;
         }
@@ -4263,7 +4266,7 @@ pub unsafe extern "C" fn xmlStringCurrentChar(
                 b"Input is not proper UTF-8, indicate encoding !\n%s\0" as *const u8
                     as *const std::ffi::c_char,
                 buffer.as_mut_ptr() as *mut xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             *len = 1 as std::ffi::c_int;
             return *cur as std::ffi::c_int;
@@ -4305,7 +4308,7 @@ pub unsafe extern "C" fn xmlCopyCharMultiByte(
             bits = 12 as std::ffi::c_int;
         } else {
             xmlErrEncodingInt(
-                0 as xmlParserCtxtPtr,
+                NULL as xmlParserCtxtPtr,
                 XML_ERR_INVALID_CHAR,
                 b"Internal error, xmlCopyCharMultiByte 0x%X out of bound\n\0" as *const u8
                     as *const std::ffi::c_char,
@@ -4358,8 +4361,8 @@ pub unsafe extern "C" fn xmlSwitchEncoding(
                 ctxt,
                 XML_ERR_UNKNOWN_ENCODING,
                 b"encoding unknown\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return -(1 as std::ffi::c_int);
         }
@@ -4419,7 +4422,7 @@ pub unsafe extern "C" fn xmlSwitchEncoding(
                     XML_ERR_UNSUPPORTED_ENCODING,
                     b"encoding not supported %s\n\0" as *const u8 as *const std::ffi::c_char,
                     b"USC4 little endian\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             5 => {
@@ -4428,7 +4431,7 @@ pub unsafe extern "C" fn xmlSwitchEncoding(
                     XML_ERR_UNSUPPORTED_ENCODING,
                     b"encoding not supported %s\n\0" as *const u8 as *const std::ffi::c_char,
                     b"USC4 big endian\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             6 => {
@@ -4437,7 +4440,7 @@ pub unsafe extern "C" fn xmlSwitchEncoding(
                     XML_ERR_UNSUPPORTED_ENCODING,
                     b"encoding not supported %s\n\0" as *const u8 as *const std::ffi::c_char,
                     b"EBCDIC\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             7 => {
@@ -4446,7 +4449,7 @@ pub unsafe extern "C" fn xmlSwitchEncoding(
                     XML_ERR_UNSUPPORTED_ENCODING,
                     b"encoding not supported %s\n\0" as *const u8 as *const std::ffi::c_char,
                     b"UCS4 2143\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             8 => {
@@ -4455,7 +4458,7 @@ pub unsafe extern "C" fn xmlSwitchEncoding(
                     XML_ERR_UNSUPPORTED_ENCODING,
                     b"encoding not supported %s\n\0" as *const u8 as *const std::ffi::c_char,
                     b"UCS4 3412\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             9 => {
@@ -4464,7 +4467,7 @@ pub unsafe extern "C" fn xmlSwitchEncoding(
                     XML_ERR_UNSUPPORTED_ENCODING,
                     b"encoding not supported %s\n\0" as *const u8 as *const std::ffi::c_char,
                     b"UCS2\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 => {
@@ -4484,7 +4487,7 @@ pub unsafe extern "C" fn xmlSwitchEncoding(
                     XML_ERR_UNSUPPORTED_ENCODING,
                     b"encoding not supported %s\n\0" as *const u8 as *const std::ffi::c_char,
                     b"ISO-2022-JP\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             20 => {
@@ -4493,7 +4496,7 @@ pub unsafe extern "C" fn xmlSwitchEncoding(
                     XML_ERR_UNSUPPORTED_ENCODING,
                     b"encoding not supported %s\n\0" as *const u8 as *const std::ffi::c_char,
                     b"Shift_JIS\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             21 => {
@@ -4502,7 +4505,7 @@ pub unsafe extern "C" fn xmlSwitchEncoding(
                     XML_ERR_UNSUPPORTED_ENCODING,
                     b"encoding not supported %s\n\0" as *const u8 as *const std::ffi::c_char,
                     b"EUC-JP\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             2 | 3 | _ => {}
@@ -4607,7 +4610,7 @@ unsafe extern "C" fn xmlSwitchInputEncodingInt(
                     ctxt,
                     b"switching encoding: encoder error\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 return -(1 as std::ffi::c_int);
             }
@@ -4620,7 +4623,7 @@ unsafe extern "C" fn xmlSwitchInputEncodingInt(
         xmlErrInternal(
             ctxt,
             b"switching encoding : no input\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         xmlCharEncCloseFunc(handler as *mut xmlCharEncodingHandler);
         return -(1 as std::ffi::c_int);
@@ -4651,7 +4654,7 @@ unsafe extern "C" fn xmlSwitchToEncodingInt(
             xmlErrInternal(
                 ctxt,
                 b"xmlSwitchToEncoding : no input\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return -(1 as std::ffi::c_int);
         }
@@ -4753,7 +4756,7 @@ pub unsafe extern "C" fn xmlNewIOInputStream(
     if inputStream.is_null() {
         return 0 as xmlParserInputPtr;
     }
-    (*inputStream).filename = 0 as *const std::ffi::c_char;
+    (*inputStream).filename = NULL as *const std::ffi::c_char;
     (*inputStream).buf = input;
     xmlBufResetInput((*(*inputStream).buf).buffer, inputStream);
     if enc as std::ffi::c_int != XML_CHAR_ENCODING_NONE as std::ffi::c_int {
@@ -4772,7 +4775,7 @@ pub unsafe extern "C" fn xmlNewEntityInputStream(
         xmlErrInternal(
             ctxt,
             b"xmlNewEntityInputStream entity = NULL\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlParserInputPtr;
     }
@@ -4854,7 +4857,7 @@ pub unsafe extern "C" fn xmlNewStringInputStream(
         xmlErrInternal(
             ctxt,
             b"xmlNewStringInputStream string = NULL\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as xmlParserInputPtr;
     }
@@ -4887,8 +4890,8 @@ pub unsafe extern "C" fn xmlNewInputFromFile(
 ) -> xmlParserInputPtr {
     let mut buf: xmlParserInputBufferPtr = 0 as *mut xmlParserInputBuffer;
     let mut inputStream: xmlParserInputPtr = 0 as *mut xmlParserInput;
-    let mut directory: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
-    let mut URI: *mut xmlChar = 0 as *mut xmlChar;
+    let mut directory: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
+    let mut URI: *mut xmlChar = NULL as *mut xmlChar;
     if *__xmlParserDebugEntities() != 0 {
         (*__xmlGenericError()).expect("non-null function pointer")(
             *__xmlGenericErrorContext(),
@@ -4906,7 +4909,7 @@ pub unsafe extern "C" fn xmlNewInputFromFile(
                 ctxt as *mut std::ffi::c_void,
                 b"failed to load external entity: NULL filename \n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
         } else {
             __xmlLoaderErr(
@@ -4957,9 +4960,9 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
     let mut input: xmlParserInputPtr = 0 as *mut xmlParserInput;
     if ctxt.is_null() {
         xmlErrInternal(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"Got NULL parser context\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return -(1 as std::ffi::c_int);
     }
@@ -4969,12 +4972,12 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
     }
     if ((*ctxt).dict).is_null() {
         xmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"cannot initialize parser context\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return -(1 as std::ffi::c_int);
     }
-    xmlDictSetLimit((*ctxt).dict, 10000000 as size_t);
+    xmlDictSetLimit((*ctxt).dict, XML_MAX_DICTIONARY_LIMIT as size_t);
     if ((*ctxt).sax).is_null() {
         (*ctxt).sax = xmlMalloc.expect("non-null function pointer")(::core::mem::size_of::<
             xmlSAXHandler,
@@ -4982,7 +4985,7 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
     }
     if ((*ctxt).sax).is_null() {
         xmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"cannot initialize parser context\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return -(1 as std::ffi::c_int);
@@ -4990,7 +4993,7 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
         xmlSAXVersion((*ctxt).sax as *mut xmlSAXHandler, 2 as std::ffi::c_int);
     }
     (*ctxt).maxatts = 0 as std::ffi::c_int;
-    (*ctxt).atts = 0 as *mut *const xmlChar;
+    (*ctxt).atts = NULL as *mut *const xmlChar;
     if ((*ctxt).inputTab).is_null() {
         (*ctxt).inputTab = xmlMalloc.expect("non-null function pointer")(
             (5 as size_t).wrapping_mul(::core::mem::size_of::<xmlParserInputPtr>() as size_t),
@@ -4999,12 +5002,12 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
     }
     if ((*ctxt).inputTab).is_null() {
         xmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"cannot initialize parser context\n\0" as *const u8 as *const std::ffi::c_char,
         );
         (*ctxt).inputNr = 0 as std::ffi::c_int;
         (*ctxt).inputMax = 0 as std::ffi::c_int;
-        (*ctxt).input = 0 as xmlParserInputPtr;
+        (*ctxt).input = NULL as xmlParserInputPtr;
         return -(1 as std::ffi::c_int);
     }
     loop {
@@ -5015,9 +5018,9 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
         xmlFreeInputStream(input);
     }
     (*ctxt).inputNr = 0 as std::ffi::c_int;
-    (*ctxt).input = 0 as xmlParserInputPtr;
-    (*ctxt).version = 0 as *const xmlChar;
-    (*ctxt).encoding = 0 as *const xmlChar;
+    (*ctxt).input = NULL as xmlParserInputPtr;
+    (*ctxt).version = NULL as *const xmlChar;
+    (*ctxt).encoding = NULL as *const xmlChar;
     (*ctxt).standalone = -(1 as std::ffi::c_int);
     (*ctxt).hasExternalSubset = 0 as std::ffi::c_int;
     (*ctxt).hasPErefs = 0 as std::ffi::c_int;
@@ -5025,7 +5028,7 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
     (*ctxt).external = 0 as std::ffi::c_int;
     (*ctxt).instate = XML_PARSER_START;
     (*ctxt).token = 0 as std::ffi::c_int;
-    (*ctxt).directory = 0 as *mut std::ffi::c_char;
+    (*ctxt).directory = NULL as *mut std::ffi::c_char;
     if ((*ctxt).nodeTab).is_null() {
         (*ctxt).nodeTab = xmlMalloc.expect("non-null function pointer")(
             (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
@@ -5034,19 +5037,19 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
     }
     if ((*ctxt).nodeTab).is_null() {
         xmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"cannot initialize parser context\n\0" as *const u8 as *const std::ffi::c_char,
         );
         (*ctxt).nodeNr = 0 as std::ffi::c_int;
         (*ctxt).nodeMax = 0 as std::ffi::c_int;
-        (*ctxt).node = 0 as xmlNodePtr;
+        (*ctxt).node = NULL as xmlNodePtr;
         (*ctxt).inputNr = 0 as std::ffi::c_int;
         (*ctxt).inputMax = 0 as std::ffi::c_int;
-        (*ctxt).input = 0 as xmlParserInputPtr;
+        (*ctxt).input = NULL as xmlParserInputPtr;
         return -(1 as std::ffi::c_int);
     }
     (*ctxt).nodeNr = 0 as std::ffi::c_int;
-    (*ctxt).node = 0 as xmlNodePtr;
+    (*ctxt).node = NULL as xmlNodePtr;
     if ((*ctxt).nameTab).is_null() {
         (*ctxt).nameTab = xmlMalloc.expect("non-null function pointer")(
             (10 as size_t).wrapping_mul(::core::mem::size_of::<*mut xmlChar>() as size_t),
@@ -5055,22 +5058,22 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
     }
     if ((*ctxt).nameTab).is_null() {
         xmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"cannot initialize parser context\n\0" as *const u8 as *const std::ffi::c_char,
         );
         (*ctxt).nodeNr = 0 as std::ffi::c_int;
         (*ctxt).nodeMax = 0 as std::ffi::c_int;
-        (*ctxt).node = 0 as xmlNodePtr;
+        (*ctxt).node = NULL as xmlNodePtr;
         (*ctxt).inputNr = 0 as std::ffi::c_int;
         (*ctxt).inputMax = 0 as std::ffi::c_int;
-        (*ctxt).input = 0 as xmlParserInputPtr;
+        (*ctxt).input = NULL as xmlParserInputPtr;
         (*ctxt).nameNr = 0 as std::ffi::c_int;
         (*ctxt).nameMax = 0 as std::ffi::c_int;
-        (*ctxt).name = 0 as *const xmlChar;
+        (*ctxt).name = NULL as *const xmlChar;
         return -(1 as std::ffi::c_int);
     }
     (*ctxt).nameNr = 0 as std::ffi::c_int;
-    (*ctxt).name = 0 as *const xmlChar;
+    (*ctxt).name = NULL as *const xmlChar;
     if ((*ctxt).spaceTab).is_null() {
         (*ctxt).spaceTab = xmlMalloc.expect("non-null function pointer")(
             (10 as size_t).wrapping_mul(::core::mem::size_of::<std::ffi::c_int>() as size_t),
@@ -5079,21 +5082,21 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
     }
     if ((*ctxt).spaceTab).is_null() {
         xmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"cannot initialize parser context\n\0" as *const u8 as *const std::ffi::c_char,
         );
         (*ctxt).nodeNr = 0 as std::ffi::c_int;
         (*ctxt).nodeMax = 0 as std::ffi::c_int;
-        (*ctxt).node = 0 as xmlNodePtr;
+        (*ctxt).node = NULL as xmlNodePtr;
         (*ctxt).inputNr = 0 as std::ffi::c_int;
         (*ctxt).inputMax = 0 as std::ffi::c_int;
-        (*ctxt).input = 0 as xmlParserInputPtr;
+        (*ctxt).input = NULL as xmlParserInputPtr;
         (*ctxt).nameNr = 0 as std::ffi::c_int;
         (*ctxt).nameMax = 0 as std::ffi::c_int;
-        (*ctxt).name = 0 as *const xmlChar;
+        (*ctxt).name = NULL as *const xmlChar;
         (*ctxt).spaceNr = 0 as std::ffi::c_int;
         (*ctxt).spaceMax = 0 as std::ffi::c_int;
-        (*ctxt).space = 0 as *mut std::ffi::c_int;
+        (*ctxt).space = NULL as *mut std::ffi::c_int;
         return -(1 as std::ffi::c_int);
     }
     (*ctxt).spaceNr = 1 as std::ffi::c_int;
@@ -5102,7 +5105,7 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
     (*ctxt).space =
         &mut *((*ctxt).spaceTab).offset(0 as std::ffi::c_int as isize) as *mut std::ffi::c_int;
     (*ctxt).userData = ctxt as *mut std::ffi::c_void;
-    (*ctxt).myDoc = 0 as xmlDocPtr;
+    (*ctxt).myDoc = NULL as xmlDocPtr;
     (*ctxt).wellFormed = 1 as std::ffi::c_int;
     (*ctxt).nsWellFormed = 1 as std::ffi::c_int;
     (*ctxt).valid = 1 as std::ffi::c_int;
@@ -5140,7 +5143,9 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
     ) as xmlValidityWarningFunc;
     if (*ctxt).validate != 0 {
         if *__xmlGetWarningsDefaultValue() == 0 as std::ffi::c_int {
-            (*ctxt).vctxt.warning = None;
+            (*ctxt).vctxt.warning = ::core::mem::transmute::<libc::intptr_t, xmlValidityWarningFunc>(
+                NULL as libc::intptr_t,
+            );
         } else {
             (*ctxt).vctxt.warning = Some(
                 xmlParserValidityWarning
@@ -5165,7 +5170,7 @@ pub unsafe extern "C" fn xmlInitParserCtxt(mut ctxt: xmlParserCtxtPtr) -> std::f
     (*ctxt).errNo = XML_ERR_OK as std::ffi::c_int;
     (*ctxt).depth = 0 as std::ffi::c_int;
     (*ctxt).charset = XML_CHAR_ENCODING_UTF8 as std::ffi::c_int;
-    (*ctxt).catalogs = 0 as *mut std::ffi::c_void;
+    (*ctxt).catalogs = NULL as *mut std::ffi::c_void;
     (*ctxt).nbentities = 0 as std::ffi::c_ulong;
     (*ctxt).sizeentities = 0 as std::ffi::c_ulong;
     (*ctxt).sizeentcopy = 0 as std::ffi::c_ulong;
@@ -5262,7 +5267,10 @@ pub unsafe extern "C" fn xmlFreeParserCtxt(mut ctxt: xmlParserCtxtPtr) {
         );
     }
     if !((*ctxt).attsSpecial).is_null() {
-        xmlHashFree((*ctxt).attsSpecial, None);
+        xmlHashFree(
+            (*ctxt).attsSpecial,
+            ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(NULL as libc::intptr_t),
+        );
     }
     if !((*ctxt).freeElems).is_null() {
         let mut cur: xmlNodePtr = 0 as *mut xmlNode;
@@ -5323,7 +5331,7 @@ pub unsafe extern "C" fn xmlNewParserCtxt() -> xmlParserCtxtPtr {
     ) as xmlParserCtxtPtr;
     if ctxt.is_null() {
         xmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"cannot allocate parser context\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlParserCtxtPtr;
@@ -5364,7 +5372,7 @@ pub unsafe extern "C" fn xmlParserFindNodeInfo(
     {
         return &mut *((*ctx).node_seq.buffer).offset(pos as isize) as *mut xmlParserNodeInfo;
     } else {
-        return 0 as *const xmlParserNodeInfo;
+        return NULL as *const xmlParserNodeInfo;
     };
 }
 #[no_mangle]
@@ -5375,7 +5383,7 @@ pub unsafe extern "C" fn xmlInitNodeInfoSeq(mut seq: xmlParserNodeInfoSeqPtr) {
     }
     (*seq).length = 0 as std::ffi::c_ulong;
     (*seq).maximum = 0 as std::ffi::c_ulong;
-    (*seq).buffer = 0 as *mut xmlParserNodeInfo;
+    (*seq).buffer = NULL as *mut xmlParserNodeInfo;
 }
 #[no_mangle]
 #[c2rust::src_loc = "1950:1"]
@@ -5458,8 +5466,8 @@ pub unsafe extern "C" fn xmlParserAddNodeInfo(
             if (*ctxt).node_seq.maximum == 0 as std::ffi::c_ulong {
                 (*ctxt).node_seq.maximum = 2 as std::ffi::c_ulong;
             }
-            byte_size = (::core::mem::size_of::<xmlParserNodeInfo>() as std::ffi::c_ulong)
-                .wrapping_mul((2 as std::ffi::c_ulong).wrapping_mul((*ctxt).node_seq.maximum))
+            byte_size = (::core::mem::size_of::<xmlParserNodeInfo>() as usize)
+                .wrapping_mul((2 as usize).wrapping_mul((*ctxt).node_seq.maximum as usize))
                 as std::ffi::c_uint;
             if ((*ctxt).node_seq.buffer).is_null() {
                 tmp_buffer = xmlMalloc.expect("non-null function pointer")(byte_size as size_t)
@@ -5488,12 +5496,10 @@ pub unsafe extern "C" fn xmlParserAddNodeInfo(
                 *((*ctxt).node_seq.buffer).offset(i as isize) = *((*ctxt).node_seq.buffer)
                     .offset(i.wrapping_sub(1 as std::ffi::c_ulong) as isize);
                 i = i.wrapping_sub(1);
-                i;
             }
         }
         *((*ctxt).node_seq.buffer).offset(pos as isize) = *info;
         (*ctxt).node_seq.length = ((*ctxt).node_seq.length).wrapping_add(1);
-        (*ctxt).node_seq.length;
     };
 }
 #[no_mangle]

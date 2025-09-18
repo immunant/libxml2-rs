@@ -324,6 +324,8 @@ pub mod tree_h {
     pub type xmlNodePtr = *mut xmlNode;
     #[c2rust::src_loc = "487:1"]
     pub type xmlNode = _xmlNode;
+    #[c2rust::src_loc = "56:9"]
+    pub const BASE_BUFFER_SIZE: std::ffi::c_int = unsafe { 4096 as std::ffi::c_int };
     use super::_xmlBuf;
     use super::dict_h::_xmlDict;
     use super::parser_h::_xmlParserInput;
@@ -2021,7 +2023,39 @@ pub mod globals_h {
         pub fn __xmlDefaultBufferSize() -> *mut std::ffi::c_int;
     }
 }
+#[c2rust::header_src = "/mnt/ssd1/ahomescu/development/immunant/c2rust-testsuite/tests/libxml2/repo/include/libxml/parserInternals.h:30"]
+pub mod parserInternals_h {
+    #[c2rust::src_loc = "41:9"]
+    pub const XML_MAX_TEXT_LENGTH: std::ffi::c_int = unsafe { 10000000 as std::ffi::c_int };
+}
+#[c2rust::header_src = "/usr/lib/clang/20/include/limits.h:19"]
+pub mod limits_h {
+    #[c2rust::src_loc = "50:9"]
+    pub const INT_MAX: std::ffi::c_int = unsafe { 2147483647 as std::ffi::c_int };
+    #[c2rust::src_loc = "64:9"]
+    pub const UINT_MAX: std::ffi::c_uint = unsafe {
+        (__INT_MAX__ as std::ffi::c_uint)
+            .wrapping_mul(2 as std::ffi::c_uint)
+            .wrapping_add(1 as std::ffi::c_uint)
+    };
+    use super::internal::__INT_MAX__;
+}
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:24"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+#[c2rust::header_src = "internal:0"]
+pub mod internal {
+    #[c2rust::src_loc = "60:9"]
+    pub const __INT_MAX__: std::ffi::c_int = unsafe { 2147483647 as std::ffi::c_int };
+}
 pub use self::__stddef_size_t_h::size_t;
+pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
+pub use self::types_h::{__off64_t, __off_t};
+pub use self::xmlstring_h::{xmlChar, xmlStrchr, xmlStrlen};
+pub use self::FILE_h::FILE;
+pub use self::__stddef_null_h::NULL;
 use self::dict_h::_xmlDict;
 pub use self::encoding_h::{
     _xmlCharEncodingHandler, xmlCharEncodingHandler, xmlCharEncodingHandlerPtr,
@@ -2031,26 +2065,27 @@ use self::globals_h::{
     __xmlBufferAllocScheme, __xmlDefaultBufferSize, xmlFree, xmlMalloc, xmlMallocAtomic, xmlRealloc,
 };
 pub use self::iconv_h::iconv_t;
+pub use self::internal::__INT_MAX__;
+pub use self::limits_h::{INT_MAX, UINT_MAX};
+pub use self::parserInternals_h::XML_MAX_TEXT_LENGTH;
 pub use self::parser_h::{_xmlParserInput, xmlParserInputDeallocate};
 use self::stdio_h::{fwrite, stdout};
 use self::string_h::{memcpy, memmove};
-pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
 pub use self::tree_h::{
     _xmlAttr, _xmlBuffer, _xmlDoc, _xmlDtd, _xmlNode, _xmlNs, xmlAttributeType, xmlBuf, xmlBufPtr,
     xmlBuffer, xmlBufferAllocationScheme, xmlBufferFree, xmlBufferPtr, xmlElementType, xmlNode,
     xmlNodePtr, xmlNs, xmlNsType, xmlParserInput, xmlParserInputBuffer, xmlParserInputBufferPtr,
-    xmlParserInputPtr, XML_ATTRIBUTE_CDATA, XML_ATTRIBUTE_DECL, XML_ATTRIBUTE_ENTITIES,
-    XML_ATTRIBUTE_ENTITY, XML_ATTRIBUTE_ENUMERATION, XML_ATTRIBUTE_ID, XML_ATTRIBUTE_IDREF,
-    XML_ATTRIBUTE_IDREFS, XML_ATTRIBUTE_NMTOKEN, XML_ATTRIBUTE_NMTOKENS, XML_ATTRIBUTE_NODE,
-    XML_ATTRIBUTE_NOTATION, XML_BUFFER_ALLOC_BOUNDED, XML_BUFFER_ALLOC_DOUBLEIT,
-    XML_BUFFER_ALLOC_EXACT, XML_BUFFER_ALLOC_HYBRID, XML_BUFFER_ALLOC_IMMUTABLE,
-    XML_BUFFER_ALLOC_IO, XML_CDATA_SECTION_NODE, XML_COMMENT_NODE, XML_DOCB_DOCUMENT_NODE,
-    XML_DOCUMENT_FRAG_NODE, XML_DOCUMENT_NODE, XML_DOCUMENT_TYPE_NODE, XML_DTD_NODE,
-    XML_ELEMENT_DECL, XML_ELEMENT_NODE, XML_ENTITY_DECL, XML_ENTITY_NODE, XML_ENTITY_REF_NODE,
-    XML_HTML_DOCUMENT_NODE, XML_NAMESPACE_DECL, XML_NOTATION_NODE, XML_PI_NODE, XML_TEXT_NODE,
-    XML_XINCLUDE_END, XML_XINCLUDE_START,
+    xmlParserInputPtr, BASE_BUFFER_SIZE, XML_ATTRIBUTE_CDATA, XML_ATTRIBUTE_DECL,
+    XML_ATTRIBUTE_ENTITIES, XML_ATTRIBUTE_ENTITY, XML_ATTRIBUTE_ENUMERATION, XML_ATTRIBUTE_ID,
+    XML_ATTRIBUTE_IDREF, XML_ATTRIBUTE_IDREFS, XML_ATTRIBUTE_NMTOKEN, XML_ATTRIBUTE_NMTOKENS,
+    XML_ATTRIBUTE_NODE, XML_ATTRIBUTE_NOTATION, XML_BUFFER_ALLOC_BOUNDED,
+    XML_BUFFER_ALLOC_DOUBLEIT, XML_BUFFER_ALLOC_EXACT, XML_BUFFER_ALLOC_HYBRID,
+    XML_BUFFER_ALLOC_IMMUTABLE, XML_BUFFER_ALLOC_IO, XML_CDATA_SECTION_NODE, XML_COMMENT_NODE,
+    XML_DOCB_DOCUMENT_NODE, XML_DOCUMENT_FRAG_NODE, XML_DOCUMENT_NODE, XML_DOCUMENT_TYPE_NODE,
+    XML_DTD_NODE, XML_ELEMENT_DECL, XML_ELEMENT_NODE, XML_ENTITY_DECL, XML_ENTITY_NODE,
+    XML_ENTITY_REF_NODE, XML_HTML_DOCUMENT_NODE, XML_NAMESPACE_DECL, XML_NOTATION_NODE,
+    XML_PI_NODE, XML_TEXT_NODE, XML_XINCLUDE_END, XML_XINCLUDE_START,
 };
-pub use self::types_h::{__off64_t, __off_t};
 pub use self::xmlIO_h::{_xmlParserInputBuffer, xmlInputCloseCallback, xmlInputReadCallback};
 pub use self::xmlerror_h::{
     C2RustUnnamed, C2RustUnnamed_0, __xmlSimpleError, XML_BUF_OVERFLOW, XML_C14N_CREATE_CTXT,
@@ -2308,8 +2343,6 @@ pub use self::xmlerror_h::{
     XML_XPTR_SUB_RESOURCE_ERROR, XML_XPTR_SYNTAX_ERROR, XML_XPTR_UNKNOWN_SCHEME,
 };
 pub use self::xmlmemory_h::{xmlFreeFunc, xmlMallocFunc, xmlReallocFunc};
-pub use self::xmlstring_h::{xmlChar, xmlStrchr, xmlStrlen};
-pub use self::FILE_h::FILE;
 #[derive(Copy, Clone)]
 #[repr(C)]
 #[c2rust::src_loc = "43:8"]
@@ -2329,8 +2362,8 @@ unsafe extern "C" fn xmlBufMemoryError(mut buf: xmlBufPtr, mut extra: *const std
     __xmlSimpleError(
         XML_FROM_BUFFER as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
-        0 as xmlNodePtr,
-        0 as *const std::ffi::c_char,
+        NULL as xmlNodePtr,
+        NULL as *const std::ffi::c_char,
         extra,
     );
     if !buf.is_null() && (*buf).error == 0 as std::ffi::c_int {
@@ -2342,8 +2375,8 @@ unsafe extern "C" fn xmlBufOverflowError(mut buf: xmlBufPtr, mut extra: *const s
     __xmlSimpleError(
         XML_FROM_BUFFER as std::ffi::c_int,
         XML_BUF_OVERFLOW as std::ffi::c_int,
-        0 as xmlNodePtr,
-        0 as *const std::ffi::c_char,
+        NULL as xmlNodePtr,
+        NULL as *const std::ffi::c_char,
         extra,
     );
     if !buf.is_null() && (*buf).error == 0 as std::ffi::c_int {
@@ -2358,7 +2391,7 @@ pub unsafe extern "C" fn xmlBufCreate() -> xmlBufPtr {
         as xmlBufPtr;
     if ret.is_null() {
         xmlBufMemoryError(
-            0 as xmlBufPtr,
+            NULL as xmlBufPtr,
             b"creating buffer\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlBufPtr;
@@ -2366,7 +2399,7 @@ pub unsafe extern "C" fn xmlBufCreate() -> xmlBufPtr {
     (*ret).compat_use = 0 as std::ffi::c_uint;
     (*ret).use_0 = 0 as size_t;
     (*ret).error = 0 as std::ffi::c_int;
-    (*ret).buffer = 0 as xmlBufferPtr;
+    (*ret).buffer = NULL as xmlBufferPtr;
     (*ret).size = *__xmlDefaultBufferSize() as size_t;
     (*ret).compat_size = *__xmlDefaultBufferSize() as std::ffi::c_uint;
     (*ret).alloc = *__xmlBufferAllocScheme();
@@ -2382,7 +2415,7 @@ pub unsafe extern "C" fn xmlBufCreate() -> xmlBufPtr {
         return 0 as xmlBufPtr;
     }
     *((*ret).content).offset(0 as std::ffi::c_int as isize) = 0 as xmlChar;
-    (*ret).contentIO = 0 as *mut xmlChar;
+    (*ret).contentIO = NULL as *mut xmlChar;
     return ret;
 }
 #[no_mangle]
@@ -2393,7 +2426,7 @@ pub unsafe extern "C" fn xmlBufCreateSize(mut size: size_t) -> xmlBufPtr {
         as xmlBufPtr;
     if ret.is_null() {
         xmlBufMemoryError(
-            0 as xmlBufPtr,
+            NULL as xmlBufPtr,
             b"creating buffer\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlBufPtr;
@@ -2401,7 +2434,7 @@ pub unsafe extern "C" fn xmlBufCreateSize(mut size: size_t) -> xmlBufPtr {
     (*ret).compat_use = 0 as std::ffi::c_uint;
     (*ret).use_0 = 0 as size_t;
     (*ret).error = 0 as std::ffi::c_int;
-    (*ret).buffer = 0 as xmlBufferPtr;
+    (*ret).buffer = NULL as xmlBufferPtr;
     (*ret).alloc = *__xmlBufferAllocScheme();
     (*ret).size = if size != 0 {
         size.wrapping_add(2 as size_t)
@@ -2423,9 +2456,9 @@ pub unsafe extern "C" fn xmlBufCreateSize(mut size: size_t) -> xmlBufPtr {
         }
         *((*ret).content).offset(0 as std::ffi::c_int as isize) = 0 as xmlChar;
     } else {
-        (*ret).content = 0 as *mut xmlChar;
+        (*ret).content = NULL as *mut xmlChar;
     }
-    (*ret).contentIO = 0 as *mut xmlChar;
+    (*ret).contentIO = NULL as *mut xmlChar;
     return ret;
 }
 #[no_mangle]
@@ -2447,7 +2480,7 @@ pub unsafe extern "C" fn xmlBufDetach(mut buf: xmlBufPtr) -> *mut xmlChar {
         return 0 as *mut xmlChar;
     }
     ret = (*buf).content;
-    (*buf).content = 0 as *mut xmlChar;
+    (*buf).content = NULL as *mut xmlChar;
     (*buf).size = 0 as size_t;
     (*buf).use_0 = 0 as size_t;
     (*buf).compat_use = 0 as std::ffi::c_uint;
@@ -2468,24 +2501,24 @@ pub unsafe extern "C" fn xmlBufCreateStatic(
         as xmlBufPtr;
     if ret.is_null() {
         xmlBufMemoryError(
-            0 as xmlBufPtr,
+            NULL as xmlBufPtr,
             b"creating buffer\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlBufPtr;
     }
-    if size < 2147483647 as size_t {
+    if size < INT_MAX as size_t {
         (*ret).compat_use = size as std::ffi::c_uint;
         (*ret).compat_size = size as std::ffi::c_uint;
     } else {
-        (*ret).compat_use = 2147483647 as std::ffi::c_uint;
-        (*ret).compat_size = 2147483647 as std::ffi::c_uint;
+        (*ret).compat_use = INT_MAX as std::ffi::c_uint;
+        (*ret).compat_size = INT_MAX as std::ffi::c_uint;
     }
     (*ret).use_0 = size;
     (*ret).size = size;
     (*ret).alloc = XML_BUFFER_ALLOC_IMMUTABLE;
     (*ret).content = mem as *mut xmlChar;
     (*ret).error = 0 as std::ffi::c_int;
-    (*ret).buffer = 0 as xmlBufferPtr;
+    (*ret).buffer = NULL as xmlBufferPtr;
     return ret;
 }
 #[no_mangle]
@@ -2564,12 +2597,12 @@ pub unsafe extern "C" fn xmlBufEmpty(mut buf: xmlBufPtr) {
         return;
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -2590,15 +2623,15 @@ pub unsafe extern "C" fn xmlBufEmpty(mut buf: xmlBufPtr) {
     } else {
         *((*buf).content).offset(0 as std::ffi::c_int as isize) = 0 as xmlChar;
     }
-    if (*buf).size < 2147483647 as size_t {
+    if (*buf).size < INT_MAX as size_t {
         (*buf).compat_size = (*buf).size as std::ffi::c_uint;
     } else {
-        (*buf).compat_size = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_size = INT_MAX as std::ffi::c_uint;
     }
-    if (*buf).use_0 < 2147483647 as size_t {
+    if (*buf).use_0 < INT_MAX as size_t {
         (*buf).compat_use = (*buf).use_0 as std::ffi::c_uint;
     } else {
-        (*buf).compat_use = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_use = INT_MAX as std::ffi::c_uint;
     };
 }
 #[no_mangle]
@@ -2608,12 +2641,12 @@ pub unsafe extern "C" fn xmlBufShrink(mut buf: xmlBufPtr, mut len: size_t) -> si
         return 0 as size_t;
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -2658,15 +2691,15 @@ pub unsafe extern "C" fn xmlBufShrink(mut buf: xmlBufPtr, mut len: size_t) -> si
         );
         *((*buf).content).offset((*buf).use_0 as isize) = 0 as xmlChar;
     }
-    if (*buf).size < 2147483647 as size_t {
+    if (*buf).size < INT_MAX as size_t {
         (*buf).compat_size = (*buf).size as std::ffi::c_uint;
     } else {
-        (*buf).compat_size = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_size = INT_MAX as std::ffi::c_uint;
     }
-    if (*buf).use_0 < 2147483647 as size_t {
+    if (*buf).use_0 < INT_MAX as size_t {
         (*buf).compat_use = (*buf).use_0 as std::ffi::c_uint;
     } else {
-        (*buf).compat_use = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_use = INT_MAX as std::ffi::c_uint;
     }
     return len;
 }
@@ -2678,12 +2711,12 @@ unsafe extern "C" fn xmlBufGrowInternal(mut buf: xmlBufPtr, mut len: size_t) -> 
         return 0 as size_t;
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -2703,8 +2736,8 @@ unsafe extern "C" fn xmlBufGrowInternal(mut buf: xmlBufPtr, mut len: size_t) -> 
     if (*buf).alloc as std::ffi::c_uint
         == XML_BUFFER_ALLOC_BOUNDED as std::ffi::c_int as std::ffi::c_uint
     {
-        if ((*buf).use_0).wrapping_add(len) >= 10000000 as size_t
-            || (*buf).size >= 10000000 as size_t
+        if ((*buf).use_0).wrapping_add(len) >= XML_MAX_TEXT_LENGTH as size_t
+            || (*buf).size >= XML_MAX_TEXT_LENGTH as size_t
         {
             xmlBufMemoryError(
                 buf,
@@ -2712,8 +2745,8 @@ unsafe extern "C" fn xmlBufGrowInternal(mut buf: xmlBufPtr, mut len: size_t) -> 
             );
             return 0 as size_t;
         }
-        if size >= 10000000 as size_t {
-            size = 10000000 as size_t;
+        if size >= XML_MAX_TEXT_LENGTH as size_t {
+            size = XML_MAX_TEXT_LENGTH as size_t;
         }
     }
     if (*buf).alloc as std::ffi::c_uint
@@ -2750,15 +2783,15 @@ unsafe extern "C" fn xmlBufGrowInternal(mut buf: xmlBufPtr, mut len: size_t) -> 
         (*buf).content = newbuf;
     }
     (*buf).size = size;
-    if (*buf).size < 2147483647 as size_t {
+    if (*buf).size < INT_MAX as size_t {
         (*buf).compat_size = (*buf).size as std::ffi::c_uint;
     } else {
-        (*buf).compat_size = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_size = INT_MAX as std::ffi::c_uint;
     }
-    if (*buf).use_0 < 2147483647 as size_t {
+    if (*buf).use_0 < INT_MAX as size_t {
         (*buf).compat_use = (*buf).use_0 as std::ffi::c_uint;
     } else {
-        (*buf).compat_use = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_use = INT_MAX as std::ffi::c_uint;
     }
     return ((*buf).size).wrapping_sub((*buf).use_0);
 }
@@ -2804,12 +2837,12 @@ pub unsafe extern "C" fn xmlBufDump(mut file: *mut FILE, mut buf: xmlBufPtr) -> 
         return 0 as size_t;
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -2828,7 +2861,7 @@ pub unsafe extern "C" fn xmlBufDump(mut file: *mut FILE, mut buf: xmlBufPtr) -> 
 #[c2rust::src_loc = "581:1"]
 pub unsafe extern "C" fn xmlBufContent(mut buf: *const xmlBuf) -> *mut xmlChar {
     if buf.is_null() || (*buf).error != 0 {
-        return 0 as *mut xmlChar;
+        return NULL as *mut xmlChar;
     }
     return (*buf).content;
 }
@@ -2836,15 +2869,15 @@ pub unsafe extern "C" fn xmlBufContent(mut buf: *const xmlBuf) -> *mut xmlChar {
 #[c2rust::src_loc = "599:1"]
 pub unsafe extern "C" fn xmlBufEnd(mut buf: xmlBufPtr) -> *mut xmlChar {
     if buf.is_null() || (*buf).error != 0 {
-        return 0 as *mut xmlChar;
+        return NULL as *mut xmlChar;
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -2857,12 +2890,12 @@ pub unsafe extern "C" fn xmlBufAddLen(mut buf: xmlBufPtr, mut len: size_t) -> st
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -2870,15 +2903,15 @@ pub unsafe extern "C" fn xmlBufAddLen(mut buf: xmlBufPtr, mut len: size_t) -> st
         return -(1 as std::ffi::c_int);
     }
     (*buf).use_0 = ((*buf).use_0).wrapping_add(len);
-    if (*buf).size < 2147483647 as size_t {
+    if (*buf).size < INT_MAX as size_t {
         (*buf).compat_size = (*buf).size as std::ffi::c_uint;
     } else {
-        (*buf).compat_size = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_size = INT_MAX as std::ffi::c_uint;
     }
-    if (*buf).use_0 < 2147483647 as size_t {
+    if (*buf).use_0 < INT_MAX as size_t {
         (*buf).compat_use = (*buf).use_0 as std::ffi::c_uint;
     } else {
-        (*buf).compat_use = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_use = INT_MAX as std::ffi::c_uint;
     }
     if (*buf).size > (*buf).use_0 {
         *((*buf).content).offset((*buf).use_0 as isize) = 0 as xmlChar;
@@ -2894,12 +2927,12 @@ pub unsafe extern "C" fn xmlBufErase(mut buf: xmlBufPtr, mut len: size_t) -> std
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -2908,15 +2941,15 @@ pub unsafe extern "C" fn xmlBufErase(mut buf: xmlBufPtr, mut len: size_t) -> std
     }
     (*buf).use_0 = ((*buf).use_0).wrapping_sub(len);
     *((*buf).content).offset((*buf).use_0 as isize) = 0 as xmlChar;
-    if (*buf).size < 2147483647 as size_t {
+    if (*buf).size < INT_MAX as size_t {
         (*buf).compat_size = (*buf).size as std::ffi::c_uint;
     } else {
-        (*buf).compat_size = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_size = INT_MAX as std::ffi::c_uint;
     }
-    if (*buf).use_0 < 2147483647 as size_t {
+    if (*buf).use_0 < INT_MAX as size_t {
         (*buf).compat_use = (*buf).use_0 as std::ffi::c_uint;
     } else {
-        (*buf).compat_use = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_use = INT_MAX as std::ffi::c_uint;
     }
     return 0 as std::ffi::c_int;
 }
@@ -2927,12 +2960,12 @@ pub unsafe extern "C" fn xmlBufLength(buf: xmlBufPtr) -> size_t {
         return 0 as size_t;
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -2945,12 +2978,12 @@ pub unsafe extern "C" fn xmlBufUse(buf: xmlBufPtr) -> size_t {
         return 0 as size_t;
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -2963,12 +2996,12 @@ pub unsafe extern "C" fn xmlBufAvail(buf: xmlBufPtr) -> size_t {
         return 0 as size_t;
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -2981,12 +3014,12 @@ pub unsafe extern "C" fn xmlBufIsEmpty(buf: xmlBufPtr) -> std::ffi::c_int {
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -2996,18 +3029,18 @@ pub unsafe extern "C" fn xmlBufIsEmpty(buf: xmlBufPtr) -> std::ffi::c_int {
 #[c2rust::src_loc = "744:1"]
 pub unsafe extern "C" fn xmlBufResize(mut buf: xmlBufPtr, mut size: size_t) -> std::ffi::c_int {
     let mut newSize: std::ffi::c_uint = 0;
-    let mut rebuf: *mut xmlChar = 0 as *mut xmlChar;
+    let mut rebuf: *mut xmlChar = NULL as *mut xmlChar;
     let mut start_buf: size_t = 0;
     if buf.is_null() || (*buf).error != 0 {
         return 0 as std::ffi::c_int;
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3019,7 +3052,7 @@ pub unsafe extern "C" fn xmlBufResize(mut buf: xmlBufPtr, mut size: size_t) -> s
     if (*buf).alloc as std::ffi::c_uint
         == XML_BUFFER_ALLOC_BOUNDED as std::ffi::c_int as std::ffi::c_uint
     {
-        if size >= 10000000 as size_t {
+        if size >= XML_MAX_TEXT_LENGTH as size_t {
             xmlBufMemoryError(
                 buf,
                 b"buffer error: text too long\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3038,12 +3071,7 @@ pub unsafe extern "C" fn xmlBufResize(mut buf: xmlBufPtr, mut size: size_t) -> s
                 size.wrapping_add(10 as size_t)
             }) as std::ffi::c_uint;
             while size > newSize as size_t {
-                if newSize
-                    > (2147483647 as std::ffi::c_uint)
-                        .wrapping_mul(2 as std::ffi::c_uint)
-                        .wrapping_add(1 as std::ffi::c_uint)
-                        .wrapping_div(2 as std::ffi::c_uint)
-                {
+                if newSize > UINT_MAX.wrapping_div(2 as std::ffi::c_uint) {
                     xmlBufMemoryError(
                         buf,
                         b"growing buffer\0" as *const u8 as *const std::ffi::c_char,
@@ -3057,17 +3085,12 @@ pub unsafe extern "C" fn xmlBufResize(mut buf: xmlBufPtr, mut size: size_t) -> s
             newSize = size.wrapping_add(10 as size_t) as std::ffi::c_uint;
         }
         4 => {
-            if (*buf).use_0 < 4096 as size_t {
+            if (*buf).use_0 < BASE_BUFFER_SIZE as size_t {
                 newSize = size as std::ffi::c_uint;
             } else {
                 newSize = ((*buf).size).wrapping_mul(2 as size_t) as std::ffi::c_uint;
                 while size > newSize as size_t {
-                    if newSize
-                        > (2147483647 as std::ffi::c_uint)
-                            .wrapping_mul(2 as std::ffi::c_uint)
-                            .wrapping_add(1 as std::ffi::c_uint)
-                            .wrapping_div(2 as std::ffi::c_uint)
-                    {
+                    if newSize > UINT_MAX.wrapping_div(2 as std::ffi::c_uint) {
                         xmlBufMemoryError(
                             buf,
                             b"growing buffer\0" as *const u8 as *const std::ffi::c_char,
@@ -3145,15 +3168,15 @@ pub unsafe extern "C" fn xmlBufResize(mut buf: xmlBufPtr, mut size: size_t) -> s
         (*buf).content = rebuf;
     }
     (*buf).size = newSize as size_t;
-    if (*buf).size < 2147483647 as size_t {
+    if (*buf).size < INT_MAX as size_t {
         (*buf).compat_size = (*buf).size as std::ffi::c_uint;
     } else {
-        (*buf).compat_size = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_size = INT_MAX as std::ffi::c_uint;
     }
-    if (*buf).use_0 < 2147483647 as size_t {
+    if (*buf).use_0 < INT_MAX as size_t {
         (*buf).compat_use = (*buf).use_0 as std::ffi::c_uint;
     } else {
-        (*buf).compat_use = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_use = INT_MAX as std::ffi::c_uint;
     }
     return 1 as std::ffi::c_int;
 }
@@ -3169,12 +3192,12 @@ pub unsafe extern "C" fn xmlBufAdd(
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3205,7 +3228,7 @@ pub unsafe extern "C" fn xmlBufAdd(
         if (*buf).alloc as std::ffi::c_uint
             == XML_BUFFER_ALLOC_BOUNDED as std::ffi::c_int as std::ffi::c_uint
         {
-            if needSize >= 10000000 as std::ffi::c_uint {
+            if needSize >= XML_MAX_TEXT_LENGTH as std::ffi::c_uint {
                 xmlBufMemoryError(
                     buf,
                     b"buffer error: text too long\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3229,15 +3252,15 @@ pub unsafe extern "C" fn xmlBufAdd(
     );
     (*buf).use_0 = ((*buf).use_0).wrapping_add(len as size_t);
     *((*buf).content).offset((*buf).use_0 as isize) = 0 as xmlChar;
-    if (*buf).size < 2147483647 as size_t {
+    if (*buf).size < INT_MAX as size_t {
         (*buf).compat_size = (*buf).size as std::ffi::c_uint;
     } else {
-        (*buf).compat_size = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_size = INT_MAX as std::ffi::c_uint;
     }
-    if (*buf).use_0 < 2147483647 as size_t {
+    if (*buf).use_0 < INT_MAX as size_t {
         (*buf).compat_use = (*buf).use_0 as std::ffi::c_uint;
     } else {
-        (*buf).compat_use = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_use = INT_MAX as std::ffi::c_uint;
     }
     return 0 as std::ffi::c_int;
 }
@@ -3253,12 +3276,12 @@ pub unsafe extern "C" fn xmlBufAddHead(
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3298,15 +3321,15 @@ pub unsafe extern "C" fn xmlBufAddHead(
             );
             (*buf).use_0 = ((*buf).use_0).wrapping_add(len as size_t);
             (*buf).size = ((*buf).size).wrapping_add(len as size_t);
-            if (*buf).size < 2147483647 as size_t {
+            if (*buf).size < INT_MAX as size_t {
                 (*buf).compat_size = (*buf).size as std::ffi::c_uint;
             } else {
-                (*buf).compat_size = 2147483647 as std::ffi::c_uint;
+                (*buf).compat_size = INT_MAX as std::ffi::c_uint;
             }
-            if (*buf).use_0 < 2147483647 as size_t {
+            if (*buf).use_0 < INT_MAX as size_t {
                 (*buf).compat_use = (*buf).use_0 as std::ffi::c_uint;
             } else {
-                (*buf).compat_use = 2147483647 as std::ffi::c_uint;
+                (*buf).compat_use = INT_MAX as std::ffi::c_uint;
             }
             return 0 as std::ffi::c_int;
         }
@@ -3318,7 +3341,7 @@ pub unsafe extern "C" fn xmlBufAddHead(
         if (*buf).alloc as std::ffi::c_uint
             == XML_BUFFER_ALLOC_BOUNDED as std::ffi::c_int as std::ffi::c_uint
         {
-            if needSize >= 10000000 as std::ffi::c_uint {
+            if needSize >= XML_MAX_TEXT_LENGTH as std::ffi::c_uint {
                 xmlBufMemoryError(
                     buf,
                     b"buffer error: text too long\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3348,15 +3371,15 @@ pub unsafe extern "C" fn xmlBufAddHead(
     );
     (*buf).use_0 = ((*buf).use_0).wrapping_add(len as size_t);
     *((*buf).content).offset((*buf).use_0 as isize) = 0 as xmlChar;
-    if (*buf).size < 2147483647 as size_t {
+    if (*buf).size < INT_MAX as size_t {
         (*buf).compat_size = (*buf).size as std::ffi::c_uint;
     } else {
-        (*buf).compat_size = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_size = INT_MAX as std::ffi::c_uint;
     }
-    if (*buf).use_0 < 2147483647 as size_t {
+    if (*buf).use_0 < INT_MAX as size_t {
         (*buf).compat_use = (*buf).use_0 as std::ffi::c_uint;
     } else {
-        (*buf).compat_use = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_use = INT_MAX as std::ffi::c_uint;
     }
     return 0 as std::ffi::c_int;
 }
@@ -3367,12 +3390,12 @@ pub unsafe extern "C" fn xmlBufCat(mut buf: xmlBufPtr, mut str: *const xmlChar) 
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3397,12 +3420,12 @@ pub unsafe extern "C" fn xmlBufCCat(
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3429,18 +3452,17 @@ pub unsafe extern "C" fn xmlBufCCat(
         (*buf).use_0 = ((*buf).use_0).wrapping_add(1);
         *((*buf).content).offset(fresh0 as isize) = *cur as xmlChar;
         cur = cur.offset(1);
-        cur;
     }
     *((*buf).content).offset((*buf).use_0 as isize) = 0 as xmlChar;
-    if (*buf).size < 2147483647 as size_t {
+    if (*buf).size < INT_MAX as size_t {
         (*buf).compat_size = (*buf).size as std::ffi::c_uint;
     } else {
-        (*buf).compat_size = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_size = INT_MAX as std::ffi::c_uint;
     }
-    if (*buf).use_0 < 2147483647 as size_t {
+    if (*buf).use_0 < INT_MAX as size_t {
         (*buf).compat_use = (*buf).use_0 as std::ffi::c_uint;
     } else {
-        (*buf).compat_use = 2147483647 as std::ffi::c_uint;
+        (*buf).compat_use = INT_MAX as std::ffi::c_uint;
     }
     return 0 as std::ffi::c_int;
 }
@@ -3454,12 +3476,12 @@ pub unsafe extern "C" fn xmlBufWriteCHAR(
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3480,12 +3502,12 @@ pub unsafe extern "C" fn xmlBufWriteChar(
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3508,12 +3530,12 @@ pub unsafe extern "C" fn xmlBufWriteQuotedString(
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3542,11 +3564,9 @@ pub unsafe extern "C" fn xmlBufWriteQuotedString(
                         6 as std::ffi::c_int,
                     );
                     cur = cur.offset(1);
-                    cur;
                     base = cur;
                 } else {
                     cur = cur.offset(1);
-                    cur;
                 }
             }
             if base != cur {
@@ -3580,7 +3600,7 @@ pub unsafe extern "C" fn xmlBufFromBuffer(mut buffer: xmlBufferPtr) -> xmlBufPtr
         as xmlBufPtr;
     if ret.is_null() {
         xmlBufMemoryError(
-            0 as xmlBufPtr,
+            NULL as xmlBufPtr,
             b"creating buffer\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlBufPtr;
@@ -3604,12 +3624,12 @@ pub unsafe extern "C" fn xmlBufBackToBuffer(mut buf: xmlBufPtr) -> xmlBufferPtr 
         return 0 as xmlBufferPtr;
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3618,19 +3638,19 @@ pub unsafe extern "C" fn xmlBufBackToBuffer(mut buf: xmlBufPtr) -> xmlBufferPtr 
         return 0 as xmlBufferPtr;
     }
     ret = (*buf).buffer;
-    if (*buf).use_0 > 2147483647 as size_t {
+    if (*buf).use_0 > INT_MAX as size_t {
         xmlBufOverflowError(
             buf,
             b"Used size too big for xmlBuffer\0" as *const u8 as *const std::ffi::c_char,
         );
-        (*ret).use_0 = 2147483647 as std::ffi::c_uint;
-        (*ret).size = 2147483647 as std::ffi::c_uint;
-    } else if (*buf).size > 2147483647 as size_t {
+        (*ret).use_0 = INT_MAX as std::ffi::c_uint;
+        (*ret).size = INT_MAX as std::ffi::c_uint;
+    } else if (*buf).size > INT_MAX as size_t {
         xmlBufOverflowError(
             buf,
             b"Allocated size too big for xmlBuffer\0" as *const u8 as *const std::ffi::c_char,
         );
-        (*ret).size = 2147483647 as std::ffi::c_uint;
+        (*ret).size = INT_MAX as std::ffi::c_uint;
     }
     (*ret).use_0 = (*buf).use_0 as std::ffi::c_int as std::ffi::c_uint;
     (*ret).size = (*buf).size as std::ffi::c_int as std::ffi::c_uint;
@@ -3652,12 +3672,12 @@ pub unsafe extern "C" fn xmlBufMergeBuffer(
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3680,12 +3700,12 @@ pub unsafe extern "C" fn xmlBufResetInput(
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3705,12 +3725,12 @@ pub unsafe extern "C" fn xmlBufGetInputBase(
         return -(1 as std::ffi::c_int) as size_t;
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }
@@ -3736,12 +3756,12 @@ pub unsafe extern "C" fn xmlBufSetInputBaseCur(
         return -(1 as std::ffi::c_int);
     }
     if (*buf).size != (*buf).compat_size as size_t {
-        if (*buf).compat_size < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_size < INT_MAX as std::ffi::c_uint {
             (*buf).size = (*buf).compat_size as size_t;
         }
     }
     if (*buf).use_0 != (*buf).compat_use as size_t {
-        if (*buf).compat_use < 2147483647 as std::ffi::c_uint {
+        if (*buf).compat_use < INT_MAX as std::ffi::c_uint {
             (*buf).use_0 = (*buf).compat_use as size_t;
         }
     }

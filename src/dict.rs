@@ -125,14 +125,20 @@ pub mod globals_h {
 #[c2rust::header_src = "/usr/lib/clang/20/include/limits.h:22"]
 pub mod limits_h {
     #[c2rust::src_loc = "50:9"]
-    pub const INT_MAX: std::ffi::c_int = __INT_MAX__;
+    pub const INT_MAX: std::ffi::c_int = unsafe { __INT_MAX__ };
     use super::internal::__INT_MAX__;
+}
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:24"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
 }
 #[c2rust::header_src = "internal:0"]
 pub mod internal {
     #[c2rust::src_loc = "60:9"]
-    pub const __INT_MAX__: std::ffi::c_int = 2147483647 as std::ffi::c_int;
+    pub const __INT_MAX__: std::ffi::c_int = unsafe { 2147483647 as std::ffi::c_int };
 }
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::dict_h::{xmlDict, xmlDictPtr};
 use self::globals_h::{xmlFree, xmlMalloc};
@@ -192,8 +198,15 @@ pub struct _xmlDictEntry {
 pub type xmlDictEntry = _xmlDictEntry;
 #[c2rust::src_loc = "94:1"]
 pub type xmlDictEntryPtr = *mut xmlDictEntry;
+#[c2rust::src_loc = "65:9"]
+pub const MAX_HASH_LEN: std::ffi::c_int = unsafe { 3 as std::ffi::c_int };
+#[c2rust::src_loc = "66:9"]
+pub const MIN_DICT_SIZE: std::ffi::c_int = unsafe { 128 as std::ffi::c_int };
+#[c2rust::src_loc = "67:9"]
+pub const MAX_DICT_HASH: std::ffi::c_int =
+    unsafe { 8 as std::ffi::c_int * 2048 as std::ffi::c_int };
 #[c2rust::src_loc = "135:21"]
-static mut xmlDictMutex: xmlRMutexPtr = 0 as *const xmlRMutex as xmlRMutexPtr;
+static mut xmlDictMutex: xmlRMutexPtr = NULL as xmlRMutexPtr;
 #[c2rust::src_loc = "140:12"]
 static mut xmlDictInitialized: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "147:21"]
@@ -214,7 +227,7 @@ pub unsafe extern "C" fn __xmlInitializeDict() -> std::ffi::c_int {
         return 0 as std::ffi::c_int;
     }
     xmlRMutexLock(xmlDictMutex);
-    rand_seed = time(0 as *mut time_t) as std::ffi::c_uint;
+    rand_seed = time(NULL as *mut time_t) as std::ffi::c_uint;
     rand_r(&mut rand_seed);
     xmlDictInitialized = 1 as std::ffi::c_int;
     xmlRMutexUnlock(xmlDictMutex);
@@ -314,7 +327,6 @@ unsafe extern "C" fn xmlDictAddString(
     (*pool).free = ((*pool).free).offset(1);
     *fresh0 = 0 as xmlChar;
     (*pool).nbStrings = ((*pool).nbStrings).wrapping_add(1);
-    (*pool).nbStrings;
     return ret;
 }
 #[c2rust::src_loc = "305:1"]
@@ -417,7 +429,6 @@ unsafe extern "C" fn xmlDictAddQString(
     (*pool).free = ((*pool).free).offset(1);
     *fresh2 = 0 as xmlChar;
     (*pool).nbStrings = ((*pool).nbStrings).wrapping_add(1);
-    (*pool).nbStrings;
     return ret;
 }
 #[c2rust::src_loc = "375:1"]
@@ -438,7 +449,6 @@ unsafe extern "C" fn xmlDictComputeBigKey(
         hash = hash.wrapping_add(hash << 10 as std::ffi::c_int);
         hash ^= hash >> 6 as std::ffi::c_int;
         i += 1;
-        i;
     }
     hash = hash.wrapping_add(hash << 3 as std::ffi::c_int);
     hash ^= hash >> 11 as std::ffi::c_int;
@@ -462,7 +472,6 @@ unsafe extern "C" fn xmlDictComputeBigQKey(
         hash = hash.wrapping_add(hash << 10 as std::ffi::c_int);
         hash ^= hash >> 6 as std::ffi::c_int;
         i += 1;
-        i;
     }
     hash = hash.wrapping_add(':' as i32 as uint32_t);
     hash = hash.wrapping_add(hash << 10 as std::ffi::c_int);
@@ -473,7 +482,6 @@ unsafe extern "C" fn xmlDictComputeBigQKey(
         hash = hash.wrapping_add(hash << 10 as std::ffi::c_int);
         hash ^= hash >> 6 as std::ffi::c_int;
         i += 1;
-        i;
     }
     hash = hash.wrapping_add(hash << 3 as std::ffi::c_int);
     hash ^= hash >> 11 as std::ffi::c_int;
@@ -740,7 +748,6 @@ unsafe extern "C" fn xmlDictComputeFastQKey(
     if len > 0 as std::ffi::c_int {
         value = value.wrapping_add(':' as i32 as std::ffi::c_ulong);
         len -= 1;
-        len;
     }
     let mut current_block_36: u64;
     match len {
@@ -867,18 +874,20 @@ pub unsafe extern "C" fn xmlDictCreate() -> xmlDictPtr {
     if !dict.is_null() {
         (*dict).ref_counter = 1 as std::ffi::c_int;
         (*dict).limit = 0 as size_t;
-        (*dict).size = 128 as size_t;
+        (*dict).size = MIN_DICT_SIZE as size_t;
         (*dict).nbElems = 0 as std::ffi::c_uint;
         (*dict).dict = xmlMalloc.expect("non-null function pointer")(
-            (128 as size_t).wrapping_mul(::core::mem::size_of::<xmlDictEntry>() as size_t),
+            (MIN_DICT_SIZE as size_t)
+                .wrapping_mul(::core::mem::size_of::<xmlDictEntry>() as size_t),
         ) as *mut _xmlDictEntry;
-        (*dict).strings = 0 as xmlDictStringsPtr;
-        (*dict).subdict = 0 as *mut _xmlDict;
+        (*dict).strings = NULL as xmlDictStringsPtr;
+        (*dict).subdict = NULL as *mut _xmlDict;
         if !((*dict).dict).is_null() {
             memset(
                 (*dict).dict as *mut std::ffi::c_void,
                 0 as std::ffi::c_int,
-                (128 as size_t).wrapping_mul(::core::mem::size_of::<xmlDictEntry>() as size_t),
+                (MIN_DICT_SIZE as size_t)
+                    .wrapping_mul(::core::mem::size_of::<xmlDictEntry>() as size_t),
             );
             (*dict).seed = __xmlRandom();
             return dict;
@@ -911,7 +920,6 @@ pub unsafe extern "C" fn xmlDictReference(mut dict: xmlDictPtr) -> std::ffi::c_i
     }
     xmlRMutexLock(xmlDictMutex);
     (*dict).ref_counter += 1;
-    (*dict).ref_counter;
     xmlRMutexUnlock(xmlDictMutex);
     return 0 as std::ffi::c_int;
 }
@@ -940,7 +948,7 @@ unsafe extern "C" fn xmlDictGrow(mut dict: xmlDictPtr, mut size: size_t) -> std:
     if olddict.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    if oldsize == 128 as size_t {
+    if oldsize == MIN_DICT_SIZE as size_t {
         keep_keys = 0 as std::ffi::c_int;
     }
     (*dict).dict = xmlMalloc.expect("non-null function pointer")(
@@ -962,7 +970,7 @@ unsafe extern "C" fn xmlDictGrow(mut dict: xmlDictPtr, mut size: size_t) -> std:
             if keep_keys != 0 {
                 okey = (*olddict.offset(i as isize)).okey;
             } else {
-                okey = if (*dict).size == 128 as size_t {
+                okey = if (*dict).size == MIN_DICT_SIZE as size_t {
                     xmlDictComputeFastKey(
                         (*olddict.offset(i as isize)).name,
                         (*olddict.offset(i as isize)).len as std::ffi::c_int,
@@ -986,7 +994,7 @@ unsafe extern "C" fn xmlDictGrow(mut dict: xmlDictPtr, mut size: size_t) -> std:
                     ::core::mem::size_of::<xmlDictEntry>() as size_t,
                 );
                 let ref mut fresh3 = (*((*dict).dict).offset(key as isize)).next;
-                *fresh3 = 0 as *mut _xmlDictEntry;
+                *fresh3 = NULL as *mut _xmlDictEntry;
                 (*((*dict).dict).offset(key as isize)).okey = okey;
             } else {
                 let mut entry: xmlDictEntryPtr = 0 as *mut xmlDictEntry;
@@ -1007,7 +1015,6 @@ unsafe extern "C" fn xmlDictGrow(mut dict: xmlDictPtr, mut size: size_t) -> std:
             }
         }
         i = i.wrapping_add(1);
-        i;
     }
     i = 0 as size_t;
     while i < oldsize {
@@ -1017,7 +1024,7 @@ unsafe extern "C" fn xmlDictGrow(mut dict: xmlDictPtr, mut size: size_t) -> std:
             if keep_keys != 0 {
                 okey = (*iter).okey;
             } else {
-                okey = if (*dict).size == 128 as size_t {
+                okey = if (*dict).size == MIN_DICT_SIZE as size_t {
                     xmlDictComputeFastKey(
                         (*iter).name,
                         (*iter).len as std::ffi::c_int,
@@ -1037,7 +1044,7 @@ unsafe extern "C" fn xmlDictGrow(mut dict: xmlDictPtr, mut size: size_t) -> std:
                     ::core::mem::size_of::<xmlDictEntry>() as size_t,
                 );
                 let ref mut fresh5 = (*((*dict).dict).offset(key as isize)).next;
-                *fresh5 = 0 as *mut _xmlDictEntry;
+                *fresh5 = NULL as *mut _xmlDictEntry;
                 (*((*dict).dict).offset(key as isize)).valid = 1 as std::ffi::c_int;
                 (*((*dict).dict).offset(key as isize)).okey = okey;
                 xmlFree.expect("non-null function pointer")(iter as *mut std::ffi::c_void);
@@ -1050,7 +1057,6 @@ unsafe extern "C" fn xmlDictGrow(mut dict: xmlDictPtr, mut size: size_t) -> std:
             iter = next;
         }
         i = i.wrapping_add(1);
-        i;
     }
     xmlFree.expect("non-null function pointer")(olddict as *mut std::ffi::c_void);
     return ret;
@@ -1074,7 +1080,6 @@ pub unsafe extern "C" fn xmlDictFree(mut dict: xmlDictPtr) {
     }
     xmlRMutexLock(xmlDictMutex);
     (*dict).ref_counter -= 1;
-    (*dict).ref_counter;
     if (*dict).ref_counter > 0 as std::ffi::c_int {
         xmlRMutexUnlock(xmlDictMutex);
         return;
@@ -1095,13 +1100,11 @@ pub unsafe extern "C" fn xmlDictFree(mut dict: xmlDictPtr) {
                         xmlFree.expect("non-null function pointer")(iter as *mut std::ffi::c_void);
                     }
                     (*dict).nbElems = ((*dict).nbElems).wrapping_sub(1);
-                    (*dict).nbElems;
                     inside_dict = 0 as std::ffi::c_int;
                     iter = next;
                 }
             }
             i = i.wrapping_add(1);
-            i;
         }
         xmlFree.expect("non-null function pointer")((*dict).dict as *mut std::ffi::c_void);
     }
@@ -1140,14 +1143,14 @@ pub unsafe extern "C" fn xmlDictLookup(
     {
         return 0 as *const xmlChar;
     }
-    okey = if (*dict).size == 128 as size_t {
+    okey = if (*dict).size == MIN_DICT_SIZE as size_t {
         xmlDictComputeFastKey(name, l as std::ffi::c_int, (*dict).seed)
     } else {
         xmlDictComputeBigKey(name, l as std::ffi::c_int, (*dict).seed) as std::ffi::c_ulong
     };
     key = (okey as size_t).wrapping_rem((*dict).size) as std::ffi::c_ulong;
     if (*((*dict).dict).offset(key as isize)).valid == 0 as std::ffi::c_int {
-        insert = 0 as xmlDictEntryPtr;
+        insert = NULL as xmlDictEntryPtr;
     } else {
         insert = &mut *((*dict).dict).offset(key as isize) as *mut _xmlDictEntry as xmlDictEntryPtr;
         while !((*insert).next).is_null() {
@@ -1162,7 +1165,6 @@ pub unsafe extern "C" fn xmlDictLookup(
                 }
             }
             nbi = nbi.wrapping_add(1);
-            nbi;
             insert = (*insert).next as xmlDictEntryPtr;
         }
         if (*insert).okey == okey && (*insert).len == l {
@@ -1178,10 +1180,12 @@ pub unsafe extern "C" fn xmlDictLookup(
     }
     if !((*dict).subdict).is_null() {
         let mut skey: std::ffi::c_ulong = 0;
-        if (*dict).size == 128 as size_t && (*(*dict).subdict).size != 128 as size_t
-            || (*dict).size != 128 as size_t && (*(*dict).subdict).size == 128 as size_t
+        if (*dict).size == MIN_DICT_SIZE as size_t
+            && (*(*dict).subdict).size != MIN_DICT_SIZE as size_t
+            || (*dict).size != MIN_DICT_SIZE as size_t
+                && (*(*dict).subdict).size == MIN_DICT_SIZE as size_t
         {
-            skey = if (*(*dict).subdict).size == 128 as size_t {
+            skey = if (*(*dict).subdict).size == MIN_DICT_SIZE as size_t {
                 xmlDictComputeFastKey(name, l as std::ffi::c_int, (*(*dict).subdict).seed)
             } else {
                 xmlDictComputeBigKey(name, l as std::ffi::c_int, (*(*dict).subdict).seed)
@@ -1207,7 +1211,6 @@ pub unsafe extern "C" fn xmlDictLookup(
                     }
                 }
                 nbi = nbi.wrapping_add(1);
-                nbi;
                 tmp = (*tmp).next as xmlDictEntryPtr;
             }
             if (*tmp).okey == skey && (*tmp).len == l {
@@ -1239,23 +1242,19 @@ pub unsafe extern "C" fn xmlDictLookup(
     }
     (*entry).name = ret;
     (*entry).len = l;
-    (*entry).next = 0 as *mut _xmlDictEntry;
+    (*entry).next = NULL as *mut _xmlDictEntry;
     (*entry).valid = 1 as std::ffi::c_int;
     (*entry).okey = okey;
     if !insert.is_null() {
         (*insert).next = entry as *mut _xmlDictEntry;
     }
     (*dict).nbElems = ((*dict).nbElems).wrapping_add(1);
-    (*dict).nbElems;
-    if nbi > 3 as std::ffi::c_ulong
-        && (*dict).size
-            <= (8 as std::ffi::c_int * 2048 as std::ffi::c_int
-                / 2 as std::ffi::c_int
-                / 3 as std::ffi::c_int) as size_t
+    if nbi > MAX_HASH_LEN as std::ffi::c_ulong
+        && (*dict).size <= (MAX_DICT_HASH / 2 as std::ffi::c_int / MAX_HASH_LEN) as size_t
     {
         if xmlDictGrow(
             dict,
-            ((3 as std::ffi::c_int * 2 as std::ffi::c_int) as size_t).wrapping_mul((*dict).size),
+            ((MAX_HASH_LEN * 2 as std::ffi::c_int) as size_t).wrapping_mul((*dict).size),
         ) != 0 as std::ffi::c_int
         {
             return 0 as *const xmlChar;
@@ -1288,14 +1287,14 @@ pub unsafe extern "C" fn xmlDictExists(
     {
         return 0 as *const xmlChar;
     }
-    okey = if (*dict).size == 128 as size_t {
+    okey = if (*dict).size == MIN_DICT_SIZE as size_t {
         xmlDictComputeFastKey(name, l as std::ffi::c_int, (*dict).seed)
     } else {
         xmlDictComputeBigKey(name, l as std::ffi::c_int, (*dict).seed) as std::ffi::c_ulong
     };
     key = (okey as size_t).wrapping_rem((*dict).size) as std::ffi::c_ulong;
     if (*((*dict).dict).offset(key as isize)).valid == 0 as std::ffi::c_int {
-        insert = 0 as xmlDictEntryPtr;
+        insert = NULL as xmlDictEntryPtr;
     } else {
         insert = &mut *((*dict).dict).offset(key as isize) as *mut _xmlDictEntry as xmlDictEntryPtr;
         while !((*insert).next).is_null() {
@@ -1310,7 +1309,6 @@ pub unsafe extern "C" fn xmlDictExists(
                 }
             }
             nbi = nbi.wrapping_add(1);
-            nbi;
             insert = (*insert).next as xmlDictEntryPtr;
         }
         if (*insert).okey == okey && (*insert).len == l {
@@ -1326,10 +1324,12 @@ pub unsafe extern "C" fn xmlDictExists(
     }
     if !((*dict).subdict).is_null() {
         let mut skey: std::ffi::c_ulong = 0;
-        if (*dict).size == 128 as size_t && (*(*dict).subdict).size != 128 as size_t
-            || (*dict).size != 128 as size_t && (*(*dict).subdict).size == 128 as size_t
+        if (*dict).size == MIN_DICT_SIZE as size_t
+            && (*(*dict).subdict).size != MIN_DICT_SIZE as size_t
+            || (*dict).size != MIN_DICT_SIZE as size_t
+                && (*(*dict).subdict).size == MIN_DICT_SIZE as size_t
         {
-            skey = if (*(*dict).subdict).size == 128 as size_t {
+            skey = if (*(*dict).subdict).size == MIN_DICT_SIZE as size_t {
                 xmlDictComputeFastKey(name, l as std::ffi::c_int, (*(*dict).subdict).seed)
             } else {
                 xmlDictComputeBigKey(name, l as std::ffi::c_int, (*(*dict).subdict).seed)
@@ -1355,7 +1355,6 @@ pub unsafe extern "C" fn xmlDictExists(
                     }
                 }
                 nbi = nbi.wrapping_add(1);
-                nbi;
                 tmp = (*tmp).next as xmlDictEntryPtr;
             }
             if (*tmp).okey == skey && (*tmp).len == l {
@@ -1399,12 +1398,12 @@ pub unsafe extern "C" fn xmlDictQLookup(
     plen = strlen(prefix as *const std::ffi::c_char) as std::ffi::c_uint;
     len = len.wrapping_add((1 as std::ffi::c_uint).wrapping_add(plen));
     okey = if prefix.is_null() {
-        if (*dict).size == 128 as size_t {
+        if (*dict).size == MIN_DICT_SIZE as size_t {
             xmlDictComputeFastKey(name, l as std::ffi::c_int, (*dict).seed)
         } else {
             xmlDictComputeBigKey(name, l as std::ffi::c_int, (*dict).seed) as std::ffi::c_ulong
         }
-    } else if (*dict).size == 128 as size_t {
+    } else if (*dict).size == MIN_DICT_SIZE as size_t {
         xmlDictComputeFastQKey(
             prefix,
             plen as std::ffi::c_int,
@@ -1423,7 +1422,7 @@ pub unsafe extern "C" fn xmlDictQLookup(
     };
     key = (okey as size_t).wrapping_rem((*dict).size) as std::ffi::c_ulong;
     if (*((*dict).dict).offset(key as isize)).valid == 0 as std::ffi::c_int {
-        insert = 0 as xmlDictEntryPtr;
+        insert = NULL as xmlDictEntryPtr;
     } else {
         insert = &mut *((*dict).dict).offset(key as isize) as *mut _xmlDictEntry as xmlDictEntryPtr;
         while !((*insert).next).is_null() {
@@ -1434,7 +1433,6 @@ pub unsafe extern "C" fn xmlDictQLookup(
                 return (*insert).name;
             }
             nbi = nbi.wrapping_add(1);
-            nbi;
             insert = (*insert).next as xmlDictEntryPtr;
         }
         if (*insert).okey == okey
@@ -1446,17 +1444,19 @@ pub unsafe extern "C" fn xmlDictQLookup(
     }
     if !((*dict).subdict).is_null() {
         let mut skey: std::ffi::c_ulong = 0;
-        if (*dict).size == 128 as size_t && (*(*dict).subdict).size != 128 as size_t
-            || (*dict).size != 128 as size_t && (*(*dict).subdict).size == 128 as size_t
+        if (*dict).size == MIN_DICT_SIZE as size_t
+            && (*(*dict).subdict).size != MIN_DICT_SIZE as size_t
+            || (*dict).size != MIN_DICT_SIZE as size_t
+                && (*(*dict).subdict).size == MIN_DICT_SIZE as size_t
         {
             skey = if prefix.is_null() {
-                if (*(*dict).subdict).size == 128 as size_t {
+                if (*(*dict).subdict).size == MIN_DICT_SIZE as size_t {
                     xmlDictComputeFastKey(name, l as std::ffi::c_int, (*(*dict).subdict).seed)
                 } else {
                     xmlDictComputeBigKey(name, l as std::ffi::c_int, (*(*dict).subdict).seed)
                         as std::ffi::c_ulong
                 }
-            } else if (*(*dict).subdict).size == 128 as size_t {
+            } else if (*(*dict).subdict).size == MIN_DICT_SIZE as size_t {
                 xmlDictComputeFastQKey(
                     prefix,
                     plen as std::ffi::c_int,
@@ -1489,7 +1489,6 @@ pub unsafe extern "C" fn xmlDictQLookup(
                     return (*tmp).name;
                 }
                 nbi = nbi.wrapping_add(1);
-                nbi;
                 tmp = (*tmp).next as xmlDictEntryPtr;
             }
             if (*tmp).okey == skey
@@ -1517,23 +1516,19 @@ pub unsafe extern "C" fn xmlDictQLookup(
     }
     (*entry).name = ret;
     (*entry).len = len;
-    (*entry).next = 0 as *mut _xmlDictEntry;
+    (*entry).next = NULL as *mut _xmlDictEntry;
     (*entry).valid = 1 as std::ffi::c_int;
     (*entry).okey = okey;
     if !insert.is_null() {
         (*insert).next = entry as *mut _xmlDictEntry;
     }
     (*dict).nbElems = ((*dict).nbElems).wrapping_add(1);
-    (*dict).nbElems;
-    if nbi > 3 as std::ffi::c_ulong
-        && (*dict).size
-            <= (8 as std::ffi::c_int * 2048 as std::ffi::c_int
-                / 2 as std::ffi::c_int
-                / 3 as std::ffi::c_int) as size_t
+    if nbi > MAX_HASH_LEN as std::ffi::c_ulong
+        && (*dict).size <= (MAX_DICT_HASH / 2 as std::ffi::c_int / MAX_HASH_LEN) as size_t
     {
         xmlDictGrow(
             dict,
-            ((3 as std::ffi::c_int * 2 as std::ffi::c_int) as size_t).wrapping_mul((*dict).size),
+            ((MAX_HASH_LEN * 2 as std::ffi::c_int) as size_t).wrapping_mul((*dict).size),
         );
     }
     return ret;

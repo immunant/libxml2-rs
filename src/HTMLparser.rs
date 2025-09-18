@@ -2813,7 +2813,7 @@ pub mod valid_h {
     pub type xmlValidityErrorFunc =
         Option<unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, ...) -> ()>;
     #[c2rust::src_loc = "67:9"]
-    pub const XML_CTXT_FINISH_DTD_0: std::ffi::c_uint = 0xabcd1234 as std::ffi::c_uint;
+    pub const XML_CTXT_FINISH_DTD_0: std::ffi::c_uint = unsafe { 0xabcd1234 as std::ffi::c_uint };
     use super::tree_h::{xmlDocPtr, xmlNodePtr};
     use super::xmlautomata_h::{xmlAutomataPtr, xmlAutomataStatePtr};
     extern "C" {
@@ -3043,6 +3043,8 @@ pub mod globals_h {
 }
 #[c2rust::header_src = "/mnt/ssd1/ahomescu/development/immunant/c2rust-testsuite/tests/libxml2/repo/include/libxml/parserInternals.h:36"]
 pub mod parserInternals_h {
+    #[c2rust::src_loc = "89:9"]
+    pub const INPUT_CHUNK: std::ffi::c_int = unsafe { 250 as std::ffi::c_int };
     use super::encoding_h::{xmlCharEncoding, xmlCharEncodingHandler, xmlCharEncodingHandlerPtr};
     use super::tree_h::{
         xmlNodePtr, xmlParserCtxt, xmlParserCtxtPtr, xmlParserInput, xmlParserInputPtr,
@@ -3130,8 +3132,12 @@ pub mod enc_h {
         ) -> std::ffi::c_int;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:18"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 pub use self::__stddef_size_t_h::size_t;
-use self::buf_h::{xmlBufGetInputBase, xmlBufResetInput, xmlBufSetInputBaseCur};
 pub use self::chvalid_h::{
     _xmlChLRange, _xmlChRangeGroup, _xmlChSRange, xmlChLRange, xmlChRangeGroup, xmlChSRange,
     xmlCharInRange, xmlIsBaseCharGroup, xmlIsCombiningGroup, xmlIsDigitGroup, xmlIsExtenderGroup,
@@ -3139,7 +3145,6 @@ pub use self::chvalid_h::{
 };
 pub use self::ctype_h::{__ctype_toupper_loc, toupper};
 pub use self::dict_h::{_xmlDict, xmlDict, xmlDictCreate, xmlDictLookup, xmlDictOwns, xmlDictPtr};
-use self::enc_h::xmlCharEncInput;
 pub use self::encoding_h::{
     _xmlCharEncodingHandler, xmlCharEncoding, xmlCharEncodingHandler, xmlCharEncodingHandlerPtr,
     xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc, xmlDetectCharEncoding,
@@ -3158,21 +3163,11 @@ pub use self::entities_h::{
     XML_EXTERNAL_GENERAL_UNPARSED_ENTITY, XML_EXTERNAL_PARAMETER_ENTITY,
     XML_INTERNAL_GENERAL_ENTITY, XML_INTERNAL_PARAMETER_ENTITY, XML_INTERNAL_PREDEFINED_ENTITY,
 };
-use self::globals_h::{
-    __htmlDefaultSAXHandler, __xmlDefaultSAXHandler, __xmlDefaultSAXLocator,
-    __xmlKeepBlanksDefaultValue, __xmlLineNumbersDefaultValue, xmlFree, xmlMalloc, xmlMallocAtomic,
-    xmlRealloc,
-};
 pub use self::hash_h::{
     _xmlHashTable, xmlHashDeallocator, xmlHashDefaultDeallocator, xmlHashFree, xmlHashTable,
     xmlHashTablePtr,
 };
 pub use self::iconv_h::iconv_t;
-use self::parserInternals_h::{
-    inputPop, inputPush, nodePop, xmlCopyChar, xmlCreateMemoryParserCtxt, xmlCurrentChar,
-    xmlFreeInputStream, xmlNewInputStream, xmlNewStringInputStream, xmlNextChar,
-    xmlParserInputShrink, xmlPopInput, xmlSwitchEncoding, xmlSwitchToEncoding,
-};
 pub use self::parser_h::{
     _xmlParserCtxt, _xmlParserInput, _xmlParserNodeInfo, _xmlParserNodeInfoSeq, _xmlSAXHandler,
     _xmlSAXHandlerV1, _xmlSAXLocator, attributeDeclSAXFunc, cdataBlockSAXFunc, charactersSAXFunc,
@@ -3224,7 +3219,6 @@ pub use self::tree_h::{
     XML_XINCLUDE_START,
 };
 pub use self::types_h::__int32_t;
-use self::uri_h::xmlCanonicPath;
 pub use self::valid_h::{
     _xmlValidCtxt, _xmlValidState, xmlValidCtxt, xmlValidState, xmlValidityErrorFunc,
     xmlValidityWarningFunc, XML_CTXT_FINISH_DTD_0,
@@ -3511,6 +3505,20 @@ pub use self::HTMLparser_h::{
     HTML_PARSE_RECOVER, HTML_REQUIRED, HTML_VALID,
 };
 use self::SAX2_h::{htmlDefaultSAXHandlerInit, xmlSAX2IgnorableWhitespace};
+pub use self::__stddef_null_h::NULL;
+use self::buf_h::{xmlBufGetInputBase, xmlBufResetInput, xmlBufSetInputBaseCur};
+use self::enc_h::xmlCharEncInput;
+use self::globals_h::{
+    __htmlDefaultSAXHandler, __xmlDefaultSAXHandler, __xmlDefaultSAXLocator,
+    __xmlKeepBlanksDefaultValue, __xmlLineNumbersDefaultValue, xmlFree, xmlMalloc, xmlMallocAtomic,
+    xmlRealloc,
+};
+pub use self::parserInternals_h::{
+    inputPop, inputPush, nodePop, xmlCopyChar, xmlCreateMemoryParserCtxt, xmlCurrentChar,
+    xmlFreeInputStream, xmlNewInputStream, xmlNewStringInputStream, xmlNextChar,
+    xmlParserInputShrink, xmlPopInput, xmlSwitchEncoding, xmlSwitchToEncoding, INPUT_CHUNK,
+};
+use self::uri_h::xmlCanonicPath;
 #[derive(Copy, Clone)]
 #[repr(C)]
 #[c2rust::src_loc = "1194:9"]
@@ -3519,9 +3527,9 @@ pub struct elementPriority {
     pub priority: std::ffi::c_int,
 }
 #[c2rust::src_loc = "51:9"]
-pub const HTML_PARSER_BIG_BUFFER_SIZE: std::ffi::c_int = 1000 as std::ffi::c_int;
+pub const HTML_PARSER_BIG_BUFFER_SIZE: std::ffi::c_int = unsafe { 1000 as std::ffi::c_int };
 #[c2rust::src_loc = "52:9"]
-pub const HTML_PARSER_BUFFER_SIZE: std::ffi::c_int = 100 as std::ffi::c_int;
+pub const HTML_PARSER_BUFFER_SIZE: std::ffi::c_int = unsafe { 100 as std::ffi::c_int };
 #[c2rust::src_loc = "57:12"]
 static mut htmlOmittedDefaultValue: std::ffi::c_int = 1 as std::ffi::c_int;
 #[c2rust::src_loc = "76:1"]
@@ -3539,19 +3547,21 @@ unsafe extern "C" fn htmlErrMemory(mut ctxt: xmlParserCtxtPtr, mut extra: *const
     }
     if !extra.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
             ctxt as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_PARSER as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             extra,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3559,19 +3569,21 @@ unsafe extern "C" fn htmlErrMemory(mut ctxt: xmlParserCtxtPtr, mut extra: *const
         );
     } else {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
             ctxt as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_PARSER as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3596,19 +3608,19 @@ unsafe extern "C" fn htmlParseErr(
         (*ctxt).errNo = error as std::ffi::c_int;
     }
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
         ctxt as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_HTML as std::ffi::c_int,
         error as std::ffi::c_int,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         str1 as *const std::ffi::c_char,
         str2 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         msg,
@@ -3636,19 +3648,19 @@ unsafe extern "C" fn htmlParseErrInt(
         (*ctxt).errNo = error as std::ffi::c_int;
     }
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
         ctxt as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_HTML as std::ffi::c_int,
         error as std::ffi::c_int,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         val,
         0 as std::ffi::c_int,
         msg,
@@ -3687,7 +3699,7 @@ unsafe extern "C" fn htmlnamePush(
                 .wrapping_mul(::core::mem::size_of::<*const xmlChar>() as size_t),
         ) as *mut *const xmlChar;
         if ((*ctxt).nameTab).is_null() {
-            htmlErrMemory(ctxt as xmlParserCtxtPtr, 0 as *const std::ffi::c_char);
+            htmlErrMemory(ctxt as xmlParserCtxtPtr, NULL as *const std::ffi::c_char);
             return 0 as std::ffi::c_int;
         }
     }
@@ -3705,18 +3717,17 @@ unsafe extern "C" fn htmlnamePop(mut ctxt: htmlParserCtxtPtr) -> *const xmlChar 
         return 0 as *const xmlChar;
     }
     (*ctxt).nameNr -= 1;
-    (*ctxt).nameNr;
     if (*ctxt).nameNr < 0 as std::ffi::c_int {
         return 0 as *const xmlChar;
     }
     if (*ctxt).nameNr > 0 as std::ffi::c_int {
         (*ctxt).name = *((*ctxt).nameTab).offset(((*ctxt).nameNr - 1 as std::ffi::c_int) as isize);
     } else {
-        (*ctxt).name = 0 as *const xmlChar;
+        (*ctxt).name = NULL as *const xmlChar;
     }
     ret = *((*ctxt).nameTab).offset((*ctxt).nameNr as isize);
     let ref mut fresh2 = *((*ctxt).nameTab).offset((*ctxt).nameNr as isize);
-    *fresh2 = 0 as *const xmlChar;
+    *fresh2 = NULL as *const xmlChar;
     return ret;
 }
 #[c2rust::src_loc = "224:1"]
@@ -3735,7 +3746,7 @@ unsafe extern "C" fn htmlNodeInfoPush(
                 .wrapping_mul(::core::mem::size_of::<xmlParserNodeInfo>() as size_t),
         ) as *mut htmlParserNodeInfo as *mut xmlParserNodeInfo;
         if ((*ctxt).nodeInfoTab).is_null() {
-            htmlErrMemory(ctxt as xmlParserCtxtPtr, 0 as *const std::ffi::c_char);
+            htmlErrMemory(ctxt as xmlParserCtxtPtr, NULL as *const std::ffi::c_char);
             return 0 as std::ffi::c_int;
         }
     }
@@ -3752,7 +3763,6 @@ unsafe extern "C" fn htmlNodeInfoPop(mut ctxt: htmlParserCtxtPtr) -> *mut htmlPa
         return 0 as *mut htmlParserNodeInfo;
     }
     (*ctxt).nodeInfoNr -= 1;
-    (*ctxt).nodeInfoNr;
     if (*ctxt).nodeInfoNr < 0 as std::ffi::c_int {
         return 0 as *mut htmlParserNodeInfo;
     }
@@ -3761,7 +3771,7 @@ unsafe extern "C" fn htmlNodeInfoPop(mut ctxt: htmlParserCtxtPtr) -> *mut htmlPa
             .offset(((*ctxt).nodeInfoNr - 1 as std::ffi::c_int) as isize)
             as *mut xmlParserNodeInfo;
     } else {
-        (*ctxt).nodeInfo = 0 as *mut xmlParserNodeInfo;
+        (*ctxt).nodeInfo = NULL as *mut xmlParserNodeInfo;
     }
     return &mut *((*ctxt).nodeInfoTab).offset((*ctxt).nodeInfoNr as isize)
         as *mut htmlParserNodeInfo;
@@ -3819,7 +3829,6 @@ unsafe extern "C" fn htmlFindEncoding(mut ctxt: xmlParserCtxtPtr) -> *mut xmlCha
         || *cur as std::ffi::c_int == '/' as i32
     {
         cur = cur.offset(1);
-        cur;
     }
     if cur == start {
         return 0 as *mut xmlChar;
@@ -3850,7 +3859,7 @@ unsafe extern "C" fn htmlCurrentChar(
         if c as std::ffi::c_int & 0x80 as std::ffi::c_int != 0 {
             if *cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int == 0 as std::ffi::c_int
             {
-                xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                 cur = (*(*ctxt).input).cur as *const std::ffi::c_uchar;
             }
             if !(*cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int
@@ -3861,7 +3870,7 @@ unsafe extern "C" fn htmlCurrentChar(
                     if *cur.offset(2 as std::ffi::c_int as isize) as std::ffi::c_int
                         == 0 as std::ffi::c_int
                     {
-                        xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                        xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                         cur = (*(*ctxt).input).cur as *const std::ffi::c_uchar;
                     }
                     if *cur.offset(2 as std::ffi::c_int as isize) as std::ffi::c_int
@@ -3875,7 +3884,7 @@ unsafe extern "C" fn htmlCurrentChar(
                         if *cur.offset(3 as std::ffi::c_int as isize) as std::ffi::c_int
                             == 0 as std::ffi::c_int
                         {
-                            xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                            xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                             cur = (*(*ctxt).input).cur as *const std::ffi::c_uchar;
                         }
                         if c as std::ffi::c_int & 0xf8 as std::ffi::c_int != 0xf0 as std::ffi::c_int
@@ -3989,7 +3998,7 @@ unsafe extern "C" fn htmlCurrentChar(
                 b"Input is not proper UTF-8, indicate encoding !\n\0" as *const u8
                     as *const std::ffi::c_char,
                 buffer.as_mut_ptr() as *mut xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             (*ctxt).charset = XML_CHAR_ENCODING_8859_1 as std::ffi::c_int;
             *len = 1 as std::ffi::c_int;
@@ -4036,7 +4045,7 @@ unsafe extern "C" fn htmlCurrentChar(
                     XML_ERR_INVALID_ENCODING,
                     b"Unsupported encoding %s\0" as *const u8 as *const std::ffi::c_char,
                     guess,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         }
@@ -4053,31 +4062,28 @@ unsafe extern "C" fn htmlSkipBlankChars(mut ctxt: xmlParserCtxtPtr) -> std::ffi:
         || *(*(*ctxt).input).cur as std::ffi::c_int == 0xd as std::ffi::c_int
     {
         if *(*(*ctxt).input).cur as std::ffi::c_int == 0 as std::ffi::c_int
-            && xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int) <= 0 as std::ffi::c_int
+            && xmlParserInputGrow((*ctxt).input, INPUT_CHUNK) <= 0 as std::ffi::c_int
         {
             xmlPopInput(ctxt);
         } else {
             if *(*(*ctxt).input).cur as std::ffi::c_int == '\n' as i32 {
                 (*(*ctxt).input).line += 1;
-                (*(*ctxt).input).line;
                 (*(*ctxt).input).col = 1 as std::ffi::c_int;
             } else {
                 (*(*ctxt).input).col += 1;
-                (*(*ctxt).input).col;
             }
             (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(1);
-            (*(*ctxt).input).cur;
             (*ctxt).nbChars += 1;
-            (*ctxt).nbChars;
             if *(*(*ctxt).input).cur as std::ffi::c_int == 0 as std::ffi::c_int {
-                xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
             }
         }
         res += 1;
-        res;
     }
     return res;
 }
+#[c2rust::src_loc = "641:9"]
+pub const EMPTY: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
 #[c2rust::src_loc = "644:26"]
 static mut html_flow: [*const std::ffi::c_char; 64] = [
     b"h1\0" as *const u8 as *const std::ffi::c_char,
@@ -4143,7 +4149,7 @@ static mut html_flow: [*const std::ffi::c_char; 64] = [
     b"textarea\0" as *const u8 as *const std::ffi::c_char,
     b"label\0" as *const u8 as *const std::ffi::c_char,
     b"button\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "645:26"]
 static mut html_inline: [*const std::ffi::c_char; 40] = [
@@ -4186,10 +4192,13 @@ static mut html_inline: [*const std::ffi::c_char; 40] = [
     b"textarea\0" as *const u8 as *const std::ffi::c_char,
     b"label\0" as *const u8 as *const std::ffi::c_char,
     b"button\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "648:26"]
-static mut html_pcdata: [*const std::ffi::c_char; 1] = [0 as *const std::ffi::c_char];
+static mut html_pcdata: [*const std::ffi::c_char; 1] = [NULL as *const std::ffi::c_char];
+#[c2rust::src_loc = "664:9"]
+pub const CELLVALIGN: [std::ffi::c_char; 7] =
+    unsafe { *::core::mem::transmute::<&[u8; 7], &[std::ffi::c_char; 7]>(b"valign\0") };
 #[c2rust::src_loc = "667:26"]
 static mut html_attrs: [*const std::ffi::c_char; 16] = [
     b"id\0" as *const u8 as *const std::ffi::c_char,
@@ -4207,7 +4216,7 @@ static mut html_attrs: [*const std::ffi::c_char; 16] = [
     b"onkeypress\0" as *const u8 as *const std::ffi::c_char,
     b"onkeydown\0" as *const u8 as *const std::ffi::c_char,
     b"onkeyup\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "668:26"]
 static mut core_i18n_attrs: [*const std::ffi::c_char; 7] = [
@@ -4217,7 +4226,7 @@ static mut core_i18n_attrs: [*const std::ffi::c_char; 7] = [
     b"title\0" as *const u8 as *const std::ffi::c_char,
     b"lang\0" as *const u8 as *const std::ffi::c_char,
     b"dir\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "669:26"]
 static mut core_attrs: [*const std::ffi::c_char; 5] = [
@@ -4225,13 +4234,13 @@ static mut core_attrs: [*const std::ffi::c_char; 5] = [
     b"class\0" as *const u8 as *const std::ffi::c_char,
     b"style\0" as *const u8 as *const std::ffi::c_char,
     b"title\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "670:26"]
 static mut i18n_attrs: [*const std::ffi::c_char; 3] = [
     b"lang\0" as *const u8 as *const std::ffi::c_char,
     b"dir\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "674:26"]
 static mut a_attrs: [*const std::ffi::c_char; 29] = [
@@ -4263,39 +4272,39 @@ static mut a_attrs: [*const std::ffi::c_char; 29] = [
     b"tabindex\0" as *const u8 as *const std::ffi::c_char,
     b"onfocus\0" as *const u8 as *const std::ffi::c_char,
     b"onblur\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "677:26"]
 static mut target_attr: [*const std::ffi::c_char; 2] = [
     b"target\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "678:26"]
 static mut rows_cols_attr: [*const std::ffi::c_char; 3] = [
     b"rows\0" as *const u8 as *const std::ffi::c_char,
     b"cols\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "679:26"]
 static mut alt_attr: [*const std::ffi::c_char; 2] = [
     b"alt\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "680:26"]
 static mut src_alt_attrs: [*const std::ffi::c_char; 3] = [
     b"src\0" as *const u8 as *const std::ffi::c_char,
     b"alt\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "681:26"]
 static mut href_attrs: [*const std::ffi::c_char; 2] = [
     b"href\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "682:26"]
 static mut clear_attrs: [*const std::ffi::c_char; 2] = [
     b"clear\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "683:26"]
 static mut inline_p: [*const std::ffi::c_char; 41] = [
@@ -4339,7 +4348,7 @@ static mut inline_p: [*const std::ffi::c_char; 41] = [
     b"label\0" as *const u8 as *const std::ffi::c_char,
     b"button\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "685:26"]
 static mut flow_param: [*const std::ffi::c_char; 65] = [
@@ -4407,7 +4416,7 @@ static mut flow_param: [*const std::ffi::c_char; 65] = [
     b"label\0" as *const u8 as *const std::ffi::c_char,
     b"button\0" as *const u8 as *const std::ffi::c_char,
     b"param\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "686:26"]
 static mut applet_attrs: [*const std::ffi::c_char; 14] = [
@@ -4424,7 +4433,7 @@ static mut applet_attrs: [*const std::ffi::c_char; 14] = [
     b"align\0" as *const u8 as *const std::ffi::c_char,
     b"hspace\0" as *const u8 as *const std::ffi::c_char,
     b"vspace\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "689:26"]
 static mut area_attrs: [*const std::ffi::c_char; 9] = [
@@ -4436,7 +4445,7 @@ static mut area_attrs: [*const std::ffi::c_char; 9] = [
     b"accesskey\0" as *const u8 as *const std::ffi::c_char,
     b"onfocus\0" as *const u8 as *const std::ffi::c_char,
     b"onblur\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "691:26"]
 static mut basefont_attrs: [*const std::ffi::c_char; 5] = [
@@ -4444,7 +4453,7 @@ static mut basefont_attrs: [*const std::ffi::c_char; 5] = [
     b"size\0" as *const u8 as *const std::ffi::c_char,
     b"color\0" as *const u8 as *const std::ffi::c_char,
     b"face\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "693:26"]
 static mut quote_attrs: [*const std::ffi::c_char; 17] = [
@@ -4464,7 +4473,7 @@ static mut quote_attrs: [*const std::ffi::c_char; 17] = [
     b"onkeydown\0" as *const u8 as *const std::ffi::c_char,
     b"onkeyup\0" as *const u8 as *const std::ffi::c_char,
     b"cite\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "694:26"]
 static mut body_contents: [*const std::ffi::c_char; 66] = [
@@ -4533,7 +4542,7 @@ static mut body_contents: [*const std::ffi::c_char; 66] = [
     b"button\0" as *const u8 as *const std::ffi::c_char,
     b"ins\0" as *const u8 as *const std::ffi::c_char,
     b"del\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "695:26"]
 static mut body_attrs: [*const std::ffi::c_char; 18] = [
@@ -4554,7 +4563,7 @@ static mut body_attrs: [*const std::ffi::c_char; 18] = [
     b"onkeyup\0" as *const u8 as *const std::ffi::c_char,
     b"onload\0" as *const u8 as *const std::ffi::c_char,
     b"onunload\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "696:26"]
 static mut body_depr: [*const std::ffi::c_char; 7] = [
@@ -4564,7 +4573,7 @@ static mut body_depr: [*const std::ffi::c_char; 7] = [
     b"link\0" as *const u8 as *const std::ffi::c_char,
     b"vlink\0" as *const u8 as *const std::ffi::c_char,
     b"alink\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "698:26"]
 static mut button_attrs: [*const std::ffi::c_char; 24] = [
@@ -4591,7 +4600,7 @@ static mut button_attrs: [*const std::ffi::c_char; 24] = [
     b"accesskey\0" as *const u8 as *const std::ffi::c_char,
     b"onfocus\0" as *const u8 as *const std::ffi::c_char,
     b"onblur\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "702:26"]
 static mut col_attrs: [*const std::ffi::c_char; 22] = [
@@ -4615,13 +4624,13 @@ static mut col_attrs: [*const std::ffi::c_char; 22] = [
     b"align\0" as *const u8 as *const std::ffi::c_char,
     b"char\0" as *const u8 as *const std::ffi::c_char,
     b"charoff\0" as *const u8 as *const std::ffi::c_char,
-    b"valign\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    CELLVALIGN.as_ptr(),
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "703:26"]
 static mut col_elt: [*const std::ffi::c_char; 2] = [
     b"col\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "704:26"]
 static mut edit_attrs: [*const std::ffi::c_char; 18] = [
@@ -4642,7 +4651,7 @@ static mut edit_attrs: [*const std::ffi::c_char; 18] = [
     b"onkeyup\0" as *const u8 as *const std::ffi::c_char,
     b"datetime\0" as *const u8 as *const std::ffi::c_char,
     b"cite\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "705:26"]
 static mut compact_attrs: [*const std::ffi::c_char; 17] = [
@@ -4662,23 +4671,23 @@ static mut compact_attrs: [*const std::ffi::c_char; 17] = [
     b"onkeydown\0" as *const u8 as *const std::ffi::c_char,
     b"onkeyup\0" as *const u8 as *const std::ffi::c_char,
     b"compact\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "706:26"]
 static mut dl_contents: [*const std::ffi::c_char; 3] = [
     b"dt\0" as *const u8 as *const std::ffi::c_char,
     b"dd\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "707:26"]
 static mut compact_attr: [*const std::ffi::c_char; 2] = [
     b"compact\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "708:26"]
 static mut label_attr: [*const std::ffi::c_char; 2] = [
     b"label\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "709:26"]
 static mut fieldset_contents: [*const std::ffi::c_char; 64] = [
@@ -4758,7 +4767,7 @@ static mut font_attrs: [*const std::ffi::c_char; 10] = [
     b"size\0" as *const u8 as *const std::ffi::c_char,
     b"color\0" as *const u8 as *const std::ffi::c_char,
     b"face\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "711:26"]
 static mut form_contents: [*const std::ffi::c_char; 62] = [
@@ -4823,7 +4832,7 @@ static mut form_contents: [*const std::ffi::c_char; 62] = [
     b"table\0" as *const u8 as *const std::ffi::c_char,
     b"fieldset\0" as *const u8 as *const std::ffi::c_char,
     b"address\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "712:26"]
 static mut form_attrs: [*const std::ffi::c_char; 23] = [
@@ -4849,7 +4858,7 @@ static mut form_attrs: [*const std::ffi::c_char; 23] = [
     b"onsubmit\0" as *const u8 as *const std::ffi::c_char,
     b"onreset\0" as *const u8 as *const std::ffi::c_char,
     b"accept-charset\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "713:26"]
 static mut frame_attrs: [*const std::ffi::c_char; 13] = [
@@ -4865,7 +4874,7 @@ static mut frame_attrs: [*const std::ffi::c_char; 13] = [
     b"marginheight\0" as *const u8 as *const std::ffi::c_char,
     b"noresize\0" as *const u8 as *const std::ffi::c_char,
     b"scrolling\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "714:26"]
 static mut frameset_attrs: [*const std::ffi::c_char; 9] = [
@@ -4877,21 +4886,21 @@ static mut frameset_attrs: [*const std::ffi::c_char; 9] = [
     b"cols\0" as *const u8 as *const std::ffi::c_char,
     b"onload\0" as *const u8 as *const std::ffi::c_char,
     b"onunload\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "715:26"]
 static mut frameset_contents: [*const std::ffi::c_char; 4] = [
     b"frameset\0" as *const u8 as *const std::ffi::c_char,
     b"frame\0" as *const u8 as *const std::ffi::c_char,
     b"noframes\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "716:26"]
 static mut head_attrs: [*const std::ffi::c_char; 4] = [
     b"lang\0" as *const u8 as *const std::ffi::c_char,
     b"dir\0" as *const u8 as *const std::ffi::c_char,
     b"profile\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "717:26"]
 static mut head_contents: [*const std::ffi::c_char; 9] = [
@@ -4903,7 +4912,7 @@ static mut head_contents: [*const std::ffi::c_char; 9] = [
     b"meta\0" as *const u8 as *const std::ffi::c_char,
     b"link\0" as *const u8 as *const std::ffi::c_char,
     b"object\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "718:26"]
 static mut hr_depr: [*const std::ffi::c_char; 5] = [
@@ -4911,19 +4920,19 @@ static mut hr_depr: [*const std::ffi::c_char; 5] = [
     b"noshade\0" as *const u8 as *const std::ffi::c_char,
     b"size\0" as *const u8 as *const std::ffi::c_char,
     b"width\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "719:26"]
 static mut version_attr: [*const std::ffi::c_char; 2] = [
     b"version\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "720:26"]
 static mut html_content: [*const std::ffi::c_char; 4] = [
     b"head\0" as *const u8 as *const std::ffi::c_char,
     b"body\0" as *const u8 as *const std::ffi::c_char,
     b"frameset\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "721:26"]
 static mut iframe_attrs: [*const std::ffi::c_char; 15] = [
@@ -4941,7 +4950,7 @@ static mut iframe_attrs: [*const std::ffi::c_char; 15] = [
     b"align\0" as *const u8 as *const std::ffi::c_char,
     b"height\0" as *const u8 as *const std::ffi::c_char,
     b"width\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "722:26"]
 static mut img_attrs: [*const std::ffi::c_char; 22] = [
@@ -4966,7 +4975,7 @@ static mut img_attrs: [*const std::ffi::c_char; 22] = [
     b"width\0" as *const u8 as *const std::ffi::c_char,
     b"usemap\0" as *const u8 as *const std::ffi::c_char,
     b"ismap\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "723:26"]
 static mut embed_attrs: [*const std::ffi::c_char; 23] = [
@@ -4992,7 +5001,7 @@ static mut embed_attrs: [*const std::ffi::c_char; 23] = [
     b"units\0" as *const u8 as *const std::ffi::c_char,
     b"vspace\0" as *const u8 as *const std::ffi::c_char,
     b"width\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "724:26"]
 static mut input_attrs: [*const std::ffi::c_char; 35] = [
@@ -5030,7 +5039,7 @@ static mut input_attrs: [*const std::ffi::c_char; 35] = [
     b"onselect\0" as *const u8 as *const std::ffi::c_char,
     b"onchange\0" as *const u8 as *const std::ffi::c_char,
     b"accept\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "725:26"]
 static mut prompt_attrs: [*const std::ffi::c_char; 8] = [
@@ -5041,7 +5050,7 @@ static mut prompt_attrs: [*const std::ffi::c_char; 8] = [
     b"lang\0" as *const u8 as *const std::ffi::c_char,
     b"dir\0" as *const u8 as *const std::ffi::c_char,
     b"prompt\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "726:26"]
 static mut label_attrs: [*const std::ffi::c_char; 20] = [
@@ -5064,7 +5073,7 @@ static mut label_attrs: [*const std::ffi::c_char; 20] = [
     b"accesskey\0" as *const u8 as *const std::ffi::c_char,
     b"onfocus\0" as *const u8 as *const std::ffi::c_char,
     b"onblur\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "727:26"]
 static mut legend_attrs: [*const std::ffi::c_char; 17] = [
@@ -5084,12 +5093,12 @@ static mut legend_attrs: [*const std::ffi::c_char; 17] = [
     b"onkeydown\0" as *const u8 as *const std::ffi::c_char,
     b"onkeyup\0" as *const u8 as *const std::ffi::c_char,
     b"accesskey\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "728:26"]
 static mut align_attr: [*const std::ffi::c_char; 2] = [
     b"align\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "729:26"]
 static mut link_attrs: [*const std::ffi::c_char; 23] = [
@@ -5115,7 +5124,7 @@ static mut link_attrs: [*const std::ffi::c_char; 23] = [
     b"rel\0" as *const u8 as *const std::ffi::c_char,
     b"rev\0" as *const u8 as *const std::ffi::c_char,
     b"media\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "730:26"]
 static mut map_contents: [*const std::ffi::c_char; 26] = [
@@ -5144,17 +5153,17 @@ static mut map_contents: [*const std::ffi::c_char; 26] = [
     b"fieldset\0" as *const u8 as *const std::ffi::c_char,
     b"address\0" as *const u8 as *const std::ffi::c_char,
     b"area\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "731:26"]
 static mut name_attr: [*const std::ffi::c_char; 2] = [
     b"name\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "732:26"]
 static mut action_attr: [*const std::ffi::c_char; 2] = [
     b"action\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "733:26"]
 static mut blockli_elt: [*const std::ffi::c_char; 26] = [
@@ -5183,7 +5192,7 @@ static mut blockli_elt: [*const std::ffi::c_char; 26] = [
     b"fieldset\0" as *const u8 as *const std::ffi::c_char,
     b"address\0" as *const u8 as *const std::ffi::c_char,
     b"li\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "734:26"]
 static mut meta_attrs: [*const std::ffi::c_char; 7] = [
@@ -5193,17 +5202,17 @@ static mut meta_attrs: [*const std::ffi::c_char; 7] = [
     b"name\0" as *const u8 as *const std::ffi::c_char,
     b"scheme\0" as *const u8 as *const std::ffi::c_char,
     b"charset\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "735:26"]
 static mut content_attr: [*const std::ffi::c_char; 2] = [
     b"content\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "736:26"]
 static mut type_attr: [*const std::ffi::c_char; 2] = [
     b"type\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "737:26"]
 static mut noframes_content: [*const std::ffi::c_char; 65] = [
@@ -5271,7 +5280,7 @@ static mut noframes_content: [*const std::ffi::c_char; 65] = [
     b"textarea\0" as *const u8 as *const std::ffi::c_char,
     b"label\0" as *const u8 as *const std::ffi::c_char,
     b"button\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "738:26"]
 static mut object_contents: [*const std::ffi::c_char; 65] = [
@@ -5339,7 +5348,7 @@ static mut object_contents: [*const std::ffi::c_char; 65] = [
     b"label\0" as *const u8 as *const std::ffi::c_char,
     b"button\0" as *const u8 as *const std::ffi::c_char,
     b"param\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "739:26"]
 static mut object_attrs: [*const std::ffi::c_char; 29] = [
@@ -5371,7 +5380,7 @@ static mut object_attrs: [*const std::ffi::c_char; 29] = [
     b"usemap\0" as *const u8 as *const std::ffi::c_char,
     b"name\0" as *const u8 as *const std::ffi::c_char,
     b"tabindex\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "740:26"]
 static mut object_depr: [*const std::ffi::c_char; 5] = [
@@ -5379,19 +5388,19 @@ static mut object_depr: [*const std::ffi::c_char; 5] = [
     b"border\0" as *const u8 as *const std::ffi::c_char,
     b"hspace\0" as *const u8 as *const std::ffi::c_char,
     b"vspace\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "741:26"]
 static mut ol_attrs: [*const std::ffi::c_char; 4] = [
     b"type\0" as *const u8 as *const std::ffi::c_char,
     b"compact\0" as *const u8 as *const std::ffi::c_char,
     b"start\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "742:26"]
 static mut option_elt: [*const std::ffi::c_char; 2] = [
     b"option\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "743:26"]
 static mut optgroup_attrs: [*const std::ffi::c_char; 17] = [
@@ -5411,7 +5420,7 @@ static mut optgroup_attrs: [*const std::ffi::c_char; 17] = [
     b"onkeydown\0" as *const u8 as *const std::ffi::c_char,
     b"onkeyup\0" as *const u8 as *const std::ffi::c_char,
     b"disabled\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "744:26"]
 static mut option_attrs: [*const std::ffi::c_char; 20] = [
@@ -5434,7 +5443,7 @@ static mut option_attrs: [*const std::ffi::c_char; 20] = [
     b"label\0" as *const u8 as *const std::ffi::c_char,
     b"selected\0" as *const u8 as *const std::ffi::c_char,
     b"value\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "745:26"]
 static mut param_attrs: [*const std::ffi::c_char; 5] = [
@@ -5442,12 +5451,12 @@ static mut param_attrs: [*const std::ffi::c_char; 5] = [
     b"value\0" as *const u8 as *const std::ffi::c_char,
     b"valuetype\0" as *const u8 as *const std::ffi::c_char,
     b"type\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "746:26"]
 static mut width_attr: [*const std::ffi::c_char; 2] = [
     b"width\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "747:26"]
 static mut pre_content: [*const std::ffi::c_char; 25] = [
@@ -5475,7 +5484,7 @@ static mut pre_content: [*const std::ffi::c_char; 25] = [
     b"span\0" as *const u8 as *const std::ffi::c_char,
     b"bdo\0" as *const u8 as *const std::ffi::c_char,
     b"iframe\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "748:26"]
 static mut script_attrs: [*const std::ffi::c_char; 6] = [
@@ -5484,18 +5493,18 @@ static mut script_attrs: [*const std::ffi::c_char; 6] = [
     b"defer\0" as *const u8 as *const std::ffi::c_char,
     b"event\0" as *const u8 as *const std::ffi::c_char,
     b"for\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "749:26"]
 static mut language_attr: [*const std::ffi::c_char; 2] = [
     b"language\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "750:26"]
 static mut select_content: [*const std::ffi::c_char; 3] = [
     b"optgroup\0" as *const u8 as *const std::ffi::c_char,
     b"option\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "751:26"]
 static mut select_attrs: [*const std::ffi::c_char; 24] = [
@@ -5522,7 +5531,7 @@ static mut select_attrs: [*const std::ffi::c_char; 24] = [
     b"onfocus\0" as *const u8 as *const std::ffi::c_char,
     b"onblur\0" as *const u8 as *const std::ffi::c_char,
     b"onchange\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "752:26"]
 static mut style_attrs: [*const std::ffi::c_char; 5] = [
@@ -5530,7 +5539,7 @@ static mut style_attrs: [*const std::ffi::c_char; 5] = [
     b"dir\0" as *const u8 as *const std::ffi::c_char,
     b"media\0" as *const u8 as *const std::ffi::c_char,
     b"title\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "753:26"]
 static mut table_attrs: [*const std::ffi::c_char; 24] = [
@@ -5557,13 +5566,13 @@ static mut table_attrs: [*const std::ffi::c_char; 24] = [
     b"cellspacing\0" as *const u8 as *const std::ffi::c_char,
     b"cellpadding\0" as *const u8 as *const std::ffi::c_char,
     b"datapagesize\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "754:26"]
 static mut table_depr: [*const std::ffi::c_char; 3] = [
     b"align\0" as *const u8 as *const std::ffi::c_char,
     b"bgcolor\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "755:26"]
 static mut table_contents: [*const std::ffi::c_char; 8] = [
@@ -5574,12 +5583,12 @@ static mut table_contents: [*const std::ffi::c_char; 8] = [
     b"tfoot\0" as *const u8 as *const std::ffi::c_char,
     b"tbody\0" as *const u8 as *const std::ffi::c_char,
     b"tr\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "756:26"]
 static mut tr_elt: [*const std::ffi::c_char; 2] = [
     b"tr\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "757:26"]
 static mut talign_attrs: [*const std::ffi::c_char; 20] = [
@@ -5601,8 +5610,8 @@ static mut talign_attrs: [*const std::ffi::c_char; 20] = [
     b"align\0" as *const u8 as *const std::ffi::c_char,
     b"char\0" as *const u8 as *const std::ffi::c_char,
     b"charoff\0" as *const u8 as *const std::ffi::c_char,
-    b"valign\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    CELLVALIGN.as_ptr(),
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "758:26"]
 static mut th_td_depr: [*const std::ffi::c_char; 5] = [
@@ -5610,7 +5619,7 @@ static mut th_td_depr: [*const std::ffi::c_char; 5] = [
     b"bgcolor\0" as *const u8 as *const std::ffi::c_char,
     b"width\0" as *const u8 as *const std::ffi::c_char,
     b"height\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "759:26"]
 static mut th_td_attr: [*const std::ffi::c_char; 26] = [
@@ -5638,8 +5647,8 @@ static mut th_td_attr: [*const std::ffi::c_char; 26] = [
     b"align\0" as *const u8 as *const std::ffi::c_char,
     b"char\0" as *const u8 as *const std::ffi::c_char,
     b"charoff\0" as *const u8 as *const std::ffi::c_char,
-    b"valign\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    CELLVALIGN.as_ptr(),
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "760:26"]
 static mut textarea_attrs: [*const std::ffi::c_char; 25] = [
@@ -5667,34 +5676,34 @@ static mut textarea_attrs: [*const std::ffi::c_char; 25] = [
     b"onblur\0" as *const u8 as *const std::ffi::c_char,
     b"onselect\0" as *const u8 as *const std::ffi::c_char,
     b"onchange\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "761:26"]
 static mut tr_contents: [*const std::ffi::c_char; 3] = [
     b"th\0" as *const u8 as *const std::ffi::c_char,
     b"td\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "762:26"]
 static mut bgcolor_attr: [*const std::ffi::c_char; 2] = [
     b"bgcolor\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "763:26"]
 static mut li_elt: [*const std::ffi::c_char; 2] = [
     b"li\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "764:26"]
 static mut ul_depr: [*const std::ffi::c_char; 3] = [
     b"type\0" as *const u8 as *const std::ffi::c_char,
     b"compact\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "765:26"]
 static mut dir_attr: [*const std::ffi::c_char; 2] = [
     b"dir\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "770:1"]
 static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
@@ -5711,10 +5720,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"anchor \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: a_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: target_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5730,10 +5739,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"abbreviated form\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5749,10 +5758,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5768,10 +5777,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"information on author \0" as *const u8 as *const std::ffi::c_char,
                 subelts: inline_p.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5787,10 +5796,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 2 as std::ffi::c_char,
                 desc: b"java applet \0" as *const u8 as *const std::ffi::c_char,
                 subelts: flow_param.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: applet_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5805,8 +5814,8 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 0 as std::ffi::c_char,
                 isinline: 0 as std::ffi::c_char,
                 desc: b"client-side image map area \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: area_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: target_attr.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_req: alt_attr.as_ptr() as *mut *const std::ffi::c_char,
@@ -5825,10 +5834,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"bold text style\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5843,9 +5852,9 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 0 as std::ffi::c_char,
                 isinline: 0 as std::ffi::c_char,
                 desc: b"document base uri \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: target_attr.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_req: href_attrs.as_ptr() as *mut *const std::ffi::c_char,
             };
@@ -5862,11 +5871,11 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 1 as std::ffi::c_char,
                 isinline: 1 as std::ffi::c_char,
                 desc: b"base font size \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: basefont_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5882,9 +5891,9 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"i18n bidi over-ride \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: core_i18n_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
                 attrs_req: dir_attr.as_ptr() as *mut *const std::ffi::c_char,
             };
             init
@@ -5901,10 +5910,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"large text style\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5920,10 +5929,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"long quotation \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: quote_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5942,7 +5951,7 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 defaultsubelt: b"div\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: body_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: body_depr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5957,11 +5966,11 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 0 as std::ffi::c_char,
                 isinline: 1 as std::ffi::c_char,
                 desc: b"forced line break \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: core_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: clear_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5977,10 +5986,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 2 as std::ffi::c_char,
                 desc: b"push button \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: button_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -5996,10 +6005,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"table caption \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6015,10 +6024,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"shorthand for div align=center \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6034,10 +6043,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"citation\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6053,10 +6062,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"computer code fragment\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6071,11 +6080,11 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 0 as std::ffi::c_char,
                 isinline: 0 as std::ffi::c_char,
                 desc: b"table column \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: col_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6093,8 +6102,8 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 subelts: col_elt.as_ptr() as *mut *const std::ffi::c_char,
                 defaultsubelt: b"col\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: col_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6110,10 +6119,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"definition description \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6129,10 +6138,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 2 as std::ffi::c_char,
                 desc: b"deleted text \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: edit_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6148,10 +6157,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"instance definition\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6168,9 +6177,9 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 desc: b"directory list\0" as *const u8 as *const std::ffi::c_char,
                 subelts: blockli_elt.as_ptr() as *mut *const std::ffi::c_char,
                 defaultsubelt: b"li\0" as *const u8 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: compact_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6186,10 +6195,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"generic language/style container\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: align_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6208,7 +6217,7 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 defaultsubelt: b"dd\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: compact_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6224,10 +6233,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"definition term \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6243,10 +6252,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"emphasis\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6261,11 +6270,11 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 1 as std::ffi::c_char,
                 isinline: 1 as std::ffi::c_char,
                 desc: b"generic embedded object \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: embed_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6281,10 +6290,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"form control group \0" as *const u8 as *const std::ffi::c_char,
                 subelts: fieldset_contents.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6300,10 +6309,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"local change to font \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: font_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6337,11 +6346,11 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 2 as std::ffi::c_char,
                 isinline: 0 as std::ffi::c_char,
                 desc: b"subwindow \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: frame_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6358,9 +6367,9 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 desc: b"window subdivision\0" as *const u8 as *const std::ffi::c_char,
                 subelts: frameset_contents.as_ptr() as *mut *const std::ffi::c_char,
                 defaultsubelt: b"noframes\0" as *const u8 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: frameset_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6376,10 +6385,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"heading \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: align_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6395,10 +6404,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"heading \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: align_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6414,10 +6423,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"heading \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: align_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6433,10 +6442,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"heading \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: align_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6452,10 +6461,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"heading \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: align_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6471,10 +6480,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"heading \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: align_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6490,10 +6499,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"document head \0" as *const u8 as *const std::ffi::c_char,
                 subelts: head_contents.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: head_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6508,11 +6517,11 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 0 as std::ffi::c_char,
                 isinline: 0 as std::ffi::c_char,
                 desc: b"horizontal rule \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: hr_depr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6528,10 +6537,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"document root element \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_content.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: i18n_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: version_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6547,10 +6556,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"italic text style\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6566,10 +6575,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 2 as std::ffi::c_char,
                 desc: b"inline subwindow \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: iframe_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6584,8 +6593,8 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 0 as std::ffi::c_char,
                 isinline: 1 as std::ffi::c_char,
                 desc: b"embedded image \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: img_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: align_attr.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_req: src_alt_attrs.as_ptr() as *mut *const std::ffi::c_char,
@@ -6603,11 +6612,11 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 0 as std::ffi::c_char,
                 isinline: 1 as std::ffi::c_char,
                 desc: b"form control \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: input_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: align_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6623,10 +6632,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 2 as std::ffi::c_char,
                 desc: b"inserted text\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: edit_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6641,11 +6650,11 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 1 as std::ffi::c_char,
                 isinline: 0 as std::ffi::c_char,
                 desc: b"single line prompt \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: prompt_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6661,10 +6670,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"text to be entered by the user\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6680,10 +6689,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"form field label text \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: label_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6699,10 +6708,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"fieldset legend \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: legend_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: align_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6718,10 +6727,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"list item \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6736,11 +6745,11 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 0 as std::ffi::c_char,
                 isinline: 0 as std::ffi::c_char,
                 desc: b"a media-independent link \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: link_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: target_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6756,9 +6765,9 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 2 as std::ffi::c_char,
                 desc: b"client-side image map \0" as *const u8 as *const std::ffi::c_char,
                 subelts: map_contents.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
                 attrs_req: name_attr.as_ptr() as *mut *const std::ffi::c_char,
             };
             init
@@ -6775,10 +6784,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"menu list \0" as *const u8 as *const std::ffi::c_char,
                 subelts: blockli_elt.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: compact_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6793,10 +6802,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 0 as std::ffi::c_char,
                 isinline: 0 as std::ffi::c_char,
                 desc: b"generic metainformation \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: meta_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
                 attrs_req: content_attr.as_ptr() as *mut *const std::ffi::c_char,
             };
             init
@@ -6816,8 +6825,8 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 subelts: noframes_content.as_ptr() as *mut *const std::ffi::c_char,
                 defaultsubelt: b"body\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6836,8 +6845,8 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
                 defaultsubelt: b"div\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6856,7 +6865,7 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 defaultsubelt: b"div\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: object_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: object_depr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6875,7 +6884,7 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 defaultsubelt: b"li\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: ol_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6893,7 +6902,7 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 subelts: option_elt.as_ptr() as *mut *const std::ffi::c_char,
                 defaultsubelt: b"option\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: optgroup_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
                 attrs_req: label_attr.as_ptr() as *mut *const std::ffi::c_char,
             };
             init
@@ -6910,10 +6919,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"selectable choice \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_pcdata.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: option_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6929,10 +6938,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"paragraph \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: align_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6947,10 +6956,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 dtd: 0 as std::ffi::c_char,
                 isinline: 0 as std::ffi::c_char,
                 desc: b"named property value \0" as *const u8 as *const std::ffi::c_char,
-                subelts: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                subelts: EMPTY as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: param_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
                 attrs_req: name_attr.as_ptr() as *mut *const std::ffi::c_char,
             };
             init
@@ -6967,10 +6976,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"preformatted text \0" as *const u8 as *const std::ffi::c_char,
                 subelts: pre_content.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: width_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -6986,10 +6995,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"short inline quotation \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: quote_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7005,10 +7014,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"strike-through text style\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7025,10 +7034,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 desc: b"sample program output, scripts, etc.\0" as *const u8
                     as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7044,7 +7053,7 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 2 as std::ffi::c_char,
                 desc: b"script statements \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_pcdata.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: script_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: language_attr.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_req: type_attr.as_ptr() as *mut *const std::ffi::c_char,
@@ -7063,10 +7072,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"option selector \0" as *const u8 as *const std::ffi::c_char,
                 subelts: select_content.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: select_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7082,10 +7091,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"small text style\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7102,10 +7111,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 desc: b"generic language/style container \0" as *const u8
                     as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7121,10 +7130,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"strike-through text\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7140,10 +7149,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"strong emphasis\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7159,9 +7168,9 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"style info \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_pcdata.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: style_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
                 attrs_req: type_attr.as_ptr() as *mut *const std::ffi::c_char,
             };
             init
@@ -7178,10 +7187,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"subscript\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7197,10 +7206,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"superscript \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7219,7 +7228,7 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 defaultsubelt: b"tr\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: table_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: table_depr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7237,8 +7246,8 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 subelts: tr_elt.as_ptr() as *mut *const std::ffi::c_char,
                 defaultsubelt: b"tr\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: talign_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7254,10 +7263,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"table data cell\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: th_td_attr.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: th_td_depr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7273,9 +7282,9 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"multi-line text field \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_pcdata.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: textarea_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
                 attrs_req: rows_cols_attr.as_ptr() as *mut *const std::ffi::c_char,
             };
             init
@@ -7294,8 +7303,8 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 subelts: tr_elt.as_ptr() as *mut *const std::ffi::c_char,
                 defaultsubelt: b"tr\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: talign_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7311,10 +7320,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"table header cell\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_flow.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: th_td_attr.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: th_td_depr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7332,8 +7341,8 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 subelts: tr_elt.as_ptr() as *mut *const std::ffi::c_char,
                 defaultsubelt: b"tr\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: talign_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7349,10 +7358,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 0 as std::ffi::c_char,
                 desc: b"document title \0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_pcdata.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: i18n_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7371,7 +7380,7 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 defaultsubelt: b"td\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: talign_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: bgcolor_attr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7388,10 +7397,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 desc: b"teletype or monospaced text style\0" as *const u8
                     as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7407,10 +7416,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 isinline: 1 as std::ffi::c_char,
                 desc: b"underlined text style\0" as *const u8 as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
-                attrs_opt: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
+                attrs_opt: NULL as *mut *const std::ffi::c_char,
                 attrs_depr: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7429,7 +7438,7 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 defaultsubelt: b"li\0" as *const u8 as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
                 attrs_depr: ul_depr.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7446,10 +7455,10 @@ static mut html40ElementTable: [htmlElemDesc; 92] = unsafe {
                 desc: b"instance of a variable or program argument\0" as *const u8
                     as *const std::ffi::c_char,
                 subelts: html_inline.as_ptr() as *mut *const std::ffi::c_char,
-                defaultsubelt: 0 as *const std::ffi::c_char,
+                defaultsubelt: NULL as *const std::ffi::c_char,
                 attrs_opt: html_attrs.as_ptr() as *mut *const std::ffi::c_char,
-                attrs_depr: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
-                attrs_req: 0 as *const *const std::ffi::c_char as *mut *const std::ffi::c_char,
+                attrs_depr: NULL as *mut *const std::ffi::c_char,
+                attrs_req: NULL as *mut *const std::ffi::c_char,
             };
             init
         },
@@ -7477,27 +7486,27 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"listing\0" as *const u8 as *const std::ffi::c_char,
     b"xmp\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"title\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"body\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
     b"style\0" as *const u8 as *const std::ffi::c_char,
     b"link\0" as *const u8 as *const std::ffi::c_char,
     b"title\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"frameset\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
     b"style\0" as *const u8 as *const std::ffi::c_char,
     b"link\0" as *const u8 as *const std::ffi::c_char,
     b"title\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"li\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"h1\0" as *const u8 as *const std::ffi::c_char,
@@ -7513,61 +7522,61 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"xmp\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
     b"li\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"hr\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"h1\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"h2\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"h3\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"h4\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"h5\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"h6\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"dir\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"address\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
     b"ul\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"pre\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
     b"ul\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"listing\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"xmp\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"blockquote\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"dl\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"dt\0" as *const u8 as *const std::ffi::c_char,
@@ -7578,7 +7587,7 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"listing\0" as *const u8 as *const std::ffi::c_char,
     b"xmp\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"dt\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"menu\0" as *const u8 as *const std::ffi::c_char,
@@ -7589,7 +7598,7 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"xmp\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
     b"dd\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"dd\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"menu\0" as *const u8 as *const std::ffi::c_char,
@@ -7600,7 +7609,7 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"xmp\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
     b"dt\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"ul\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
@@ -7611,17 +7620,17 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"pre\0" as *const u8 as *const std::ffi::c_char,
     b"listing\0" as *const u8 as *const std::ffi::c_char,
     b"xmp\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"ol\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
     b"ul\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"menu\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
     b"ul\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
@@ -7639,39 +7648,39 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"strike\0" as *const u8 as *const std::ffi::c_char,
     b"big\0" as *const u8 as *const std::ffi::c_char,
     b"small\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"div\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"noscript\0" as *const u8 as *const std::ffi::c_char,
     b"script\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"center\0" as *const u8 as *const std::ffi::c_char,
     b"font\0" as *const u8 as *const std::ffi::c_char,
     b"b\0" as *const u8 as *const std::ffi::c_char,
     b"i\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"a\0" as *const u8 as *const std::ffi::c_char,
     b"a\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"caption\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"colgroup\0" as *const u8 as *const std::ffi::c_char,
     b"caption\0" as *const u8 as *const std::ffi::c_char,
     b"colgroup\0" as *const u8 as *const std::ffi::c_char,
     b"col\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"col\0" as *const u8 as *const std::ffi::c_char,
     b"caption\0" as *const u8 as *const std::ffi::c_char,
     b"col\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"table\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
@@ -7685,7 +7694,7 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"listing\0" as *const u8 as *const std::ffi::c_char,
     b"xmp\0" as *const u8 as *const std::ffi::c_char,
     b"a\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"th\0" as *const u8 as *const std::ffi::c_char,
     b"th\0" as *const u8 as *const std::ffi::c_char,
     b"td\0" as *const u8 as *const std::ffi::c_char,
@@ -7696,7 +7705,7 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"b\0" as *const u8 as *const std::ffi::c_char,
     b"i\0" as *const u8 as *const std::ffi::c_char,
     b"u\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"td\0" as *const u8 as *const std::ffi::c_char,
     b"th\0" as *const u8 as *const std::ffi::c_char,
     b"td\0" as *const u8 as *const std::ffi::c_char,
@@ -7707,7 +7716,7 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"b\0" as *const u8 as *const std::ffi::c_char,
     b"i\0" as *const u8 as *const std::ffi::c_char,
     b"u\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"tr\0" as *const u8 as *const std::ffi::c_char,
     b"th\0" as *const u8 as *const std::ffi::c_char,
     b"td\0" as *const u8 as *const std::ffi::c_char,
@@ -7716,12 +7725,12 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"col\0" as *const u8 as *const std::ffi::c_char,
     b"colgroup\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"thead\0" as *const u8 as *const std::ffi::c_char,
     b"caption\0" as *const u8 as *const std::ffi::c_char,
     b"col\0" as *const u8 as *const std::ffi::c_char,
     b"colgroup\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"tfoot\0" as *const u8 as *const std::ffi::c_char,
     b"th\0" as *const u8 as *const std::ffi::c_char,
     b"td\0" as *const u8 as *const std::ffi::c_char,
@@ -7732,7 +7741,7 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"thead\0" as *const u8 as *const std::ffi::c_char,
     b"tbody\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"tbody\0" as *const u8 as *const std::ffi::c_char,
     b"th\0" as *const u8 as *const std::ffi::c_char,
     b"td\0" as *const u8 as *const std::ffi::c_char,
@@ -7744,13 +7753,13 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"tfoot\0" as *const u8 as *const std::ffi::c_char,
     b"tbody\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"optgroup\0" as *const u8 as *const std::ffi::c_char,
     b"option\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"option\0" as *const u8 as *const std::ffi::c_char,
     b"option\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"fieldset\0" as *const u8 as *const std::ffi::c_char,
     b"legend\0" as *const u8 as *const std::ffi::c_char,
     b"p\0" as *const u8 as *const std::ffi::c_char,
@@ -7765,98 +7774,98 @@ static mut htmlStartClose: [*const std::ffi::c_char; 394] = [
     b"listing\0" as *const u8 as *const std::ffi::c_char,
     b"xmp\0" as *const u8 as *const std::ffi::c_char,
     b"a\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"tt\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"i\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"b\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"u\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"s\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"strike\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"big\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"small\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"em\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"strong\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"dfn\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"code\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"samp\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"kbd\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"var\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"cite\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"abbr\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"acronym\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"img\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"font\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"br\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"map\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"q\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"sub\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"sup\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"span\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"bdo\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
     b"iframe\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "1154:26"]
 static mut htmlNoContentElements: [*const std::ffi::c_char; 3] = [
     b"html\0" as *const u8 as *const std::ffi::c_char,
     b"head\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[c2rust::src_loc = "1165:26"]
 static mut htmlScriptAttributes: [*const std::ffi::c_char; 18] = [
@@ -7960,7 +7969,7 @@ static mut htmlEndPriority: [elementPriority; 12] = [
     },
     {
         let mut init = elementPriority {
-            name: 0 as *const std::ffi::c_char,
+            name: NULL as *const std::ffi::c_char,
             priority: 100 as std::ffi::c_int,
         };
         init
@@ -7981,9 +7990,8 @@ pub unsafe extern "C" fn htmlInitAutoClose() {
     }
     indx = 0 as std::ffi::c_int;
     while indx < 100 as std::ffi::c_int {
-        htmlStartCloseIndex[indx as usize] = 0 as *mut *const std::ffi::c_char;
+        htmlStartCloseIndex[indx as usize] = NULL as *mut *const std::ffi::c_char;
         indx += 1;
-        indx;
     }
     indx = 0 as std::ffi::c_int;
     while !(htmlStartClose[i as usize]).is_null()
@@ -7996,10 +8004,8 @@ pub unsafe extern "C" fn htmlInitAutoClose() {
             as *mut *const std::ffi::c_char;
         while !(htmlStartClose[i as usize]).is_null() {
             i += 1;
-            i;
         }
         i += 1;
-        i;
     }
     htmlStartCloseIndexinitialized = 1 as std::ffi::c_int;
 }
@@ -8008,16 +8014,15 @@ pub unsafe extern "C" fn htmlInitAutoClose() {
 pub unsafe extern "C" fn htmlTagLookup(mut tag: *const xmlChar) -> *const htmlElemDesc {
     let mut i: std::ffi::c_uint = 0;
     i = 0 as std::ffi::c_uint;
-    while (i as std::ffi::c_ulong)
-        < (::core::mem::size_of::<[htmlElemDesc; 92]>() as std::ffi::c_ulong)
-            .wrapping_div(::core::mem::size_of::<htmlElemDesc>() as std::ffi::c_ulong)
+    while (i as usize)
+        < (::core::mem::size_of::<[htmlElemDesc; 92]>() as usize)
+            .wrapping_div(::core::mem::size_of::<htmlElemDesc>() as usize)
     {
         if xmlStrcasecmp(tag, html40ElementTable[i as usize].name as *mut xmlChar) == 0 {
             return &*html40ElementTable.as_ptr().offset(i as isize) as *const htmlElemDesc
                 as htmlElemDescPtr as *const htmlElemDesc;
         }
         i = i.wrapping_add(1);
-        i;
     }
     return 0 as *const htmlElemDesc;
 }
@@ -8028,7 +8033,6 @@ unsafe extern "C" fn htmlGetEndPriority(mut name: *const xmlChar) -> std::ffi::c
         && xmlStrEqual(htmlEndPriority[i as usize].name as *const xmlChar, name) == 0
     {
         i += 1;
-        i;
     }
     return htmlEndPriority[i as usize].priority;
 }
@@ -8039,7 +8043,7 @@ unsafe extern "C" fn htmlCheckAutoClose(
 ) -> std::ffi::c_int {
     let mut i: std::ffi::c_int = 0;
     let mut indx: std::ffi::c_int = 0;
-    let mut closed: *mut *const std::ffi::c_char = 0 as *mut *const std::ffi::c_char;
+    let mut closed: *mut *const std::ffi::c_char = NULL as *mut *const std::ffi::c_char;
     if htmlStartCloseIndexinitialized == 0 as std::ffi::c_int {
         htmlInitAutoClose();
     }
@@ -8053,17 +8057,14 @@ unsafe extern "C" fn htmlCheckAutoClose(
             break;
         }
         indx += 1;
-        indx;
     }
     i = closed.offset_from(htmlStartClose.as_ptr()) as std::ffi::c_long as std::ffi::c_int;
     i += 1;
-    i;
     while !(htmlStartClose[i as usize]).is_null() {
         if xmlStrEqual(htmlStartClose[i as usize] as *mut xmlChar, oldtag) != 0 {
             return 1 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     return 0 as std::ffi::c_int;
 }
@@ -8082,7 +8083,6 @@ unsafe extern "C" fn htmlAutoCloseOnClose(mut ctxt: htmlParserCtxtPtr, mut newta
             return;
         }
         i -= 1;
-        i;
     }
     if i < 0 as std::ffi::c_int {
         return;
@@ -8124,7 +8124,6 @@ unsafe extern "C" fn htmlAutoCloseOnEnd(mut ctxt: htmlParserCtxtPtr) {
         }
         htmlnamePop(ctxt);
         i -= 1;
-        i;
     }
 }
 #[c2rust::src_loc = "1401:1"]
@@ -8239,7 +8238,7 @@ unsafe extern "C" fn htmlCheckImplied(mut ctxt: htmlParserCtxtPtr, mut newtag: *
             ((*(*ctxt).sax).startElement).expect("non-null function pointer")(
                 (*ctxt).userData,
                 b"html\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                0 as *mut *const xmlChar,
+                NULL as *mut *const xmlChar,
             );
         }
     }
@@ -8291,7 +8290,7 @@ unsafe extern "C" fn htmlCheckImplied(mut ctxt: htmlParserCtxtPtr, mut newtag: *
             ((*(*ctxt).sax).startElement).expect("non-null function pointer")(
                 (*ctxt).userData,
                 b"head\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                0 as *mut *const xmlChar,
+                NULL as *mut *const xmlChar,
             );
         }
     } else if xmlStrEqual(
@@ -8327,7 +8326,6 @@ unsafe extern "C" fn htmlCheckImplied(mut ctxt: htmlParserCtxtPtr, mut newtag: *
                 return;
             }
             i += 1;
-            i;
         }
         htmlnamePush(
             ctxt,
@@ -8337,7 +8335,7 @@ unsafe extern "C" fn htmlCheckImplied(mut ctxt: htmlParserCtxtPtr, mut newtag: *
             ((*(*ctxt).sax).startElement).expect("non-null function pointer")(
                 (*ctxt).userData,
                 b"body\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                0 as *mut *const xmlChar,
+                NULL as *mut *const xmlChar,
             );
         }
     }
@@ -8367,7 +8365,7 @@ unsafe extern "C" fn htmlCheckParagraph(mut ctxt: htmlParserCtxtPtr) -> std::ffi
             ((*(*ctxt).sax).startElement).expect("non-null function pointer")(
                 (*ctxt).userData,
                 b"p\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                0 as *mut *const xmlChar,
+                NULL as *mut *const xmlChar,
             );
         }
         return 1 as std::ffi::c_int;
@@ -8394,13 +8392,12 @@ unsafe extern "C" fn htmlCheckParagraph(mut ctxt: htmlParserCtxtPtr) -> std::ffi
                 ((*(*ctxt).sax).startElement).expect("non-null function pointer")(
                     (*ctxt).userData,
                     b"p\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                    0 as *mut *const xmlChar,
+                    NULL as *mut *const xmlChar,
                 );
             }
             return 1 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     return 0 as std::ffi::c_int;
 }
@@ -8417,15 +8414,14 @@ pub unsafe extern "C" fn htmlIsScriptAttribute(mut name: *const xmlChar) -> std:
         return 0 as std::ffi::c_int;
     }
     i = 0 as std::ffi::c_uint;
-    while (i as std::ffi::c_ulong)
-        < (::core::mem::size_of::<[*const std::ffi::c_char; 18]>() as std::ffi::c_ulong)
-            .wrapping_div(::core::mem::size_of::<*const std::ffi::c_char>() as std::ffi::c_ulong)
+    while (i as usize)
+        < (::core::mem::size_of::<[*const std::ffi::c_char; 18]>() as usize)
+            .wrapping_div(::core::mem::size_of::<*const std::ffi::c_char>() as usize)
     {
         if xmlStrEqual(name, htmlScriptAttributes[i as usize] as *const xmlChar) != 0 {
             return 1 as std::ffi::c_int;
         }
         i = i.wrapping_add(1);
-        i;
     }
     return 0 as std::ffi::c_int;
 }
@@ -10640,16 +10636,15 @@ static mut html40EntitiesTable: [htmlEntityDesc; 253] = [
 pub unsafe extern "C" fn htmlEntityLookup(mut name: *const xmlChar) -> *const htmlEntityDesc {
     let mut i: std::ffi::c_uint = 0;
     i = 0 as std::ffi::c_uint;
-    while (i as std::ffi::c_ulong)
-        < (::core::mem::size_of::<[htmlEntityDesc; 253]>() as std::ffi::c_ulong)
-            .wrapping_div(::core::mem::size_of::<htmlEntityDesc>() as std::ffi::c_ulong)
+    while (i as usize)
+        < (::core::mem::size_of::<[htmlEntityDesc; 253]>() as usize)
+            .wrapping_div(::core::mem::size_of::<htmlEntityDesc>() as usize)
     {
         if xmlStrEqual(name, html40EntitiesTable[i as usize].name as *mut xmlChar) != 0 {
             return &*html40EntitiesTable.as_ptr().offset(i as isize) as *const htmlEntityDesc
                 as htmlEntityDescPtr as *const htmlEntityDesc;
         }
         i = i.wrapping_add(1);
-        i;
     }
     return 0 as *const htmlEntityDesc;
 }
@@ -10660,9 +10655,9 @@ pub unsafe extern "C" fn htmlEntityValueLookup(
 ) -> *const htmlEntityDesc {
     let mut i: std::ffi::c_uint = 0;
     i = 0 as std::ffi::c_uint;
-    while (i as std::ffi::c_ulong)
-        < (::core::mem::size_of::<[htmlEntityDesc; 253]>() as std::ffi::c_ulong)
-            .wrapping_div(::core::mem::size_of::<htmlEntityDesc>() as std::ffi::c_ulong)
+    while (i as usize)
+        < (::core::mem::size_of::<[htmlEntityDesc; 253]>() as usize)
+            .wrapping_div(::core::mem::size_of::<htmlEntityDesc>() as usize)
     {
         if html40EntitiesTable[i as usize].value >= value {
             if html40EntitiesTable[i as usize].value > value {
@@ -10672,7 +10667,6 @@ pub unsafe extern "C" fn htmlEntityValueLookup(
                 as htmlEntityDescPtr as *const htmlEntityDesc;
         } else {
             i = i.wrapping_add(1);
-            i;
         }
     }
     return 0 as *const htmlEntityDesc;
@@ -10743,7 +10737,6 @@ pub unsafe extern "C" fn UTF8ToHtml(
             c <<= 6 as std::ffi::c_int;
             c |= d & 0x3f as std::ffi::c_uint;
             trailing -= 1;
-            trailing;
         }
         if c < 0x80 as std::ffi::c_uint {
             if out.offset(1 as std::ffi::c_int as isize) >= outend as *mut std::ffi::c_uchar {
@@ -10937,16 +10930,17 @@ unsafe extern "C" fn htmlNewInputStream(mut ctxt: htmlParserCtxtPtr) -> htmlPars
         0 as std::ffi::c_int,
         ::core::mem::size_of::<htmlParserInput>() as size_t,
     );
-    (*input).filename = 0 as *const std::ffi::c_char;
-    (*input).directory = 0 as *const std::ffi::c_char;
-    (*input).base = 0 as *const xmlChar;
-    (*input).cur = 0 as *const xmlChar;
-    (*input).buf = 0 as xmlParserInputBufferPtr;
+    (*input).filename = NULL as *const std::ffi::c_char;
+    (*input).directory = NULL as *const std::ffi::c_char;
+    (*input).base = NULL as *const xmlChar;
+    (*input).cur = NULL as *const xmlChar;
+    (*input).buf = NULL as xmlParserInputBufferPtr;
     (*input).line = 1 as std::ffi::c_int;
     (*input).col = 1 as std::ffi::c_int;
-    (*input).buf = 0 as xmlParserInputBufferPtr;
-    (*input).free = None;
-    (*input).version = 0 as *const xmlChar;
+    (*input).buf = NULL as xmlParserInputBufferPtr;
+    (*input).free =
+        ::core::mem::transmute::<libc::intptr_t, xmlParserInputDeallocate>(NULL as libc::intptr_t);
+    (*input).version = NULL as *const xmlChar;
     (*input).consumed = 0 as std::ffi::c_ulong;
     (*input).length = 0 as std::ffi::c_int;
     return input;
@@ -11027,7 +11021,6 @@ unsafe extern "C" fn areBlanks(
             return 0 as std::ffi::c_int;
         }
         j += 1;
-        j;
     }
     if *(*(*ctxt).input).cur as std::ffi::c_int == 0 as std::ffi::c_int {
         return 1 as std::ffi::c_int;
@@ -11093,35 +11086,27 @@ unsafe extern "C" fn areBlanks(
             return 0 as std::ffi::c_int;
         }
         i = 0 as std::ffi::c_uint;
-        while
-            (i as std::ffi::c_ulong)
-                < (::core::mem::size_of::<[*const std::ffi::c_char; 53]>() as std::ffi::c_ulong)
-                    .wrapping_div(
-                        ::core::mem::size_of::<*const std::ffi::c_char>() as std::ffi::c_ulong
-                    )
+        while (i as usize)
+            < (::core::mem::size_of::<[*const std::ffi::c_char; 53]>() as usize)
+                .wrapping_div(::core::mem::size_of::<*const std::ffi::c_char>() as usize)
         {
             if xmlStrEqual((*ctxt).name, allowPCData[i as usize] as *mut xmlChar) != 0 {
                 return 0 as std::ffi::c_int;
             }
             i = i.wrapping_add(1);
-            i;
         }
     } else if xmlNodeIsText(lastChild as *const xmlNode) != 0 {
         return 0 as std::ffi::c_int;
     } else {
         i = 0 as std::ffi::c_uint;
-        while
-            (i as std::ffi::c_ulong)
-                < (::core::mem::size_of::<[*const std::ffi::c_char; 53]>() as std::ffi::c_ulong)
-                    .wrapping_div(
-                        ::core::mem::size_of::<*const std::ffi::c_char>() as std::ffi::c_ulong
-                    )
+        while (i as usize)
+            < (::core::mem::size_of::<[*const std::ffi::c_char; 53]>() as usize)
+                .wrapping_div(::core::mem::size_of::<*const std::ffi::c_char>() as usize)
         {
             if xmlStrEqual((*lastChild).name, allowPCData[i as usize] as *mut xmlChar) != 0 {
                 return 0 as std::ffi::c_int;
             }
             i = i.wrapping_add(1);
-            i;
         }
     }
     return 1 as std::ffi::c_int;
@@ -11137,7 +11122,7 @@ pub unsafe extern "C" fn htmlNewDocNoDtD(
         as xmlDocPtr;
     if cur.is_null() {
         htmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"HTML document creation failed\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as htmlDocPtr;
@@ -11148,19 +11133,19 @@ pub unsafe extern "C" fn htmlNewDocNoDtD(
         ::core::mem::size_of::<xmlDoc>() as size_t,
     );
     (*cur).type_0 = XML_HTML_DOCUMENT_NODE;
-    (*cur).version = 0 as *const xmlChar;
-    (*cur).intSubset = 0 as *mut _xmlDtd;
+    (*cur).version = NULL as *const xmlChar;
+    (*cur).intSubset = NULL as *mut _xmlDtd;
     (*cur).doc = cur as *mut _xmlDoc;
-    (*cur).name = 0 as *mut std::ffi::c_char;
-    (*cur).children = 0 as *mut _xmlNode;
-    (*cur).extSubset = 0 as *mut _xmlDtd;
-    (*cur).oldNs = 0 as *mut _xmlNs;
-    (*cur).encoding = 0 as *const xmlChar;
+    (*cur).name = NULL as *mut std::ffi::c_char;
+    (*cur).children = NULL as *mut _xmlNode;
+    (*cur).extSubset = NULL as *mut _xmlDtd;
+    (*cur).oldNs = NULL as *mut _xmlNs;
+    (*cur).encoding = NULL as *const xmlChar;
     (*cur).standalone = 1 as std::ffi::c_int;
     (*cur).compression = 0 as std::ffi::c_int;
-    (*cur).ids = 0 as *mut std::ffi::c_void;
-    (*cur).refs = 0 as *mut std::ffi::c_void;
-    (*cur)._private = 0 as *mut std::ffi::c_void;
+    (*cur).ids = NULL as *mut std::ffi::c_void;
+    (*cur).refs = NULL as *mut std::ffi::c_void;
+    (*cur)._private = NULL as *mut std::ffi::c_void;
     (*cur).charset = XML_CHAR_ENCODING_UTF8 as std::ffi::c_int;
     (*cur).properties = XML_DOC_HTML as std::ffi::c_int | XML_DOC_USERBUILT as std::ffi::c_int;
     if !ExternalID.is_null() || !URI.is_null() {
@@ -11224,7 +11209,6 @@ unsafe extern "C" fn htmlParseHTMLName(mut ctxt: htmlParserCtxtPtr) -> *const xm
             loc[i as usize] = *(*(*ctxt).input).cur as std::ffi::c_int as xmlChar;
         }
         i += 1;
-        i;
         xmlNextChar(ctxt as xmlParserCtxtPtr);
     }
     return xmlDictLookup((*ctxt).dict, loc.as_mut_ptr(), i);
@@ -11290,7 +11274,6 @@ unsafe extern "C" fn htmlParseHTMLName_nonInvasive(mut ctxt: htmlParserCtxtPtr) 
             loc[i as usize] = *((*(*ctxt).input).cur).offset((1 as std::ffi::c_int + i) as isize);
         }
         i += 1;
-        i;
     }
     return xmlDictLookup((*ctxt).dict, loc.as_mut_ptr(), i);
 }
@@ -11301,9 +11284,9 @@ unsafe extern "C" fn htmlParseName(mut ctxt: htmlParserCtxtPtr) -> *const xmlCha
     let mut count: std::ffi::c_int = 0 as std::ffi::c_int;
     if (*ctxt).progressive == 0 as std::ffi::c_int
         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-            < 250 as std::ffi::c_long
+            < INPUT_CHUNK as std::ffi::c_long
     {
-        xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+        xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
     }
     in_0 = (*(*ctxt).input).cur;
     if *in_0 as std::ffi::c_int >= 0x61 as std::ffi::c_int
@@ -11314,7 +11297,6 @@ unsafe extern "C" fn htmlParseName(mut ctxt: htmlParserCtxtPtr) -> *const xmlCha
         || *in_0 as std::ffi::c_int == ':' as i32
     {
         in_0 = in_0.offset(1);
-        in_0;
         while *in_0 as std::ffi::c_int >= 0x61 as std::ffi::c_int
             && *in_0 as std::ffi::c_int <= 0x7a as std::ffi::c_int
             || *in_0 as std::ffi::c_int >= 0x41 as std::ffi::c_int
@@ -11327,7 +11309,6 @@ unsafe extern "C" fn htmlParseName(mut ctxt: htmlParserCtxtPtr) -> *const xmlCha
             || *in_0 as std::ffi::c_int == '.' as i32
         {
             in_0 = in_0.offset(1);
-            in_0;
         }
         if in_0 == (*(*ctxt).input).end {
             return 0 as *const xmlChar;
@@ -11354,9 +11335,9 @@ unsafe extern "C" fn htmlParseNameComplex(mut ctxt: xmlParserCtxtPtr) -> *const 
     let mut base: *const xmlChar = (*(*ctxt).input).base;
     if (*ctxt).progressive == 0 as std::ffi::c_int
         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-            < 250 as std::ffi::c_long
+            < INPUT_CHUNK as std::ffi::c_long
     {
-        xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+        xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
     }
     c = htmlCurrentChar(ctxt, &mut l);
     if c == ' ' as i32
@@ -11430,24 +11411,21 @@ unsafe extern "C" fn htmlParseNameComplex(mut ctxt: xmlParserCtxtPtr) -> *const 
             count = 0 as std::ffi::c_int;
             if (*ctxt).progressive == 0 as std::ffi::c_int
                 && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                    < 250 as std::ffi::c_long
+                    < INPUT_CHUNK as std::ffi::c_long
             {
-                xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
             }
         }
         len += l;
         if *(*(*ctxt).input).cur as std::ffi::c_int == '\n' as i32 {
             (*(*ctxt).input).line += 1;
-            (*(*ctxt).input).line;
             (*(*ctxt).input).col = 1 as std::ffi::c_int;
         } else {
             (*(*ctxt).input).col += 1;
-            (*(*ctxt).input).col;
         }
         (*ctxt).token = 0 as std::ffi::c_int;
         (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(l as isize);
         (*ctxt).nbChars += 1;
-        (*ctxt).nbChars;
         c = htmlCurrentChar(ctxt, &mut l);
         if (*(*ctxt).input).base != base {
             return htmlParseNameComplex(ctxt);
@@ -11460,8 +11438,8 @@ unsafe extern "C" fn htmlParseNameComplex(mut ctxt: xmlParserCtxtPtr) -> *const 
             ctxt,
             XML_ERR_INTERNAL_ERROR,
             b"unexpected change of input buffer\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as *const xmlChar;
     }
@@ -11476,11 +11454,11 @@ unsafe extern "C" fn htmlParseHTMLAttribute(
     mut ctxt: htmlParserCtxtPtr,
     stop: xmlChar,
 ) -> *mut xmlChar {
-    let mut buffer: *mut xmlChar = 0 as *mut xmlChar;
+    let mut buffer: *mut xmlChar = NULL as *mut xmlChar;
     let mut buffer_size: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut out: *mut xmlChar = 0 as *mut xmlChar;
-    let mut name: *const xmlChar = 0 as *const xmlChar;
-    let mut cur: *const xmlChar = 0 as *const xmlChar;
+    let mut out: *mut xmlChar = NULL as *mut xmlChar;
+    let mut name: *const xmlChar = NULL as *const xmlChar;
+    let mut cur: *const xmlChar = NULL as *const xmlChar;
     let mut ent: *const htmlEntityDesc = 0 as *const htmlEntityDesc;
     buffer_size = HTML_PARSER_BUFFER_SIZE;
     buffer = xmlMallocAtomic.expect("non-null function pointer")(
@@ -11779,9 +11757,9 @@ pub unsafe extern "C" fn htmlParseEntityRef(
     mut str: *mut *const xmlChar,
 ) -> *const htmlEntityDesc {
     let mut name: *const xmlChar = 0 as *const xmlChar;
-    let mut ent: *const htmlEntityDesc = 0 as *const htmlEntityDesc;
+    let mut ent: *const htmlEntityDesc = NULL as *const htmlEntityDesc;
     if !str.is_null() {
-        *str = 0 as *const xmlChar;
+        *str = NULL as *const xmlChar;
     }
     if ctxt.is_null() || ((*ctxt).input).is_null() {
         return 0 as *const htmlEntityDesc;
@@ -11794,15 +11772,15 @@ pub unsafe extern "C" fn htmlParseEntityRef(
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_NAME_REQUIRED,
                 b"htmlParseEntityRef: no name\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             if (*ctxt).progressive == 0 as std::ffi::c_int
                 && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                    < 250 as std::ffi::c_long
+                    < INPUT_CHUNK as std::ffi::c_long
             {
-                xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
             }
             if *(*(*ctxt).input).cur as std::ffi::c_int == ';' as i32 {
                 if !str.is_null() {
@@ -11818,8 +11796,8 @@ pub unsafe extern "C" fn htmlParseEntityRef(
                     XML_ERR_ENTITYREF_SEMICOL_MISSING,
                     b"htmlParseEntityRef: expecting ';'\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 if !str.is_null() {
                     *str = name;
@@ -11831,7 +11809,7 @@ pub unsafe extern "C" fn htmlParseEntityRef(
 }
 #[c2rust::src_loc = "2745:1"]
 unsafe extern "C" fn htmlParseAttValue(mut ctxt: htmlParserCtxtPtr) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if *(*(*ctxt).input).cur as std::ffi::c_int == '"' as i32 {
         xmlNextChar(ctxt as xmlParserCtxtPtr);
         ret = htmlParseHTMLAttribute(ctxt, '"' as i32 as xmlChar);
@@ -11840,8 +11818,8 @@ unsafe extern "C" fn htmlParseAttValue(mut ctxt: htmlParserCtxtPtr) -> *mut xmlC
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_ATTRIBUTE_NOT_FINISHED,
                 b"AttValue: \" expected\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             xmlNextChar(ctxt as xmlParserCtxtPtr);
@@ -11854,8 +11832,8 @@ unsafe extern "C" fn htmlParseAttValue(mut ctxt: htmlParserCtxtPtr) -> *mut xmlC
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_ATTRIBUTE_NOT_FINISHED,
                 b"AttValue: ' expected\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             xmlNextChar(ctxt as xmlParserCtxtPtr);
@@ -11867,8 +11845,8 @@ unsafe extern "C" fn htmlParseAttValue(mut ctxt: htmlParserCtxtPtr) -> *mut xmlC
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_ATTRIBUTE_WITHOUT_VALUE,
                 b"AttValue: no value found\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
     }
@@ -11878,7 +11856,7 @@ unsafe extern "C" fn htmlParseAttValue(mut ctxt: htmlParserCtxtPtr) -> *mut xmlC
 unsafe extern "C" fn htmlParseSystemLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut xmlChar {
     let mut len: size_t = 0 as size_t;
     let mut startPosition: size_t = 0 as size_t;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if *(*(*ctxt).input).cur as std::ffi::c_int == '"' as i32 {
         xmlNextChar(ctxt as xmlParserCtxtPtr);
         if (*(*ctxt).input).cur < (*(*ctxt).input).base {
@@ -11894,7 +11872,6 @@ unsafe extern "C" fn htmlParseSystemLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut
         {
             xmlNextChar(ctxt as xmlParserCtxtPtr);
             len = len.wrapping_add(1);
-            len;
         }
         if !(0x9 as std::ffi::c_int <= *(*(*ctxt).input).cur as std::ffi::c_int
             && *(*(*ctxt).input).cur as std::ffi::c_int <= 0xa as std::ffi::c_int
@@ -11905,8 +11882,8 @@ unsafe extern "C" fn htmlParseSystemLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_LITERAL_NOT_FINISHED,
                 b"Unfinished SystemLiteral\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             ret = xmlStrndup(
@@ -11930,7 +11907,6 @@ unsafe extern "C" fn htmlParseSystemLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut
         {
             xmlNextChar(ctxt as xmlParserCtxtPtr);
             len = len.wrapping_add(1);
-            len;
         }
         if !(0x9 as std::ffi::c_int <= *(*(*ctxt).input).cur as std::ffi::c_int
             && *(*(*ctxt).input).cur as std::ffi::c_int <= 0xa as std::ffi::c_int
@@ -11941,8 +11917,8 @@ unsafe extern "C" fn htmlParseSystemLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_LITERAL_NOT_FINISHED,
                 b"Unfinished SystemLiteral\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             ret = xmlStrndup(
@@ -11956,8 +11932,8 @@ unsafe extern "C" fn htmlParseSystemLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut
             ctxt as xmlParserCtxtPtr,
             XML_ERR_LITERAL_NOT_STARTED,
             b" or ' expected\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     return ret;
@@ -11966,7 +11942,7 @@ unsafe extern "C" fn htmlParseSystemLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut
 unsafe extern "C" fn htmlParsePubidLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut xmlChar {
     let mut len: size_t = 0 as size_t;
     let mut startPosition: size_t = 0 as size_t;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if *(*(*ctxt).input).cur as std::ffi::c_int == '"' as i32 {
         xmlNextChar(ctxt as xmlParserCtxtPtr);
         if (*(*ctxt).input).cur < (*(*ctxt).input).base {
@@ -11976,7 +11952,6 @@ unsafe extern "C" fn htmlParsePubidLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut 
             ((*(*ctxt).input).cur).offset_from((*(*ctxt).input).base) as std::ffi::c_long as size_t;
         while xmlIsPubidChar_tab[*(*(*ctxt).input).cur as std::ffi::c_int as usize] != 0 {
             len = len.wrapping_add(1);
-            len;
             xmlNextChar(ctxt as xmlParserCtxtPtr);
         }
         if *(*(*ctxt).input).cur as std::ffi::c_int != '"' as i32 {
@@ -11984,8 +11959,8 @@ unsafe extern "C" fn htmlParsePubidLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut 
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_LITERAL_NOT_FINISHED,
                 b"Unfinished PubidLiteral\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             ret = xmlStrndup(
@@ -12007,7 +11982,6 @@ unsafe extern "C" fn htmlParsePubidLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut 
             && *(*(*ctxt).input).cur as std::ffi::c_int != '\'' as i32
         {
             len = len.wrapping_add(1);
-            len;
             xmlNextChar(ctxt as xmlParserCtxtPtr);
         }
         if *(*(*ctxt).input).cur as std::ffi::c_int != '\'' as i32 {
@@ -12015,8 +11989,8 @@ unsafe extern "C" fn htmlParsePubidLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut 
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_LITERAL_NOT_FINISHED,
                 b"Unfinished PubidLiteral\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             ret = xmlStrndup(
@@ -12030,8 +12004,8 @@ unsafe extern "C" fn htmlParsePubidLiteral(mut ctxt: htmlParserCtxtPtr) -> *mut 
             ctxt as xmlParserCtxtPtr,
             XML_ERR_LITERAL_NOT_STARTED,
             b"PubidLiteral \" or ' expected\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     return ret;
@@ -12043,9 +12017,9 @@ unsafe extern "C" fn htmlParseScript(mut ctxt: htmlParserCtxtPtr) {
     let mut cur: std::ffi::c_int = 0;
     let mut l: std::ffi::c_int = 0;
     if ((*(*ctxt).input).cur).offset_from((*(*ctxt).input).base) as std::ffi::c_long
-        > (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+        > (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-            < (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+            < (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
     {
         xmlParserInputShrink((*ctxt).input);
     }
@@ -12072,7 +12046,7 @@ unsafe extern "C" fn htmlParseScript(mut ctxt: htmlParserCtxtPtr) {
                         XML_ERR_TAG_NAME_MISMATCH,
                         b"Element %s embeds close tag\n\0" as *const u8 as *const std::ffi::c_char,
                         (*ctxt).name,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
             } else if *((*(*ctxt).input).cur).offset(2 as std::ffi::c_int as isize)
@@ -12114,22 +12088,19 @@ unsafe extern "C" fn htmlParseScript(mut ctxt: htmlParserCtxtPtr) {
         }
         if (*ctxt).progressive == 0 as std::ffi::c_int
             && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                < 250 as std::ffi::c_long
+                < INPUT_CHUNK as std::ffi::c_long
         {
-            xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+            xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
         }
         if *(*(*ctxt).input).cur as std::ffi::c_int == '\n' as i32 {
             (*(*ctxt).input).line += 1;
-            (*(*ctxt).input).line;
             (*(*ctxt).input).col = 1 as std::ffi::c_int;
         } else {
             (*(*ctxt).input).col += 1;
-            (*(*ctxt).input).col;
         }
         (*ctxt).token = 0 as std::ffi::c_int;
         (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(l as isize);
         (*ctxt).nbChars += 1;
-        (*ctxt).nbChars;
         cur = htmlCurrentChar(ctxt as xmlParserCtxtPtr, &mut l);
     }
     if !(0x9 as std::ffi::c_int <= cur && cur <= 0xa as std::ffi::c_int
@@ -12179,9 +12150,9 @@ unsafe extern "C" fn htmlParseCharDataInternal(
         buf[fresh37 as usize] = readahead as xmlChar;
     }
     if ((*(*ctxt).input).cur).offset_from((*(*ctxt).input).base) as std::ffi::c_long
-        > (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+        > (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-            < (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+            < (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
     {
         xmlParserInputShrink((*ctxt).input);
     }
@@ -12247,48 +12218,44 @@ unsafe extern "C" fn htmlParseCharDataInternal(
         }
         if *(*(*ctxt).input).cur as std::ffi::c_int == '\n' as i32 {
             (*(*ctxt).input).line += 1;
-            (*(*ctxt).input).line;
             (*(*ctxt).input).col = 1 as std::ffi::c_int;
         } else {
             (*(*ctxt).input).col += 1;
-            (*(*ctxt).input).col;
         }
         (*ctxt).token = 0 as std::ffi::c_int;
         (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(l as isize);
         (*ctxt).nbChars += 1;
-        (*ctxt).nbChars;
         chunk += 1;
-        chunk;
         if chunk > HTML_PARSER_BUFFER_SIZE {
             chunk = 0 as std::ffi::c_int;
             if ((*(*ctxt).input).cur).offset_from((*(*ctxt).input).base) as std::ffi::c_long
-                > (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+                > (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
                 && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                    < (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+                    < (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
             {
                 xmlParserInputShrink((*ctxt).input);
             }
             if (*ctxt).progressive == 0 as std::ffi::c_int
                 && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                    < 250 as std::ffi::c_long
+                    < INPUT_CHUNK as std::ffi::c_long
             {
-                xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
             }
         }
         cur = htmlCurrentChar(ctxt as xmlParserCtxtPtr, &mut l);
         if cur == 0 as std::ffi::c_int {
             if ((*(*ctxt).input).cur).offset_from((*(*ctxt).input).base) as std::ffi::c_long
-                > (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+                > (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
                 && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                    < (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+                    < (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
             {
                 xmlParserInputShrink((*ctxt).input);
             }
             if (*ctxt).progressive == 0 as std::ffi::c_int
                 && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                    < 250 as std::ffi::c_long
+                    < INPUT_CHUNK as std::ffi::c_long
             {
-                xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
             }
             cur = htmlCurrentChar(ctxt as xmlParserCtxtPtr, &mut l);
         }
@@ -12336,10 +12303,10 @@ unsafe extern "C" fn htmlParseExternalID(
     mut ctxt: htmlParserCtxtPtr,
     mut publicID: *mut *mut xmlChar,
 ) -> *mut xmlChar {
-    let mut URI: *mut xmlChar = 0 as *mut xmlChar;
+    let mut URI: *mut xmlChar = NULL as *mut xmlChar;
     if ({
         let mut __res: std::ffi::c_int = 0;
-        if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+        if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
             if 0 != 0 {
                 let mut __c: std::ffi::c_int = *(*(*ctxt).input).cur as std::ffi::c_int;
                 __res = (if __c < -(128 as std::ffi::c_int) || __c > 255 as std::ffi::c_int {
@@ -12359,7 +12326,7 @@ unsafe extern "C" fn htmlParseExternalID(
     }) == 'S' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(1 as std::ffi::c_int as isize)
@@ -12385,7 +12352,7 @@ unsafe extern "C" fn htmlParseExternalID(
         }) == 'Y' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(2 as std::ffi::c_int as isize)
@@ -12411,7 +12378,7 @@ unsafe extern "C" fn htmlParseExternalID(
         }) == 'S' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(3 as std::ffi::c_int as isize)
@@ -12437,7 +12404,7 @@ unsafe extern "C" fn htmlParseExternalID(
         }) == 'T' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(4 as std::ffi::c_int as isize)
@@ -12463,7 +12430,7 @@ unsafe extern "C" fn htmlParseExternalID(
         }) == 'E' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(5 as std::ffi::c_int as isize)
@@ -12500,8 +12467,8 @@ unsafe extern "C" fn htmlParseExternalID(
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_SPACE_REQUIRED,
                 b"Space required after 'SYSTEM'\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         htmlSkipBlankChars(ctxt as xmlParserCtxtPtr);
@@ -12511,13 +12478,13 @@ unsafe extern "C" fn htmlParseExternalID(
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_URI_REQUIRED,
                 b"htmlParseExternalID: SYSTEM, no URI\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
     } else if ({
         let mut __res: std::ffi::c_int = 0;
-        if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+        if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
             if 0 != 0 {
                 let mut __c: std::ffi::c_int = *(*(*ctxt).input).cur as std::ffi::c_int;
                 __res = (if __c < -(128 as std::ffi::c_int) || __c > 255 as std::ffi::c_int {
@@ -12537,7 +12504,7 @@ unsafe extern "C" fn htmlParseExternalID(
     }) == 'P' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(1 as std::ffi::c_int as isize)
@@ -12563,7 +12530,7 @@ unsafe extern "C" fn htmlParseExternalID(
         }) == 'U' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(2 as std::ffi::c_int as isize)
@@ -12589,7 +12556,7 @@ unsafe extern "C" fn htmlParseExternalID(
         }) == 'B' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(3 as std::ffi::c_int as isize)
@@ -12615,7 +12582,7 @@ unsafe extern "C" fn htmlParseExternalID(
         }) == 'L' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(4 as std::ffi::c_int as isize)
@@ -12641,7 +12608,7 @@ unsafe extern "C" fn htmlParseExternalID(
         }) == 'I' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(5 as std::ffi::c_int as isize)
@@ -12678,8 +12645,8 @@ unsafe extern "C" fn htmlParseExternalID(
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_SPACE_REQUIRED,
                 b"Space required after 'PUBLIC'\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         htmlSkipBlankChars(ctxt as xmlParserCtxtPtr);
@@ -12690,8 +12657,8 @@ unsafe extern "C" fn htmlParseExternalID(
                 XML_ERR_PUBID_REQUIRED,
                 b"htmlParseExternalID: PUBLIC, no Public Identifier\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         htmlSkipBlankChars(ctxt as xmlParserCtxtPtr);
@@ -12705,7 +12672,7 @@ unsafe extern "C" fn htmlParseExternalID(
 }
 #[c2rust::src_loc = "3180:1"]
 unsafe extern "C" fn htmlParsePI(mut ctxt: htmlParserCtxtPtr) {
-    let mut buf: *mut xmlChar = 0 as *mut xmlChar;
+    let mut buf: *mut xmlChar = NULL as *mut xmlChar;
     let mut len: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut size: std::ffi::c_int = HTML_PARSER_BUFFER_SIZE;
     let mut cur: std::ffi::c_int = 0;
@@ -12727,9 +12694,9 @@ unsafe extern "C" fn htmlParsePI(mut ctxt: htmlParserCtxtPtr) {
         (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(2 as std::ffi::c_int as isize);
         (*(*ctxt).input).col += 2 as std::ffi::c_int;
         if ((*(*ctxt).input).cur).offset_from((*(*ctxt).input).base) as std::ffi::c_long
-            > (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+            > (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
             && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                < (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+                < (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
         {
             xmlParserInputShrink((*ctxt).input);
         }
@@ -12751,7 +12718,7 @@ unsafe extern "C" fn htmlParsePI(mut ctxt: htmlParserCtxtPtr) {
                     ((*(*ctxt).sax).processingInstruction).expect("non-null function pointer")(
                         (*ctxt).userData,
                         target,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
                 (*ctxt).instate = state;
@@ -12761,7 +12728,7 @@ unsafe extern "C" fn htmlParsePI(mut ctxt: htmlParserCtxtPtr) {
                 (size as size_t).wrapping_mul(::core::mem::size_of::<xmlChar>() as size_t),
             ) as *mut xmlChar;
             if buf.is_null() {
-                htmlErrMemory(ctxt as xmlParserCtxtPtr, 0 as *const std::ffi::c_char);
+                htmlErrMemory(ctxt as xmlParserCtxtPtr, NULL as *const std::ffi::c_char);
                 (*ctxt).instate = state;
                 return;
             }
@@ -12779,7 +12746,7 @@ unsafe extern "C" fn htmlParsePI(mut ctxt: htmlParserCtxtPtr) {
                     XML_ERR_SPACE_REQUIRED,
                     b"ParsePI: PI %s space expected\n\0" as *const u8 as *const std::ffi::c_char,
                     target,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             htmlSkipBlankChars(ctxt as xmlParserCtxtPtr);
@@ -12804,7 +12771,7 @@ unsafe extern "C" fn htmlParsePI(mut ctxt: htmlParserCtxtPtr) {
                         (size as size_t).wrapping_mul(::core::mem::size_of::<xmlChar>() as size_t),
                     ) as *mut xmlChar;
                     if tmp.is_null() {
-                        htmlErrMemory(ctxt as xmlParserCtxtPtr, 0 as *const std::ffi::c_char);
+                        htmlErrMemory(ctxt as xmlParserCtxtPtr, NULL as *const std::ffi::c_char);
                         xmlFree.expect("non-null function pointer")(buf as *mut std::ffi::c_void);
                         (*ctxt).instate = state;
                         return;
@@ -12812,14 +12779,13 @@ unsafe extern "C" fn htmlParsePI(mut ctxt: htmlParserCtxtPtr) {
                     buf = tmp;
                 }
                 count += 1;
-                count;
                 if count > 50 as std::ffi::c_int {
                     if (*ctxt).progressive == 0 as std::ffi::c_int
                         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur)
                             as std::ffi::c_long)
-                            < 250 as std::ffi::c_long
+                            < INPUT_CHUNK as std::ffi::c_long
                     {
-                        xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                        xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                     }
                     count = 0 as std::ffi::c_int;
                 }
@@ -12832,32 +12798,29 @@ unsafe extern "C" fn htmlParsePI(mut ctxt: htmlParserCtxtPtr) {
                 }
                 if *(*(*ctxt).input).cur as std::ffi::c_int == '\n' as i32 {
                     (*(*ctxt).input).line += 1;
-                    (*(*ctxt).input).line;
                     (*(*ctxt).input).col = 1 as std::ffi::c_int;
                 } else {
                     (*(*ctxt).input).col += 1;
-                    (*(*ctxt).input).col;
                 }
                 (*ctxt).token = 0 as std::ffi::c_int;
                 (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(l as isize);
                 (*ctxt).nbChars += 1;
-                (*ctxt).nbChars;
                 cur = htmlCurrentChar(ctxt as xmlParserCtxtPtr, &mut l);
                 if cur == 0 as std::ffi::c_int {
                     if ((*(*ctxt).input).cur).offset_from((*(*ctxt).input).base) as std::ffi::c_long
-                        > (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+                        > (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
                         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur)
                             as std::ffi::c_long)
-                            < (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+                            < (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
                     {
                         xmlParserInputShrink((*ctxt).input);
                     }
                     if (*ctxt).progressive == 0 as std::ffi::c_int
                         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur)
                             as std::ffi::c_long)
-                            < 250 as std::ffi::c_long
+                            < INPUT_CHUNK as std::ffi::c_long
                     {
-                        xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                        xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                     }
                     cur = htmlCurrentChar(ctxt as xmlParserCtxtPtr, &mut l);
                 }
@@ -12869,7 +12832,7 @@ unsafe extern "C" fn htmlParsePI(mut ctxt: htmlParserCtxtPtr) {
                     XML_ERR_PI_NOT_FINISHED,
                     b"ParsePI: PI %s never end ...\n\0" as *const u8 as *const std::ffi::c_char,
                     target,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else {
                 (*ctxt).nbChars += 1 as std::ffi::c_long;
@@ -12892,8 +12855,8 @@ unsafe extern "C" fn htmlParsePI(mut ctxt: htmlParserCtxtPtr) {
                 ctxt as xmlParserCtxtPtr,
                 XML_ERR_PI_NOT_STARTED,
                 b"PI is not started correctly\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         (*ctxt).instate = state;
@@ -12901,7 +12864,7 @@ unsafe extern "C" fn htmlParsePI(mut ctxt: htmlParserCtxtPtr) {
 }
 #[c2rust::src_loc = "3291:1"]
 unsafe extern "C" fn htmlParseComment(mut ctxt: htmlParserCtxtPtr) {
-    let mut buf: *mut xmlChar = 0 as *mut xmlChar;
+    let mut buf: *mut xmlChar = NULL as *mut xmlChar;
     let mut len: std::ffi::c_int = 0;
     let mut size: std::ffi::c_int = HTML_PARSER_BUFFER_SIZE;
     let mut q: std::ffi::c_int = 0;
@@ -12928,9 +12891,9 @@ unsafe extern "C" fn htmlParseComment(mut ctxt: htmlParserCtxtPtr) {
     state = (*ctxt).instate;
     (*ctxt).instate = XML_PARSER_COMMENT;
     if ((*(*ctxt).input).cur).offset_from((*(*ctxt).input).base) as std::ffi::c_long
-        > (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+        > (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-            < (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+            < (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
     {
         xmlParserInputShrink((*ctxt).input);
     }
@@ -12964,16 +12927,13 @@ unsafe extern "C" fn htmlParseComment(mut ctxt: htmlParserCtxtPtr) {
     {
         if *(*(*ctxt).input).cur as std::ffi::c_int == '\n' as i32 {
             (*(*ctxt).input).line += 1;
-            (*(*ctxt).input).line;
             (*(*ctxt).input).col = 1 as std::ffi::c_int;
         } else {
             (*(*ctxt).input).col += 1;
-            (*(*ctxt).input).col;
         }
         (*ctxt).token = 0 as std::ffi::c_int;
         (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(ql as isize);
         (*ctxt).nbChars += 1;
-        (*ctxt).nbChars;
         r = htmlCurrentChar(ctxt as xmlParserCtxtPtr, &mut rl);
         if !(if r < 0x100 as std::ffi::c_int {
             (0x9 as std::ffi::c_int <= r && r <= 0xa as std::ffi::c_int
@@ -12988,16 +12948,13 @@ unsafe extern "C" fn htmlParseComment(mut ctxt: htmlParserCtxtPtr) {
         {
             if *(*(*ctxt).input).cur as std::ffi::c_int == '\n' as i32 {
                 (*(*ctxt).input).line += 1;
-                (*(*ctxt).input).line;
                 (*(*ctxt).input).col = 1 as std::ffi::c_int;
             } else {
                 (*(*ctxt).input).col += 1;
-                (*(*ctxt).input).col;
             }
             (*ctxt).token = 0 as std::ffi::c_int;
             (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(rl as isize);
             (*ctxt).nbChars += 1;
-            (*ctxt).nbChars;
             cur = htmlCurrentChar(ctxt as xmlParserCtxtPtr, &mut l);
             while (if cur < 0x100 as std::ffi::c_int {
                 (0x9 as std::ffi::c_int <= cur && cur <= 0xa as std::ffi::c_int
@@ -13042,32 +12999,29 @@ unsafe extern "C" fn htmlParseComment(mut ctxt: htmlParserCtxtPtr) {
                 rl = l;
                 if *(*(*ctxt).input).cur as std::ffi::c_int == '\n' as i32 {
                     (*(*ctxt).input).line += 1;
-                    (*(*ctxt).input).line;
                     (*(*ctxt).input).col = 1 as std::ffi::c_int;
                 } else {
                     (*(*ctxt).input).col += 1;
-                    (*(*ctxt).input).col;
                 }
                 (*ctxt).token = 0 as std::ffi::c_int;
                 (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(l as isize);
                 (*ctxt).nbChars += 1;
-                (*ctxt).nbChars;
                 cur = htmlCurrentChar(ctxt as xmlParserCtxtPtr, &mut l);
                 if cur == 0 as std::ffi::c_int {
                     if ((*(*ctxt).input).cur).offset_from((*(*ctxt).input).base) as std::ffi::c_long
-                        > (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+                        > (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
                         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur)
                             as std::ffi::c_long)
-                            < (2 as std::ffi::c_int * 250 as std::ffi::c_int) as std::ffi::c_long
+                            < (2 as std::ffi::c_int * INPUT_CHUNK) as std::ffi::c_long
                     {
                         xmlParserInputShrink((*ctxt).input);
                     }
                     if (*ctxt).progressive == 0 as std::ffi::c_int
                         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur)
                             as std::ffi::c_long)
-                            < 250 as std::ffi::c_long
+                            < INPUT_CHUNK as std::ffi::c_long
                     {
-                        xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                        xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                     }
                     cur = htmlCurrentChar(ctxt as xmlParserCtxtPtr, &mut l);
                 }
@@ -13105,7 +13059,7 @@ unsafe extern "C" fn htmlParseComment(mut ctxt: htmlParserCtxtPtr) {
         XML_ERR_COMMENT_NOT_FINISHED,
         b"Comment not terminated \n<!--%.50s\n\0" as *const u8 as *const std::ffi::c_char,
         buf,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
     );
     xmlFree.expect("non-null function pointer")(buf as *mut std::ffi::c_void);
 }
@@ -13118,8 +13072,8 @@ pub unsafe extern "C" fn htmlParseCharRef(mut ctxt: htmlParserCtxtPtr) -> std::f
             ctxt as xmlParserCtxtPtr,
             XML_ERR_INTERNAL_ERROR,
             b"htmlParseCharRef: context error\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as std::ffi::c_int;
     }
@@ -13158,8 +13112,8 @@ pub unsafe extern "C" fn htmlParseCharRef(mut ctxt: htmlParserCtxtPtr) -> std::f
                     XML_ERR_INVALID_HEX_CHARREF,
                     b"htmlParseCharRef: missing semicolon\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 break;
             }
@@ -13188,8 +13142,8 @@ pub unsafe extern "C" fn htmlParseCharRef(mut ctxt: htmlParserCtxtPtr) -> std::f
                     XML_ERR_INVALID_DEC_CHARREF,
                     b"htmlParseCharRef: missing semicolon\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 break;
             }
@@ -13202,8 +13156,8 @@ pub unsafe extern "C" fn htmlParseCharRef(mut ctxt: htmlParserCtxtPtr) -> std::f
             ctxt as xmlParserCtxtPtr,
             XML_ERR_INVALID_CHARREF,
             b"htmlParseCharRef: invalid value\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     if if val < 0x100 as std::ffi::c_int {
@@ -13232,8 +13186,8 @@ pub unsafe extern "C" fn htmlParseCharRef(mut ctxt: htmlParserCtxtPtr) -> std::f
 #[c2rust::src_loc = "3458:1"]
 unsafe extern "C" fn htmlParseDocTypeDecl(mut ctxt: htmlParserCtxtPtr) {
     let mut name: *const xmlChar = 0 as *const xmlChar;
-    let mut ExternalID: *mut xmlChar = 0 as *mut xmlChar;
-    let mut URI: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ExternalID: *mut xmlChar = NULL as *mut xmlChar;
+    let mut URI: *mut xmlChar = NULL as *mut xmlChar;
     (*ctxt).nbChars += 9 as std::ffi::c_long;
     (*(*ctxt).input).cur = ((*(*ctxt).input).cur).offset(9 as std::ffi::c_int as isize);
     (*(*ctxt).input).col += 9 as std::ffi::c_int;
@@ -13244,8 +13198,8 @@ unsafe extern "C" fn htmlParseDocTypeDecl(mut ctxt: htmlParserCtxtPtr) {
             ctxt as xmlParserCtxtPtr,
             XML_ERR_NAME_REQUIRED,
             b"htmlParseDocTypeDecl : no DOCTYPE name !\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     htmlSkipBlankChars(ctxt as xmlParserCtxtPtr);
@@ -13256,8 +13210,8 @@ unsafe extern "C" fn htmlParseDocTypeDecl(mut ctxt: htmlParserCtxtPtr) {
             ctxt as xmlParserCtxtPtr,
             XML_ERR_DOCTYPE_NOT_FINISHED,
             b"DOCTYPE improperly terminated\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     xmlNextChar(ctxt as xmlParserCtxtPtr);
@@ -13285,16 +13239,16 @@ unsafe extern "C" fn htmlParseAttribute(
     mut value: *mut *mut xmlChar,
 ) -> *const xmlChar {
     let mut name: *const xmlChar = 0 as *const xmlChar;
-    let mut val: *mut xmlChar = 0 as *mut xmlChar;
-    *value = 0 as *mut xmlChar;
+    let mut val: *mut xmlChar = NULL as *mut xmlChar;
+    *value = NULL as *mut xmlChar;
     name = htmlParseHTMLName(ctxt);
     if name.is_null() {
         htmlParseErr(
             ctxt as xmlParserCtxtPtr,
             XML_ERR_NAME_REQUIRED,
             b"error parsing attribute name\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as *const xmlChar;
     }
@@ -13328,7 +13282,6 @@ unsafe extern "C" fn htmlCheckEncodingDirect(
             || *encoding as std::ffi::c_int == '\t' as i32
         {
             encoding = encoding.offset(1);
-            encoding;
         }
         if !((*(*ctxt).input).encoding).is_null() {
             xmlFree.expect("non-null function pointer")(
@@ -13350,8 +13303,8 @@ unsafe extern "C" fn htmlCheckEncodingDirect(
                     XML_ERR_INVALID_ENCODING,
                     b"htmlCheckEncoding: wrong encoding meta\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else {
                 xmlSwitchEncoding(ctxt as xmlParserCtxtPtr, enc);
@@ -13369,7 +13322,7 @@ unsafe extern "C" fn htmlCheckEncodingDirect(
                     b"htmlCheckEncoding: unknown encoding %s\n\0" as *const u8
                         as *const std::ffi::c_char,
                     encoding,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         }
@@ -13390,8 +13343,8 @@ unsafe extern "C" fn htmlCheckEncodingDirect(
                     ctxt as xmlParserCtxtPtr,
                     XML_ERR_INVALID_ENCODING,
                     b"htmlCheckEncoding: encoder error\n\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         }
@@ -13423,7 +13376,6 @@ unsafe extern "C" fn htmlCheckEncoding(mut ctxt: htmlParserCtxtPtr, mut attvalue
     }
     if !encoding.is_null() && *encoding as std::ffi::c_int == '=' as i32 {
         encoding = encoding.offset(1);
-        encoding;
         htmlCheckEncodingDirect(ctxt, encoding);
     }
 }
@@ -13433,7 +13385,7 @@ unsafe extern "C" fn htmlCheckMeta(mut ctxt: htmlParserCtxtPtr, mut atts: *mut *
     let mut att: *const xmlChar = 0 as *const xmlChar;
     let mut value: *const xmlChar = 0 as *const xmlChar;
     let mut http: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut content: *const xmlChar = 0 as *const xmlChar;
+    let mut content: *const xmlChar = NULL as *const xmlChar;
     if ctxt.is_null() || atts.is_null() {
         return;
     }
@@ -13496,8 +13448,8 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
             ctxt as xmlParserCtxtPtr,
             XML_ERR_INTERNAL_ERROR,
             b"htmlParseStartTag: context error\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return -(1 as std::ffi::c_int);
     }
@@ -13512,9 +13464,9 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
     maxatts = (*ctxt).maxatts;
     if (*ctxt).progressive == 0 as std::ffi::c_int
         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-            < 250 as std::ffi::c_long
+            < INPUT_CHUNK as std::ffi::c_long
     {
-        xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+        xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
     }
     name = htmlParseHTMLName(ctxt);
     if name.is_null() {
@@ -13522,8 +13474,8 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
             ctxt as xmlParserCtxtPtr,
             XML_ERR_NAME_REQUIRED,
             b"htmlParseStartTag: invalid element name\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         if (*ctxt).recovery != 0
             && (*(*(*ctxt).input).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -13570,11 +13522,10 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
             XML_HTML_STRUCURE_ERROR,
             b"htmlParseStartTag: misplaced <html> tag\n\0" as *const u8 as *const std::ffi::c_char,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         discardtag = 1 as std::ffi::c_int;
         (*ctxt).depth += 1;
-        (*ctxt).depth;
     }
     if (*ctxt).nameNr != 1 as std::ffi::c_int
         && xmlStrEqual(
@@ -13587,11 +13538,10 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
             XML_HTML_STRUCURE_ERROR,
             b"htmlParseStartTag: misplaced <head> tag\n\0" as *const u8 as *const std::ffi::c_char,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         discardtag = 1 as std::ffi::c_int;
         (*ctxt).depth += 1;
-        (*ctxt).depth;
     }
     if xmlStrEqual(
         name,
@@ -13612,14 +13562,12 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
                     b"htmlParseStartTag: misplaced <body> tag\n\0" as *const u8
                         as *const std::ffi::c_char,
                     name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 discardtag = 1 as std::ffi::c_int;
                 (*ctxt).depth += 1;
-                (*ctxt).depth;
             }
             indx += 1;
-            indx;
         }
     }
     htmlSkipBlankChars(ctxt as xmlParserCtxtPtr);
@@ -13635,9 +13583,9 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
         let mut cons: std::ffi::c_long = (*ctxt).nbChars;
         if (*ctxt).progressive == 0 as std::ffi::c_int
             && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                < 250 as std::ffi::c_long
+                < INPUT_CHUNK as std::ffi::c_long
         {
-            xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+            xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
         }
         attname = htmlParseAttribute(ctxt, &mut attvalue);
         if !attname.is_null() {
@@ -13653,7 +13601,7 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
                         XML_ERR_ATTRIBUTE_REDEFINED,
                         b"Attribute %s redefined\n\0" as *const u8 as *const std::ffi::c_char,
                         attname,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     if !attvalue.is_null() {
                         xmlFree.expect("non-null function pointer")(
@@ -13676,7 +13624,10 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
                                 .wrapping_mul(::core::mem::size_of::<*mut xmlChar>() as size_t),
                         ) as *mut *const xmlChar;
                         if atts.is_null() {
-                            htmlErrMemory(ctxt as xmlParserCtxtPtr, 0 as *const std::ffi::c_char);
+                            htmlErrMemory(
+                                ctxt as xmlParserCtxtPtr,
+                                NULL as *const std::ffi::c_char,
+                            );
                             if !attvalue.is_null() {
                                 xmlFree.expect("non-null function pointer")(
                                     attvalue as *mut std::ffi::c_void,
@@ -13697,7 +13648,10 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
                                 .wrapping_mul(::core::mem::size_of::<*const xmlChar>() as size_t),
                         ) as *mut *const xmlChar;
                         if n.is_null() {
-                            htmlErrMemory(ctxt as xmlParserCtxtPtr, 0 as *const std::ffi::c_char);
+                            htmlErrMemory(
+                                ctxt as xmlParserCtxtPtr,
+                                NULL as *const std::ffi::c_char,
+                            );
                             if !attvalue.is_null() {
                                 xmlFree.expect("non-null function pointer")(
                                     attvalue as *mut std::ffi::c_void,
@@ -13725,10 +13679,10 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
                             let ref mut fresh47 = *atts.offset(fresh46 as isize);
                             *fresh47 = attvalue;
                             let ref mut fresh48 = *atts.offset(nbatts as isize);
-                            *fresh48 = 0 as *const xmlChar;
+                            *fresh48 = NULL as *const xmlChar;
                             let ref mut fresh49 =
                                 *atts.offset((nbatts + 1 as std::ffi::c_int) as isize);
-                            *fresh49 = 0 as *const xmlChar;
+                            *fresh49 = NULL as *const xmlChar;
                         }
                     }
                 }
@@ -13763,8 +13717,8 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
             XML_ERR_INTERNAL_ERROR,
             b"htmlParseStartTag: problem parsing attributes\n\0" as *const u8
                 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         break;
     }
@@ -13784,7 +13738,7 @@ unsafe extern "C" fn htmlParseStartTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi:
                 ((*(*ctxt).sax).startElement).expect("non-null function pointer")(
                     (*ctxt).userData,
                     name,
-                    0 as *mut *const xmlChar,
+                    NULL as *mut *const xmlChar,
                 );
             }
         }
@@ -13816,8 +13770,8 @@ unsafe extern "C" fn htmlParseEndTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi::c
             ctxt as xmlParserCtxtPtr,
             XML_ERR_LTSLASH_REQUIRED,
             b"htmlParseEndTag: '</' not found\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as std::ffi::c_int;
     }
@@ -13839,8 +13793,8 @@ unsafe extern "C" fn htmlParseEndTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi::c
             ctxt as xmlParserCtxtPtr,
             XML_ERR_GT_REQUIRED,
             b"End tag : expected '>'\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         if (*ctxt).recovery != 0 {
             while *(*(*ctxt).input).cur as std::ffi::c_int != '\0' as i32
@@ -13868,7 +13822,6 @@ unsafe extern "C" fn htmlParseEndTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi::c
             ) != 0)
     {
         (*ctxt).depth -= 1;
-        (*ctxt).depth;
         return 0 as std::ffi::c_int;
     }
     i = (*ctxt).nameNr - 1 as std::ffi::c_int;
@@ -13877,7 +13830,6 @@ unsafe extern "C" fn htmlParseEndTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi::c
             break;
         }
         i -= 1;
-        i;
     }
     if i < 0 as std::ffi::c_int {
         htmlParseErr(
@@ -13885,7 +13837,7 @@ unsafe extern "C" fn htmlParseEndTag(mut ctxt: htmlParserCtxtPtr) -> std::ffi::c
             XML_ERR_TAG_NAME_MISMATCH,
             b"Unexpected end tag : %s\n\0" as *const u8 as *const std::ffi::c_char,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as std::ffi::c_int;
     }
@@ -14059,9 +14011,9 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
         let mut cons: std::ffi::c_long = (*ctxt).nbChars;
         if (*ctxt).progressive == 0 as std::ffi::c_int
             && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                < 250 as std::ffi::c_long
+                < INPUT_CHUNK as std::ffi::c_long
         {
-            xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+            xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
         }
         if (*ctxt).instate as std::ffi::c_int == XML_PARSER_EOF as std::ffi::c_int {
             break;
@@ -14108,8 +14060,8 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
                         XML_ERR_NAME_REQUIRED,
                         b"htmlParseStartTag: invalid element name\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     while (0x9 as std::ffi::c_int <= *(*(*ctxt).input).cur as std::ffi::c_int
                         && *(*(*ctxt).input).cur as std::ffi::c_int <= 0xa as std::ffi::c_int
@@ -14162,9 +14114,7 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
                         == '!' as i32
                     && ({
                         let mut __res: std::ffi::c_int = 0;
-                        if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                            > 1 as std::ffi::c_ulong
-                        {
+                        if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                             if 0 != 0 {
                                 let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                     .offset(2 as std::ffi::c_int as isize)
@@ -14192,9 +14142,7 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
                     }) == 'D' as i32
                     && ({
                         let mut __res: std::ffi::c_int = 0;
-                        if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                            > 1 as std::ffi::c_ulong
-                        {
+                        if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                             if 0 != 0 {
                                 let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                     .offset(3 as std::ffi::c_int as isize)
@@ -14222,9 +14170,7 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
                     }) == 'O' as i32
                     && ({
                         let mut __res: std::ffi::c_int = 0;
-                        if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                            > 1 as std::ffi::c_ulong
-                        {
+                        if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                             if 0 != 0 {
                                 let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                     .offset(4 as std::ffi::c_int as isize)
@@ -14252,9 +14198,7 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
                     }) == 'C' as i32
                     && ({
                         let mut __res: std::ffi::c_int = 0;
-                        if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                            > 1 as std::ffi::c_ulong
-                        {
+                        if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                             if 0 != 0 {
                                 let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                     .offset(5 as std::ffi::c_int as isize)
@@ -14282,9 +14226,7 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
                     }) == 'T' as i32
                     && ({
                         let mut __res: std::ffi::c_int = 0;
-                        if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                            > 1 as std::ffi::c_ulong
-                        {
+                        if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                             if 0 != 0 {
                                 let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                     .offset(6 as std::ffi::c_int as isize)
@@ -14312,9 +14254,7 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
                     }) == 'Y' as i32
                     && ({
                         let mut __res: std::ffi::c_int = 0;
-                        if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                            > 1 as std::ffi::c_ulong
-                        {
+                        if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                             if 0 != 0 {
                                 let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                     .offset(7 as std::ffi::c_int as isize)
@@ -14342,9 +14282,7 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
                     }) == 'P' as i32
                     && ({
                         let mut __res: std::ffi::c_int = 0;
-                        if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                            > 1 as std::ffi::c_ulong
-                        {
+                        if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                             if 0 != 0 {
                                 let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                     .offset(8 as std::ffi::c_int as isize)
@@ -14377,7 +14315,7 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
                         b"Misplaced DOCTYPE declaration\n\0" as *const u8
                             as *const std::ffi::c_char,
                         b"DOCTYPE\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     htmlParseDocTypeDecl(ctxt);
                 }
@@ -14416,8 +14354,8 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
                             XML_ERR_INTERNAL_ERROR,
                             b"detected an error in element content\n\0" as *const u8
                                 as *const std::ffi::c_char,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                     }
                     break;
@@ -14425,9 +14363,9 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
             }
             if (*ctxt).progressive == 0 as std::ffi::c_int
                 && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                    < 250 as std::ffi::c_long
+                    < INPUT_CHUNK as std::ffi::c_long
             {
-                xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
             }
         }
     }
@@ -14439,7 +14377,7 @@ unsafe extern "C" fn htmlParseContent(mut ctxt: htmlParserCtxtPtr) {
 #[c2rust::src_loc = "4299:1"]
 pub unsafe extern "C" fn htmlParseElement(mut ctxt: htmlParserCtxtPtr) {
     let mut name: *const xmlChar = 0 as *const xmlChar;
-    let mut currentNode: *mut xmlChar = 0 as *mut xmlChar;
+    let mut currentNode: *mut xmlChar = NULL as *mut xmlChar;
     let mut info: *const htmlElemDesc = 0 as *const htmlElemDesc;
     let mut node_info: htmlParserNodeInfo = _xmlParserNodeInfo {
         node: 0 as *const _xmlNode,
@@ -14456,8 +14394,8 @@ pub unsafe extern "C" fn htmlParseElement(mut ctxt: htmlParserCtxtPtr) {
             ctxt as xmlParserCtxtPtr,
             XML_ERR_INTERNAL_ERROR,
             b"htmlParseElement: context error\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return;
     }
@@ -14485,7 +14423,7 @@ pub unsafe extern "C" fn htmlParseElement(mut ctxt: htmlParserCtxtPtr) {
             XML_HTML_UNKNOWN_TAG,
             b"Tag %s invalid\n\0" as *const u8 as *const std::ffi::c_char,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     if *(*(*ctxt).input).cur as std::ffi::c_int == '/' as i32
@@ -14509,7 +14447,7 @@ pub unsafe extern "C" fn htmlParseElement(mut ctxt: htmlParserCtxtPtr) {
             XML_ERR_GT_REQUIRED,
             b"Couldn't find end of Start Tag %s\n\0" as *const u8 as *const std::ffi::c_char,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         if xmlStrEqual(name, (*ctxt).name) != 0 {
             nodePop(ctxt as xmlParserCtxtPtr);
@@ -14595,7 +14533,7 @@ unsafe extern "C" fn htmlParseElementInternal(mut ctxt: htmlParserCtxtPtr) {
     let mut info: *const htmlElemDesc = 0 as *const htmlElemDesc;
     let mut node_info: htmlParserNodeInfo = {
         let mut init = _xmlParserNodeInfo {
-            node: 0 as *const _xmlNode,
+            node: NULL as *const _xmlNode,
             begin_pos: 0 as std::ffi::c_ulong,
             begin_line: 0 as std::ffi::c_ulong,
             end_pos: 0 as std::ffi::c_ulong,
@@ -14609,8 +14547,8 @@ unsafe extern "C" fn htmlParseElementInternal(mut ctxt: htmlParserCtxtPtr) {
             ctxt as xmlParserCtxtPtr,
             XML_ERR_INTERNAL_ERROR,
             b"htmlParseElementInternal: context error\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return;
     }
@@ -14638,7 +14576,7 @@ unsafe extern "C" fn htmlParseElementInternal(mut ctxt: htmlParserCtxtPtr) {
             XML_HTML_UNKNOWN_TAG,
             b"Tag %s invalid\n\0" as *const u8 as *const std::ffi::c_char,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     if *(*(*ctxt).input).cur as std::ffi::c_int == '/' as i32
@@ -14662,7 +14600,7 @@ unsafe extern "C" fn htmlParseElementInternal(mut ctxt: htmlParserCtxtPtr) {
             XML_ERR_GT_REQUIRED,
             b"Couldn't find end of Start Tag %s\n\0" as *const u8 as *const std::ffi::c_char,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         if xmlStrEqual(name, (*ctxt).name) != 0 {
             nodePop(ctxt as xmlParserCtxtPtr);
@@ -14696,9 +14634,9 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
         let mut cons: std::ffi::c_long = (*ctxt).nbChars;
         if (*ctxt).progressive == 0 as std::ffi::c_int
             && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-                < 250 as std::ffi::c_long
+                < INPUT_CHUNK as std::ffi::c_long
         {
-            xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+            xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
         }
         if (*ctxt).instate as std::ffi::c_int == XML_PARSER_EOF as std::ffi::c_int {
             break;
@@ -14746,8 +14684,8 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
                         XML_ERR_NAME_REQUIRED,
                         b"htmlParseStartTag: invalid element name\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     while (0x9 as std::ffi::c_int <= *(*(*ctxt).input).cur as std::ffi::c_int
                         && *(*(*ctxt).input).cur as std::ffi::c_int <= 0xa as std::ffi::c_int
@@ -14804,9 +14742,7 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
                             == '!' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(2 as std::ffi::c_int as isize)
@@ -14837,9 +14773,7 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
                         }) == 'D' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(3 as std::ffi::c_int as isize)
@@ -14870,9 +14804,7 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
                         }) == 'O' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(4 as std::ffi::c_int as isize)
@@ -14903,9 +14835,7 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
                         }) == 'C' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(5 as std::ffi::c_int as isize)
@@ -14936,9 +14866,7 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
                         }) == 'T' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(6 as std::ffi::c_int as isize)
@@ -14969,9 +14897,7 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
                         }) == 'Y' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(7 as std::ffi::c_int as isize)
@@ -15002,9 +14928,7 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
                         }) == 'P' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(8 as std::ffi::c_int as isize)
@@ -15040,7 +14964,7 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
                             b"Misplaced DOCTYPE declaration\n\0" as *const u8
                                 as *const std::ffi::c_char,
                             b"DOCTYPE\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                         htmlParseDocTypeDecl(ctxt);
                     }
@@ -15086,8 +15010,8 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
                                 XML_ERR_INTERNAL_ERROR,
                                 b"detected an error in element content\n\0" as *const u8
                                     as *const std::ffi::c_char,
-                                0 as *const xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                         }
                         break;
@@ -15096,9 +15020,9 @@ unsafe extern "C" fn htmlParseContentInternal(mut ctxt: htmlParserCtxtPtr) {
                 if (*ctxt).progressive == 0 as std::ffi::c_int
                     && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur)
                         as std::ffi::c_long)
-                        < 250 as std::ffi::c_long
+                        < INPUT_CHUNK as std::ffi::c_long
                 {
-                    xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+                    xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
                 }
             }
         }
@@ -15127,8 +15051,8 @@ pub unsafe extern "C" fn htmlParseDocument(mut ctxt: htmlParserCtxtPtr) -> std::
             ctxt as xmlParserCtxtPtr,
             XML_ERR_INTERNAL_ERROR,
             b"htmlParseDocument: context error\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return XML_ERR_INTERNAL_ERROR as std::ffi::c_int;
     }
@@ -15136,9 +15060,9 @@ pub unsafe extern "C" fn htmlParseDocument(mut ctxt: htmlParserCtxtPtr) -> std::
     (*ctxt).linenumbers = 1 as std::ffi::c_int;
     if (*ctxt).progressive == 0 as std::ffi::c_int
         && (((*(*ctxt).input).end).offset_from((*(*ctxt).input).cur) as std::ffi::c_long)
-            < 250 as std::ffi::c_long
+            < INPUT_CHUNK as std::ffi::c_long
     {
-        xmlParserInputGrow((*ctxt).input, 250 as std::ffi::c_int);
+        xmlParserInputGrow((*ctxt).input, INPUT_CHUNK);
     }
     if !((*ctxt).sax).is_null() && ((*(*ctxt).sax).setDocumentLocator).is_some() {
         ((*(*ctxt).sax).setDocumentLocator).expect("non-null function pointer")(
@@ -15175,8 +15099,8 @@ pub unsafe extern "C" fn htmlParseDocument(mut ctxt: htmlParserCtxtPtr) -> std::
             ctxt as xmlParserCtxtPtr,
             XML_ERR_DOCUMENT_EMPTY,
             b"Document is empty\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     if !((*ctxt).sax).is_null()
@@ -15205,7 +15129,7 @@ pub unsafe extern "C" fn htmlParseDocument(mut ctxt: htmlParserCtxtPtr) -> std::
             == '!' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(2 as std::ffi::c_int as isize)
@@ -15231,7 +15155,7 @@ pub unsafe extern "C" fn htmlParseDocument(mut ctxt: htmlParserCtxtPtr) -> std::
         }) == 'D' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(3 as std::ffi::c_int as isize)
@@ -15257,7 +15181,7 @@ pub unsafe extern "C" fn htmlParseDocument(mut ctxt: htmlParserCtxtPtr) -> std::
         }) == 'O' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(4 as std::ffi::c_int as isize)
@@ -15283,7 +15207,7 @@ pub unsafe extern "C" fn htmlParseDocument(mut ctxt: htmlParserCtxtPtr) -> std::
         }) == 'C' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(5 as std::ffi::c_int as isize)
@@ -15309,7 +15233,7 @@ pub unsafe extern "C" fn htmlParseDocument(mut ctxt: htmlParserCtxtPtr) -> std::
         }) == 'T' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(6 as std::ffi::c_int as isize)
@@ -15335,7 +15259,7 @@ pub unsafe extern "C" fn htmlParseDocument(mut ctxt: htmlParserCtxtPtr) -> std::
         }) == 'Y' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(7 as std::ffi::c_int as isize)
@@ -15361,7 +15285,7 @@ pub unsafe extern "C" fn htmlParseDocument(mut ctxt: htmlParserCtxtPtr) -> std::
         }) == 'P' as i32
         && ({
             let mut __res: std::ffi::c_int = 0;
-            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                 if 0 != 0 {
                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                         .offset(8 as std::ffi::c_int as isize)
@@ -15443,7 +15367,7 @@ unsafe extern "C" fn htmlInitParserCtxt(mut ctxt: htmlParserCtxtPtr) -> std::ffi
     (*ctxt).dict = xmlDictCreate();
     if ((*ctxt).dict).is_null() {
         htmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"htmlInitParserCtxt: out of memory\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return -(1 as std::ffi::c_int);
@@ -15453,7 +15377,7 @@ unsafe extern "C" fn htmlInitParserCtxt(mut ctxt: htmlParserCtxtPtr) -> std::ffi
     ) as *mut htmlSAXHandler;
     if sax.is_null() {
         htmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"htmlInitParserCtxt: out of memory\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return -(1 as std::ffi::c_int);
@@ -15469,19 +15393,19 @@ unsafe extern "C" fn htmlInitParserCtxt(mut ctxt: htmlParserCtxtPtr) -> std::ffi
     ) as *mut htmlParserInputPtr as *mut xmlParserInputPtr;
     if ((*ctxt).inputTab).is_null() {
         htmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"htmlInitParserCtxt: out of memory\n\0" as *const u8 as *const std::ffi::c_char,
         );
         (*ctxt).inputNr = 0 as std::ffi::c_int;
         (*ctxt).inputMax = 0 as std::ffi::c_int;
-        (*ctxt).input = 0 as xmlParserInputPtr;
+        (*ctxt).input = NULL as xmlParserInputPtr;
         return -(1 as std::ffi::c_int);
     }
     (*ctxt).inputNr = 0 as std::ffi::c_int;
     (*ctxt).inputMax = 5 as std::ffi::c_int;
-    (*ctxt).input = 0 as xmlParserInputPtr;
-    (*ctxt).version = 0 as *const xmlChar;
-    (*ctxt).encoding = 0 as *const xmlChar;
+    (*ctxt).input = NULL as xmlParserInputPtr;
+    (*ctxt).version = NULL as *const xmlChar;
+    (*ctxt).encoding = NULL as *const xmlChar;
     (*ctxt).standalone = -(1 as std::ffi::c_int);
     (*ctxt).instate = XML_PARSER_START;
     (*ctxt).nodeTab = xmlMalloc.expect("non-null function pointer")(
@@ -15489,43 +15413,43 @@ unsafe extern "C" fn htmlInitParserCtxt(mut ctxt: htmlParserCtxtPtr) -> std::ffi
     ) as *mut htmlNodePtr as *mut xmlNodePtr;
     if ((*ctxt).nodeTab).is_null() {
         htmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"htmlInitParserCtxt: out of memory\n\0" as *const u8 as *const std::ffi::c_char,
         );
         (*ctxt).nodeNr = 0 as std::ffi::c_int;
         (*ctxt).nodeMax = 0 as std::ffi::c_int;
-        (*ctxt).node = 0 as xmlNodePtr;
+        (*ctxt).node = NULL as xmlNodePtr;
         (*ctxt).inputNr = 0 as std::ffi::c_int;
         (*ctxt).inputMax = 0 as std::ffi::c_int;
-        (*ctxt).input = 0 as xmlParserInputPtr;
+        (*ctxt).input = NULL as xmlParserInputPtr;
         return -(1 as std::ffi::c_int);
     }
     (*ctxt).nodeNr = 0 as std::ffi::c_int;
     (*ctxt).nodeMax = 10 as std::ffi::c_int;
-    (*ctxt).node = 0 as xmlNodePtr;
+    (*ctxt).node = NULL as xmlNodePtr;
     (*ctxt).nameTab = xmlMalloc.expect("non-null function pointer")(
         (10 as size_t).wrapping_mul(::core::mem::size_of::<*mut xmlChar>() as size_t),
     ) as *mut *const xmlChar;
     if ((*ctxt).nameTab).is_null() {
         htmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"htmlInitParserCtxt: out of memory\n\0" as *const u8 as *const std::ffi::c_char,
         );
         (*ctxt).nameNr = 0 as std::ffi::c_int;
         (*ctxt).nameMax = 0 as std::ffi::c_int;
-        (*ctxt).name = 0 as *const xmlChar;
+        (*ctxt).name = NULL as *const xmlChar;
         (*ctxt).nodeNr = 0 as std::ffi::c_int;
         (*ctxt).nodeMax = 0 as std::ffi::c_int;
-        (*ctxt).node = 0 as xmlNodePtr;
+        (*ctxt).node = NULL as xmlNodePtr;
         (*ctxt).inputNr = 0 as std::ffi::c_int;
         (*ctxt).inputMax = 0 as std::ffi::c_int;
-        (*ctxt).input = 0 as xmlParserInputPtr;
+        (*ctxt).input = NULL as xmlParserInputPtr;
         return -(1 as std::ffi::c_int);
     }
     (*ctxt).nameNr = 0 as std::ffi::c_int;
     (*ctxt).nameMax = 10 as std::ffi::c_int;
-    (*ctxt).name = 0 as *const xmlChar;
-    (*ctxt).nodeInfoTab = 0 as *mut xmlParserNodeInfo;
+    (*ctxt).name = NULL as *const xmlChar;
+    (*ctxt).nodeInfoTab = NULL as *mut xmlParserNodeInfo;
     (*ctxt).nodeInfoNr = 0 as std::ffi::c_int;
     (*ctxt).nodeInfoMax = 0 as std::ffi::c_int;
     if sax.is_null() {
@@ -15539,7 +15463,7 @@ unsafe extern "C" fn htmlInitParserCtxt(mut ctxt: htmlParserCtxtPtr) -> std::ffi
         );
     }
     (*ctxt).userData = ctxt as *mut std::ffi::c_void;
-    (*ctxt).myDoc = 0 as xmlDocPtr;
+    (*ctxt).myDoc = NULL as xmlDocPtr;
     (*ctxt).wellFormed = 1 as std::ffi::c_int;
     (*ctxt).replaceEntities = 0 as std::ffi::c_int;
     (*ctxt).linenumbers = *__xmlLineNumbersDefaultValue();
@@ -15559,7 +15483,7 @@ unsafe extern "C" fn htmlInitParserCtxt(mut ctxt: htmlParserCtxtPtr) -> std::ffi
     (*ctxt).validate = 0 as std::ffi::c_int;
     (*ctxt).nbChars = 0 as std::ffi::c_long;
     (*ctxt).checkIndex = 0 as std::ffi::c_long;
-    (*ctxt).catalogs = 0 as *mut std::ffi::c_void;
+    (*ctxt).catalogs = NULL as *mut std::ffi::c_void;
     xmlInitNodeInfoSeq(&mut (*ctxt).node_seq);
     return 0 as std::ffi::c_int;
 }
@@ -15577,7 +15501,7 @@ pub unsafe extern "C" fn htmlNewParserCtxt() -> htmlParserCtxtPtr {
     ) as xmlParserCtxtPtr;
     if ctxt.is_null() {
         htmlErrMemory(
-            0 as xmlParserCtxtPtr,
+            NULL as xmlParserCtxtPtr,
             b"NewParserCtxt: out of memory\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as htmlParserCtxtPtr;
@@ -15621,7 +15545,7 @@ pub unsafe extern "C" fn htmlCreateMemoryParserCtxt(
         xmlFreeParserCtxt(ctxt);
         return 0 as htmlParserCtxtPtr;
     }
-    (*input).filename = 0 as *const std::ffi::c_char;
+    (*input).filename = NULL as *const std::ffi::c_char;
     (*input).buf = buf;
     xmlBufResetInput((*buf).buffer, input);
     inputPush(ctxt, input);
@@ -15660,7 +15584,7 @@ unsafe extern "C" fn htmlCreateDocParserCtxt(
                     XML_ERR_UNSUPPORTED_ENCODING,
                     b"Unsupported encoding %s\n\0" as *const u8 as *const std::ffi::c_char,
                     encoding as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         } else {
@@ -15673,7 +15597,7 @@ unsafe extern "C" fn htmlCreateDocParserCtxt(
                     XML_ERR_UNSUPPORTED_ENCODING,
                     b"Unsupported encoding %s\n\0" as *const u8 as *const std::ffi::c_char,
                     encoding as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         }
@@ -15718,7 +15642,6 @@ unsafe extern "C" fn htmlParseLookupSequence(
         len -= 2 as std::ffi::c_int;
     } else if next != 0 {
         len -= 1;
-        len;
     }
     let mut current_block_35: u64;
     while base < len {
@@ -15813,7 +15736,6 @@ unsafe extern "C" fn htmlParseLookupSequence(
             _ => {}
         }
         base += 1;
-        base;
     }
     if incomment == 0 && invalue == 0 {
         (*ctxt).checkIndex = base as std::ffi::c_long;
@@ -15889,11 +15811,9 @@ unsafe extern "C" fn htmlParseLookupChars(
                         as std::ffi::c_int;
                 }
                 i += 1;
-                i;
             }
         }
         base += 1;
-        base;
     }
     (*ctxt).checkIndex = base as std::ffi::c_long;
     return -(1 as std::ffi::c_int);
@@ -15995,9 +15915,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         && next as std::ffi::c_int == '!' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(2 as std::ffi::c_int as isize)
@@ -16028,9 +15946,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'D' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(3 as std::ffi::c_int as isize)
@@ -16061,9 +15977,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'O' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(4 as std::ffi::c_int as isize)
@@ -16094,9 +16008,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'C' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(5 as std::ffi::c_int as isize)
@@ -16127,9 +16039,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'T' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(6 as std::ffi::c_int as isize)
@@ -16160,9 +16070,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'Y' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(7 as std::ffi::c_int as isize)
@@ -16193,9 +16101,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'P' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(8 as std::ffi::c_int as isize)
@@ -16310,9 +16216,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         && next as std::ffi::c_int == '!' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(2 as std::ffi::c_int as isize)
@@ -16343,9 +16247,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'D' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(3 as std::ffi::c_int as isize)
@@ -16376,9 +16278,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'O' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(4 as std::ffi::c_int as isize)
@@ -16409,9 +16309,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'C' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(5 as std::ffi::c_int as isize)
@@ -16442,9 +16340,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'T' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(6 as std::ffi::c_int as isize)
@@ -16475,9 +16371,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'Y' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(7 as std::ffi::c_int as isize)
@@ -16508,9 +16402,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'P' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(8 as std::ffi::c_int as isize)
@@ -16773,7 +16665,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                                     XML_HTML_UNKNOWN_TAG,
                                     b"Tag %s invalid\n\0" as *const u8 as *const std::ffi::c_char,
                                     name,
-                                    0 as *const xmlChar,
+                                    NULL as *const xmlChar,
                                 );
                             }
                             if *(*(*ctxt).input).cur as std::ffi::c_int == '/' as i32
@@ -16819,7 +16711,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                                     b"Couldn't find end of Start Tag %s\n\0" as *const u8
                                         as *const std::ffi::c_char,
                                     name,
-                                    0 as *const xmlChar,
+                                    NULL as *const xmlChar,
                                 );
                                 if xmlStrEqual(name, (*ctxt).name) != 0 {
                                     nodePop(ctxt as xmlParserCtxtPtr);
@@ -16896,7 +16788,6 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                             (*ctxt).token = 0 as std::ffi::c_int;
                             (*ctxt).checkIndex = 0 as std::ffi::c_long;
                             (*in_0).cur = ((*in_0).cur).offset(1);
-                            (*in_0).cur;
                             continue;
                         }
                     }
@@ -16946,9 +16837,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         && next as std::ffi::c_int == '!' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(2 as std::ffi::c_int as isize)
@@ -16979,9 +16868,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'D' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(3 as std::ffi::c_int as isize)
@@ -17012,9 +16899,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'O' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(4 as std::ffi::c_int as isize)
@@ -17045,9 +16930,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'C' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(5 as std::ffi::c_int as isize)
@@ -17078,9 +16961,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'T' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(6 as std::ffi::c_int as isize)
@@ -17111,9 +16992,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'Y' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(7 as std::ffi::c_int as isize)
@@ -17144,9 +17023,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         }) == 'P' as i32
                         && ({
                             let mut __res: std::ffi::c_int = 0;
-                            if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong
-                                > 1 as std::ffi::c_ulong
-                            {
+                            if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                                 if 0 != 0 {
                                     let mut __c: std::ffi::c_int = *((*(*ctxt).input).cur)
                                         .offset(8 as std::ffi::c_int as isize)
@@ -17194,7 +17071,7 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                             b"Misplaced DOCTYPE declaration\n\0" as *const u8
                                 as *const std::ffi::c_char,
                             b"DOCTYPE\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                         htmlParseDocTypeDecl(ctxt);
                     } else if cur as std::ffi::c_int == '<' as i32
@@ -17287,8 +17164,8 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                             XML_ERR_INTERNAL_ERROR,
                             b"detected an error in element content\n\0" as *const u8
                                 as *const std::ffi::c_char,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                     }
                     xmlNextChar(ctxt as xmlParserCtxtPtr);
@@ -17323,8 +17200,8 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         XML_ERR_INTERNAL_ERROR,
                         b"HPP: internal error, state == CDATA\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     (*ctxt).instate = XML_PARSER_CONTENT;
                     (*ctxt).checkIndex = 0 as std::ffi::c_long;
@@ -17335,8 +17212,8 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         XML_ERR_INTERNAL_ERROR,
                         b"HPP: internal error, state == DTD\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     (*ctxt).instate = XML_PARSER_CONTENT;
                     (*ctxt).checkIndex = 0 as std::ffi::c_long;
@@ -17347,8 +17224,8 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         XML_ERR_INTERNAL_ERROR,
                         b"HPP: internal error, state == COMMENT\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     (*ctxt).instate = XML_PARSER_CONTENT;
                     (*ctxt).checkIndex = 0 as std::ffi::c_long;
@@ -17359,8 +17236,8 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         XML_ERR_INTERNAL_ERROR,
                         b"HPP: internal error, state == PI\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     (*ctxt).instate = XML_PARSER_CONTENT;
                     (*ctxt).checkIndex = 0 as std::ffi::c_long;
@@ -17371,8 +17248,8 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         XML_ERR_INTERNAL_ERROR,
                         b"HPP: internal error, state == ENTITY_DECL\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     (*ctxt).instate = XML_PARSER_CONTENT;
                     (*ctxt).checkIndex = 0 as std::ffi::c_long;
@@ -17383,8 +17260,8 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         XML_ERR_INTERNAL_ERROR,
                         b"HPP: internal error, state == ENTITY_VALUE\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     (*ctxt).instate = XML_PARSER_CONTENT;
                     (*ctxt).checkIndex = 0 as std::ffi::c_long;
@@ -17395,8 +17272,8 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         XML_ERR_INTERNAL_ERROR,
                         b"HPP: internal error, state == ATTRIBUTE_VALUE\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     (*ctxt).instate = XML_PARSER_START_TAG;
                     (*ctxt).checkIndex = 0 as std::ffi::c_long;
@@ -17407,8 +17284,8 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         XML_ERR_INTERNAL_ERROR,
                         b"HPP: internal error, state == XML_PARSER_SYSTEM_LITERAL\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     (*ctxt).instate = XML_PARSER_CONTENT;
                     (*ctxt).checkIndex = 0 as std::ffi::c_long;
@@ -17419,8 +17296,8 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         XML_ERR_INTERNAL_ERROR,
                         b"HPP: internal error, state == XML_PARSER_IGNORE\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     (*ctxt).instate = XML_PARSER_CONTENT;
                     (*ctxt).checkIndex = 0 as std::ffi::c_long;
@@ -17431,8 +17308,8 @@ unsafe extern "C" fn htmlParseTryOrFinish(
                         XML_ERR_INTERNAL_ERROR,
                         b"HPP: internal error, state == XML_PARSER_LITERAL\n\0" as *const u8
                             as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     (*ctxt).instate = XML_PARSER_CONTENT;
                     (*ctxt).checkIndex = 0 as std::ffi::c_long;
@@ -17486,8 +17363,8 @@ pub unsafe extern "C" fn htmlParseChunk(
             ctxt as xmlParserCtxtPtr,
             XML_ERR_INTERNAL_ERROR,
             b"htmlParseChunk: context error\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return XML_ERR_INTERNAL_ERROR as std::ffi::c_int;
     }
@@ -17525,8 +17402,8 @@ pub unsafe extern "C" fn htmlParseChunk(
                         ctxt as xmlParserCtxtPtr,
                         XML_ERR_INVALID_ENCODING,
                         b"encoder error\n\0" as *const u8 as *const std::ffi::c_char,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     return XML_ERR_INVALID_ENCODING as std::ffi::c_int;
                 }
@@ -17602,7 +17479,7 @@ pub unsafe extern "C" fn htmlCreatePushParserCtxt(
         }
     }
     if filename.is_null() {
-        (*ctxt).directory = 0 as *mut std::ffi::c_char;
+        (*ctxt).directory = NULL as *mut std::ffi::c_char;
     } else {
         (*ctxt).directory = xmlParserGetDirectory(filename);
     }
@@ -17613,7 +17490,7 @@ pub unsafe extern "C" fn htmlCreatePushParserCtxt(
         return 0 as htmlParserCtxtPtr;
     }
     if filename.is_null() {
-        (*inputStream).filename = 0 as *const std::ffi::c_char;
+        (*inputStream).filename = NULL as *const std::ffi::c_char;
     } else {
         (*inputStream).filename =
             xmlCanonicPath(filename as *const xmlChar) as *mut std::ffi::c_char;
@@ -17663,8 +17540,8 @@ pub unsafe extern "C" fn htmlSAXParseDoc(
     htmlParseDocument(ctxt);
     ret = (*ctxt).myDoc as htmlDocPtr;
     if !sax.is_null() {
-        (*ctxt).sax = 0 as *mut _xmlSAXHandler;
-        (*ctxt).userData = 0 as *mut std::ffi::c_void;
+        (*ctxt).sax = NULL as *mut _xmlSAXHandler;
+        (*ctxt).userData = NULL as *mut std::ffi::c_void;
     }
     htmlFreeParserCtxt(ctxt);
     return ret;
@@ -17678,8 +17555,8 @@ pub unsafe extern "C" fn htmlParseDoc(
     return htmlSAXParseDoc(
         cur,
         encoding,
-        0 as htmlSAXHandlerPtr,
-        0 as *mut std::ffi::c_void,
+        NULL as htmlSAXHandlerPtr,
+        NULL as *mut std::ffi::c_void,
     );
 }
 #[no_mangle]
@@ -17705,7 +17582,7 @@ pub unsafe extern "C" fn htmlCreateFileParserCtxt(
     if canonicFilename.is_null() {
         if ((*__xmlDefaultSAXHandler()).error).is_some() {
             ((*__xmlDefaultSAXHandler()).error).expect("non-null function pointer")(
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
                 b"out of memory\n\0" as *const u8 as *const std::ffi::c_char,
             );
         }
@@ -17714,7 +17591,7 @@ pub unsafe extern "C" fn htmlCreateFileParserCtxt(
     }
     inputStream = xmlLoadExternalEntity(
         canonicFilename,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         ctxt as xmlParserCtxtPtr,
     ) as htmlParserInputPtr;
     xmlFree.expect("non-null function pointer")(canonicFilename as *mut std::ffi::c_void);
@@ -17757,7 +17634,7 @@ pub unsafe extern "C" fn htmlSAXParseFile(
 ) -> htmlDocPtr {
     let mut ret: htmlDocPtr = 0 as *mut xmlDoc;
     let mut ctxt: htmlParserCtxtPtr = 0 as *mut xmlParserCtxt;
-    let mut oldsax: htmlSAXHandlerPtr = 0 as htmlSAXHandlerPtr;
+    let mut oldsax: htmlSAXHandlerPtr = NULL as htmlSAXHandlerPtr;
     xmlInitParser();
     ctxt = htmlCreateFileParserCtxt(filename, encoding);
     if ctxt.is_null() {
@@ -17772,7 +17649,7 @@ pub unsafe extern "C" fn htmlSAXParseFile(
     ret = (*ctxt).myDoc as htmlDocPtr;
     if !sax.is_null() {
         (*ctxt).sax = oldsax as *mut _xmlSAXHandler;
-        (*ctxt).userData = 0 as *mut std::ffi::c_void;
+        (*ctxt).userData = NULL as *mut std::ffi::c_void;
     }
     htmlFreeParserCtxt(ctxt);
     return ret;
@@ -17786,8 +17663,8 @@ pub unsafe extern "C" fn htmlParseFile(
     return htmlSAXParseFile(
         filename,
         encoding,
-        0 as htmlSAXHandlerPtr,
-        0 as *mut std::ffi::c_void,
+        NULL as htmlSAXHandlerPtr,
+        NULL as *mut std::ffi::c_void,
     );
 }
 #[no_mangle]
@@ -17813,7 +17690,6 @@ pub unsafe extern "C" fn htmlElementAllowedHere(
             return 1 as std::ffi::c_int;
         }
         p = p.offset(1);
-        p;
     }
     return 0 as std::ffi::c_int;
 }
@@ -17853,7 +17729,6 @@ pub unsafe extern "C" fn htmlAttrAllowed(
                 return HTML_REQUIRED;
             }
             p = p.offset(1);
-            p;
         }
     }
     if !((*elt).attrs_opt).is_null() {
@@ -17863,7 +17738,6 @@ pub unsafe extern "C" fn htmlAttrAllowed(
                 return HTML_VALID;
             }
             p = p.offset(1);
-            p;
         }
     }
     if legacy != 0 && !((*elt).attrs_depr).is_null() {
@@ -17873,7 +17747,6 @@ pub unsafe extern "C" fn htmlAttrAllowed(
                 return HTML_DEPRECATED;
             }
             p = p.offset(1);
-            p;
         }
     }
     return HTML_INVALID;
@@ -17927,19 +17800,19 @@ pub unsafe extern "C" fn htmlCtxtReset(mut ctxt: htmlParserCtxtPtr) {
         xmlFreeInputStream(input);
     }
     (*ctxt).inputNr = 0 as std::ffi::c_int;
-    (*ctxt).input = 0 as xmlParserInputPtr;
+    (*ctxt).input = NULL as xmlParserInputPtr;
     (*ctxt).spaceNr = 0 as std::ffi::c_int;
     if !((*ctxt).spaceTab).is_null() {
         *((*ctxt).spaceTab).offset(0 as std::ffi::c_int as isize) = -(1 as std::ffi::c_int);
         (*ctxt).space =
             &mut *((*ctxt).spaceTab).offset(0 as std::ffi::c_int as isize) as *mut std::ffi::c_int;
     } else {
-        (*ctxt).space = 0 as *mut std::ffi::c_int;
+        (*ctxt).space = NULL as *mut std::ffi::c_int;
     }
     (*ctxt).nodeNr = 0 as std::ffi::c_int;
-    (*ctxt).node = 0 as xmlNodePtr;
+    (*ctxt).node = NULL as xmlNodePtr;
     (*ctxt).nameNr = 0 as std::ffi::c_int;
-    (*ctxt).name = 0 as *const xmlChar;
+    (*ctxt).name = NULL as *const xmlChar;
     if !((*ctxt).version).is_null()
         && (dict.is_null() || xmlDictOwns(dict, (*ctxt).version) == 0 as std::ffi::c_int)
     {
@@ -17947,7 +17820,7 @@ pub unsafe extern "C" fn htmlCtxtReset(mut ctxt: htmlParserCtxtPtr) {
             (*ctxt).version as *mut std::ffi::c_char as *mut std::ffi::c_void,
         );
     }
-    (*ctxt).version = 0 as *const xmlChar;
+    (*ctxt).version = NULL as *const xmlChar;
     if !((*ctxt).encoding).is_null()
         && (dict.is_null() || xmlDictOwns(dict, (*ctxt).encoding) == 0 as std::ffi::c_int)
     {
@@ -17955,14 +17828,14 @@ pub unsafe extern "C" fn htmlCtxtReset(mut ctxt: htmlParserCtxtPtr) {
             (*ctxt).encoding as *mut std::ffi::c_char as *mut std::ffi::c_void,
         );
     }
-    (*ctxt).encoding = 0 as *const xmlChar;
+    (*ctxt).encoding = NULL as *const xmlChar;
     if !((*ctxt).directory).is_null()
         && (dict.is_null()
             || xmlDictOwns(dict, (*ctxt).directory as *const xmlChar) == 0 as std::ffi::c_int)
     {
         xmlFree.expect("non-null function pointer")((*ctxt).directory as *mut std::ffi::c_void);
     }
-    (*ctxt).directory = 0 as *mut std::ffi::c_char;
+    (*ctxt).directory = NULL as *mut std::ffi::c_char;
     if !((*ctxt).extSubURI).is_null()
         && (dict.is_null()
             || xmlDictOwns(dict, (*ctxt).extSubURI as *const xmlChar) == 0 as std::ffi::c_int)
@@ -17971,7 +17844,7 @@ pub unsafe extern "C" fn htmlCtxtReset(mut ctxt: htmlParserCtxtPtr) {
             (*ctxt).extSubURI as *mut std::ffi::c_char as *mut std::ffi::c_void,
         );
     }
-    (*ctxt).extSubURI = 0 as *mut xmlChar;
+    (*ctxt).extSubURI = NULL as *mut xmlChar;
     if !((*ctxt).extSubSystem).is_null()
         && (dict.is_null()
             || xmlDictOwns(dict, (*ctxt).extSubSystem as *const xmlChar) == 0 as std::ffi::c_int)
@@ -17980,11 +17853,11 @@ pub unsafe extern "C" fn htmlCtxtReset(mut ctxt: htmlParserCtxtPtr) {
             (*ctxt).extSubSystem as *mut std::ffi::c_char as *mut std::ffi::c_void,
         );
     }
-    (*ctxt).extSubSystem = 0 as *mut xmlChar;
+    (*ctxt).extSubSystem = NULL as *mut xmlChar;
     if !((*ctxt).myDoc).is_null() {
         xmlFreeDoc((*ctxt).myDoc);
     }
-    (*ctxt).myDoc = 0 as xmlDocPtr;
+    (*ctxt).myDoc = NULL as xmlDocPtr;
     (*ctxt).standalone = -(1 as std::ffi::c_int);
     (*ctxt).hasExternalSubset = 0 as std::ffi::c_int;
     (*ctxt).hasPErefs = 0 as std::ffi::c_int;
@@ -18012,7 +17885,7 @@ pub unsafe extern "C" fn htmlCtxtReset(mut ctxt: htmlParserCtxtPtr) {
     (*ctxt).errNo = XML_ERR_OK as std::ffi::c_int;
     (*ctxt).depth = 0 as std::ffi::c_int;
     (*ctxt).charset = XML_CHAR_ENCODING_NONE as std::ffi::c_int;
-    (*ctxt).catalogs = 0 as *mut std::ffi::c_void;
+    (*ctxt).catalogs = NULL as *mut std::ffi::c_void;
     xmlInitNodeInfoSeq(&mut (*ctxt).node_seq);
     if !((*ctxt).attsDefault).is_null() {
         xmlHashFree(
@@ -18022,11 +17895,14 @@ pub unsafe extern "C" fn htmlCtxtReset(mut ctxt: htmlParserCtxtPtr) {
                     as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> (),
             ),
         );
-        (*ctxt).attsDefault = 0 as xmlHashTablePtr;
+        (*ctxt).attsDefault = NULL as xmlHashTablePtr;
     }
     if !((*ctxt).attsSpecial).is_null() {
-        xmlHashFree((*ctxt).attsSpecial, None);
-        (*ctxt).attsSpecial = 0 as xmlHashTablePtr;
+        xmlHashFree(
+            (*ctxt).attsSpecial,
+            ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(NULL as libc::intptr_t),
+        );
+        (*ctxt).attsSpecial = NULL as xmlHashTablePtr;
     }
 }
 #[no_mangle]
@@ -18039,15 +17915,21 @@ pub unsafe extern "C" fn htmlCtxtUseOptions(
         return -(1 as std::ffi::c_int);
     }
     if options & HTML_PARSE_NOWARNING as std::ffi::c_int != 0 {
-        (*(*ctxt).sax).warning = None;
-        (*ctxt).vctxt.warning = None;
+        (*(*ctxt).sax).warning =
+            ::core::mem::transmute::<libc::intptr_t, warningSAXFunc>(NULL as libc::intptr_t);
+        (*ctxt).vctxt.warning = ::core::mem::transmute::<libc::intptr_t, xmlValidityWarningFunc>(
+            NULL as libc::intptr_t,
+        );
         options -= XML_PARSE_NOWARNING as std::ffi::c_int;
         (*ctxt).options |= XML_PARSE_NOWARNING as std::ffi::c_int;
     }
     if options & HTML_PARSE_NOERROR as std::ffi::c_int != 0 {
-        (*(*ctxt).sax).error = None;
-        (*ctxt).vctxt.error = None;
-        (*(*ctxt).sax).fatalError = None;
+        (*(*ctxt).sax).error =
+            ::core::mem::transmute::<libc::intptr_t, errorSAXFunc>(NULL as libc::intptr_t);
+        (*ctxt).vctxt.error =
+            ::core::mem::transmute::<libc::intptr_t, xmlValidityErrorFunc>(NULL as libc::intptr_t);
+        (*(*ctxt).sax).fatalError =
+            ::core::mem::transmute::<libc::intptr_t, fatalErrorSAXFunc>(NULL as libc::intptr_t);
         options -= XML_PARSE_NOERROR as std::ffi::c_int;
         (*ctxt).options |= XML_PARSE_NOERROR as std::ffi::c_int;
     }
@@ -18131,10 +18013,10 @@ unsafe extern "C" fn htmlDoRead(
     }
     htmlParseDocument(ctxt);
     ret = (*ctxt).myDoc as htmlDocPtr;
-    (*ctxt).myDoc = 0 as xmlDocPtr;
+    (*ctxt).myDoc = NULL as xmlDocPtr;
     if reuse == 0 {
         if (*ctxt).dictNames != 0 && !ret.is_null() && (*ret).dict == (*ctxt).dict {
-            (*ctxt).dict = 0 as xmlDictPtr;
+            (*ctxt).dict = NULL as xmlDictPtr;
         }
         xmlFreeParserCtxt(ctxt as xmlParserCtxtPtr);
     }
@@ -18153,7 +18035,7 @@ pub unsafe extern "C" fn htmlReadDoc(
         return 0 as htmlDocPtr;
     }
     xmlInitParser();
-    ctxt = htmlCreateDocParserCtxt(cur, 0 as *const std::ffi::c_char);
+    ctxt = htmlCreateDocParserCtxt(cur, NULL as *const std::ffi::c_char);
     if ctxt.is_null() {
         return 0 as htmlDocPtr;
     }
@@ -18174,8 +18056,8 @@ pub unsafe extern "C" fn htmlReadFile(
     }
     return htmlDoRead(
         ctxt,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         options,
         0 as std::ffi::c_int,
     );
@@ -18321,7 +18203,7 @@ pub unsafe extern "C" fn htmlCtxtReadFile(
     htmlCtxtReset(ctxt);
     stream = xmlLoadExternalEntity(
         filename,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         ctxt as xmlParserCtxtPtr,
     );
     if stream.is_null() {
@@ -18330,7 +18212,7 @@ pub unsafe extern "C" fn htmlCtxtReadFile(
     inputPush(ctxt as xmlParserCtxtPtr, stream);
     return htmlDoRead(
         ctxt,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         encoding,
         options,
         1 as std::ffi::c_int,

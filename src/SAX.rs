@@ -715,6 +715,11 @@ pub mod SAX2_h {
         );
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:13"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 use self::dict_h::_xmlDict;
 pub use self::encoding_h::{
     _xmlCharEncodingHandler, xmlCharEncodingHandler, xmlCharEncodingHandlerPtr,
@@ -765,6 +770,7 @@ use self::SAX2_h::{
     xmlSAX2ResolveEntity, xmlSAX2SetDocumentLocator, xmlSAX2StartDocument, xmlSAX2StartElement,
     xmlSAX2UnparsedEntityDecl,
 };
+pub use self::__stddef_null_h::NULL;
 #[no_mangle]
 #[c2rust::src_loc = "41:1"]
 pub unsafe extern "C" fn initxmlDefaultSAXHandler(
@@ -909,7 +915,8 @@ pub unsafe extern "C" fn initxmlDefaultSAXHandler(
             as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar, *const xmlChar) -> (),
     ) as processingInstructionSAXFunc;
     if warning == 0 as std::ffi::c_int {
-        (*hdlr).warning = None;
+        (*hdlr).warning =
+            ::core::mem::transmute::<libc::intptr_t, warningSAXFunc>(NULL as libc::intptr_t);
     } else {
         (*hdlr).warning = Some(
             xmlParserWarning
@@ -941,21 +948,32 @@ pub unsafe extern "C" fn inithtmlDefaultSAXHandler(mut hdlr: *mut xmlSAXHandlerV
                 *const xmlChar,
             ) -> (),
     ) as internalSubsetSAXFunc;
-    (*hdlr).externalSubset = None;
-    (*hdlr).isStandalone = None;
-    (*hdlr).hasInternalSubset = None;
-    (*hdlr).hasExternalSubset = None;
-    (*hdlr).resolveEntity = None;
+    (*hdlr).externalSubset =
+        ::core::mem::transmute::<libc::intptr_t, externalSubsetSAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).isStandalone =
+        ::core::mem::transmute::<libc::intptr_t, isStandaloneSAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).hasInternalSubset =
+        ::core::mem::transmute::<libc::intptr_t, hasInternalSubsetSAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).hasExternalSubset =
+        ::core::mem::transmute::<libc::intptr_t, hasExternalSubsetSAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).resolveEntity =
+        ::core::mem::transmute::<libc::intptr_t, resolveEntitySAXFunc>(NULL as libc::intptr_t);
     (*hdlr).getEntity = Some(
         xmlSAX2GetEntity
             as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> xmlEntityPtr,
     ) as getEntitySAXFunc;
-    (*hdlr).getParameterEntity = None;
-    (*hdlr).entityDecl = None;
-    (*hdlr).attributeDecl = None;
-    (*hdlr).elementDecl = None;
-    (*hdlr).notationDecl = None;
-    (*hdlr).unparsedEntityDecl = None;
+    (*hdlr).getParameterEntity =
+        ::core::mem::transmute::<libc::intptr_t, getParameterEntitySAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).entityDecl =
+        ::core::mem::transmute::<libc::intptr_t, entityDeclSAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).attributeDecl =
+        ::core::mem::transmute::<libc::intptr_t, attributeDeclSAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).elementDecl =
+        ::core::mem::transmute::<libc::intptr_t, elementDeclSAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).notationDecl =
+        ::core::mem::transmute::<libc::intptr_t, notationDeclSAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).unparsedEntityDecl =
+        ::core::mem::transmute::<libc::intptr_t, unparsedEntityDeclSAXFunc>(NULL as libc::intptr_t);
     (*hdlr).setDocumentLocator = Some(
         xmlSAX2SetDocumentLocator
             as unsafe extern "C" fn(*mut std::ffi::c_void, xmlSAXLocatorPtr) -> (),
@@ -977,7 +995,8 @@ pub unsafe extern "C" fn inithtmlDefaultSAXHandler(mut hdlr: *mut xmlSAXHandlerV
     (*hdlr).endElement = Some(
         xmlSAX2EndElement as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> (),
     ) as endElementSAXFunc;
-    (*hdlr).reference = None;
+    (*hdlr).reference =
+        ::core::mem::transmute::<libc::intptr_t, referenceSAXFunc>(NULL as libc::intptr_t);
     (*hdlr).characters = Some(
         xmlSAX2Characters
             as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar, std::ffi::c_int) -> (),
@@ -1026,7 +1045,8 @@ pub unsafe extern "C" fn initdocbDefaultSAXHandler(mut hdlr: *mut xmlSAXHandlerV
                 *const xmlChar,
             ) -> (),
     ) as internalSubsetSAXFunc;
-    (*hdlr).externalSubset = None;
+    (*hdlr).externalSubset =
+        ::core::mem::transmute::<libc::intptr_t, externalSubsetSAXFunc>(NULL as libc::intptr_t);
     (*hdlr).isStandalone =
         Some(xmlSAX2IsStandalone as unsafe extern "C" fn(*mut std::ffi::c_void) -> std::ffi::c_int)
             as isStandaloneSAXFunc;
@@ -1048,7 +1068,8 @@ pub unsafe extern "C" fn initdocbDefaultSAXHandler(mut hdlr: *mut xmlSAXHandlerV
         xmlSAX2GetEntity
             as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> xmlEntityPtr,
     ) as getEntitySAXFunc;
-    (*hdlr).getParameterEntity = None;
+    (*hdlr).getParameterEntity =
+        ::core::mem::transmute::<libc::intptr_t, getParameterEntitySAXFunc>(NULL as libc::intptr_t);
     (*hdlr).entityDecl = Some(
         xmlSAX2EntityDecl
             as unsafe extern "C" fn(
@@ -1060,10 +1081,14 @@ pub unsafe extern "C" fn initdocbDefaultSAXHandler(mut hdlr: *mut xmlSAXHandlerV
                 *mut xmlChar,
             ) -> (),
     ) as entityDeclSAXFunc;
-    (*hdlr).attributeDecl = None;
-    (*hdlr).elementDecl = None;
-    (*hdlr).notationDecl = None;
-    (*hdlr).unparsedEntityDecl = None;
+    (*hdlr).attributeDecl =
+        ::core::mem::transmute::<libc::intptr_t, attributeDeclSAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).elementDecl =
+        ::core::mem::transmute::<libc::intptr_t, elementDeclSAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).notationDecl =
+        ::core::mem::transmute::<libc::intptr_t, notationDeclSAXFunc>(NULL as libc::intptr_t);
+    (*hdlr).unparsedEntityDecl =
+        ::core::mem::transmute::<libc::intptr_t, unparsedEntityDeclSAXFunc>(NULL as libc::intptr_t);
     (*hdlr).setDocumentLocator = Some(
         xmlSAX2SetDocumentLocator
             as unsafe extern "C" fn(*mut std::ffi::c_void, xmlSAXLocatorPtr) -> (),
@@ -1092,12 +1117,16 @@ pub unsafe extern "C" fn initdocbDefaultSAXHandler(mut hdlr: *mut xmlSAXHandlerV
         xmlSAX2Characters
             as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar, std::ffi::c_int) -> (),
     ) as charactersSAXFunc;
-    (*hdlr).cdataBlock = None;
+    (*hdlr).cdataBlock =
+        ::core::mem::transmute::<libc::intptr_t, cdataBlockSAXFunc>(NULL as libc::intptr_t);
     (*hdlr).ignorableWhitespace = Some(
         xmlSAX2IgnorableWhitespace
             as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar, std::ffi::c_int) -> (),
     ) as ignorableWhitespaceSAXFunc;
-    (*hdlr).processingInstruction = None;
+    (*hdlr).processingInstruction = ::core::mem::transmute::<
+        libc::intptr_t,
+        processingInstructionSAXFunc,
+    >(NULL as libc::intptr_t);
     (*hdlr).comment =
         Some(xmlSAX2Comment as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> ())
             as commentSAXFunc;

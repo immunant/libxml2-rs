@@ -885,6 +885,9 @@ pub mod parser_h {
             *const xmlChar,
         ) -> (),
     >;
+    #[c2rust::src_loc = "33:9"]
+    pub const XML_DEFAULT_VERSION: [std::ffi::c_char; 4] =
+        unsafe { *::core::mem::transmute::<&[u8; 4], &[std::ffi::c_char; 4]>(b"1.0\0") };
     use super::dict_h::xmlDictPtr;
     use super::hash_h::xmlHashTablePtr;
     use super::tree_h::{
@@ -2699,7 +2702,7 @@ pub mod xmlwriter_h {
 #[c2rust::header_src = "/usr/include/stdio.h:12"]
 pub mod stdio_h {
     #[c2rust::src_loc = "100:9"]
-    pub const BUFSIZ: std::ffi::c_int = 8192 as std::ffi::c_int;
+    pub const BUFSIZ: std::ffi::c_int = unsafe { 8192 as std::ffi::c_int };
     use super::__stddef_size_t_h::size_t;
     use super::internal::__va_list_tag;
     extern "C" {
@@ -2802,11 +2805,14 @@ pub mod save_h {
         );
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:15"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 pub use self::__stdarg_va_list_h::va_list;
 pub use self::__stddef_size_t_h::size_t;
-use self::buf_h::xmlBufCreateSize;
 pub use self::dict_h::{_xmlDict, xmlDict, xmlDictPtr};
-use self::enc_h::xmlCharEncOutput;
 pub use self::encoding_h::{
     _xmlCharEncodingHandler, xmlCharEncodingHandler, xmlCharEncodingHandlerPtr,
     xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc, xmlFindCharEncodingHandler,
@@ -2836,14 +2842,14 @@ pub use self::parser_h::{
     setDocumentLocatorSAXFunc, startDocumentSAXFunc, startElementNsSAX2Func, startElementSAXFunc,
     unparsedEntityDeclSAXFunc, warningSAXFunc, xmlCreatePushParserCtxt, xmlFreeParserCtxt,
     xmlParseChunk, xmlParserInputDeallocate, xmlParserInputState, xmlParserMode, xmlParserNodeInfo,
-    xmlParserNodeInfoSeq, XML_PARSER_ATTRIBUTE_VALUE, XML_PARSER_CDATA_SECTION, XML_PARSER_COMMENT,
-    XML_PARSER_CONTENT, XML_PARSER_DTD, XML_PARSER_END_TAG, XML_PARSER_ENTITY_DECL,
-    XML_PARSER_ENTITY_VALUE, XML_PARSER_EOF, XML_PARSER_EPILOG, XML_PARSER_IGNORE, XML_PARSER_MISC,
-    XML_PARSER_PI, XML_PARSER_PROLOG, XML_PARSER_PUBLIC_LITERAL, XML_PARSER_START,
-    XML_PARSER_START_TAG, XML_PARSER_SYSTEM_LITERAL, XML_PARSE_DOM, XML_PARSE_PUSH_DOM,
-    XML_PARSE_PUSH_SAX, XML_PARSE_READER, XML_PARSE_SAX, XML_PARSE_UNKNOWN,
+    xmlParserNodeInfoSeq, XML_DEFAULT_VERSION, XML_PARSER_ATTRIBUTE_VALUE,
+    XML_PARSER_CDATA_SECTION, XML_PARSER_COMMENT, XML_PARSER_CONTENT, XML_PARSER_DTD,
+    XML_PARSER_END_TAG, XML_PARSER_ENTITY_DECL, XML_PARSER_ENTITY_VALUE, XML_PARSER_EOF,
+    XML_PARSER_EPILOG, XML_PARSER_IGNORE, XML_PARSER_MISC, XML_PARSER_PI, XML_PARSER_PROLOG,
+    XML_PARSER_PUBLIC_LITERAL, XML_PARSER_START, XML_PARSER_START_TAG, XML_PARSER_SYSTEM_LITERAL,
+    XML_PARSE_DOM, XML_PARSE_PUSH_DOM, XML_PARSE_PUSH_SAX, XML_PARSE_READER, XML_PARSE_SAX,
+    XML_PARSE_UNKNOWN,
 };
-use self::save_h::xmlBufAttrSerializeTxtContent;
 pub use self::stdio_h::{vsnprintf, BUFSIZ};
 use self::string_h::memset;
 pub use self::tree_h::{
@@ -3145,6 +3151,10 @@ pub use self::xmlwriter_h::{xmlTextWriter, xmlTextWriterPtr};
 pub use self::HTMLparser_h::htmlDocPtr;
 use self::HTMLtree_h::htmlNewDocNoDtD;
 use self::SAX2_h::{xmlSAX2EndElement, xmlSAX2InitDefaultSAXHandler, xmlSAX2StartElement};
+pub use self::__stddef_null_h::NULL;
+use self::buf_h::xmlBufCreateSize;
+use self::enc_h::xmlCharEncOutput;
+use self::save_h::xmlBufAttrSerializeTxtContent;
 #[derive(Copy, Clone)]
 #[repr(C)]
 #[c2rust::src_loc = "91:8"]
@@ -3217,7 +3227,10 @@ pub const XML_TEXTWRITER_NAME: xmlTextWriterState = 1;
 #[c2rust::src_loc = "58:5"]
 pub const XML_TEXTWRITER_NONE: xmlTextWriterState = 0;
 #[c2rust::src_loc = "28:9"]
-pub const B64LINELEN: std::ffi::c_int = 72 as std::ffi::c_int;
+pub const B64LINELEN: std::ffi::c_int = unsafe { 72 as std::ffi::c_int };
+#[c2rust::src_loc = "29:9"]
+pub const B64CRLF: [std::ffi::c_char; 3] =
+    unsafe { *::core::mem::transmute::<&[u8; 3], &[std::ffi::c_char; 3]>(b"\r\n\0") };
 #[c2rust::src_loc = "133:1"]
 unsafe extern "C" fn xmlWriterErrMsg(
     mut ctxt: xmlTextWriterPtr,
@@ -3226,19 +3239,21 @@ unsafe extern "C" fn xmlWriterErrMsg(
 ) {
     if !ctxt.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
             (*ctxt).ctxt as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_WRITER as std::ffi::c_int,
             error as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"%s\0" as *const u8 as *const std::ffi::c_char,
@@ -3246,19 +3261,21 @@ unsafe extern "C" fn xmlWriterErrMsg(
         );
     } else {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_WRITER as std::ffi::c_int,
             error as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"%s\0" as *const u8 as *const std::ffi::c_char,
@@ -3275,19 +3292,21 @@ unsafe extern "C" fn xmlWriterErrMsgInt(
 ) {
     if !ctxt.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
             (*ctxt).ctxt as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_WRITER as std::ffi::c_int,
             error as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             val,
             0 as std::ffi::c_int,
             msg,
@@ -3295,19 +3314,21 @@ unsafe extern "C" fn xmlWriterErrMsgInt(
         );
     } else {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_WRITER as std::ffi::c_int,
             error as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             val,
             0 as std::ffi::c_int,
             msg,
@@ -3324,16 +3345,16 @@ pub unsafe extern "C" fn xmlNewTextWriter(mut out: xmlOutputBufferPtr) -> xmlTex
     ) as xmlTextWriterPtr;
     if ret.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_NO_MEMORY,
             b"xmlNewTextWriter : out of memory!\n\0" as *const u8 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlTextWriter>() as size_t,
+        ::core::mem::size_of::<xmlTextWriter>(),
     );
     (*ret).nodes = xmlListCreate(
         Some(xmlFreeTextWriterStackEntry as unsafe extern "C" fn(xmlLinkPtr) -> ()),
@@ -3347,12 +3368,12 @@ pub unsafe extern "C" fn xmlNewTextWriter(mut out: xmlOutputBufferPtr) -> xmlTex
     );
     if ((*ret).nodes).is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_NO_MEMORY,
             b"xmlNewTextWriter : out of memory!\n\0" as *const u8 as *const std::ffi::c_char,
         );
         xmlFree.expect("non-null function pointer")(ret as *mut std::ffi::c_void);
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     (*ret).nsstack = xmlListCreate(
         Some(xmlFreeTextWriterNsStackEntry as unsafe extern "C" fn(xmlLinkPtr) -> ()),
@@ -3366,13 +3387,13 @@ pub unsafe extern "C" fn xmlNewTextWriter(mut out: xmlOutputBufferPtr) -> xmlTex
     );
     if ((*ret).nsstack).is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_NO_MEMORY,
             b"xmlNewTextWriter : out of memory!\n\0" as *const u8 as *const std::ffi::c_char,
         );
         xmlListDelete((*ret).nodes);
         xmlFree.expect("non-null function pointer")(ret as *mut std::ffi::c_void);
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     (*ret).out = out;
     (*ret).ichar = xmlStrdup(b" \0" as *const u8 as *const std::ffi::c_char as *mut xmlChar);
@@ -3382,13 +3403,13 @@ pub unsafe extern "C" fn xmlNewTextWriter(mut out: xmlOutputBufferPtr) -> xmlTex
         xmlListDelete((*ret).nsstack);
         xmlFree.expect("non-null function pointer")(ret as *mut std::ffi::c_void);
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_NO_MEMORY,
             b"xmlNewTextWriter : out of memory!\n\0" as *const u8 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
-    (*ret).doc = xmlNewDoc(0 as *const xmlChar);
+    (*ret).doc = xmlNewDoc(NULL as *const xmlChar);
     (*ret).no_doc_free = 0 as std::ffi::c_int;
     return ret;
 }
@@ -3400,26 +3421,26 @@ pub unsafe extern "C" fn xmlNewTextWriterFilename(
 ) -> xmlTextWriterPtr {
     let mut ret: xmlTextWriterPtr = 0 as *mut xmlTextWriter;
     let mut out: xmlOutputBufferPtr = 0 as *mut xmlOutputBuffer;
-    out = xmlOutputBufferCreateFilename(uri, 0 as xmlCharEncodingHandlerPtr, compression);
+    out = xmlOutputBufferCreateFilename(uri, NULL as xmlCharEncodingHandlerPtr, compression);
     if out.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_IO_EIO,
             b"xmlNewTextWriterFilename : cannot open uri\n\0" as *const u8
                 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     ret = xmlNewTextWriter(out);
     if ret.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_NO_MEMORY,
             b"xmlNewTextWriterFilename : out of memory!\n\0" as *const u8
                 as *const std::ffi::c_char,
         );
         xmlOutputBufferClose(out);
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     (*ret).indent = 0 as std::ffi::c_int;
     (*ret).doindent = 0 as std::ffi::c_int;
@@ -3433,24 +3454,24 @@ pub unsafe extern "C" fn xmlNewTextWriterMemory(
 ) -> xmlTextWriterPtr {
     let mut ret: xmlTextWriterPtr = 0 as *mut xmlTextWriter;
     let mut out: xmlOutputBufferPtr = 0 as *mut xmlOutputBuffer;
-    out = xmlOutputBufferCreateBuffer(buf, 0 as xmlCharEncodingHandlerPtr);
+    out = xmlOutputBufferCreateBuffer(buf, NULL as xmlCharEncodingHandlerPtr);
     if out.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_NO_MEMORY,
             b"xmlNewTextWriterMemory : out of memory!\n\0" as *const u8 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     ret = xmlNewTextWriter(out);
     if ret.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_NO_MEMORY,
             b"xmlNewTextWriterMemory : out of memory!\n\0" as *const u8 as *const std::ffi::c_char,
         );
         xmlOutputBufferClose(out);
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     return ret;
 }
@@ -3464,12 +3485,12 @@ pub unsafe extern "C" fn xmlNewTextWriterPushParser(
     let mut out: xmlOutputBufferPtr = 0 as *mut xmlOutputBuffer;
     if ctxt.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_INTERNAL_ERROR,
             b"xmlNewTextWriterPushParser : invalid context!\n\0" as *const u8
                 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     out = xmlOutputBufferCreateIO(
         Some(
@@ -3485,27 +3506,27 @@ pub unsafe extern "C" fn xmlNewTextWriterPushParser(
                 as unsafe extern "C" fn(*mut std::ffi::c_void) -> std::ffi::c_int,
         ),
         ctxt as *mut std::ffi::c_void,
-        0 as xmlCharEncodingHandlerPtr,
+        NULL as xmlCharEncodingHandlerPtr,
     );
     if out.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_INTERNAL_ERROR,
             b"xmlNewTextWriterPushParser : error at xmlOutputBufferCreateIO!\n\0" as *const u8
                 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     ret = xmlNewTextWriter(out);
     if ret.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_INTERNAL_ERROR,
             b"xmlNewTextWriterPushParser : error at xmlNewTextWriter!\n\0" as *const u8
                 as *const std::ffi::c_char,
         );
         xmlOutputBufferClose(out);
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     (*ret).ctxt = ctxt;
     return ret;
@@ -3574,43 +3595,43 @@ pub unsafe extern "C" fn xmlNewTextWriterDoc(
     ) as endElementSAXFunc;
     ctxt = xmlCreatePushParserCtxt(
         &mut saxHandler,
-        0 as *mut std::ffi::c_void,
-        0 as *const std::ffi::c_char,
+        NULL as *mut std::ffi::c_void,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
     );
     if ctxt.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_INTERNAL_ERROR,
             b"xmlNewTextWriterDoc : error at xmlCreatePushParserCtxt!\n\0" as *const u8
                 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     (*ctxt).dictNames = 0 as std::ffi::c_int;
-    (*ctxt).myDoc = xmlNewDoc(b"1.0\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar);
+    (*ctxt).myDoc = xmlNewDoc(XML_DEFAULT_VERSION.as_ptr() as *mut xmlChar);
     if ((*ctxt).myDoc).is_null() {
         xmlFreeParserCtxt(ctxt);
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_INTERNAL_ERROR,
             b"xmlNewTextWriterDoc : error at xmlNewDoc!\n\0" as *const u8
                 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     ret = xmlNewTextWriterPushParser(ctxt, compression);
     if ret.is_null() {
         xmlFreeDoc((*ctxt).myDoc);
         xmlFreeParserCtxt(ctxt);
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_INTERNAL_ERROR,
             b"xmlNewTextWriterDoc : error at xmlNewTextWriterPushParser!\n\0" as *const u8
                 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     xmlSetDocCompressMode((*ctxt).myDoc, compression);
     if !doc.is_null() {
@@ -3664,12 +3685,12 @@ pub unsafe extern "C" fn xmlNewTextWriterTree(
     let mut ctxt: xmlParserCtxtPtr = 0 as *mut xmlParserCtxt;
     if doc.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_INTERNAL_ERROR,
             b"xmlNewTextWriterTree : invalid document tree!\n\0" as *const u8
                 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     memset(
         &mut saxHandler as *mut xmlSAXHandler as *mut std::ffi::c_void,
@@ -3693,31 +3714,31 @@ pub unsafe extern "C" fn xmlNewTextWriterTree(
     ) as endElementSAXFunc;
     ctxt = xmlCreatePushParserCtxt(
         &mut saxHandler,
-        0 as *mut std::ffi::c_void,
-        0 as *const std::ffi::c_char,
+        NULL as *mut std::ffi::c_void,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
     );
     if ctxt.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_INTERNAL_ERROR,
             b"xmlNewTextWriterDoc : error at xmlCreatePushParserCtxt!\n\0" as *const u8
                 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     (*ctxt).dictNames = 0 as std::ffi::c_int;
     ret = xmlNewTextWriterPushParser(ctxt, compression);
     if ret.is_null() {
         xmlFreeParserCtxt(ctxt);
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_INTERNAL_ERROR,
             b"xmlNewTextWriterDoc : error at xmlNewTextWriterPushParser!\n\0" as *const u8
                 as *const std::ffi::c_char,
         );
-        return 0 as xmlTextWriterPtr;
+        return NULL as xmlTextWriterPtr;
     }
     (*ctxt).myDoc = doc;
     (*ctxt).node = node;
@@ -3743,7 +3764,7 @@ pub unsafe extern "C" fn xmlFreeTextWriter(mut writer: xmlTextWriterPtr) {
     if !((*writer).ctxt).is_null() {
         if !((*(*writer).ctxt).myDoc).is_null() && (*writer).no_doc_free == 0 as std::ffi::c_int {
             xmlFreeDoc((*(*writer).ctxt).myDoc);
-            (*(*writer).ctxt).myDoc = 0 as xmlDocPtr;
+            (*(*writer).ctxt).myDoc = NULL as xmlDocPtr;
         }
         xmlFreeParserCtxt((*writer).ctxt);
     }
@@ -3786,7 +3807,7 @@ pub unsafe extern "C" fn xmlTextWriterStartDocument(
         );
         return -(1 as std::ffi::c_int);
     }
-    encoder = 0 as xmlCharEncodingHandlerPtr;
+    encoder = NULL as xmlCharEncodingHandlerPtr;
     if !encoding.is_null() {
         encoder = xmlFindCharEncodingHandler(encoding);
         if encoder.is_null() {
@@ -3809,7 +3830,7 @@ pub unsafe extern "C" fn xmlTextWriterStartDocument(
             (*(*writer).doc).encoding = xmlStrdup((*(*(*writer).out).encoder).name as *mut xmlChar);
         }
     } else {
-        (*(*writer).out).conv = 0 as xmlBufPtr;
+        (*(*writer).out).conv = NULL as xmlBufPtr;
     }
     sum = 0 as std::ffi::c_int;
     count = xmlOutputBufferWriteString(
@@ -4047,7 +4068,7 @@ pub unsafe extern "C" fn xmlTextWriterStartComment(
         );
         return -(1 as std::ffi::c_int);
     }
-    (*p).name = 0 as *mut xmlChar;
+    (*p).name = NULL as *mut xmlChar;
     (*p).state = XML_TEXTWRITER_COMMENT;
     xmlListPushFront((*writer).nodes, p as *mut std::ffi::c_void);
     if (*writer).indent != 0 {
@@ -4310,7 +4331,7 @@ pub unsafe extern "C" fn xmlTextWriterStartElementNS(
     if writer.is_null() || name.is_null() || *name as std::ffi::c_int == '\0' as i32 {
         return -(1 as std::ffi::c_int);
     }
-    buf = 0 as *mut xmlChar;
+    buf = NULL as *mut xmlChar;
     if !prefix.is_null() {
         buf = xmlStrdup(prefix);
         buf = xmlStrcat(
@@ -4378,13 +4399,13 @@ pub unsafe extern "C" fn xmlTextWriterEndElement(mut writer: xmlTextWriterPtr) -
     lk = xmlListFront((*writer).nodes);
     if lk.is_null() {
         xmlListDelete((*writer).nsstack);
-        (*writer).nsstack = 0 as xmlListPtr;
+        (*writer).nsstack = NULL as xmlListPtr;
         return -(1 as std::ffi::c_int);
     }
     p = xmlLinkGetData(lk) as *mut xmlTextWriterStackEntry;
     if p.is_null() {
         xmlListDelete((*writer).nsstack);
-        (*writer).nsstack = 0 as xmlListPtr;
+        (*writer).nsstack = NULL as xmlListPtr;
         return -(1 as std::ffi::c_int);
     }
     sum = 0 as std::ffi::c_int;
@@ -4394,7 +4415,7 @@ pub unsafe extern "C" fn xmlTextWriterEndElement(mut writer: xmlTextWriterPtr) -
             count = xmlTextWriterEndAttribute(writer);
             if count < 0 as std::ffi::c_int {
                 xmlListDelete((*writer).nsstack);
-                (*writer).nsstack = 0 as xmlListPtr;
+                (*writer).nsstack = NULL as xmlListPtr;
                 return -(1 as std::ffi::c_int);
             }
             sum += count;
@@ -4715,14 +4736,14 @@ pub unsafe extern "C" fn xmlTextWriterWriteString(
         if !p.is_null() {
             match (*p).state as std::ffi::c_uint {
                 1 | 3 => {
-                    buf = xmlEncodeSpecialChars(0 as *const xmlDoc, content);
+                    buf = xmlEncodeSpecialChars(NULL as *const xmlDoc, content);
                 }
                 2 => {
-                    buf = 0 as *mut xmlChar;
+                    buf = NULL as *mut xmlChar;
                     xmlBufAttrSerializeTxtContent(
                         (*(*writer).out).buffer,
                         (*writer).doc,
-                        0 as xmlAttrPtr,
+                        NULL as xmlAttrPtr,
                         content,
                     );
                 }
@@ -4837,9 +4858,7 @@ unsafe extern "C" fn xmlOutputBufferWriteBase64(
             c = *data.offset(i as isize) as std::ffi::c_int;
             igroup[n as usize] = c as std::ffi::c_uchar;
             n += 1;
-            n;
             i += 1;
-            i;
         }
         if n > 0 as std::ffi::c_int {
             ogroup[0 as std::ffi::c_int as usize] =
@@ -4867,11 +4886,7 @@ unsafe extern "C" fn xmlOutputBufferWriteBase64(
                 }
             }
             if linelen >= B64LINELEN {
-                count = xmlOutputBufferWrite(
-                    out,
-                    2 as std::ffi::c_int,
-                    b"\r\n\0" as *const u8 as *const std::ffi::c_char,
-                );
+                count = xmlOutputBufferWrite(out, 2 as std::ffi::c_int, B64CRLF.as_ptr());
                 if count == -(1 as std::ffi::c_int) {
                     return -(1 as std::ffi::c_int);
                 }
@@ -4996,7 +5011,6 @@ unsafe extern "C" fn xmlOutputBufferWriteBinHex(
         }
         sum += count;
         i += 1;
-        i;
     }
     return sum;
 }
@@ -5147,7 +5161,7 @@ pub unsafe extern "C" fn xmlTextWriterStartAttributeNS(
         if !curns.is_null() {
             xmlFree.expect("non-null function pointer")(buf as *mut std::ffi::c_void);
             if xmlStrcmp((*curns).uri, namespaceURI) == 0 as std::ffi::c_int {
-                buf = 0 as *mut xmlChar;
+                buf = NULL as *mut xmlChar;
             } else {
                 return -(1 as std::ffi::c_int);
             }
@@ -5181,7 +5195,7 @@ pub unsafe extern "C" fn xmlTextWriterStartAttributeNS(
             xmlListPushFront((*writer).nsstack, p as *mut std::ffi::c_void);
         }
     }
-    buf = 0 as *mut xmlChar;
+    buf = NULL as *mut xmlChar;
     if !prefix.is_null() {
         buf = xmlStrdup(prefix);
         buf = xmlStrcat(
@@ -5815,7 +5829,7 @@ pub unsafe extern "C" fn xmlTextWriterStartCDATA(mut writer: xmlTextWriterPtr) -
         );
         return -(1 as std::ffi::c_int);
     }
-    (*p).name = 0 as *mut xmlChar;
+    (*p).name = NULL as *mut xmlChar;
     (*p).state = XML_TEXTWRITER_CDATA;
     xmlListPushFront((*writer).nodes, p as *mut std::ffi::c_void);
     count = xmlOutputBufferWriteString(
@@ -7289,8 +7303,8 @@ unsafe extern "C" fn xmlTextWriterOutputNSDecl(mut writer: xmlTextWriterPtr) -> 
     let mut sum: std::ffi::c_int = 0;
     sum = 0 as std::ffi::c_int;
     while xmlListEmpty((*writer).nsstack) == 0 {
-        let mut namespaceURI: *mut xmlChar = 0 as *mut xmlChar;
-        let mut prefix: *mut xmlChar = 0 as *mut xmlChar;
+        let mut namespaceURI: *mut xmlChar = NULL as *mut xmlChar;
+        let mut prefix: *mut xmlChar = NULL as *mut xmlChar;
         lk = xmlListFront((*writer).nsstack);
         np = xmlLinkGetData(lk) as *mut xmlTextWriterNsStackEntry;
         if !np.is_null() {
@@ -7304,7 +7318,7 @@ unsafe extern "C" fn xmlTextWriterOutputNSDecl(mut writer: xmlTextWriterPtr) -> 
             xmlFree.expect("non-null function pointer")(prefix as *mut std::ffi::c_void);
             if count < 0 as std::ffi::c_int {
                 xmlListDelete((*writer).nsstack);
-                (*writer).nsstack = 0 as xmlListPtr;
+                (*writer).nsstack = NULL as xmlListPtr;
                 return -(1 as std::ffi::c_int);
             }
             sum += count;
@@ -7363,7 +7377,7 @@ unsafe extern "C" fn xmlTextWriterWriteDocCallback(
     rc = xmlParseChunk(ctxt, str, len, 0 as std::ffi::c_int);
     if rc != 0 as std::ffi::c_int {
         xmlWriterErrMsgInt(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_INTERNAL_ERROR,
             b"xmlTextWriterWriteDocCallback : XML error %d !\n\0" as *const u8
                 as *const std::ffi::c_char,
@@ -7381,13 +7395,13 @@ unsafe extern "C" fn xmlTextWriterCloseDocCallback(
     let mut rc: std::ffi::c_int = 0;
     rc = xmlParseChunk(
         ctxt,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         1 as std::ffi::c_int,
     );
     if rc != 0 as std::ffi::c_int {
         xmlWriterErrMsgInt(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_INTERNAL_ERROR,
             b"xmlTextWriterCloseDocCallback : XML error %d !\n\0" as *const u8
                 as *const std::ffi::c_char,
@@ -7410,11 +7424,11 @@ unsafe extern "C" fn xmlTextWriterVSprintf(
     buf = xmlMalloc.expect("non-null function pointer")(size as size_t) as *mut xmlChar;
     if buf.is_null() {
         xmlWriterErrMsg(
-            0 as xmlTextWriterPtr,
+            NULL as xmlTextWriterPtr,
             XML_ERR_NO_MEMORY,
             b"xmlTextWriterVSprintf : out of memory!\n\0" as *const u8 as *const std::ffi::c_char,
         );
-        return 0 as *mut xmlChar;
+        return NULL as *mut xmlChar;
     }
     locarg = argptr.clone();
     loop {
@@ -7436,12 +7450,12 @@ unsafe extern "C" fn xmlTextWriterVSprintf(
         buf = xmlMalloc.expect("non-null function pointer")(size as size_t) as *mut xmlChar;
         if buf.is_null() {
             xmlWriterErrMsg(
-                0 as xmlTextWriterPtr,
+                NULL as xmlTextWriterPtr,
                 XML_ERR_NO_MEMORY,
                 b"xmlTextWriterVSprintf : out of memory!\n\0" as *const u8
                     as *const std::ffi::c_char,
             );
-            return 0 as *mut xmlChar;
+            return NULL as *mut xmlChar;
         }
         locarg = argptr.clone();
     }
@@ -7453,7 +7467,8 @@ unsafe extern "C" fn xmlTextWriterStartDocumentCallback(mut ctx: *mut std::ffi::
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
     if (*ctxt).html != 0 {
         if ((*ctxt).myDoc).is_null() {
-            (*ctxt).myDoc = htmlNewDocNoDtD(0 as *const xmlChar, 0 as *const xmlChar) as xmlDocPtr;
+            (*ctxt).myDoc =
+                htmlNewDocNoDtD(NULL as *const xmlChar, NULL as *const xmlChar) as xmlDocPtr;
         }
         if ((*ctxt).myDoc).is_null() {
             if !((*ctxt).sax).is_null() && ((*(*ctxt).sax).error).is_some() {
@@ -7479,7 +7494,7 @@ unsafe extern "C" fn xmlTextWriterStartDocumentCallback(mut ctx: *mut std::ffi::
                 if !((*ctxt).encoding).is_null() {
                     (*doc).encoding = xmlStrdup((*ctxt).encoding);
                 } else {
-                    (*doc).encoding = 0 as *const xmlChar;
+                    (*doc).encoding = NULL as *const xmlChar;
                 }
                 (*doc).standalone = (*ctxt).standalone;
             }
@@ -7570,7 +7585,6 @@ unsafe extern "C" fn xmlTextWriterWriteIndent(mut writer: xmlTextWriterPtr) -> s
             return -(1 as std::ffi::c_int);
         }
         i += 1;
-        i;
     }
     return lksize - 1 as std::ffi::c_int;
 }

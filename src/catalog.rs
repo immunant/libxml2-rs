@@ -542,6 +542,12 @@ pub mod tree_h {
     pub type xmlDtd = _xmlDtd;
     #[c2rust::src_loc = "405:1"]
     pub type xmlDtdPtr = *mut xmlDtd;
+    #[c2rust::src_loc = "140:9"]
+    pub const XML_XML_NAMESPACE: [std::ffi::c_char; 37] = unsafe {
+        *::core::mem::transmute::<&[u8; 37], &[std::ffi::c_char; 37]>(
+            b"http://www.w3.org/XML/1998/namespace\0",
+        )
+    };
     use super::dict_h::_xmlDict;
     use super::entities_h::_xmlEntity;
     use super::parser_h::{_xmlParserCtxt, _xmlParserInput, _xmlSAXLocator};
@@ -2973,6 +2979,12 @@ pub mod catalog_h {
     pub type xmlCatalog = _xmlCatalog;
     #[c2rust::src_loc = "64:1"]
     pub type xmlCatalogPtr = *mut xmlCatalog;
+    #[c2rust::src_loc = "37:9"]
+    pub const XML_CATALOGS_NAMESPACE: [std::ffi::c_char; 44] = unsafe {
+        *::core::mem::transmute::<&[u8; 44], &[std::ffi::c_char; 44]>(
+            b"urn:oasis:names:tc:entity:xmlns:xml:catalog\0",
+        )
+    };
     use super::_xmlCatalog;
 }
 #[c2rust::header_src = "/usr/include/sys/stat.h:23"]
@@ -3063,7 +3075,7 @@ pub mod uri_h {
 #[c2rust::header_src = "/mnt/ssd1/ahomescu/development/immunant/c2rust-testsuite/tests/libxml2/repo/include/libxml/parserInternals.h:38"]
 pub mod parserInternals_h {
     #[c2rust::src_loc = "81:9"]
-    pub const XML_MAX_NAMELEN: std::ffi::c_int = 100 as std::ffi::c_int;
+    pub const XML_MAX_NAMELEN: std::ffi::c_int = unsafe { 100 as std::ffi::c_int };
     use super::tree_h::{xmlParserCtxt, xmlParserCtxtPtr, xmlParserInput, xmlParserInputPtr};
     extern "C" {
         #[c2rust::src_loc = "376:11"]
@@ -3083,14 +3095,20 @@ pub mod buf_h {
 #[c2rust::header_src = "/usr/include/bits/fcntl-linux.h:29"]
 pub mod fcntl_linux_h {
     #[c2rust::src_loc = "43:9"]
-    pub const O_RDONLY: std::ffi::c_int = 0 as std::ffi::c_int;
+    pub const O_RDONLY: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:32"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 use self::buf_h::xmlBufResetInput;
 pub use self::catalog_h::{
-    xmlCatalog, xmlCatalogAllow, xmlCatalogPrefer, xmlCatalogPtr, XML_CATA_ALLOW_ALL,
-    XML_CATA_ALLOW_DOCUMENT, XML_CATA_ALLOW_GLOBAL, XML_CATA_ALLOW_NONE, XML_CATA_PREFER_NONE,
-    XML_CATA_PREFER_PUBLIC, XML_CATA_PREFER_SYSTEM,
+    xmlCatalog, xmlCatalogAllow, xmlCatalogPrefer, xmlCatalogPtr, XML_CATALOGS_NAMESPACE,
+    XML_CATA_ALLOW_ALL, XML_CATA_ALLOW_DOCUMENT, XML_CATA_ALLOW_GLOBAL, XML_CATA_ALLOW_NONE,
+    XML_CATA_PREFER_NONE, XML_CATA_PREFER_PUBLIC, XML_CATA_PREFER_SYSTEM,
 };
 pub use self::chvalid_h::{
     _xmlChLRange, _xmlChRangeGroup, _xmlChSRange, xmlChLRange, xmlChRangeGroup, xmlChSRange,
@@ -3176,7 +3194,7 @@ pub use self::tree_h::{
     XML_ELEMENT_CONTENT_PLUS, XML_ELEMENT_CONTENT_SEQ, XML_ELEMENT_DECL, XML_ELEMENT_NODE,
     XML_ENTITY_DECL, XML_ENTITY_NODE, XML_ENTITY_REF_NODE, XML_HTML_DOCUMENT_NODE,
     XML_NAMESPACE_DECL, XML_NOTATION_NODE, XML_PI_NODE, XML_TEXT_NODE, XML_XINCLUDE_END,
-    XML_XINCLUDE_START,
+    XML_XINCLUDE_START, XML_XML_NAMESPACE,
 };
 pub use self::types_h::{
     __blkcnt_t, __blksize_t, __dev_t, __gid_t, __ino_t, __mode_t, __nlink_t, __off64_t, __off_t,
@@ -3552,13 +3570,22 @@ pub const XML_SGML_CATALOG_TYPE: xmlCatalogType = 2;
 #[c2rust::src_loc = "149:5"]
 pub const XML_XML_CATALOG_TYPE: xmlCatalogType = 1;
 #[c2rust::src_loc = "46:9"]
-pub const MAX_DELEGATE: std::ffi::c_int = 50 as std::ffi::c_int;
+pub const MAX_DELEGATE: std::ffi::c_int = unsafe { 50 as std::ffi::c_int };
 #[c2rust::src_loc = "47:9"]
-pub const MAX_CATAL_DEPTH: std::ffi::c_int = 50 as std::ffi::c_int;
+pub const MAX_CATAL_DEPTH: std::ffi::c_int = unsafe { 50 as std::ffi::c_int };
 #[c2rust::src_loc = "52:10"]
-pub const PATH_SEPARATOR: std::ffi::c_int = ':' as i32;
+pub const PATH_SEPARATOR: std::ffi::c_int = unsafe { ':' as i32 };
+#[c2rust::src_loc = "70:9"]
+pub const XML_URN_PUBID: [std::ffi::c_char; 14] =
+    unsafe { *::core::mem::transmute::<&[u8; 14], &[std::ffi::c_char; 14]>(b"urn:publicid:\0") };
+#[c2rust::src_loc = "71:9"]
+pub const XML_CATAL_BREAK: std::ffi::c_int = unsafe { -(1 as std::ffi::c_int) };
+#[c2rust::src_loc = "73:9"]
+pub const XML_XML_DEFAULT_CATALOG: [std::ffi::c_char; 24] = unsafe {
+    *::core::mem::transmute::<&[u8; 24], &[std::ffi::c_char; 24]>(b"file:///etc/xml/catalog\0")
+};
 #[c2rust::src_loc = "153:9"]
-pub const XML_MAX_SGML_CATA_DEPTH: std::ffi::c_int = 10 as std::ffi::c_int;
+pub const XML_MAX_SGML_CATA_DEPTH: std::ffi::c_int = unsafe { 10 as std::ffi::c_int };
 #[c2rust::src_loc = "183:12"]
 static mut xmlDebugCatalogs: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "184:24"]
@@ -3566,29 +3593,29 @@ static mut xmlCatalogDefaultAllow: xmlCatalogAllow = XML_CATA_ALLOW_ALL;
 #[c2rust::src_loc = "185:25"]
 static mut xmlCatalogDefaultPrefer: xmlCatalogPrefer = XML_CATA_PREFER_PUBLIC;
 #[c2rust::src_loc = "191:24"]
-static mut xmlCatalogXMLFiles: xmlHashTablePtr = 0 as *const xmlHashTable as xmlHashTablePtr;
+static mut xmlCatalogXMLFiles: xmlHashTablePtr = NULL as xmlHashTablePtr;
 #[c2rust::src_loc = "196:22"]
-static mut xmlDefaultCatalog: xmlCatalogPtr = 0 as *const xmlCatalog as xmlCatalogPtr;
+static mut xmlDefaultCatalog: xmlCatalogPtr = NULL as xmlCatalogPtr;
 #[c2rust::src_loc = "204:21"]
-static mut xmlCatalogMutex: xmlRMutexPtr = 0 as *const xmlRMutex as xmlRMutexPtr;
+static mut xmlCatalogMutex: xmlRMutexPtr = NULL as xmlRMutexPtr;
 #[c2rust::src_loc = "209:12"]
 static mut xmlCatalogInitialized: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "223:1"]
 unsafe extern "C" fn xmlCatalogErrMemory(mut extra: *const std::ffi::c_char) {
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_CATALOG as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         extra,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3606,15 +3633,15 @@ unsafe extern "C" fn xmlCatalogErr(
     mut str3: *const xmlChar,
 ) {
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
         catal as *mut std::ffi::c_void,
         node as *mut std::ffi::c_void,
         XML_FROM_CATALOG as std::ffi::c_int,
         error,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         str1 as *const std::ffi::c_char,
         str2 as *const std::ffi::c_char,
@@ -3637,7 +3664,7 @@ unsafe extern "C" fn xmlNewCatalogEntry(
     mut group: xmlCatalogEntryPtr,
 ) -> xmlCatalogEntryPtr {
     let mut ret: xmlCatalogEntryPtr = 0 as *mut xmlCatalogEntry;
-    let mut normid: *mut xmlChar = 0 as *mut xmlChar;
+    let mut normid: *mut xmlChar = NULL as *mut xmlChar;
     ret = xmlMalloc.expect("non-null function pointer")(
         ::core::mem::size_of::<xmlCatalogEntry>() as size_t
     ) as xmlCatalogEntryPtr;
@@ -3645,9 +3672,9 @@ unsafe extern "C" fn xmlNewCatalogEntry(
         xmlCatalogErrMemory(b"allocating catalog entry\0" as *const u8 as *const std::ffi::c_char);
         return 0 as xmlCatalogEntryPtr;
     }
-    (*ret).next = 0 as *mut _xmlCatalogEntry;
-    (*ret).parent = 0 as *mut _xmlCatalogEntry;
-    (*ret).children = 0 as *mut _xmlCatalogEntry;
+    (*ret).next = NULL as *mut _xmlCatalogEntry;
+    (*ret).parent = NULL as *mut _xmlCatalogEntry;
+    (*ret).children = NULL as *mut _xmlCatalogEntry;
     (*ret).type_0 = type_0;
     if type_0 as std::ffi::c_int == XML_CATA_PUBLIC as std::ffi::c_int
         || type_0 as std::ffi::c_int == XML_CATA_DELEGATE_PUBLIC as std::ffi::c_int
@@ -3657,14 +3684,14 @@ unsafe extern "C" fn xmlNewCatalogEntry(
             name = if *normid as std::ffi::c_int != 0 as std::ffi::c_int {
                 normid
             } else {
-                0 as *mut xmlChar
+                NULL as *mut xmlChar
             };
         }
     }
     if !name.is_null() {
         (*ret).name = xmlStrdup(name);
     } else {
-        (*ret).name = 0 as *mut xmlChar;
+        (*ret).name = NULL as *mut xmlChar;
     }
     if !normid.is_null() {
         xmlFree.expect("non-null function pointer")(normid as *mut std::ffi::c_void);
@@ -3672,7 +3699,7 @@ unsafe extern "C" fn xmlNewCatalogEntry(
     if !value.is_null() {
         (*ret).value = xmlStrdup(value);
     } else {
-        (*ret).value = 0 as *mut xmlChar;
+        (*ret).value = NULL as *mut xmlChar;
     }
     if URL.is_null() {
         URL = value;
@@ -3680,7 +3707,7 @@ unsafe extern "C" fn xmlNewCatalogEntry(
     if !URL.is_null() {
         (*ret).URL = xmlStrdup(URL);
     } else {
-        (*ret).URL = 0 as *mut xmlChar;
+        (*ret).URL = NULL as *mut xmlChar;
     }
     (*ret).prefer = prefer;
     (*ret).dealloc = 0 as std::ffi::c_int;
@@ -3736,7 +3763,7 @@ unsafe extern "C" fn xmlFreeCatalogEntryList(mut ret: xmlCatalogEntryPtr) {
     let mut next: xmlCatalogEntryPtr = 0 as *mut xmlCatalogEntry;
     while !ret.is_null() {
         next = (*ret).next as xmlCatalogEntryPtr;
-        xmlFreeCatalogEntry(ret as *mut std::ffi::c_void, 0 as *const xmlChar);
+        xmlFreeCatalogEntry(ret as *mut std::ffi::c_void, NULL as *const xmlChar);
         ret = next;
     }
 }
@@ -3755,12 +3782,12 @@ unsafe extern "C" fn xmlFreeCatalogHashEntryList(
     while !children.is_null() {
         next = (*children).next as xmlCatalogEntryPtr;
         (*children).dealloc = 0 as std::ffi::c_int;
-        (*children).children = 0 as *mut _xmlCatalogEntry;
-        xmlFreeCatalogEntry(children as *mut std::ffi::c_void, 0 as *const xmlChar);
+        (*children).children = NULL as *mut _xmlCatalogEntry;
+        xmlFreeCatalogEntry(children as *mut std::ffi::c_void, NULL as *const xmlChar);
         children = next;
     }
     (*catal).dealloc = 0 as std::ffi::c_int;
-    xmlFreeCatalogEntry(catal as *mut std::ffi::c_void, 0 as *const xmlChar);
+    xmlFreeCatalogEntry(catal as *mut std::ffi::c_void, NULL as *const xmlChar);
 }
 #[c2rust::src_loc = "414:1"]
 unsafe extern "C" fn xmlCreateNewCatalog(
@@ -3920,7 +3947,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -3941,7 +3968,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"uri\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -3961,7 +3988,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -3983,7 +4010,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegatePublic\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4005,7 +4032,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4026,7 +4053,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"system\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4046,7 +4073,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"public\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4066,7 +4093,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"group\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4078,9 +4105,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 xns = xmlSearchNsByHref(
                                     doc,
                                     node,
-                                    b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                                        as *const std::ffi::c_char
-                                        as *const xmlChar,
+                                    XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                                 );
                                 if !xns.is_null() {
                                     xmlSetNsProp(
@@ -4128,7 +4153,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"nextCatalog\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4144,7 +4169,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4177,7 +4202,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4198,7 +4223,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"uri\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4218,7 +4243,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4240,7 +4265,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegatePublic\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4262,7 +4287,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4283,7 +4308,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"system\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4303,7 +4328,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"public\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4323,7 +4348,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"group\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4335,9 +4360,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 xns = xmlSearchNsByHref(
                                     doc,
                                     node,
-                                    b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                                        as *const std::ffi::c_char
-                                        as *const xmlChar,
+                                    XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                                 );
                                 if !xns.is_null() {
                                     xmlSetNsProp(
@@ -4385,7 +4408,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"nextCatalog\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4401,7 +4424,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4434,7 +4457,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4455,7 +4478,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"uri\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4475,7 +4498,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4497,7 +4520,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegatePublic\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4519,7 +4542,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4540,7 +4563,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"system\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4560,7 +4583,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"public\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4580,7 +4603,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"group\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4592,9 +4615,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 xns = xmlSearchNsByHref(
                                     doc,
                                     node,
-                                    b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                                        as *const std::ffi::c_char
-                                        as *const xmlChar,
+                                    XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                                 );
                                 if !xns.is_null() {
                                     xmlSetNsProp(
@@ -4642,7 +4663,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"nextCatalog\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4658,7 +4679,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4691,7 +4712,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4712,7 +4733,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"uri\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4732,7 +4753,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4754,7 +4775,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegatePublic\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4776,7 +4797,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4797,7 +4818,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"system\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4817,7 +4838,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"public\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4837,7 +4858,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"group\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4849,9 +4870,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 xns = xmlSearchNsByHref(
                                     doc,
                                     node,
-                                    b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                                        as *const std::ffi::c_char
-                                        as *const xmlChar,
+                                    XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                                 );
                                 if !xns.is_null() {
                                     xmlSetNsProp(
@@ -4899,7 +4918,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"nextCatalog\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4915,7 +4934,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4948,7 +4967,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4969,7 +4988,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"uri\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -4989,7 +5008,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5011,7 +5030,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegatePublic\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5033,7 +5052,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5054,7 +5073,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"system\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5074,7 +5093,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"public\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5094,7 +5113,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"group\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5106,9 +5125,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 xns = xmlSearchNsByHref(
                                     doc,
                                     node,
-                                    b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                                        as *const std::ffi::c_char
-                                        as *const xmlChar,
+                                    XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                                 );
                                 if !xns.is_null() {
                                     xmlSetNsProp(
@@ -5156,7 +5173,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"nextCatalog\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5172,7 +5189,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5205,7 +5222,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5226,7 +5243,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"uri\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5246,7 +5263,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5268,7 +5285,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegatePublic\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5290,7 +5307,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5311,7 +5328,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"system\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5331,7 +5348,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"public\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5351,7 +5368,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"group\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5363,9 +5380,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 xns = xmlSearchNsByHref(
                                     doc,
                                     node,
-                                    b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                                        as *const std::ffi::c_char
-                                        as *const xmlChar,
+                                    XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                                 );
                                 if !xns.is_null() {
                                     xmlSetNsProp(
@@ -5413,7 +5428,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"nextCatalog\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5429,7 +5444,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5462,7 +5477,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5483,7 +5498,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"uri\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5503,7 +5518,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5525,7 +5540,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegatePublic\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5547,7 +5562,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5568,7 +5583,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"system\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5588,7 +5603,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"public\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5608,7 +5623,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"group\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5620,9 +5635,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 xns = xmlSearchNsByHref(
                                     doc,
                                     node,
-                                    b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                                        as *const std::ffi::c_char
-                                        as *const xmlChar,
+                                    XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                                 );
                                 if !xns.is_null() {
                                     xmlSetNsProp(
@@ -5670,7 +5683,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"nextCatalog\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5686,7 +5699,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5719,7 +5732,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5740,7 +5753,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"uri\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5760,7 +5773,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5782,7 +5795,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegatePublic\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5804,7 +5817,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5825,7 +5838,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"system\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5845,7 +5858,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"public\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5865,7 +5878,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"group\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5877,9 +5890,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 xns = xmlSearchNsByHref(
                                     doc,
                                     node,
-                                    b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                                        as *const std::ffi::c_char
-                                        as *const xmlChar,
+                                    XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                                 );
                                 if !xns.is_null() {
                                     xmlSetNsProp(
@@ -5927,7 +5938,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"nextCatalog\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5943,7 +5954,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5976,7 +5987,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -5997,7 +6008,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"uri\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6017,7 +6028,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6039,7 +6050,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegatePublic\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6061,7 +6072,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6082,7 +6093,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"system\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6102,7 +6113,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"public\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6122,7 +6133,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"group\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6134,9 +6145,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 xns = xmlSearchNsByHref(
                                     doc,
                                     node,
-                                    b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                                        as *const std::ffi::c_char
-                                        as *const xmlChar,
+                                    XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                                 );
                                 if !xns.is_null() {
                                     xmlSetNsProp(
@@ -6184,7 +6193,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"nextCatalog\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6200,7 +6209,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6233,7 +6242,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6254,7 +6263,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"uri\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6274,7 +6283,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6296,7 +6305,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegatePublic\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6318,7 +6327,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6339,7 +6348,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"system\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6359,7 +6368,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"public\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6379,7 +6388,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"group\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6391,9 +6400,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 xns = xmlSearchNsByHref(
                                     doc,
                                     node,
-                                    b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                                        as *const std::ffi::c_char
-                                        as *const xmlChar,
+                                    XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                                 );
                                 if !xns.is_null() {
                                     xmlSetNsProp(
@@ -6441,7 +6448,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"nextCatalog\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6457,7 +6464,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6490,7 +6497,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6511,7 +6518,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"uri\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6531,7 +6538,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6553,7 +6560,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegatePublic\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6575,7 +6582,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"rewriteSystem\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6596,7 +6603,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"system\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6616,7 +6623,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"public\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6636,7 +6643,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 doc,
                                 ns,
                                 b"group\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6648,9 +6655,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 xns = xmlSearchNsByHref(
                                     doc,
                                     node,
-                                    b"http://www.w3.org/XML/1998/namespace\0" as *const u8
-                                        as *const std::ffi::c_char
-                                        as *const xmlChar,
+                                    XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
                                 );
                                 if !xns.is_null() {
                                     xmlSetNsProp(
@@ -6698,7 +6703,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"nextCatalog\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6714,7 +6719,7 @@ unsafe extern "C" fn xmlDumpXMLCatalogNode(
                                 ns,
                                 b"delegateURI\0" as *const u8 as *const std::ffi::c_char
                                     as *mut xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             xmlSetProp(
                                 node,
@@ -6749,7 +6754,7 @@ unsafe extern "C" fn xmlDumpXMLCatalog(
     let mut dtd: xmlDtdPtr = 0 as *mut xmlDtd;
     let mut catalog: xmlNodePtr = 0 as *mut xmlNode;
     let mut buf: xmlOutputBufferPtr = 0 as *mut xmlOutputBuffer;
-    doc = xmlNewDoc(0 as *const xmlChar);
+    doc = xmlNewDoc(NULL as *const xmlChar);
     if doc.is_null() {
         return -(1 as std::ffi::c_int);
     }
@@ -6763,10 +6768,9 @@ unsafe extern "C" fn xmlDumpXMLCatalog(
     );
     xmlAddChild(doc as xmlNodePtr, dtd as xmlNodePtr);
     ns = xmlNewNs(
-        0 as xmlNodePtr,
-        b"urn:oasis:names:tc:entity:xmlns:xml:catalog\0" as *const u8 as *const std::ffi::c_char
-            as *const xmlChar,
-        0 as *const xmlChar,
+        NULL as xmlNodePtr,
+        XML_CATALOGS_NAMESPACE.as_ptr() as *const xmlChar,
+        NULL as *const xmlChar,
     );
     if ns.is_null() {
         xmlFreeDoc(doc);
@@ -6776,7 +6780,7 @@ unsafe extern "C" fn xmlDumpXMLCatalog(
         doc,
         ns,
         b"catalog\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
     );
     if catalog.is_null() {
         xmlFreeNs(ns);
@@ -6785,13 +6789,18 @@ unsafe extern "C" fn xmlDumpXMLCatalog(
     }
     (*catalog).nsDef = ns as *mut xmlNs;
     xmlAddChild(doc as xmlNodePtr, catalog);
-    xmlDumpXMLCatalogNode(catal, catalog, doc, ns, 0 as xmlCatalogEntryPtr);
-    buf = xmlOutputBufferCreateFile(out, 0 as xmlCharEncodingHandlerPtr);
+    xmlDumpXMLCatalogNode(catal, catalog, doc, ns, NULL as xmlCatalogEntryPtr);
+    buf = xmlOutputBufferCreateFile(out, NULL as xmlCharEncodingHandlerPtr);
     if buf.is_null() {
         xmlFreeDoc(doc);
         return -(1 as std::ffi::c_int);
     }
-    ret = xmlSaveFormatFileTo(buf, doc, 0 as *const std::ffi::c_char, 1 as std::ffi::c_int);
+    ret = xmlSaveFormatFileTo(
+        buf,
+        doc,
+        NULL as *const std::ffi::c_char,
+        1 as std::ffi::c_int,
+    );
     xmlFreeDoc(doc);
     return ret;
 }
@@ -6846,9 +6855,13 @@ unsafe extern "C" fn xmlCatalogConvertEntry(
             return;
         }
     }
-    xmlHashRemoveEntry((*catal).sgml, (*entry).name, None);
+    xmlHashRemoveEntry(
+        (*catal).sgml,
+        (*entry).name,
+        ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(NULL as libc::intptr_t),
+    );
     (*entry).parent = (*catal).xml as *mut _xmlCatalogEntry;
-    (*entry).next = 0 as *mut _xmlCatalogEntry;
+    (*entry).next = NULL as *mut _xmlCatalogEntry;
     if ((*(*catal).xml).children).is_null() {
         (*(*catal).xml).children = entry as *mut _xmlCatalogEntry;
     } else {
@@ -6895,21 +6908,20 @@ unsafe extern "C" fn xmlCatalogUnWrapURN(mut urn: *const xmlChar) -> *mut xmlCha
     let mut i: std::ffi::c_uint = 0 as std::ffi::c_uint;
     if xmlStrncmp(
         urn,
-        b"urn:publicid:\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        (::core::mem::size_of::<[std::ffi::c_char; 14]>() as std::ffi::c_ulong)
-            .wrapping_sub(1 as std::ffi::c_ulong) as std::ffi::c_int,
+        XML_URN_PUBID.as_ptr() as *mut xmlChar,
+        (::core::mem::size_of::<[std::ffi::c_char; 14]>() as usize).wrapping_sub(1 as usize)
+            as std::ffi::c_int,
     ) != 0
     {
         return 0 as *mut xmlChar;
     }
     urn = urn.offset(
-        (::core::mem::size_of::<[std::ffi::c_char; 14]>() as std::ffi::c_ulong)
-            .wrapping_sub(1 as std::ffi::c_ulong) as isize,
+        (::core::mem::size_of::<[std::ffi::c_char; 14]>() as usize).wrapping_sub(1 as usize)
+            as isize,
     );
     while *urn as std::ffi::c_int != 0 as std::ffi::c_int {
-        if i as std::ffi::c_ulong
-            > (::core::mem::size_of::<[xmlChar; 2000]>() as std::ffi::c_ulong)
-                .wrapping_sub(4 as std::ffi::c_ulong)
+        if i as usize
+            > (::core::mem::size_of::<[xmlChar; 2000]>() as usize).wrapping_sub(4 as usize)
         {
             break;
         }
@@ -6918,7 +6930,6 @@ unsafe extern "C" fn xmlCatalogUnWrapURN(mut urn: *const xmlChar) -> *mut xmlCha
             i = i.wrapping_add(1);
             result[fresh0 as usize] = ' ' as i32 as xmlChar;
             urn = urn.offset(1);
-            urn;
         } else if *urn as std::ffi::c_int == ':' as i32 {
             let fresh1 = i;
             i = i.wrapping_add(1);
@@ -6927,7 +6938,6 @@ unsafe extern "C" fn xmlCatalogUnWrapURN(mut urn: *const xmlChar) -> *mut xmlCha
             i = i.wrapping_add(1);
             result[fresh2 as usize] = '/' as i32 as xmlChar;
             urn = urn.offset(1);
-            urn;
         } else if *urn as std::ffi::c_int == ';' as i32 {
             let fresh3 = i;
             i = i.wrapping_add(1);
@@ -6936,7 +6946,6 @@ unsafe extern "C" fn xmlCatalogUnWrapURN(mut urn: *const xmlChar) -> *mut xmlCha
             i = i.wrapping_add(1);
             result[fresh4 as usize] = ':' as i32 as xmlChar;
             urn = urn.offset(1);
-            urn;
         } else if *urn as std::ffi::c_int == '%' as i32 {
             if *urn.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int == '2' as i32
                 && *urn.offset(2 as std::ffi::c_int as isize) as std::ffi::c_int == 'B' as i32
@@ -6991,7 +7000,6 @@ unsafe extern "C" fn xmlCatalogUnWrapURN(mut urn: *const xmlChar) -> *mut xmlCha
                 i = i.wrapping_add(1);
                 result[fresh13 as usize] = *urn;
                 urn = urn.offset(1);
-                urn;
                 continue;
             }
             urn = urn.offset(3 as std::ffi::c_int as isize);
@@ -7000,7 +7008,6 @@ unsafe extern "C" fn xmlCatalogUnWrapURN(mut urn: *const xmlChar) -> *mut xmlCha
             i = i.wrapping_add(1);
             result[fresh14 as usize] = *urn;
             urn = urn.offset(1);
-            urn;
         }
     }
     result[i as usize] = 0 as xmlChar;
@@ -7011,14 +7018,14 @@ unsafe extern "C" fn xmlCatalogUnWrapURN(mut urn: *const xmlChar) -> *mut xmlCha
 pub unsafe extern "C" fn xmlParseCatalogFile(mut filename: *const std::ffi::c_char) -> xmlDocPtr {
     let mut ret: xmlDocPtr = 0 as *mut xmlDoc;
     let mut ctxt: xmlParserCtxtPtr = 0 as *mut xmlParserCtxt;
-    let mut directory: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut directory: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     let mut inputStream: xmlParserInputPtr = 0 as *mut xmlParserInput;
     let mut buf: xmlParserInputBufferPtr = 0 as *mut xmlParserInputBuffer;
     ctxt = xmlNewParserCtxt();
     if ctxt.is_null() {
         if ((*__xmlDefaultSAXHandler()).error).is_some() {
             ((*__xmlDefaultSAXHandler()).error).expect("non-null function pointer")(
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
                 b"out of memory\n\0" as *const u8 as *const std::ffi::c_char,
             );
         }
@@ -7053,9 +7060,9 @@ pub unsafe extern "C" fn xmlParseCatalogFile(mut filename: *const std::ffi::c_ch
     if (*ctxt).wellFormed != 0 {
         ret = (*ctxt).myDoc;
     } else {
-        ret = 0 as xmlDocPtr;
+        ret = NULL as xmlDocPtr;
         xmlFreeDoc((*ctxt).myDoc);
-        (*ctxt).myDoc = 0 as xmlDocPtr;
+        (*ctxt).myDoc = NULL as xmlDocPtr;
     }
     xmlFreeParserCtxt(ctxt);
     return ret;
@@ -7145,7 +7152,6 @@ unsafe extern "C" fn xmlCatalogNormalizePublic(mut pubID: *const xmlChar) -> *mu
             ok = 0 as std::ffi::c_int;
         }
         p = p.offset(1);
-        p;
     }
     if ok != 0 && white == 0 {
         return 0 as *mut xmlChar;
@@ -7175,7 +7181,6 @@ unsafe extern "C" fn xmlCatalogNormalizePublic(mut pubID: *const xmlChar) -> *mu
             *fresh16 = *p;
         }
         p = p.offset(1);
-        p;
     }
     *q = 0 as xmlChar;
     return ret;
@@ -7258,10 +7263,10 @@ unsafe extern "C" fn xmlParseXMLCatalogOneNode(
 ) -> xmlCatalogEntryPtr {
     let mut ok: std::ffi::c_int = 1 as std::ffi::c_int;
     let mut uriValue: *mut xmlChar = 0 as *mut xmlChar;
-    let mut nameValue: *mut xmlChar = 0 as *mut xmlChar;
-    let mut base: *mut xmlChar = 0 as *mut xmlChar;
-    let mut URL: *mut xmlChar = 0 as *mut xmlChar;
-    let mut ret: xmlCatalogEntryPtr = 0 as xmlCatalogEntryPtr;
+    let mut nameValue: *mut xmlChar = NULL as *mut xmlChar;
+    let mut base: *mut xmlChar = NULL as *mut xmlChar;
+    let mut URL: *mut xmlChar = NULL as *mut xmlChar;
+    let mut ret: xmlCatalogEntryPtr = NULL as xmlCatalogEntryPtr;
     if !attrName.is_null() {
         nameValue = xmlGetProp(cur as *const xmlNode, attrName);
         if nameValue.is_null() {
@@ -7272,7 +7277,7 @@ unsafe extern "C" fn xmlParseXMLCatalogOneNode(
                 b"%s entry lacks '%s'\n\0" as *const u8 as *const std::ffi::c_char,
                 name,
                 attrName,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             ok = 0 as std::ffi::c_int;
         }
@@ -7286,7 +7291,7 @@ unsafe extern "C" fn xmlParseXMLCatalogOneNode(
             b"%s entry lacks '%s'\n\0" as *const u8 as *const std::ffi::c_char,
             name,
             uriAttrName,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         ok = 0 as std::ffi::c_int;
     }
@@ -7353,8 +7358,8 @@ unsafe extern "C" fn xmlParseXMLCatalogNode(
     mut parent: xmlCatalogEntryPtr,
     mut cgroup: xmlCatalogEntryPtr,
 ) {
-    let mut base: *mut xmlChar = 0 as *mut xmlChar;
-    let mut entry: xmlCatalogEntryPtr = 0 as xmlCatalogEntryPtr;
+    let mut base: *mut xmlChar = NULL as *mut xmlChar;
+    let mut entry: xmlCatalogEntryPtr = NULL as xmlCatalogEntryPtr;
     if cur.is_null() {
         return;
     }
@@ -7389,8 +7394,8 @@ unsafe extern "C" fn xmlParseXMLCatalogNode(
                     XML_CATALOG_PREFER_VALUE as std::ffi::c_int,
                     b"Invalid value for prefer: '%s'\n\0" as *const u8 as *const std::ffi::c_char,
                     prop,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             xmlFree.expect("non-null function pointer")(prop as *mut std::ffi::c_void);
@@ -7403,14 +7408,13 @@ unsafe extern "C" fn xmlParseXMLCatalogNode(
         base = xmlGetNsProp(
             cur as *const xmlNode,
             b"base\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-            b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-                as *const xmlChar,
+            XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
         );
         entry = xmlNewCatalogEntry(
             XML_CATA_GROUP,
             prop,
             base,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             pref,
             cgroup,
         );
@@ -7536,7 +7540,7 @@ unsafe extern "C" fn xmlParseXMLCatalogNode(
             cur,
             XML_CATA_NEXT_CATALOG,
             b"nextCatalog\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             b"catalog\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
             prefer,
             cgroup,
@@ -7576,8 +7580,7 @@ unsafe extern "C" fn xmlParseXMLCatalogNodeList(
             && !((*(*cur).ns).href).is_null()
             && xmlStrEqual(
                 (*(*cur).ns).href,
-                b"urn:oasis:names:tc:entity:xmlns:xml:catalog\0" as *const u8
-                    as *const std::ffi::c_char as *const xmlChar,
+                XML_CATALOGS_NAMESPACE.as_ptr() as *const xmlChar,
             ) != 0
         {
             xmlParseXMLCatalogNode(cur, prefer, parent, cgroup);
@@ -7593,7 +7596,7 @@ unsafe extern "C" fn xmlParseXMLCatalogFile(
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
     let mut prop: *mut xmlChar = 0 as *mut xmlChar;
-    let mut parent: xmlCatalogEntryPtr = 0 as xmlCatalogEntryPtr;
+    let mut parent: xmlCatalogEntryPtr = NULL as xmlCatalogEntryPtr;
     if filename.is_null() {
         return 0 as xmlCatalogEntryPtr;
     }
@@ -7626,17 +7629,16 @@ unsafe extern "C" fn xmlParseXMLCatalogFile(
         && !((*(*cur).ns).href).is_null()
         && xmlStrEqual(
             (*(*cur).ns).href,
-            b"urn:oasis:names:tc:entity:xmlns:xml:catalog\0" as *const u8 as *const std::ffi::c_char
-                as *const xmlChar,
+            XML_CATALOGS_NAMESPACE.as_ptr() as *const xmlChar,
         ) != 0
     {
         parent = xmlNewCatalogEntry(
             XML_CATA_CATALOG,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             filename,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             prefer,
-            0 as xmlCatalogEntryPtr,
+            NULL as xmlCatalogEntryPtr,
         );
         if parent.is_null() {
             xmlFreeDoc(doc);
@@ -7661,28 +7663,28 @@ unsafe extern "C" fn xmlParseXMLCatalogFile(
                 prefer = XML_CATA_PREFER_PUBLIC;
             } else {
                 xmlCatalogErr(
-                    0 as xmlCatalogEntryPtr,
+                    NULL as xmlCatalogEntryPtr,
                     cur,
                     XML_CATALOG_PREFER_VALUE as std::ffi::c_int,
                     b"Invalid value for prefer: '%s'\n\0" as *const u8 as *const std::ffi::c_char,
                     prop,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             xmlFree.expect("non-null function pointer")(prop as *mut std::ffi::c_void);
         }
         cur = (*cur).children as xmlNodePtr;
-        xmlParseXMLCatalogNodeList(cur, prefer, parent, 0 as xmlCatalogEntryPtr);
+        xmlParseXMLCatalogNodeList(cur, prefer, parent, NULL as xmlCatalogEntryPtr);
     } else {
         xmlCatalogErr(
-            0 as xmlCatalogEntryPtr,
+            NULL as xmlCatalogEntryPtr,
             doc as xmlNodePtr,
             XML_CATALOG_NOT_CATALOG as std::ffi::c_int,
             b"File %s is not an XML Catalog\n\0" as *const u8 as *const std::ffi::c_char,
             filename,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         xmlFreeDoc(doc);
         return 0 as xmlCatalogEntryPtr;
@@ -7844,18 +7846,18 @@ unsafe extern "C" fn xmlAddXMLCatalog(
             typ,
             orig,
             replace,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             (*catal).prefer,
-            0 as xmlCatalogEntryPtr,
+            NULL as xmlCatalogEntryPtr,
         ) as *mut _xmlCatalogEntry;
     } else {
         (*cur).next = xmlNewCatalogEntry(
             typ,
             orig,
             replace,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             (*catal).prefer,
-            0 as xmlCatalogEntryPtr,
+            NULL as xmlCatalogEntryPtr,
         ) as *mut _xmlCatalogEntry;
     }
     if doregister != 0 {
@@ -7920,26 +7922,25 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
     mut pubID: *const xmlChar,
     mut sysID: *const xmlChar,
 ) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     let mut cur: xmlCatalogEntryPtr = 0 as *mut xmlCatalogEntry;
     let mut haveDelegate: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut haveNext: std::ffi::c_int = 0 as std::ffi::c_int;
     if (*catal).depth > MAX_CATAL_DEPTH {
         xmlCatalogErr(
             catal,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             XML_CATALOG_RECURSION as std::ffi::c_int,
             b"Detected recursion in catalog %s\n\0" as *const u8 as *const std::ffi::c_char,
             (*catal).name,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as *mut xmlChar;
     }
     (*catal).depth += 1;
-    (*catal).depth;
     if !sysID.is_null() {
-        let mut rewrite: xmlCatalogEntryPtr = 0 as xmlCatalogEntryPtr;
+        let mut rewrite: xmlCatalogEntryPtr = NULL as xmlCatalogEntryPtr;
         let mut lenrewrite: std::ffi::c_int = 0 as std::ffi::c_int;
         let mut len: std::ffi::c_int = 0;
         cur = catal;
@@ -7958,7 +7959,6 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                             );
                         }
                         (*catal).depth -= 1;
-                        (*catal).depth;
                         return xmlStrdup((*cur).URL);
                     }
                 }
@@ -7972,12 +7972,10 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                 9 => {
                     if xmlStrncmp(sysID, (*cur).name, xmlStrlen((*cur).name)) == 0 {
                         haveDelegate += 1;
-                        haveDelegate;
                     }
                 }
                 3 => {
                     haveNext += 1;
-                    haveNext;
                 }
                 _ => {}
             }
@@ -7996,7 +7994,6 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                 ret = xmlStrcat(ret, &*sysID.offset(lenrewrite as isize));
             }
             (*catal).depth -= 1;
-            (*catal).depth;
             return ret;
         }
         if haveDelegate != 0 {
@@ -8014,7 +8011,6 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                             break;
                         }
                         i += 1;
-                        i;
                     }
                     if i < nbList {
                         cur = (*cur).next as xmlCatalogEntryPtr;
@@ -8039,12 +8035,11 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                             }
                             ret = xmlCatalogListXMLResolve(
                                 (*cur).children as xmlCatalogEntryPtr,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                                 sysID,
                             );
                             if !ret.is_null() {
                                 (*catal).depth -= 1;
-                                (*catal).depth;
                                 return ret;
                             }
                         }
@@ -8053,7 +8048,6 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                 cur = (*cur).next as xmlCatalogEntryPtr;
             }
             (*catal).depth -= 1;
-            (*catal).depth;
             return -(1 as std::ffi::c_int) as *mut xmlChar;
         }
     }
@@ -8073,7 +8067,6 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                             );
                         }
                         (*catal).depth -= 1;
-                        (*catal).depth;
                         return xmlStrdup((*cur).URL);
                     }
                 }
@@ -8083,13 +8076,11 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                             == XML_CATA_PREFER_PUBLIC as std::ffi::c_int as std::ffi::c_uint
                     {
                         haveDelegate += 1;
-                        haveDelegate;
                     }
                 }
                 3 => {
                     if sysID.is_null() {
                         haveNext += 1;
-                        haveNext;
                     }
                 }
                 _ => {}
@@ -8113,7 +8104,6 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                             break;
                         }
                         i_0 += 1;
-                        i_0;
                     }
                     if i_0 < nbList_0 {
                         cur = (*cur).next as xmlCatalogEntryPtr;
@@ -8139,11 +8129,10 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                             ret = xmlCatalogListXMLResolve(
                                 (*cur).children as xmlCatalogEntryPtr,
                                 pubID,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             if !ret.is_null() {
                                 (*catal).depth -= 1;
-                                (*catal).depth;
                                 return ret;
                             }
                         }
@@ -8152,7 +8141,6 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                 cur = (*cur).next as xmlCatalogEntryPtr;
             }
             (*catal).depth -= 1;
-            (*catal).depth;
             return -(1 as std::ffi::c_int) as *mut xmlChar;
         }
     }
@@ -8171,7 +8159,6 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
                     );
                     if !ret.is_null() {
                         (*catal).depth -= 1;
-                        (*catal).depth;
                         return ret;
                     } else if (*catal).depth > MAX_CATAL_DEPTH {
                         return 0 as *mut xmlChar;
@@ -8182,7 +8169,6 @@ unsafe extern "C" fn xmlCatalogXMLResolve(
         }
     }
     (*catal).depth -= 1;
-    (*catal).depth;
     return 0 as *mut xmlChar;
 }
 #[c2rust::src_loc = "1864:1"]
@@ -8190,11 +8176,11 @@ unsafe extern "C" fn xmlCatalogXMLResolveURI(
     mut catal: xmlCatalogEntryPtr,
     mut URI: *const xmlChar,
 ) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     let mut cur: xmlCatalogEntryPtr = 0 as *mut xmlCatalogEntry;
     let mut haveDelegate: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut haveNext: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut rewrite: xmlCatalogEntryPtr = 0 as xmlCatalogEntryPtr;
+    let mut rewrite: xmlCatalogEntryPtr = NULL as xmlCatalogEntryPtr;
     let mut lenrewrite: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut len: std::ffi::c_int = 0;
     if catal.is_null() {
@@ -8206,12 +8192,12 @@ unsafe extern "C" fn xmlCatalogXMLResolveURI(
     if (*catal).depth > MAX_CATAL_DEPTH {
         xmlCatalogErr(
             catal,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             XML_CATALOG_RECURSION as std::ffi::c_int,
             b"Detected recursion in catalog %s\n\0" as *const u8 as *const std::ffi::c_char,
             (*catal).name,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as *mut xmlChar;
     }
@@ -8241,12 +8227,10 @@ unsafe extern "C" fn xmlCatalogXMLResolveURI(
             12 => {
                 if xmlStrncmp(URI, (*cur).name, xmlStrlen((*cur).name)) == 0 {
                     haveDelegate += 1;
-                    haveDelegate;
                 }
             }
             3 => {
                 haveNext += 1;
-                haveNext;
             }
             _ => {}
         }
@@ -8282,7 +8266,6 @@ unsafe extern "C" fn xmlCatalogXMLResolveURI(
                         break;
                     }
                     i += 1;
-                    i;
                 }
                 if i < nbList {
                     cur = (*cur).next as xmlCatalogEntryPtr;
@@ -8342,8 +8325,8 @@ unsafe extern "C" fn xmlCatalogListXMLResolve(
     mut pubID: *const xmlChar,
     mut sysID: *const xmlChar,
 ) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
-    let mut urnID: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
+    let mut urnID: *mut xmlChar = NULL as *mut xmlChar;
     let mut normid: *mut xmlChar = 0 as *mut xmlChar;
     if catal.is_null() {
         return 0 as *mut xmlChar;
@@ -8356,14 +8339,14 @@ unsafe extern "C" fn xmlCatalogListXMLResolve(
         pubID = if *normid as std::ffi::c_int != 0 as std::ffi::c_int {
             normid
         } else {
-            0 as *mut xmlChar
+            NULL as *mut xmlChar
         };
     }
     if xmlStrncmp(
         pubID,
-        b"urn:publicid:\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        (::core::mem::size_of::<[std::ffi::c_char; 14]>() as std::ffi::c_ulong)
-            .wrapping_sub(1 as std::ffi::c_ulong) as std::ffi::c_int,
+        XML_URN_PUBID.as_ptr() as *mut xmlChar,
+        (::core::mem::size_of::<[std::ffi::c_char; 14]>() as usize).wrapping_sub(1 as usize)
+            as std::ffi::c_int,
     ) == 0
     {
         urnID = xmlCatalogUnWrapURN(pubID);
@@ -8394,9 +8377,9 @@ unsafe extern "C" fn xmlCatalogListXMLResolve(
     }
     if xmlStrncmp(
         sysID,
-        b"urn:publicid:\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        (::core::mem::size_of::<[std::ffi::c_char; 14]>() as std::ffi::c_ulong)
-            .wrapping_sub(1 as std::ffi::c_ulong) as std::ffi::c_int,
+        XML_URN_PUBID.as_ptr() as *mut xmlChar,
+        (::core::mem::size_of::<[std::ffi::c_char; 14]>() as usize).wrapping_sub(1 as usize)
+            as std::ffi::c_int,
     ) == 0
     {
         urnID = xmlCatalogUnWrapURN(sysID);
@@ -8417,9 +8400,9 @@ unsafe extern "C" fn xmlCatalogListXMLResolve(
             }
         }
         if pubID.is_null() {
-            ret = xmlCatalogListXMLResolve(catal, urnID, 0 as *const xmlChar);
+            ret = xmlCatalogListXMLResolve(catal, urnID, NULL as *const xmlChar);
         } else if xmlStrEqual(pubID, urnID) != 0 {
-            ret = xmlCatalogListXMLResolve(catal, pubID, 0 as *const xmlChar);
+            ret = xmlCatalogListXMLResolve(catal, pubID, NULL as *const xmlChar);
         } else {
             ret = xmlCatalogListXMLResolve(catal, pubID, urnID);
         }
@@ -8442,7 +8425,7 @@ unsafe extern "C" fn xmlCatalogListXMLResolve(
                     break;
                 }
                 if !((*catal).children).is_null() && (*(*catal).children).depth > MAX_CATAL_DEPTH {
-                    ret = 0 as *mut xmlChar;
+                    ret = NULL as *mut xmlChar;
                     break;
                 }
             }
@@ -8459,8 +8442,8 @@ unsafe extern "C" fn xmlCatalogListXMLResolveURI(
     mut catal: xmlCatalogEntryPtr,
     mut URI: *const xmlChar,
 ) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
-    let mut urnID: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
+    let mut urnID: *mut xmlChar = NULL as *mut xmlChar;
     if catal.is_null() {
         return 0 as *mut xmlChar;
     }
@@ -8469,9 +8452,9 @@ unsafe extern "C" fn xmlCatalogListXMLResolveURI(
     }
     if xmlStrncmp(
         URI,
-        b"urn:publicid:\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        (::core::mem::size_of::<[std::ffi::c_char; 14]>() as std::ffi::c_ulong)
-            .wrapping_sub(1 as std::ffi::c_ulong) as std::ffi::c_int,
+        XML_URN_PUBID.as_ptr() as *mut xmlChar,
+        (::core::mem::size_of::<[std::ffi::c_char; 14]>() as usize).wrapping_sub(1 as usize)
+            as std::ffi::c_int,
     ) == 0
     {
         urnID = xmlCatalogUnWrapURN(URI);
@@ -8490,7 +8473,7 @@ unsafe extern "C" fn xmlCatalogListXMLResolveURI(
                 );
             }
         }
-        ret = xmlCatalogListXMLResolve(catal, urnID, 0 as *const xmlChar);
+        ret = xmlCatalogListXMLResolve(catal, urnID, NULL as *const xmlChar);
         if !urnID.is_null() {
             xmlFree.expect("non-null function pointer")(urnID as *mut std::ffi::c_void);
         }
@@ -8525,7 +8508,6 @@ unsafe extern "C" fn xmlParseSGMLCatalogComment(mut cur: *const xmlChar) -> *con
             || *cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int != '-' as i32)
     {
         cur = cur.offset(1);
-        cur;
     }
     if *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == 0 as std::ffi::c_int {
         return 0 as *const xmlChar;
@@ -8537,20 +8519,18 @@ unsafe extern "C" fn xmlParseSGMLCatalogPubid(
     mut cur: *const xmlChar,
     mut id: *mut *mut xmlChar,
 ) -> *const xmlChar {
-    let mut buf: *mut xmlChar = 0 as *mut xmlChar;
+    let mut buf: *mut xmlChar = NULL as *mut xmlChar;
     let mut tmp: *mut xmlChar = 0 as *mut xmlChar;
     let mut len: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut size: std::ffi::c_int = 50 as std::ffi::c_int;
     let mut stop: xmlChar = 0;
     let mut count: std::ffi::c_int = 0 as std::ffi::c_int;
-    *id = 0 as *mut xmlChar;
+    *id = NULL as *mut xmlChar;
     if *cur as std::ffi::c_int == '"' as i32 {
         cur = cur.offset(1);
-        cur;
         stop = '"' as i32 as xmlChar;
     } else if *cur as std::ffi::c_int == '\'' as i32 {
         cur = cur.offset(1);
-        cur;
         stop = '\'' as i32 as xmlChar;
     } else {
         stop = ' ' as i32 as xmlChar;
@@ -8597,9 +8577,7 @@ unsafe extern "C" fn xmlParseSGMLCatalogPubid(
         len = len + 1;
         *buf.offset(fresh20 as isize) = *cur;
         count += 1;
-        count;
         cur = cur.offset(1);
-        cur;
     }
     *buf.offset(len as isize) = 0 as xmlChar;
     if stop as std::ffi::c_int == ' ' as i32 {
@@ -8617,7 +8595,6 @@ unsafe extern "C" fn xmlParseSGMLCatalogPubid(
             return 0 as *const xmlChar;
         }
         cur = cur.offset(1);
-        cur;
     }
     *id = buf;
     return cur;
@@ -8630,7 +8607,7 @@ unsafe extern "C" fn xmlParseSGMLCatalogName(
     let mut buf: [xmlChar; 105] = [0; 105];
     let mut len: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut c: std::ffi::c_int = 0;
-    *name = 0 as *mut xmlChar;
+    *name = NULL as *mut xmlChar;
     c = *cur as std::ffi::c_int;
     if !((if c < 0x100 as std::ffi::c_int {
         (0x41 as std::ffi::c_int <= c && c <= 0x5a as std::ffi::c_int
@@ -8685,7 +8662,6 @@ unsafe extern "C" fn xmlParseSGMLCatalogName(
         len = len + 1;
         buf[fresh21 as usize] = c as xmlChar;
         cur = cur.offset(1);
-        cur;
         c = *cur as std::ffi::c_int;
         if len >= XML_MAX_NAMELEN {
             return 0 as *const xmlChar;
@@ -8774,7 +8750,7 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
     mut super_0: std::ffi::c_int,
 ) -> std::ffi::c_int {
     let mut cur: *const xmlChar = value;
-    let mut base: *mut xmlChar = 0 as *mut xmlChar;
+    let mut base: *mut xmlChar = NULL as *mut xmlChar;
     let mut res: std::ffi::c_int = 0;
     if cur.is_null() || file.is_null() {
         return -(1 as std::ffi::c_int);
@@ -8789,7 +8765,6 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
             || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             cur = cur.offset(1);
-            cur;
         }
         if *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == 0 as std::ffi::c_int {
             break;
@@ -8803,8 +8778,8 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
             }
             break;
         } else {
-            let mut sysid: *mut xmlChar = 0 as *mut xmlChar;
-            let mut name: *mut xmlChar = 0 as *mut xmlChar;
+            let mut sysid: *mut xmlChar = NULL as *mut xmlChar;
+            let mut name: *mut xmlChar = NULL as *mut xmlChar;
             let mut type_0: xmlCatalogEntryType = XML_CATA_NONE;
             cur = xmlParseSGMLCatalogName(cur, &mut name);
             if name.is_null() {
@@ -8822,7 +8797,6 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
                     || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
                 {
                     cur = cur.offset(1);
-                    cur;
                 }
                 if xmlStrEqual(
                     name,
@@ -8904,7 +8878,7 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
                     continue;
                 }
                 xmlFree.expect("non-null function pointer")(name as *mut std::ffi::c_void);
-                name = 0 as *mut xmlChar;
+                name = NULL as *mut xmlChar;
                 let mut current_block_55: u64;
                 match type_0 as std::ffi::c_int {
                     15 => {
@@ -8934,7 +8908,7 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
                                         xmlFree.expect("non-null function pointer")(
                                             normid as *mut std::ffi::c_void,
                                         );
-                                        name = 0 as *mut xmlChar;
+                                        name = NULL as *mut xmlChar;
                                     }
                                 }
                             }
@@ -8949,7 +8923,6 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
                                     || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
                                 {
                                     cur = cur.offset(1);
-                                    cur;
                                 }
                                 cur = xmlParseSGMLCatalogPubid(cur, &mut sysid);
                                 cur.is_null();
@@ -8981,7 +8954,6 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
                                     || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
                                 {
                                     cur = cur.offset(1);
-                                    cur;
                                 }
                                 cur = xmlParseSGMLCatalogPubid(cur, &mut sysid);
                                 cur.is_null();
@@ -9017,9 +8989,9 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
                                 type_0,
                                 name,
                                 filename,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                                 XML_CATA_PREFER_NONE,
-                                0 as xmlCatalogEntryPtr,
+                                NULL as xmlCatalogEntryPtr,
                             );
                             res = xmlHashAddEntry(
                                 (*catal).sgml,
@@ -9029,7 +9001,7 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
                             if res < 0 as std::ffi::c_int {
                                 xmlFreeCatalogEntry(
                                     entry as *mut std::ffi::c_void,
-                                    0 as *const xmlChar,
+                                    NULL as *const xmlChar,
                                 );
                             }
                             xmlFree.expect("non-null function pointer")(
@@ -9042,10 +9014,10 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
                             entry_0 = xmlNewCatalogEntry(
                                 type_0,
                                 sysid,
-                                0 as *const xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
+                                NULL as *const xmlChar,
                                 XML_CATA_PREFER_NONE,
-                                0 as xmlCatalogEntryPtr,
+                                NULL as xmlCatalogEntryPtr,
                             );
                             res = xmlHashAddEntry(
                                 (*catal).sgml,
@@ -9055,7 +9027,7 @@ unsafe extern "C" fn xmlParseSGMLCatalog(
                             if res < 0 as std::ffi::c_int {
                                 xmlFreeCatalogEntry(
                                     entry_0 as *mut std::ffi::c_void,
-                                    0 as *const xmlChar,
+                                    NULL as *const xmlChar,
                                 );
                             }
                         } else {
@@ -9102,7 +9074,7 @@ unsafe extern "C" fn xmlCatalogGetSGMLPublic(
         pubID = if *normid as std::ffi::c_int != 0 as std::ffi::c_int {
             normid
         } else {
-            0 as *mut xmlChar
+            NULL as *mut xmlChar
         };
     }
     entry = xmlHashLookup(catal, pubID) as xmlCatalogEntryPtr;
@@ -9147,7 +9119,7 @@ unsafe extern "C" fn xmlCatalogSGMLResolve(
     mut pubID: *const xmlChar,
     mut sysID: *const xmlChar,
 ) -> *const xmlChar {
-    let mut ret: *const xmlChar = 0 as *const xmlChar;
+    let mut ret: *const xmlChar = NULL as *const xmlChar;
     if ((*catal).sgml).is_null() {
         return 0 as *const xmlChar;
     }
@@ -9209,7 +9181,6 @@ pub unsafe extern "C" fn xmlLoadACatalog(mut filename: *const std::ffi::c_char) 
             || *first as std::ffi::c_int >= 'a' as i32 && *first as std::ffi::c_int <= 'z' as i32)
     {
         first = first.offset(1);
-        first;
     }
     if *first as std::ffi::c_int != '<' as i32 {
         catal = xmlCreateNewCatalog(XML_SGML_CATALOG_TYPE, xmlCatalogDefaultPrefer);
@@ -9231,11 +9202,11 @@ pub unsafe extern "C" fn xmlLoadACatalog(mut filename: *const std::ffi::c_char) 
         }
         (*catal).xml = xmlNewCatalogEntry(
             XML_CATA_CATALOG,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
             filename as *mut xmlChar,
             xmlCatalogDefaultPrefer,
-            0 as xmlCatalogEntryPtr,
+            NULL as xmlCatalogEntryPtr,
         );
     }
     xmlFree.expect("non-null function pointer")(content as *mut std::ffi::c_void);
@@ -9269,11 +9240,11 @@ unsafe extern "C" fn xmlExpandCatalog(
         let mut cur: xmlCatalogEntryPtr = 0 as *mut xmlCatalogEntry;
         tmp = xmlNewCatalogEntry(
             XML_CATA_CATALOG,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
             filename as *mut xmlChar,
             xmlCatalogDefaultPrefer,
-            0 as xmlCatalogEntryPtr,
+            NULL as xmlCatalogEntryPtr,
         );
         cur = (*catal).xml;
         if cur.is_null() {
@@ -9293,7 +9264,7 @@ pub unsafe extern "C" fn xmlACatalogResolveSystem(
     mut catal: xmlCatalogPtr,
     mut sysID: *const xmlChar,
 ) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if sysID.is_null() || catal.is_null() {
         return 0 as *mut xmlChar;
     }
@@ -9307,9 +9278,9 @@ pub unsafe extern "C" fn xmlACatalogResolveSystem(
     if (*catal).type_0 as std::ffi::c_uint
         == XML_XML_CATALOG_TYPE as std::ffi::c_int as std::ffi::c_uint
     {
-        ret = xmlCatalogListXMLResolve((*catal).xml, 0 as *const xmlChar, sysID);
-        if ret == -(1 as std::ffi::c_int) as *mut xmlChar {
-            ret = 0 as *mut xmlChar;
+        ret = xmlCatalogListXMLResolve((*catal).xml, NULL as *const xmlChar, sysID);
+        if ret == XML_CATAL_BREAK as *mut xmlChar {
+            ret = NULL as *mut xmlChar;
         }
     } else {
         let mut sgml: *const xmlChar = 0 as *const xmlChar;
@@ -9326,7 +9297,7 @@ pub unsafe extern "C" fn xmlACatalogResolvePublic(
     mut catal: xmlCatalogPtr,
     mut pubID: *const xmlChar,
 ) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if pubID.is_null() || catal.is_null() {
         return 0 as *mut xmlChar;
     }
@@ -9340,9 +9311,9 @@ pub unsafe extern "C" fn xmlACatalogResolvePublic(
     if (*catal).type_0 as std::ffi::c_uint
         == XML_XML_CATALOG_TYPE as std::ffi::c_int as std::ffi::c_uint
     {
-        ret = xmlCatalogListXMLResolve((*catal).xml, pubID, 0 as *const xmlChar);
-        if ret == -(1 as std::ffi::c_int) as *mut xmlChar {
-            ret = 0 as *mut xmlChar;
+        ret = xmlCatalogListXMLResolve((*catal).xml, pubID, NULL as *const xmlChar);
+        if ret == XML_CATAL_BREAK as *mut xmlChar {
+            ret = NULL as *mut xmlChar;
         }
     } else {
         let mut sgml: *const xmlChar = 0 as *const xmlChar;
@@ -9360,7 +9331,7 @@ pub unsafe extern "C" fn xmlACatalogResolve(
     mut pubID: *const xmlChar,
     mut sysID: *const xmlChar,
 ) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if pubID.is_null() && sysID.is_null() || catal.is_null() {
         return 0 as *mut xmlChar;
     }
@@ -9390,8 +9361,8 @@ pub unsafe extern "C" fn xmlACatalogResolve(
         == XML_XML_CATALOG_TYPE as std::ffi::c_int as std::ffi::c_uint
     {
         ret = xmlCatalogListXMLResolve((*catal).xml, pubID, sysID);
-        if ret == -(1 as std::ffi::c_int) as *mut xmlChar {
-            ret = 0 as *mut xmlChar;
+        if ret == XML_CATAL_BREAK as *mut xmlChar {
+            ret = NULL as *mut xmlChar;
         }
     } else {
         let mut sgml: *const xmlChar = 0 as *const xmlChar;
@@ -9408,7 +9379,7 @@ pub unsafe extern "C" fn xmlACatalogResolveURI(
     mut catal: xmlCatalogPtr,
     mut URI: *const xmlChar,
 ) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if URI.is_null() || catal.is_null() {
         return 0 as *mut xmlChar;
     }
@@ -9423,12 +9394,12 @@ pub unsafe extern "C" fn xmlACatalogResolveURI(
         == XML_XML_CATALOG_TYPE as std::ffi::c_int as std::ffi::c_uint
     {
         ret = xmlCatalogListXMLResolveURI((*catal).xml, URI);
-        if ret == -(1 as std::ffi::c_int) as *mut xmlChar {
-            ret = 0 as *mut xmlChar;
+        if ret == XML_CATAL_BREAK as *mut xmlChar {
+            ret = NULL as *mut xmlChar;
         }
     } else {
         let mut sgml: *const xmlChar = 0 as *const xmlChar;
-        sgml = xmlCatalogSGMLResolve(catal, 0 as *const xmlChar, URI);
+        sgml = xmlCatalogSGMLResolve(catal, NULL as *const xmlChar, URI);
         if !sgml.is_null() {
             ret = xmlStrdup(sgml);
         }
@@ -9485,9 +9456,9 @@ pub unsafe extern "C" fn xmlACatalogAdd(
                 cattype,
                 orig,
                 replace,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
                 XML_CATA_PREFER_NONE,
-                0 as xmlCatalogEntryPtr,
+                NULL as xmlCatalogEntryPtr,
             );
             if ((*catal).sgml).is_null() {
                 (*catal).sgml = xmlHashCreate(10 as std::ffi::c_int);
@@ -9529,7 +9500,7 @@ pub unsafe extern "C" fn xmlACatalogRemove(
 #[no_mangle]
 #[c2rust::src_loc = "3024:1"]
 pub unsafe extern "C" fn xmlNewCatalog(mut sgml: std::ffi::c_int) -> xmlCatalogPtr {
-    let mut catal: xmlCatalogPtr = 0 as xmlCatalogPtr;
+    let mut catal: xmlCatalogPtr = NULL as xmlCatalogPtr;
     if sgml != 0 {
         catal = xmlCreateNewCatalog(XML_SGML_CATALOG_TYPE, xmlCatalogDefaultPrefer);
         if !catal.is_null() && ((*catal).sgml).is_null() {
@@ -9609,7 +9580,7 @@ pub unsafe extern "C" fn xmlInitializeCatalog() {
         catalogs = getenv(b"XML_CATALOG_FILES\0" as *const u8 as *const std::ffi::c_char)
             as *const std::ffi::c_char;
         if catalogs.is_null() {
-            catalogs = b"file:///etc/xml/catalog\0" as *const u8 as *const std::ffi::c_char;
+            catalogs = XML_XML_DEFAULT_CATALOG.as_ptr();
         }
         catal = xmlCreateNewCatalog(XML_XML_CATALOG_TYPE, xmlCatalogDefaultPrefer);
         if !catal.is_null() {
@@ -9622,7 +9593,6 @@ pub unsafe extern "C" fn xmlInitializeCatalog() {
                     || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
                 {
                     cur = cur.offset(1);
-                    cur;
                 }
                 if *cur as std::ffi::c_int != 0 as std::ffi::c_int {
                     paths = cur;
@@ -9633,7 +9603,6 @@ pub unsafe extern "C" fn xmlInitializeCatalog() {
                             || *cur as std::ffi::c_int == 0xd as std::ffi::c_int)
                     {
                         cur = cur.offset(1);
-                        cur;
                     }
                     path = xmlStrndup(
                         paths as *const xmlChar,
@@ -9642,11 +9611,11 @@ pub unsafe extern "C" fn xmlInitializeCatalog() {
                     if !path.is_null() {
                         *nextent = xmlNewCatalogEntry(
                             XML_CATA_CATALOG,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                             path as *mut xmlChar,
                             xmlCatalogDefaultPrefer,
-                            0 as xmlCatalogEntryPtr,
+                            NULL as xmlCatalogEntryPtr,
                         );
                         if !(*nextent).is_null() {
                             nextent = &mut (**nextent).next as *mut xmlCatalogEntryPtr;
@@ -9700,7 +9669,6 @@ pub unsafe extern "C" fn xmlLoadCatalogs(mut pathss: *const std::ffi::c_char) {
             || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int != 0 as std::ffi::c_int {
             paths = cur;
@@ -9712,7 +9680,6 @@ pub unsafe extern "C" fn xmlLoadCatalogs(mut pathss: *const std::ffi::c_char) {
                     || *cur as std::ffi::c_int == 0xd as std::ffi::c_int)
             {
                 cur = cur.offset(1);
-                cur;
             }
             path = xmlStrndup(
                 paths as *const xmlChar,
@@ -9725,7 +9692,6 @@ pub unsafe extern "C" fn xmlLoadCatalogs(mut pathss: *const std::ffi::c_char) {
         }
         while *cur as std::ffi::c_int == PATH_SEPARATOR {
             cur = cur.offset(1);
-            cur;
         }
     }
 }
@@ -9751,11 +9717,11 @@ pub unsafe extern "C" fn xmlCatalogCleanup() {
             ),
         );
     }
-    xmlCatalogXMLFiles = 0 as xmlHashTablePtr;
+    xmlCatalogXMLFiles = NULL as xmlHashTablePtr;
     if !xmlDefaultCatalog.is_null() {
         xmlFreeCatalog(xmlDefaultCatalog);
     }
-    xmlDefaultCatalog = 0 as xmlCatalogPtr;
+    xmlDefaultCatalog = NULL as xmlCatalogPtr;
     xmlDebugCatalogs = 0 as std::ffi::c_int;
     xmlCatalogInitialized = 0 as std::ffi::c_int;
     xmlRMutexUnlock(xmlCatalogMutex);
@@ -9836,11 +9802,11 @@ pub unsafe extern "C" fn xmlCatalogAdd(
         xmlDefaultCatalog = xmlCreateNewCatalog(XML_XML_CATALOG_TYPE, xmlCatalogDefaultPrefer);
         (*xmlDefaultCatalog).xml = xmlNewCatalogEntry(
             XML_CATA_CATALOG,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             orig,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             xmlCatalogDefaultPrefer,
-            0 as xmlCatalogEntryPtr,
+            NULL as xmlCatalogEntryPtr,
         );
         xmlRMutexUnlock(xmlCatalogMutex);
         return 0 as std::ffi::c_int;
@@ -9990,11 +9956,11 @@ pub unsafe extern "C" fn xmlCatalogAddLocal(
     }
     add = xmlNewCatalogEntry(
         XML_CATA_CATALOG,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
         URL,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
         xmlCatalogDefaultPrefer,
-        0 as xmlCatalogEntryPtr,
+        NULL as xmlCatalogEntryPtr,
     );
     if add.is_null() {
         return catalogs;
@@ -10051,7 +10017,7 @@ pub unsafe extern "C" fn xmlCatalogLocalResolve(
         return 0 as *mut xmlChar;
     }
     ret = xmlCatalogListXMLResolve(catal, pubID, sysID);
-    if !ret.is_null() && ret != -(1 as std::ffi::c_int) as *mut xmlChar {
+    if !ret.is_null() && ret != XML_CATAL_BREAK as *mut xmlChar {
         return ret;
     }
     return 0 as *mut xmlChar;
@@ -10082,7 +10048,7 @@ pub unsafe extern "C" fn xmlCatalogLocalResolveURI(
         return 0 as *mut xmlChar;
     }
     ret = xmlCatalogListXMLResolveURI(catal, URI);
-    if !ret.is_null() && ret != -(1 as std::ffi::c_int) as *mut xmlChar {
+    if !ret.is_null() && ret != XML_CATAL_BREAK as *mut xmlChar {
         return ret;
     }
     return 0 as *mut xmlChar;
@@ -10103,22 +10069,21 @@ pub unsafe extern "C" fn xmlCatalogGetSystem(mut sysID: *const xmlChar) -> *cons
                 as *const std::ffi::c_char,
         );
         msg += 1;
-        msg;
     }
     if sysID.is_null() {
         return 0 as *const xmlChar;
     }
     if !xmlDefaultCatalog.is_null() {
-        ret = xmlCatalogListXMLResolve((*xmlDefaultCatalog).xml, 0 as *const xmlChar, sysID);
-        if !ret.is_null() && ret != -(1 as std::ffi::c_int) as *mut xmlChar {
+        ret = xmlCatalogListXMLResolve((*xmlDefaultCatalog).xml, NULL as *const xmlChar, sysID);
+        if !ret.is_null() && ret != XML_CATAL_BREAK as *mut xmlChar {
             snprintf(
                 result.as_mut_ptr() as *mut std::ffi::c_char,
                 (::core::mem::size_of::<[xmlChar; 1000]>() as size_t).wrapping_sub(1 as size_t),
                 b"%s\0" as *const u8 as *const std::ffi::c_char,
                 ret as *mut std::ffi::c_char,
             );
-            result[(::core::mem::size_of::<[xmlChar; 1000]>() as std::ffi::c_ulong)
-                .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as xmlChar;
+            result[(::core::mem::size_of::<[xmlChar; 1000]>() as usize).wrapping_sub(1 as usize)
+                as usize] = 0 as xmlChar;
             return result.as_mut_ptr();
         }
     }
@@ -10143,22 +10108,21 @@ pub unsafe extern "C" fn xmlCatalogGetPublic(mut pubID: *const xmlChar) -> *cons
                 as *const std::ffi::c_char,
         );
         msg += 1;
-        msg;
     }
     if pubID.is_null() {
         return 0 as *const xmlChar;
     }
     if !xmlDefaultCatalog.is_null() {
-        ret = xmlCatalogListXMLResolve((*xmlDefaultCatalog).xml, pubID, 0 as *const xmlChar);
-        if !ret.is_null() && ret != -(1 as std::ffi::c_int) as *mut xmlChar {
+        ret = xmlCatalogListXMLResolve((*xmlDefaultCatalog).xml, pubID, NULL as *const xmlChar);
+        if !ret.is_null() && ret != XML_CATAL_BREAK as *mut xmlChar {
             snprintf(
                 result.as_mut_ptr() as *mut std::ffi::c_char,
                 (::core::mem::size_of::<[xmlChar; 1000]>() as size_t).wrapping_sub(1 as size_t),
                 b"%s\0" as *const u8 as *const std::ffi::c_char,
                 ret as *mut std::ffi::c_char,
             );
-            result[(::core::mem::size_of::<[xmlChar; 1000]>() as std::ffi::c_ulong)
-                .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as xmlChar;
+            result[(::core::mem::size_of::<[xmlChar; 1000]>() as usize).wrapping_sub(1 as usize)
+                as usize] = 0 as xmlChar;
             return result.as_mut_ptr();
         }
     }

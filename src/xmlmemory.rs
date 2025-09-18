@@ -186,7 +186,16 @@ pub mod globals_h {
         pub fn __xmlGenericErrorContext() -> *mut *mut std::ffi::c_void;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:21"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 pub use self::__stddef_size_t_h::size_t;
+pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
+pub use self::types_h::{__off64_t, __off_t};
+pub use self::FILE_h::FILE;
+pub use self::__stddef_null_h::NULL;
 use self::globals_h::{
     __xmlGenericError, __xmlGenericErrorContext, xmlFree, xmlMalloc, xmlMallocAtomic, xmlMemStrdup,
     xmlRealloc,
@@ -194,14 +203,11 @@ use self::globals_h::{
 use self::stdio_h::{fclose, fopen, fprintf, sscanf};
 use self::stdlib_h::{free, getenv, malloc, realloc};
 use self::string_h::{memset, strcpy, strlen};
-pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
 pub use self::threads_h::{
     _xmlMutex, xmlFreeMutex, xmlMutex, xmlMutexLock, xmlMutexPtr, xmlMutexUnlock, xmlNewMutex,
 };
-pub use self::types_h::{__off64_t, __off_t};
 pub use self::xmlerror_h::xmlGenericErrorFunc;
 pub use self::xmlmemory_h::{xmlFreeFunc, xmlMallocFunc, xmlReallocFunc, xmlStrdupFunc};
-pub use self::FILE_h::FILE;
 #[c2rust::src_loc = "89:1"]
 pub type MEMHDR = memnod;
 #[derive(Copy, Clone)]
@@ -224,14 +230,36 @@ static mut debugMemBlocks: std::ffi::c_ulong = 0 as std::ffi::c_ulong;
 #[c2rust::src_loc = "54:23"]
 static mut debugMaxMemSize: std::ffi::c_ulong = 0 as std::ffi::c_ulong;
 #[c2rust::src_loc = "55:20"]
-static mut xmlMemMutex: xmlMutexPtr = 0 as *const xmlMutex as xmlMutexPtr;
+static mut xmlMemMutex: xmlMutexPtr = NULL as xmlMutexPtr;
+#[c2rust::src_loc = "81:9"]
+pub const MEMTAG: std::ffi::c_int = unsafe { 0x5aa5 as std::ffi::c_int };
+#[c2rust::src_loc = "83:9"]
+pub const MALLOC_TYPE: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
+#[c2rust::src_loc = "84:9"]
+pub const REALLOC_TYPE: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
+#[c2rust::src_loc = "85:9"]
+pub const STRDUP_TYPE: std::ffi::c_int = unsafe { 3 as std::ffi::c_int };
+#[c2rust::src_loc = "86:9"]
+pub const MALLOC_ATOMIC_TYPE: std::ffi::c_int = unsafe { 4 as std::ffi::c_int };
+#[c2rust::src_loc = "106:9"]
+pub const ALIGN_SIZE: usize = unsafe { ::core::mem::size_of::<std::ffi::c_double>() };
+#[c2rust::src_loc = "108:9"]
+pub const HDR_SIZE: usize = unsafe { ::core::mem::size_of::<MEMHDR>() };
+#[c2rust::src_loc = "109:9"]
+pub const RESERVE_SIZE: usize = unsafe {
+    HDR_SIZE
+        .wrapping_add(ALIGN_SIZE.wrapping_sub(1 as usize))
+        .wrapping_div(ALIGN_SIZE)
+        .wrapping_mul(ALIGN_SIZE)
+};
+#[c2rust::src_loc = "112:9"]
+pub const MAX_SIZE_T: std::ffi::c_int = unsafe { -(1 as std::ffi::c_int) };
 #[c2rust::src_loc = "118:21"]
 static mut block: std::ffi::c_uint = 0 as std::ffi::c_uint;
 #[c2rust::src_loc = "119:21"]
 static mut xmlMemStopAtBlock: std::ffi::c_uint = 0 as std::ffi::c_uint;
 #[c2rust::src_loc = "120:14"]
-static mut xmlMemTraceBlockAt: *mut std::ffi::c_void =
-    0 as *const std::ffi::c_void as *mut std::ffi::c_void;
+static mut xmlMemTraceBlockAt: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
 #[no_mangle]
 #[c2rust::src_loc = "144:1"]
 pub unsafe extern "C" fn xmlMallocBreakpoint() {
@@ -253,17 +281,7 @@ pub unsafe extern "C" fn xmlMallocLoc(
     if xmlMemInitialized == 0 {
         xmlInitMemory();
     }
-    if size
-        > (-(1 as std::ffi::c_int) as size_t).wrapping_sub(
-            (::core::mem::size_of::<MEMHDR>() as size_t)
-                .wrapping_add(
-                    (::core::mem::size_of::<std::ffi::c_double>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                )
-                .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-                .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as size_t),
-        )
-    {
+    if size > (MAX_SIZE_T as size_t).wrapping_sub(RESERVE_SIZE) {
         (*__xmlGenericError()).expect("non-null function pointer")(
             *__xmlGenericErrorContext(),
             b"xmlMallocLoc : Unsigned overflow\n\0" as *const u8 as *const std::ffi::c_char,
@@ -271,15 +289,7 @@ pub unsafe extern "C" fn xmlMallocLoc(
         xmlMemoryDump();
         return 0 as *mut std::ffi::c_void;
     }
-    p = malloc(
-        (::core::mem::size_of::<MEMHDR>() as size_t)
-            .wrapping_add(
-                (::core::mem::size_of::<std::ffi::c_double>() as size_t).wrapping_sub(1 as size_t),
-            )
-            .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-            .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-            .wrapping_add(size),
-    ) as *mut MEMHDR;
+    p = malloc(RESERVE_SIZE.wrapping_add(size)) as *mut MEMHDR;
     if p.is_null() {
         (*__xmlGenericError()).expect("non-null function pointer")(
             *__xmlGenericErrorContext(),
@@ -288,9 +298,9 @@ pub unsafe extern "C" fn xmlMallocLoc(
         xmlMemoryDump();
         return 0 as *mut std::ffi::c_void;
     }
-    (*p).mh_tag = 0x5aa5 as std::ffi::c_uint;
+    (*p).mh_tag = MEMTAG as std::ffi::c_uint;
     (*p).mh_size = size;
-    (*p).mh_type = 1 as std::ffi::c_uint;
+    (*p).mh_type = MALLOC_TYPE as std::ffi::c_uint;
     (*p).mh_file = file;
     (*p).mh_line = line as std::ffi::c_uint;
     xmlMutexLock(xmlMemMutex);
@@ -298,7 +308,6 @@ pub unsafe extern "C" fn xmlMallocLoc(
     (*p).mh_number = block as std::ffi::c_ulong;
     debugMemSize = debugMemSize.wrapping_add(size as std::ffi::c_ulong);
     debugMemBlocks = debugMemBlocks.wrapping_add(1);
-    debugMemBlocks;
     if debugMemSize > debugMaxMemSize {
         debugMaxMemSize = debugMemSize;
     }
@@ -306,16 +315,7 @@ pub unsafe extern "C" fn xmlMallocLoc(
     if xmlMemStopAtBlock as std::ffi::c_ulong == (*p).mh_number {
         xmlMallocBreakpoint();
     }
-    ret = (p as *mut std::ffi::c_char).offset(
-        (::core::mem::size_of::<MEMHDR>() as std::ffi::c_ulong)
-            .wrapping_add(
-                (::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                    .wrapping_sub(1 as std::ffi::c_ulong),
-            )
-            .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-            .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-            as isize,
-    ) as *mut std::ffi::c_void;
+    ret = (p as *mut std::ffi::c_char).offset(RESERVE_SIZE as isize) as *mut std::ffi::c_void;
     if xmlMemTraceBlockAt == ret {
         (*__xmlGenericError()).expect("non-null function pointer")(
             *__xmlGenericErrorContext(),
@@ -339,17 +339,7 @@ pub unsafe extern "C" fn xmlMallocAtomicLoc(
     if xmlMemInitialized == 0 {
         xmlInitMemory();
     }
-    if size
-        > (-(1 as std::ffi::c_int) as size_t).wrapping_sub(
-            (::core::mem::size_of::<MEMHDR>() as size_t)
-                .wrapping_add(
-                    (::core::mem::size_of::<std::ffi::c_double>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                )
-                .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-                .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as size_t),
-        )
-    {
+    if size > (MAX_SIZE_T as size_t).wrapping_sub(RESERVE_SIZE) {
         (*__xmlGenericError()).expect("non-null function pointer")(
             *__xmlGenericErrorContext(),
             b"xmlMallocAtomicLoc : Unsigned overflow\n\0" as *const u8 as *const std::ffi::c_char,
@@ -357,15 +347,7 @@ pub unsafe extern "C" fn xmlMallocAtomicLoc(
         xmlMemoryDump();
         return 0 as *mut std::ffi::c_void;
     }
-    p = malloc(
-        (::core::mem::size_of::<MEMHDR>() as size_t)
-            .wrapping_add(
-                (::core::mem::size_of::<std::ffi::c_double>() as size_t).wrapping_sub(1 as size_t),
-            )
-            .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-            .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-            .wrapping_add(size),
-    ) as *mut MEMHDR;
+    p = malloc(RESERVE_SIZE.wrapping_add(size)) as *mut MEMHDR;
     if p.is_null() {
         (*__xmlGenericError()).expect("non-null function pointer")(
             *__xmlGenericErrorContext(),
@@ -374,9 +356,9 @@ pub unsafe extern "C" fn xmlMallocAtomicLoc(
         xmlMemoryDump();
         return 0 as *mut std::ffi::c_void;
     }
-    (*p).mh_tag = 0x5aa5 as std::ffi::c_uint;
+    (*p).mh_tag = MEMTAG as std::ffi::c_uint;
     (*p).mh_size = size;
-    (*p).mh_type = 4 as std::ffi::c_uint;
+    (*p).mh_type = MALLOC_ATOMIC_TYPE as std::ffi::c_uint;
     (*p).mh_file = file;
     (*p).mh_line = line as std::ffi::c_uint;
     xmlMutexLock(xmlMemMutex);
@@ -384,7 +366,6 @@ pub unsafe extern "C" fn xmlMallocAtomicLoc(
     (*p).mh_number = block as std::ffi::c_ulong;
     debugMemSize = debugMemSize.wrapping_add(size as std::ffi::c_ulong);
     debugMemBlocks = debugMemBlocks.wrapping_add(1);
-    debugMemBlocks;
     if debugMemSize > debugMaxMemSize {
         debugMaxMemSize = debugMemSize;
     }
@@ -392,16 +373,7 @@ pub unsafe extern "C" fn xmlMallocAtomicLoc(
     if xmlMemStopAtBlock as std::ffi::c_ulong == (*p).mh_number {
         xmlMallocBreakpoint();
     }
-    ret = (p as *mut std::ffi::c_char).offset(
-        (::core::mem::size_of::<MEMHDR>() as std::ffi::c_ulong)
-            .wrapping_add(
-                (::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                    .wrapping_sub(1 as std::ffi::c_ulong),
-            )
-            .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-            .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-            as isize,
-    ) as *mut std::ffi::c_void;
+    ret = (p as *mut std::ffi::c_char).offset(RESERVE_SIZE as isize) as *mut std::ffi::c_void;
     if xmlMemTraceBlockAt == ret {
         (*__xmlGenericError()).expect("non-null function pointer")(
             *__xmlGenericErrorContext(),
@@ -439,40 +411,21 @@ pub unsafe extern "C" fn xmlReallocLoc(
     if xmlMemInitialized == 0 {
         xmlInitMemory();
     }
-    p = (ptr as *mut std::ffi::c_char).offset(
-        -((::core::mem::size_of::<MEMHDR>() as std::ffi::c_ulong)
-            .wrapping_add(
-                (::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                    .wrapping_sub(1 as std::ffi::c_ulong),
-            )
-            .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-            .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-            as isize),
-    ) as *mut std::ffi::c_void as *mut MEMHDR;
+    p = (ptr as *mut std::ffi::c_char).offset(-(RESERVE_SIZE as isize)) as *mut std::ffi::c_void
+        as *mut MEMHDR;
     number = (*p).mh_number;
     if xmlMemStopAtBlock as std::ffi::c_ulong == number {
         xmlMallocBreakpoint();
     }
-    if (*p).mh_tag != 0x5aa5 as std::ffi::c_uint {
+    if (*p).mh_tag != MEMTAG as std::ffi::c_uint {
         debugmem_tag_error(p as *mut std::ffi::c_void);
     } else {
-        (*p).mh_tag = !(0x5aa5 as std::ffi::c_int) as std::ffi::c_uint;
+        (*p).mh_tag = !MEMTAG as std::ffi::c_uint;
         xmlMutexLock(xmlMemMutex);
         debugMemSize = debugMemSize.wrapping_sub((*p).mh_size as std::ffi::c_ulong);
         debugMemBlocks = debugMemBlocks.wrapping_sub(1);
-        debugMemBlocks;
         xmlMutexUnlock(xmlMemMutex);
-        if size
-            > (-(1 as std::ffi::c_int) as size_t).wrapping_sub(
-                (::core::mem::size_of::<MEMHDR>() as size_t)
-                    .wrapping_add(
-                        (::core::mem::size_of::<std::ffi::c_double>() as size_t)
-                            .wrapping_sub(1 as size_t),
-                    )
-                    .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-                    .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as size_t),
-            )
-        {
+        if size > (MAX_SIZE_T as size_t).wrapping_sub(RESERVE_SIZE) {
             (*__xmlGenericError()).expect("non-null function pointer")(
                 *__xmlGenericErrorContext(),
                 b"xmlReallocLoc : Unsigned overflow\n\0" as *const u8 as *const std::ffi::c_char,
@@ -480,17 +433,7 @@ pub unsafe extern "C" fn xmlReallocLoc(
             xmlMemoryDump();
             return 0 as *mut std::ffi::c_void;
         }
-        tmp = realloc(
-            p as *mut std::ffi::c_void,
-            (::core::mem::size_of::<MEMHDR>() as size_t)
-                .wrapping_add(
-                    (::core::mem::size_of::<std::ffi::c_double>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                )
-                .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-                .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-                .wrapping_add(size),
-        ) as *mut MEMHDR;
+        tmp = realloc(p as *mut std::ffi::c_void, RESERVE_SIZE.wrapping_add(size)) as *mut MEMHDR;
         if tmp.is_null() {
             free(p as *mut std::ffi::c_void);
         } else {
@@ -505,30 +448,21 @@ pub unsafe extern "C" fn xmlReallocLoc(
                 );
                 xmlMallocBreakpoint();
             }
-            (*p).mh_tag = 0x5aa5 as std::ffi::c_uint;
+            (*p).mh_tag = MEMTAG as std::ffi::c_uint;
             (*p).mh_number = number;
-            (*p).mh_type = 2 as std::ffi::c_uint;
+            (*p).mh_type = REALLOC_TYPE as std::ffi::c_uint;
             (*p).mh_size = size;
             (*p).mh_file = file;
             (*p).mh_line = line as std::ffi::c_uint;
             xmlMutexLock(xmlMemMutex);
             debugMemSize = debugMemSize.wrapping_add(size as std::ffi::c_ulong);
             debugMemBlocks = debugMemBlocks.wrapping_add(1);
-            debugMemBlocks;
             if debugMemSize > debugMaxMemSize {
                 debugMaxMemSize = debugMemSize;
             }
             xmlMutexUnlock(xmlMemMutex);
-            return (p as *mut std::ffi::c_char).offset(
-                (::core::mem::size_of::<MEMHDR>() as std::ffi::c_ulong)
-                    .wrapping_add(
-                        (::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                            .wrapping_sub(1 as std::ffi::c_ulong),
-                    )
-                    .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                    .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                    as isize,
-            ) as *mut std::ffi::c_void;
+            return (p as *mut std::ffi::c_char).offset(RESERVE_SIZE as isize)
+                as *mut std::ffi::c_void;
         }
     }
     return 0 as *mut std::ffi::c_void;
@@ -569,23 +503,15 @@ pub unsafe extern "C" fn xmlMemFree(mut ptr: *mut std::ffi::c_void) {
             xmlMallocBreakpoint();
         }
         target = ptr as *mut std::ffi::c_char;
-        p = (ptr as *mut std::ffi::c_char).offset(
-            -((::core::mem::size_of::<MEMHDR>() as std::ffi::c_ulong)
-                .wrapping_add(
-                    (::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                        .wrapping_sub(1 as std::ffi::c_ulong),
-                )
-                .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                as isize),
-        ) as *mut std::ffi::c_void as *mut MEMHDR;
-        if (*p).mh_tag != 0x5aa5 as std::ffi::c_uint {
+        p = (ptr as *mut std::ffi::c_char).offset(-(RESERVE_SIZE as isize)) as *mut std::ffi::c_void
+            as *mut MEMHDR;
+        if (*p).mh_tag != MEMTAG as std::ffi::c_uint {
             debugmem_tag_error(p as *mut std::ffi::c_void);
         } else {
             if xmlMemStopAtBlock as std::ffi::c_ulong == (*p).mh_number {
                 xmlMallocBreakpoint();
             }
-            (*p).mh_tag = !(0x5aa5 as std::ffi::c_int) as std::ffi::c_uint;
+            (*p).mh_tag = !MEMTAG as std::ffi::c_uint;
             memset(
                 target as *mut std::ffi::c_void,
                 -(1 as std::ffi::c_int),
@@ -594,7 +520,6 @@ pub unsafe extern "C" fn xmlMemFree(mut ptr: *mut std::ffi::c_void) {
             xmlMutexLock(xmlMemMutex);
             debugMemSize = debugMemSize.wrapping_sub((*p).mh_size as std::ffi::c_ulong);
             debugMemBlocks = debugMemBlocks.wrapping_sub(1);
-            debugMemBlocks;
             xmlMutexUnlock(xmlMemMutex);
             free(p as *mut std::ffi::c_void);
             return;
@@ -620,17 +545,7 @@ pub unsafe extern "C" fn xmlMemStrdupLoc(
     if xmlMemInitialized == 0 {
         xmlInitMemory();
     }
-    if size
-        > (-(1 as std::ffi::c_int) as size_t).wrapping_sub(
-            (::core::mem::size_of::<MEMHDR>() as size_t)
-                .wrapping_add(
-                    (::core::mem::size_of::<std::ffi::c_double>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                )
-                .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-                .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as size_t),
-        )
-    {
+    if size > (MAX_SIZE_T as size_t).wrapping_sub(RESERVE_SIZE) {
         (*__xmlGenericError()).expect("non-null function pointer")(
             *__xmlGenericErrorContext(),
             b"xmlMemStrdupLoc : Unsigned overflow\n\0" as *const u8 as *const std::ffi::c_char,
@@ -638,21 +553,13 @@ pub unsafe extern "C" fn xmlMemStrdupLoc(
         xmlMemoryDump();
         return 0 as *mut std::ffi::c_char;
     }
-    p = malloc(
-        (::core::mem::size_of::<MEMHDR>() as size_t)
-            .wrapping_add(
-                (::core::mem::size_of::<std::ffi::c_double>() as size_t).wrapping_sub(1 as size_t),
-            )
-            .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-            .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as size_t)
-            .wrapping_add(size),
-    ) as *mut MEMHDR;
+    p = malloc(RESERVE_SIZE.wrapping_add(size)) as *mut MEMHDR;
     if p.is_null() {
         return 0 as *mut std::ffi::c_char;
     } else {
-        (*p).mh_tag = 0x5aa5 as std::ffi::c_uint;
+        (*p).mh_tag = MEMTAG as std::ffi::c_uint;
         (*p).mh_size = size;
-        (*p).mh_type = 3 as std::ffi::c_uint;
+        (*p).mh_type = STRDUP_TYPE as std::ffi::c_uint;
         (*p).mh_file = file;
         (*p).mh_line = line as std::ffi::c_uint;
         xmlMutexLock(xmlMemMutex);
@@ -660,21 +567,12 @@ pub unsafe extern "C" fn xmlMemStrdupLoc(
         (*p).mh_number = block as std::ffi::c_ulong;
         debugMemSize = debugMemSize.wrapping_add(size as std::ffi::c_ulong);
         debugMemBlocks = debugMemBlocks.wrapping_add(1);
-        debugMemBlocks;
         if debugMemSize > debugMaxMemSize {
             debugMaxMemSize = debugMemSize;
         }
         xmlMutexUnlock(xmlMemMutex);
-        s = (p as *mut std::ffi::c_char).offset(
-            (::core::mem::size_of::<MEMHDR>() as std::ffi::c_ulong)
-                .wrapping_add(
-                    (::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                        .wrapping_sub(1 as std::ffi::c_ulong),
-                )
-                .wrapping_div(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                .wrapping_mul(::core::mem::size_of::<std::ffi::c_double>() as std::ffi::c_ulong)
-                as isize,
-        ) as *mut std::ffi::c_void as *mut std::ffi::c_char;
+        s = (p as *mut std::ffi::c_char).offset(RESERVE_SIZE as isize) as *mut std::ffi::c_void
+            as *mut std::ffi::c_char;
         if xmlMemStopAtBlock as std::ffi::c_ulong == (*p).mh_number {
             xmlMallocBreakpoint();
         }
@@ -824,7 +722,7 @@ pub unsafe extern "C" fn xmlCleanupMemory() {
         return;
     }
     xmlFreeMutex(xmlMemMutex);
-    xmlMemMutex = 0 as xmlMutexPtr;
+    xmlMemMutex = NULL as xmlMutexPtr;
     xmlMemInitialized = 0 as std::ffi::c_int;
 }
 #[no_mangle]

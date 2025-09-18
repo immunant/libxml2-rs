@@ -336,6 +336,12 @@ pub mod globals_h {
         pub static mut xmlFree: xmlFreeFunc;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:20"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 use self::dict_h::_xmlDict;
 use self::globals_h::xmlFree;
@@ -361,10 +367,24 @@ pub use self::xlink_h::{
 };
 pub use self::xmlmemory_h::xmlFreeFunc;
 pub use self::xmlstring_h::{xmlChar, xmlStrEqual};
+#[c2rust::src_loc = "42:9"]
+pub const XLINK_NAMESPACE: [std::ffi::c_char; 40] = unsafe {
+    *::core::mem::transmute::<&[u8; 40], &[std::ffi::c_char; 40]>(
+        b"http://www.w3.org/1999/xlink/namespace/\0",
+    )
+};
+#[c2rust::src_loc = "43:9"]
+pub const XHTML_NAMESPACE: [std::ffi::c_char; 30] = unsafe {
+    *::core::mem::transmute::<&[u8; 30], &[std::ffi::c_char; 30]>(
+        b"http://www.w3.org/1999/xhtml/\0",
+    )
+};
 #[c2rust::src_loc = "51:24"]
-static mut xlinkDefaultHandler: xlinkHandlerPtr = 0 as *const xlinkHandler as xlinkHandlerPtr;
+static mut xlinkDefaultHandler: xlinkHandlerPtr = NULL as xlinkHandlerPtr;
 #[c2rust::src_loc = "52:28"]
-static mut xlinkDefaultDetect: xlinkNodeDetectFunc = None;
+static mut xlinkDefaultDetect: xlinkNodeDetectFunc = unsafe {
+    ::core::mem::transmute::<libc::intptr_t, xlinkNodeDetectFunc>(NULL as libc::intptr_t)
+};
 #[no_mangle]
 #[c2rust::src_loc = "61:1"]
 pub unsafe extern "C" fn xlinkGetDefaultHandler() -> xlinkHandlerPtr {
@@ -388,8 +408,8 @@ pub unsafe extern "C" fn xlinkSetDefaultDetect(mut func: xlinkNodeDetectFunc) {
 #[no_mangle]
 #[c2rust::src_loc = "122:1"]
 pub unsafe extern "C" fn xlinkIsLink(mut doc: xmlDocPtr, mut node: xmlNodePtr) -> xlinkType {
-    let mut type_0: *mut xmlChar = 0 as *mut xmlChar;
-    let mut role: *mut xmlChar = 0 as *mut xmlChar;
+    let mut type_0: *mut xmlChar = NULL as *mut xmlChar;
+    let mut role: *mut xmlChar = NULL as *mut xmlChar;
     let mut ret: xlinkType = XLINK_TYPE_NONE;
     if node.is_null() {
         return XLINK_TYPE_NONE;
@@ -404,15 +424,13 @@ pub unsafe extern "C" fn xlinkIsLink(mut doc: xmlDocPtr, mut node: xmlNodePtr) -
         !((*node).ns).is_null()
             && xmlStrEqual(
                 (*(*node).ns).href,
-                b"http://www.w3.org/1999/xhtml/\0" as *const u8 as *const std::ffi::c_char
-                    as *mut xmlChar,
+                XHTML_NAMESPACE.as_ptr() as *const xmlChar,
             ) != 0;
     }
     type_0 = xmlGetNsProp(
         node as *const xmlNode,
         b"type\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        b"http://www.w3.org/1999/xlink/namespace/\0" as *const u8 as *const std::ffi::c_char
-            as *mut xmlChar,
+        XLINK_NAMESPACE.as_ptr() as *const xmlChar,
     );
     if !type_0.is_null() {
         if xmlStrEqual(
@@ -429,17 +447,11 @@ pub unsafe extern "C" fn xlinkIsLink(mut doc: xmlDocPtr, mut node: xmlNodePtr) -
             role = xmlGetNsProp(
                 node as *const xmlNode,
                 b"role\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                b"http://www.w3.org/1999/xlink/namespace/\0" as *const u8 as *const std::ffi::c_char
-                    as *mut xmlChar,
+                XLINK_NAMESPACE.as_ptr() as *const xmlChar,
             );
             if !role.is_null() {
                 let mut xlink: xmlNsPtr = 0 as *mut xmlNs;
-                xlink = xmlSearchNs(
-                    doc,
-                    node,
-                    b"http://www.w3.org/1999/xlink/namespace/\0" as *const u8
-                        as *const std::ffi::c_char as *mut xmlChar,
-                );
+                xlink = xmlSearchNs(doc, node, XLINK_NAMESPACE.as_ptr() as *const xmlChar);
                 if xlink.is_null() {
                     if xmlStrEqual(
                         role,
@@ -457,8 +469,8 @@ pub unsafe extern "C" fn xlinkIsLink(mut doc: xmlDocPtr, mut node: xmlNodePtr) -
                         b"%s:external-linkset\0" as *const u8 as *const std::ffi::c_char,
                         (*xlink).prefix as *mut std::ffi::c_char,
                     );
-                    buf[(::core::mem::size_of::<[xmlChar; 200]>() as std::ffi::c_ulong)
-                        .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as xmlChar;
+                    buf[(::core::mem::size_of::<[xmlChar; 200]>() as usize).wrapping_sub(1 as usize)
+                        as usize] = 0 as xmlChar;
                     if xmlStrEqual(role, buf.as_mut_ptr()) != 0 {
                         ret = XLINK_TYPE_EXTENDED_SET;
                     }

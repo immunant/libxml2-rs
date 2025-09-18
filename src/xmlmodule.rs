@@ -1667,13 +1667,19 @@ pub mod dlfcn_h {
         pub fn dlerror() -> *mut std::ffi::c_char;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:20"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 #[c2rust::header_src = "/usr/include/bits/dlfcn.h:208"]
 pub mod bits_dlfcn_h {
     #[c2rust::src_loc = "25:9"]
-    pub const RTLD_NOW: std::ffi::c_int = 0x2 as std::ffi::c_int;
+    pub const RTLD_NOW: std::ffi::c_int = unsafe { 0x2 as std::ffi::c_int };
     #[c2rust::src_loc = "33:9"]
-    pub const RTLD_GLOBAL: std::ffi::c_int = 0x100 as std::ffi::c_int;
+    pub const RTLD_GLOBAL: std::ffi::c_int = unsafe { 0x100 as std::ffi::c_int };
 }
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::bits_dlfcn_h::{RTLD_GLOBAL, RTLD_NOW};
 use self::dlfcn_h::{dlclose, dlerror, dlopen, dlsym};
@@ -1951,24 +1957,24 @@ unsafe extern "C" fn xmlModuleErrMemory(
     mut module: xmlModulePtr,
     mut extra: *const std::ffi::c_char,
 ) {
-    let mut name: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+    let mut name: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
     if !module.is_null() {
         name = (*module).name as *const std::ffi::c_char;
     }
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_MODULE as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
         XML_ERR_FATAL,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         extra,
         name,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -1987,7 +1993,7 @@ pub unsafe extern "C" fn xmlModuleOpen(
     ) as xmlModulePtr;
     if module.is_null() {
         xmlModuleErrMemory(
-            0 as xmlModulePtr,
+            NULL as xmlModulePtr,
             b"creating module\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlModulePtr;
@@ -2001,19 +2007,21 @@ pub unsafe extern "C" fn xmlModuleOpen(
     if ((*module).handle).is_null() {
         xmlFree.expect("non-null function pointer")(module as *mut std::ffi::c_void);
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_MODULE as std::ffi::c_int,
             XML_MODULE_OPEN as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as *const std::ffi::c_char,
             name,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"failed to open %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2034,19 +2042,21 @@ pub unsafe extern "C" fn xmlModuleSymbol(
     let mut rc: std::ffi::c_int = -(1 as std::ffi::c_int);
     if module.is_null() || symbol.is_null() || name.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_MODULE as std::ffi::c_int,
             XML_MODULE_OPEN as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"null parameter\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2056,19 +2066,21 @@ pub unsafe extern "C" fn xmlModuleSymbol(
     rc = xmlModulePlatformSymbol((*module).handle, name, symbol);
     if rc == -(1 as std::ffi::c_int) {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_MODULE as std::ffi::c_int,
             XML_MODULE_OPEN as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as *const std::ffi::c_char,
             name,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"failed to find symbol: %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2088,19 +2100,21 @@ pub unsafe extern "C" fn xmlModuleClose(mut module: xmlModulePtr) -> std::ffi::c
     let mut rc: std::ffi::c_int = 0;
     if module.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_MODULE as std::ffi::c_int,
             XML_MODULE_CLOSE as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"null module pointer\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2110,19 +2124,21 @@ pub unsafe extern "C" fn xmlModuleClose(mut module: xmlModulePtr) -> std::ffi::c
     rc = xmlModulePlatformClose((*module).handle);
     if rc != 0 as std::ffi::c_int {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_MODULE as std::ffi::c_int,
             XML_MODULE_CLOSE as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as *const std::ffi::c_char,
             (*module).name as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"failed to close: %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -2138,19 +2154,21 @@ pub unsafe extern "C" fn xmlModuleClose(mut module: xmlModulePtr) -> std::ffi::c
 pub unsafe extern "C" fn xmlModuleFree(mut module: xmlModulePtr) -> std::ffi::c_int {
     if module.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_MODULE as std::ffi::c_int,
             XML_MODULE_CLOSE as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"null module pointer\n\0" as *const u8 as *const std::ffi::c_char,

@@ -833,7 +833,7 @@ pub mod parser_h {
         ) -> (),
     >;
     #[c2rust::src_loc = "671:9"]
-    pub const XML_SAX2_MAGIC: std::ffi::c_uint = 0xdeedbeaf as std::ffi::c_uint;
+    pub const XML_SAX2_MAGIC: std::ffi::c_uint = unsafe { 0xdeedbeaf as std::ffi::c_uint };
     use super::dict_h::xmlDictPtr;
     use super::hash_h::xmlHashTablePtr;
     use super::tree_h::{
@@ -2618,7 +2618,13 @@ pub mod globals_h {
         pub fn __xmlGetWarningsDefaultValue() -> *mut std::ffi::c_int;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:14"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 pub use self::__stdarg_va_list_h::va_list;
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::dict_h::{_xmlDict, xmlDict, xmlDictPtr};
 pub use self::encoding_h::{
@@ -3049,15 +3055,13 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
         && (*cur as std::ffi::c_int == '\n' as i32 || *cur as std::ffi::c_int == '\r' as i32)
     {
         cur = cur.offset(-1);
-        cur;
     }
     n = 0 as std::ffi::c_uint;
     loop {
         let fresh8 = n;
         n = n.wrapping_add(1);
-        if !((fresh8 as std::ffi::c_ulong)
-            < (::core::mem::size_of::<[xmlChar; 81]>() as std::ffi::c_ulong)
-                .wrapping_sub(1 as std::ffi::c_ulong)
+        if !((fresh8 as usize)
+            < (::core::mem::size_of::<[xmlChar; 81]>() as usize).wrapping_sub(1 as usize)
             && cur > base
             && *cur as std::ffi::c_int != '\n' as i32
             && *cur as std::ffi::c_int != '\r' as i32)
@@ -3065,11 +3069,9 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
             break;
         }
         cur = cur.offset(-1);
-        cur;
     }
     if *cur as std::ffi::c_int == '\n' as i32 || *cur as std::ffi::c_int == '\r' as i32 {
         cur = cur.offset(1);
-        cur;
     }
     col = ((*input).cur).offset_from(cur) as std::ffi::c_long as std::ffi::c_uint;
     n = 0 as std::ffi::c_uint;
@@ -3077,9 +3079,8 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
     while *cur as std::ffi::c_int != 0 as std::ffi::c_int
         && *cur as std::ffi::c_int != '\n' as i32
         && *cur as std::ffi::c_int != '\r' as i32
-        && (n as std::ffi::c_ulong)
-            < (::core::mem::size_of::<[xmlChar; 81]>() as std::ffi::c_ulong)
-                .wrapping_sub(1 as std::ffi::c_ulong)
+        && (n as usize)
+            < (::core::mem::size_of::<[xmlChar; 81]>() as usize).wrapping_sub(1 as usize)
     {
         let fresh9 = cur;
         cur = cur.offset(1);
@@ -3087,7 +3088,6 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
         ctnt = ctnt.offset(1);
         *fresh10 = *fresh9;
         n = n.wrapping_add(1);
-        n;
     }
     *ctnt = 0 as xmlChar;
     channel.expect("non-null function pointer")(
@@ -3101,9 +3101,8 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
         && {
             let fresh11 = n;
             n = n.wrapping_add(1);
-            (fresh11 as std::ffi::c_ulong)
-                < (::core::mem::size_of::<[xmlChar; 81]>() as std::ffi::c_ulong)
-                    .wrapping_sub(2 as std::ffi::c_ulong)
+            (fresh11 as usize)
+                < (::core::mem::size_of::<[xmlChar; 81]>() as usize).wrapping_sub(2 as usize)
         }
         && *ctnt as std::ffi::c_int != 0 as std::ffi::c_int
     {
@@ -3111,7 +3110,6 @@ unsafe extern "C" fn xmlParserPrintFileContextInternal(
             *ctnt = ' ' as i32 as xmlChar;
         }
         ctnt = ctnt.offset(1);
-        ctnt;
     }
     let fresh12 = ctnt;
     ctnt = ctnt.offset(1);
@@ -3136,15 +3134,15 @@ unsafe extern "C" fn xmlReportError(
     mut channel: xmlGenericErrorFunc,
     mut data: *mut std::ffi::c_void,
 ) {
-    let mut file: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut file: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     let mut line: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut code: std::ffi::c_int = -(1 as std::ffi::c_int);
     let mut domain: std::ffi::c_int = 0;
-    let mut name: *const xmlChar = 0 as *const xmlChar;
+    let mut name: *const xmlChar = NULL as *const xmlChar;
     let mut node: xmlNodePtr = 0 as *mut xmlNode;
     let mut level: xmlErrorLevel = XML_ERR_NONE;
-    let mut input: xmlParserInputPtr = 0 as xmlParserInputPtr;
-    let mut cur: xmlParserInputPtr = 0 as xmlParserInputPtr;
+    let mut input: xmlParserInputPtr = NULL as xmlParserInputPtr;
+    let mut cur: xmlParserInputPtr = NULL as xmlParserInputPtr;
     if err.is_null() {
         return;
     }
@@ -3449,7 +3447,6 @@ unsafe extern "C" fn xmlReportError(
         while i < (*err).int1 {
             buf[i as usize] = ' ' as i32 as xmlChar;
             i += 1;
-            i;
         }
         let fresh13 = i;
         i = i + 1;
@@ -3483,12 +3480,12 @@ pub unsafe extern "C" fn __xmlRaiseError(
     mut msg: *const std::ffi::c_char,
     mut args: ...
 ) {
-    let mut ctxt: xmlParserCtxtPtr = 0 as xmlParserCtxtPtr;
+    let mut ctxt: xmlParserCtxtPtr = NULL as xmlParserCtxtPtr;
     let mut node: xmlNodePtr = nod as xmlNodePtr;
-    let mut str: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
-    let mut input: xmlParserInputPtr = 0 as xmlParserInputPtr;
+    let mut str: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
+    let mut input: xmlParserInputPtr = NULL as xmlParserInputPtr;
     let mut to: xmlErrorPtr = __xmlLastError();
-    let mut baseptr: xmlNodePtr = 0 as xmlNodePtr;
+    let mut baseptr: xmlNodePtr = NULL as xmlNodePtr;
     if code == XML_ERR_OK as std::ffi::c_int {
         return;
     }
@@ -3589,7 +3586,6 @@ pub unsafe extern "C" fn __xmlRaiseError(
         {
             node = (*node).parent as xmlNodePtr;
             i += 1;
-            i;
         }
         if baseptr.is_null()
             && !node.is_null()
@@ -3634,7 +3630,6 @@ pub unsafe extern "C" fn __xmlRaiseError(
                     == XML_XINCLUDE_END as std::ffi::c_int as std::ffi::c_uint
                 {
                     inclcount += 1;
-                    inclcount;
                 }
             }
         }
@@ -3737,7 +3732,13 @@ pub unsafe extern "C" fn __xmlRaiseError(
                     ) -> (),
             )
     {
-        xmlReportError(to, ctxt, str, None, 0 as *mut std::ffi::c_void);
+        xmlReportError(
+            to,
+            ctxt,
+            str,
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+        );
     } else if ::core::mem::transmute::<xmlGenericErrorFunc, Option<unsafe extern "C" fn() -> ()>>(
         channel,
     ) == ::core::mem::transmute::<
@@ -3772,19 +3773,23 @@ pub unsafe extern "C" fn __xmlSimpleError(
     if code == XML_ERR_NO_MEMORY as std::ffi::c_int {
         if !extra.is_null() {
             __xmlRaiseError(
-                None,
-                None,
-                0 as *mut std::ffi::c_void,
-                0 as *mut std::ffi::c_void,
+                ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
+                ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
+                NULL as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
                 node as *mut std::ffi::c_void,
                 domain,
                 XML_ERR_NO_MEMORY as std::ffi::c_int,
                 XML_ERR_FATAL,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
                 0 as std::ffi::c_int,
                 extra,
-                0 as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
                 b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3792,19 +3797,23 @@ pub unsafe extern "C" fn __xmlSimpleError(
             );
         } else {
             __xmlRaiseError(
-                None,
-                None,
-                0 as *mut std::ffi::c_void,
-                0 as *mut std::ffi::c_void,
+                ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
+                ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
+                NULL as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
                 node as *mut std::ffi::c_void,
                 domain,
                 XML_ERR_NO_MEMORY as std::ffi::c_int,
                 XML_ERR_FATAL,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
                 0 as std::ffi::c_int,
-                0 as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
                 b"Memory allocation failed\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3812,19 +3821,21 @@ pub unsafe extern "C" fn __xmlSimpleError(
         }
     } else {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             node as *mut std::ffi::c_void,
             domain,
             code,
             XML_ERR_ERROR,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             extra,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             msg,
@@ -3840,8 +3851,8 @@ pub unsafe extern "C" fn xmlParserError(
     mut args: ...
 ) {
     let mut ctxt: xmlParserCtxtPtr = ctx as xmlParserCtxtPtr;
-    let mut input: xmlParserInputPtr = 0 as xmlParserInputPtr;
-    let mut cur: xmlParserInputPtr = 0 as xmlParserInputPtr;
+    let mut input: xmlParserInputPtr = NULL as xmlParserInputPtr;
+    let mut cur: xmlParserInputPtr = NULL as xmlParserInputPtr;
     let mut str: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
     if !ctxt.is_null() {
         input = (*ctxt).input;
@@ -3918,8 +3929,8 @@ pub unsafe extern "C" fn xmlParserWarning(
     mut args: ...
 ) {
     let mut ctxt: xmlParserCtxtPtr = ctx as xmlParserCtxtPtr;
-    let mut input: xmlParserInputPtr = 0 as xmlParserInputPtr;
-    let mut cur: xmlParserInputPtr = 0 as xmlParserInputPtr;
+    let mut input: xmlParserInputPtr = NULL as xmlParserInputPtr;
+    let mut cur: xmlParserInputPtr = NULL as xmlParserInputPtr;
     let mut str: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
     if !ctxt.is_null() {
         input = (*ctxt).input;
@@ -3996,7 +4007,7 @@ pub unsafe extern "C" fn xmlParserValidityError(
     mut args: ...
 ) {
     let mut ctxt: xmlParserCtxtPtr = ctx as xmlParserCtxtPtr;
-    let mut input: xmlParserInputPtr = 0 as xmlParserInputPtr;
+    let mut input: xmlParserInputPtr = NULL as xmlParserInputPtr;
     let mut str: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
     let mut len: std::ffi::c_int = xmlStrlen(msg as *const xmlChar);
     static mut had_info: std::ffi::c_int = 0 as std::ffi::c_int;
@@ -4073,7 +4084,7 @@ pub unsafe extern "C" fn xmlParserValidityWarning(
     mut args: ...
 ) {
     let mut ctxt: xmlParserCtxtPtr = ctx as xmlParserCtxtPtr;
-    let mut input: xmlParserInputPtr = 0 as xmlParserInputPtr;
+    let mut input: xmlParserInputPtr = NULL as xmlParserInputPtr;
     let mut str: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
     let mut len: std::ffi::c_int = xmlStrlen(msg as *const xmlChar);
     if !ctxt.is_null()

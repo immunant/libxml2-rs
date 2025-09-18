@@ -122,6 +122,8 @@ pub mod stdio_h {
     pub type off_t = __off64_t;
     #[c2rust::src_loc = "78:1"]
     pub type ssize_t = __ssize_t;
+    #[c2rust::src_loc = "105:9"]
+    pub const EOF: std::ffi::c_int = unsafe { -(1 as std::ffi::c_int) };
     use super::types_h::{__off64_t, __ssize_t};
     use super::FILE_h::FILE;
     use super::__stddef_size_t_h::size_t;
@@ -2547,7 +2549,7 @@ pub mod parser_h {
     #[c2rust::src_loc = "1090:5"]
     pub const XML_PARSE_RECOVER: C2RustUnnamed_1 = 1;
     #[c2rust::src_loc = "671:9"]
-    pub const XML_SAX2_MAGIC: std::ffi::c_uint = 0xdeedbeaf as std::ffi::c_uint;
+    pub const XML_SAX2_MAGIC: std::ffi::c_uint = unsafe { 0xdeedbeaf as std::ffi::c_uint };
     use super::dict_h::xmlDictPtr;
     use super::hash_h::xmlHashTablePtr;
     use super::tree_h::{
@@ -2936,16 +2938,26 @@ pub mod zlib_h {
     }
     #[c2rust::src_loc = "1305:1"]
     pub type gzFile = *mut gzFile_s;
+    #[c2rust::src_loc = "40:9"]
+    pub const ZLIB_VERSION: [std::ffi::c_char; 6] =
+        unsafe { *::core::mem::transmute::<&[u8; 6], &[std::ffi::c_char; 6]>(b"1.3.1\0") };
     #[c2rust::src_loc = "168:9"]
-    pub const Z_NO_FLUSH: std::ffi::c_int = 0 as std::ffi::c_int;
+    pub const Z_NO_FLUSH: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
     #[c2rust::src_loc = "172:9"]
-    pub const Z_FINISH: std::ffi::c_int = 4 as std::ffi::c_int;
+    pub const Z_FINISH: std::ffi::c_int = unsafe { 4 as std::ffi::c_int };
     #[c2rust::src_loc = "177:9"]
-    pub const Z_OK: std::ffi::c_int = 0 as std::ffi::c_int;
+    pub const Z_OK: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
     #[c2rust::src_loc = "178:9"]
-    pub const Z_STREAM_END: std::ffi::c_int = 1 as std::ffi::c_int;
+    pub const Z_STREAM_END: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
     #[c2rust::src_loc = "209:9"]
-    pub const Z_DEFLATED: std::ffi::c_int = 8 as std::ffi::c_int;
+    pub const Z_DEFLATED: std::ffi::c_int = unsafe { 8 as std::ffi::c_int };
+    #[c2rust::src_loc = "212:9"]
+    pub const Z_NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+    #[c2rust::src_loc = "1878:13"]
+    pub const gzopen: unsafe extern "C" fn(
+        *const std::ffi::c_char,
+        *const std::ffi::c_char,
+    ) -> gzFile = unsafe { gzopen64 };
     use super::stdio_h::off_t;
     use super::zconf_h::{uInt, uLong, voidp, voidpc, voidpf, Bytef};
     extern "C" {
@@ -3371,113 +3383,124 @@ pub mod enc_h {
 #[c2rust::header_src = "/usr/include/bits/errno.h:17"]
 pub mod bits_errno_h {
     #[c2rust::src_loc = "30:11"]
-    pub const ENOTSUP: std::ffi::c_int = EOPNOTSUPP;
+    pub const ENOTSUP: std::ffi::c_int = unsafe { EOPNOTSUPP };
     use super::errno_h::EOPNOTSUPP;
 }
 #[c2rust::header_src = "/usr/include/asm-generic/errno.h:17"]
 pub mod errno_h {
     #[c2rust::src_loc = "7:9"]
-    pub const EDEADLK: std::ffi::c_int = 35 as std::ffi::c_int;
+    pub const EDEADLK: std::ffi::c_int = unsafe { 35 as std::ffi::c_int };
     #[c2rust::src_loc = "8:9"]
-    pub const ENAMETOOLONG: std::ffi::c_int = 36 as std::ffi::c_int;
+    pub const ENAMETOOLONG: std::ffi::c_int = unsafe { 36 as std::ffi::c_int };
     #[c2rust::src_loc = "9:9"]
-    pub const ENOLCK: std::ffi::c_int = 37 as std::ffi::c_int;
+    pub const ENOLCK: std::ffi::c_int = unsafe { 37 as std::ffi::c_int };
     #[c2rust::src_loc = "18:9"]
-    pub const ENOSYS: std::ffi::c_int = 38 as std::ffi::c_int;
+    pub const ENOSYS: std::ffi::c_int = unsafe { 38 as std::ffi::c_int };
     #[c2rust::src_loc = "20:9"]
-    pub const ENOTEMPTY: std::ffi::c_int = 39 as std::ffi::c_int;
+    pub const ENOTEMPTY: std::ffi::c_int = unsafe { 39 as std::ffi::c_int };
     #[c2rust::src_loc = "57:9"]
-    pub const EBADMSG: std::ffi::c_int = 74 as std::ffi::c_int;
+    pub const EBADMSG: std::ffi::c_int = unsafe { 74 as std::ffi::c_int };
     #[c2rust::src_loc = "71:9"]
-    pub const ENOTSOCK: std::ffi::c_int = 88 as std::ffi::c_int;
+    pub const ENOTSOCK: std::ffi::c_int = unsafe { 88 as std::ffi::c_int };
     #[c2rust::src_loc = "73:9"]
-    pub const EMSGSIZE: std::ffi::c_int = 90 as std::ffi::c_int;
+    pub const EMSGSIZE: std::ffi::c_int = unsafe { 90 as std::ffi::c_int };
     #[c2rust::src_loc = "78:9"]
-    pub const EOPNOTSUPP: std::ffi::c_int = 95 as std::ffi::c_int;
+    pub const EOPNOTSUPP: std::ffi::c_int = unsafe { 95 as std::ffi::c_int };
     #[c2rust::src_loc = "80:9"]
-    pub const EAFNOSUPPORT: std::ffi::c_int = 97 as std::ffi::c_int;
+    pub const EAFNOSUPPORT: std::ffi::c_int = unsafe { 97 as std::ffi::c_int };
     #[c2rust::src_loc = "81:9"]
-    pub const EADDRINUSE: std::ffi::c_int = 98 as std::ffi::c_int;
+    pub const EADDRINUSE: std::ffi::c_int = unsafe { 98 as std::ffi::c_int };
     #[c2rust::src_loc = "84:9"]
-    pub const ENETUNREACH: std::ffi::c_int = 101 as std::ffi::c_int;
+    pub const ENETUNREACH: std::ffi::c_int = unsafe { 101 as std::ffi::c_int };
     #[c2rust::src_loc = "89:9"]
-    pub const EISCONN: std::ffi::c_int = 106 as std::ffi::c_int;
+    pub const EISCONN: std::ffi::c_int = unsafe { 106 as std::ffi::c_int };
     #[c2rust::src_loc = "93:9"]
-    pub const ETIMEDOUT: std::ffi::c_int = 110 as std::ffi::c_int;
+    pub const ETIMEDOUT: std::ffi::c_int = unsafe { 110 as std::ffi::c_int };
     #[c2rust::src_loc = "94:9"]
-    pub const ECONNREFUSED: std::ffi::c_int = 111 as std::ffi::c_int;
+    pub const ECONNREFUSED: std::ffi::c_int = unsafe { 111 as std::ffi::c_int };
     #[c2rust::src_loc = "97:9"]
-    pub const EALREADY: std::ffi::c_int = 114 as std::ffi::c_int;
+    pub const EALREADY: std::ffi::c_int = unsafe { 114 as std::ffi::c_int };
     #[c2rust::src_loc = "98:9"]
-    pub const EINPROGRESS: std::ffi::c_int = 115 as std::ffi::c_int;
+    pub const EINPROGRESS: std::ffi::c_int = unsafe { 115 as std::ffi::c_int };
     #[c2rust::src_loc = "109:9"]
-    pub const ECANCELED: std::ffi::c_int = 125 as std::ffi::c_int;
+    pub const ECANCELED: std::ffi::c_int = unsafe { 125 as std::ffi::c_int };
 }
 #[c2rust::header_src = "/usr/include/asm-generic/errno-base.h:17"]
 pub mod errno_base_h {
     #[c2rust::src_loc = "5:9"]
-    pub const EPERM: std::ffi::c_int = 1 as std::ffi::c_int;
+    pub const EPERM: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
     #[c2rust::src_loc = "6:9"]
-    pub const ENOENT: std::ffi::c_int = 2 as std::ffi::c_int;
+    pub const ENOENT: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
     #[c2rust::src_loc = "7:9"]
-    pub const ESRCH: std::ffi::c_int = 3 as std::ffi::c_int;
+    pub const ESRCH: std::ffi::c_int = unsafe { 3 as std::ffi::c_int };
     #[c2rust::src_loc = "8:9"]
-    pub const EINTR: std::ffi::c_int = 4 as std::ffi::c_int;
+    pub const EINTR: std::ffi::c_int = unsafe { 4 as std::ffi::c_int };
     #[c2rust::src_loc = "9:9"]
-    pub const EIO: std::ffi::c_int = 5 as std::ffi::c_int;
+    pub const EIO: std::ffi::c_int = unsafe { 5 as std::ffi::c_int };
     #[c2rust::src_loc = "10:9"]
-    pub const ENXIO: std::ffi::c_int = 6 as std::ffi::c_int;
+    pub const ENXIO: std::ffi::c_int = unsafe { 6 as std::ffi::c_int };
     #[c2rust::src_loc = "12:9"]
-    pub const ENOEXEC: std::ffi::c_int = 8 as std::ffi::c_int;
+    pub const ENOEXEC: std::ffi::c_int = unsafe { 8 as std::ffi::c_int };
     #[c2rust::src_loc = "13:9"]
-    pub const EBADF: std::ffi::c_int = 9 as std::ffi::c_int;
+    pub const EBADF: std::ffi::c_int = unsafe { 9 as std::ffi::c_int };
     #[c2rust::src_loc = "14:9"]
-    pub const ECHILD: std::ffi::c_int = 10 as std::ffi::c_int;
+    pub const ECHILD: std::ffi::c_int = unsafe { 10 as std::ffi::c_int };
     #[c2rust::src_loc = "15:9"]
-    pub const EAGAIN: std::ffi::c_int = 11 as std::ffi::c_int;
+    pub const EAGAIN: std::ffi::c_int = unsafe { 11 as std::ffi::c_int };
     #[c2rust::src_loc = "16:9"]
-    pub const ENOMEM: std::ffi::c_int = 12 as std::ffi::c_int;
+    pub const ENOMEM: std::ffi::c_int = unsafe { 12 as std::ffi::c_int };
     #[c2rust::src_loc = "17:9"]
-    pub const EACCES: std::ffi::c_int = 13 as std::ffi::c_int;
+    pub const EACCES: std::ffi::c_int = unsafe { 13 as std::ffi::c_int };
     #[c2rust::src_loc = "18:9"]
-    pub const EFAULT: std::ffi::c_int = 14 as std::ffi::c_int;
+    pub const EFAULT: std::ffi::c_int = unsafe { 14 as std::ffi::c_int };
     #[c2rust::src_loc = "20:9"]
-    pub const EBUSY: std::ffi::c_int = 16 as std::ffi::c_int;
+    pub const EBUSY: std::ffi::c_int = unsafe { 16 as std::ffi::c_int };
     #[c2rust::src_loc = "21:9"]
-    pub const EEXIST: std::ffi::c_int = 17 as std::ffi::c_int;
+    pub const EEXIST: std::ffi::c_int = unsafe { 17 as std::ffi::c_int };
     #[c2rust::src_loc = "22:9"]
-    pub const EXDEV: std::ffi::c_int = 18 as std::ffi::c_int;
+    pub const EXDEV: std::ffi::c_int = unsafe { 18 as std::ffi::c_int };
     #[c2rust::src_loc = "23:9"]
-    pub const ENODEV: std::ffi::c_int = 19 as std::ffi::c_int;
+    pub const ENODEV: std::ffi::c_int = unsafe { 19 as std::ffi::c_int };
     #[c2rust::src_loc = "24:9"]
-    pub const ENOTDIR: std::ffi::c_int = 20 as std::ffi::c_int;
+    pub const ENOTDIR: std::ffi::c_int = unsafe { 20 as std::ffi::c_int };
     #[c2rust::src_loc = "25:9"]
-    pub const EISDIR: std::ffi::c_int = 21 as std::ffi::c_int;
+    pub const EISDIR: std::ffi::c_int = unsafe { 21 as std::ffi::c_int };
     #[c2rust::src_loc = "26:9"]
-    pub const EINVAL: std::ffi::c_int = 22 as std::ffi::c_int;
+    pub const EINVAL: std::ffi::c_int = unsafe { 22 as std::ffi::c_int };
     #[c2rust::src_loc = "27:9"]
-    pub const ENFILE: std::ffi::c_int = 23 as std::ffi::c_int;
+    pub const ENFILE: std::ffi::c_int = unsafe { 23 as std::ffi::c_int };
     #[c2rust::src_loc = "28:9"]
-    pub const EMFILE: std::ffi::c_int = 24 as std::ffi::c_int;
+    pub const EMFILE: std::ffi::c_int = unsafe { 24 as std::ffi::c_int };
     #[c2rust::src_loc = "29:9"]
-    pub const ENOTTY: std::ffi::c_int = 25 as std::ffi::c_int;
+    pub const ENOTTY: std::ffi::c_int = unsafe { 25 as std::ffi::c_int };
     #[c2rust::src_loc = "31:9"]
-    pub const EFBIG: std::ffi::c_int = 27 as std::ffi::c_int;
+    pub const EFBIG: std::ffi::c_int = unsafe { 27 as std::ffi::c_int };
     #[c2rust::src_loc = "32:9"]
-    pub const ENOSPC: std::ffi::c_int = 28 as std::ffi::c_int;
+    pub const ENOSPC: std::ffi::c_int = unsafe { 28 as std::ffi::c_int };
     #[c2rust::src_loc = "33:9"]
-    pub const ESPIPE: std::ffi::c_int = 29 as std::ffi::c_int;
+    pub const ESPIPE: std::ffi::c_int = unsafe { 29 as std::ffi::c_int };
     #[c2rust::src_loc = "34:9"]
-    pub const EROFS: std::ffi::c_int = 30 as std::ffi::c_int;
+    pub const EROFS: std::ffi::c_int = unsafe { 30 as std::ffi::c_int };
     #[c2rust::src_loc = "35:9"]
-    pub const EMLINK: std::ffi::c_int = 31 as std::ffi::c_int;
+    pub const EMLINK: std::ffi::c_int = unsafe { 31 as std::ffi::c_int };
     #[c2rust::src_loc = "36:9"]
-    pub const EPIPE: std::ffi::c_int = 32 as std::ffi::c_int;
+    pub const EPIPE: std::ffi::c_int = unsafe { 32 as std::ffi::c_int };
     #[c2rust::src_loc = "37:9"]
-    pub const EDOM: std::ffi::c_int = 33 as std::ffi::c_int;
+    pub const EDOM: std::ffi::c_int = unsafe { 33 as std::ffi::c_int };
     #[c2rust::src_loc = "38:9"]
-    pub const ERANGE: std::ffi::c_int = 34 as std::ffi::c_int;
+    pub const ERANGE: std::ffi::c_int = unsafe { 34 as std::ffi::c_int };
 }
+#[c2rust::header_src = "/usr/include/bits/stat.h:25"]
+pub mod bits_stat_h {
+    #[c2rust::src_loc = "29:9"]
+    pub const __S_IFMT: std::ffi::c_int = unsafe { 0o170000 as std::ffi::c_int };
+}
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:34"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_ptrdiff_t_h::ptrdiff_t;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::base_h::{
@@ -3488,6 +3511,7 @@ pub use self::base_h::{
     LZMA_RET_INTERNAL8, LZMA_SEEK_NEEDED, LZMA_STREAM_END, LZMA_UNSUPPORTED_CHECK,
 };
 pub use self::bits_errno_h::ENOTSUP;
+pub use self::bits_stat_h::__S_IFMT;
 use self::buf_h::{
     xmlBufAdd, xmlBufAddLen, xmlBufAvail, xmlBufCreate, xmlBufCreateSize, xmlBufCreateStatic,
     xmlBufFree, xmlBufGetAllocationScheme, xmlBufGrow, xmlBufSetAllocationScheme,
@@ -3569,7 +3593,7 @@ pub use self::parser_h::{
 use self::stat_h::stat;
 pub use self::stdio_h::{
     fclose, ferror, fflush, fileno, fopen, fread, fwrite, off_t, snprintf, ssize_t, stderr, stdin,
-    stdout,
+    stdout, EOF,
 };
 use self::string_h::{memset, strcmp, strlen, strncpy};
 pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
@@ -3886,8 +3910,8 @@ pub use self::xzlib_h::{
 pub use self::zconf_h::{uInt, uLong, voidp, voidpc, voidpf, Byte, Bytef};
 pub use self::zlib_h::{
     alloc_func, crc32, deflate, deflateEnd, deflateInit2_, free_func, gzFile, gzFile_s, gzclose,
-    gzdirect, gzdopen, gzopen64, gzread, gzwrite, internal_state, z_stream, z_stream_s, z_streamp,
-    Z_DEFLATED, Z_FINISH, Z_NO_FLUSH, Z_OK, Z_STREAM_END,
+    gzdirect, gzdopen, gzopen, gzopen64, gzread, gzwrite, internal_state, z_stream, z_stream_s,
+    z_streamp, ZLIB_VERSION, Z_DEFLATED, Z_FINISH, Z_NO_FLUSH, Z_NULL, Z_OK, Z_STREAM_END,
 };
 pub use self::FILE_h::FILE;
 #[c2rust::src_loc = "93:1"]
@@ -3937,8 +3961,10 @@ pub struct xmlZMemBuff_ {
 pub type xmlZMemBuff = xmlZMemBuff_;
 #[c2rust::src_loc = "1373:1"]
 pub type xmlIOHTTPWriteCtxt = xmlIOHTTPWriteCtxt_;
+#[c2rust::src_loc = "87:9"]
+pub const MINLEN: std::ffi::c_int = unsafe { 4000 as std::ffi::c_int };
 #[c2rust::src_loc = "100:9"]
-pub const MAX_INPUT_CALLBACK: std::ffi::c_int = 15 as std::ffi::c_int;
+pub const MAX_INPUT_CALLBACK: std::ffi::c_int = unsafe { 15 as std::ffi::c_int };
 #[c2rust::src_loc = "102:25"]
 static mut xmlInputCallbackTable: [xmlInputCallback; 15] = [_xmlInputCallback {
     matchcallback: None,
@@ -3951,7 +3977,7 @@ static mut xmlInputCallbackNr: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "104:12"]
 static mut xmlInputCallbackInitialized: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "117:9"]
-pub const MAX_OUTPUT_CALLBACK: std::ffi::c_int = 15 as std::ffi::c_int;
+pub const MAX_OUTPUT_CALLBACK: std::ffi::c_int = unsafe { 15 as std::ffi::c_int };
 #[c2rust::src_loc = "119:26"]
 static mut xmlOutputCallbackTable: [xmlOutputCallback; 15] = [_xmlOutputCallback {
     matchcallback: None,
@@ -4028,8 +4054,8 @@ unsafe extern "C" fn xmlIOErrMemory(mut extra: *const std::ffi::c_char) {
     __xmlSimpleError(
         XML_FROM_IO as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
-        0 as xmlNodePtr,
-        0 as *const std::ffi::c_char,
+        NULL as xmlNodePtr,
+        NULL as *const std::ffi::c_char,
         extra,
     );
 }
@@ -4154,13 +4180,13 @@ pub unsafe extern "C" fn __xmlIOErr(
     if code >= XML_IO_UNKNOWN as std::ffi::c_int {
         idx = (code - XML_IO_UNKNOWN as std::ffi::c_int) as std::ffi::c_uint;
     }
-    if idx as std::ffi::c_ulong
-        >= (::core::mem::size_of::<[*const std::ffi::c_char; 57]>() as std::ffi::c_ulong)
-            .wrapping_div(::core::mem::size_of::<*const std::ffi::c_char>() as std::ffi::c_ulong)
+    if idx as usize
+        >= (::core::mem::size_of::<[*const std::ffi::c_char; 57]>() as usize)
+            .wrapping_div(::core::mem::size_of::<*const std::ffi::c_char>() as usize)
     {
         idx = 0 as std::ffi::c_uint;
     }
-    __xmlSimpleError(domain, code, 0 as xmlNodePtr, IOerr[idx as usize], extra);
+    __xmlSimpleError(domain, code, NULL as xmlNodePtr, IOerr[idx as usize], extra);
 }
 #[c2rust::src_loc = "423:1"]
 unsafe extern "C" fn xmlIOErr(mut code: std::ffi::c_int, mut extra: *const std::ffi::c_char) {
@@ -4174,9 +4200,11 @@ pub unsafe extern "C" fn __xmlLoaderErr(
     mut filename: *const std::ffi::c_char,
 ) {
     let mut ctxt: xmlParserCtxtPtr = ctx as xmlParserCtxtPtr;
-    let mut schannel: xmlStructuredErrorFunc = None;
-    let mut channel: xmlGenericErrorFunc = None;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut schannel: xmlStructuredErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t);
+    let mut channel: xmlGenericErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t);
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     let mut level: xmlErrorLevel = XML_ERR_ERROR;
     if !ctxt.is_null()
         && (*ctxt).disableSAX != 0 as std::ffi::c_int
@@ -4202,15 +4230,15 @@ pub unsafe extern "C" fn __xmlLoaderErr(
         channel,
         data,
         ctxt as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_IO as std::ffi::c_int,
         XML_IO_LOAD_ERROR as std::ffi::c_int,
         level,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         filename,
-        0 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         msg,
@@ -4231,12 +4259,15 @@ pub unsafe extern "C" fn xmlCleanupInputCallbacks() {
     }
     i = xmlInputCallbackNr - 1 as std::ffi::c_int;
     while i >= 0 as std::ffi::c_int {
-        xmlInputCallbackTable[i as usize].matchcallback = None;
-        xmlInputCallbackTable[i as usize].opencallback = None;
-        xmlInputCallbackTable[i as usize].readcallback = None;
-        xmlInputCallbackTable[i as usize].closecallback = None;
+        xmlInputCallbackTable[i as usize].matchcallback =
+            ::core::mem::transmute::<libc::intptr_t, xmlInputMatchCallback>(NULL as libc::intptr_t);
+        xmlInputCallbackTable[i as usize].opencallback =
+            ::core::mem::transmute::<libc::intptr_t, xmlInputOpenCallback>(NULL as libc::intptr_t);
+        xmlInputCallbackTable[i as usize].readcallback =
+            ::core::mem::transmute::<libc::intptr_t, xmlInputReadCallback>(NULL as libc::intptr_t);
+        xmlInputCallbackTable[i as usize].closecallback =
+            ::core::mem::transmute::<libc::intptr_t, xmlInputCloseCallback>(NULL as libc::intptr_t);
         i -= 1;
-        i;
     }
     xmlInputCallbackNr = 0 as std::ffi::c_int;
     xmlInputCallbackInitialized = 0 as std::ffi::c_int;
@@ -4251,11 +4282,14 @@ pub unsafe extern "C" fn xmlPopInputCallbacks() -> std::ffi::c_int {
         return -(1 as std::ffi::c_int);
     }
     xmlInputCallbackNr -= 1;
-    xmlInputCallbackNr;
-    xmlInputCallbackTable[xmlInputCallbackNr as usize].matchcallback = None;
-    xmlInputCallbackTable[xmlInputCallbackNr as usize].opencallback = None;
-    xmlInputCallbackTable[xmlInputCallbackNr as usize].readcallback = None;
-    xmlInputCallbackTable[xmlInputCallbackNr as usize].closecallback = None;
+    xmlInputCallbackTable[xmlInputCallbackNr as usize].matchcallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlInputMatchCallback>(NULL as libc::intptr_t);
+    xmlInputCallbackTable[xmlInputCallbackNr as usize].opencallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlInputOpenCallback>(NULL as libc::intptr_t);
+    xmlInputCallbackTable[xmlInputCallbackNr as usize].readcallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlInputReadCallback>(NULL as libc::intptr_t);
+    xmlInputCallbackTable[xmlInputCallbackNr as usize].closecallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlInputCloseCallback>(NULL as libc::intptr_t);
     return xmlInputCallbackNr;
 }
 #[no_mangle]
@@ -4267,12 +4301,21 @@ pub unsafe extern "C" fn xmlCleanupOutputCallbacks() {
     }
     i = xmlOutputCallbackNr - 1 as std::ffi::c_int;
     while i >= 0 as std::ffi::c_int {
-        xmlOutputCallbackTable[i as usize].matchcallback = None;
-        xmlOutputCallbackTable[i as usize].opencallback = None;
-        xmlOutputCallbackTable[i as usize].writecallback = None;
-        xmlOutputCallbackTable[i as usize].closecallback = None;
+        xmlOutputCallbackTable[i as usize].matchcallback = ::core::mem::transmute::<
+            libc::intptr_t,
+            xmlOutputMatchCallback,
+        >(NULL as libc::intptr_t);
+        xmlOutputCallbackTable[i as usize].opencallback =
+            ::core::mem::transmute::<libc::intptr_t, xmlOutputOpenCallback>(NULL as libc::intptr_t);
+        xmlOutputCallbackTable[i as usize].writecallback = ::core::mem::transmute::<
+            libc::intptr_t,
+            xmlOutputWriteCallback,
+        >(NULL as libc::intptr_t);
+        xmlOutputCallbackTable[i as usize].closecallback = ::core::mem::transmute::<
+            libc::intptr_t,
+            xmlOutputCloseCallback,
+        >(NULL as libc::intptr_t);
         i -= 1;
-        i;
     }
     xmlOutputCallbackNr = 0 as std::ffi::c_int;
     xmlOutputCallbackInitialized = 0 as std::ffi::c_int;
@@ -4312,7 +4355,7 @@ pub unsafe extern "C" fn xmlCheckFilename(mut path: *const std::ffi::c_char) -> 
     if stat(path, &mut stat_buffer) == -(1 as std::ffi::c_int) {
         return 0 as std::ffi::c_int;
     }
-    if stat_buffer.st_mode & 0o170000 as __mode_t == 0o40000 as __mode_t {
+    if stat_buffer.st_mode & __S_IFMT as __mode_t == 0o40000 as __mode_t {
         return 2 as std::ffi::c_int;
     }
     return 1 as std::ffi::c_int;
@@ -4440,8 +4483,11 @@ pub unsafe extern "C" fn xmlFileOpen(
     let mut retval: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
     retval = xmlFileOpen_real(filename);
     if retval.is_null() {
-        unescaped =
-            xmlURIUnescapeString(filename, 0 as std::ffi::c_int, 0 as *mut std::ffi::c_char);
+        unescaped = xmlURIUnescapeString(
+            filename,
+            0 as std::ffi::c_int,
+            NULL as *mut std::ffi::c_char,
+        );
         if !unescaped.is_null() {
             retval = xmlFileOpen_real(unescaped);
             xmlFree.expect("non-null function pointer")(unescaped as *mut std::ffi::c_void);
@@ -4451,7 +4497,7 @@ pub unsafe extern "C" fn xmlFileOpen(
 }
 #[c2rust::src_loc = "884:1"]
 unsafe extern "C" fn xmlFileOpenW(mut filename: *const std::ffi::c_char) -> *mut std::ffi::c_void {
-    let mut path: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+    let mut path: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
     let mut fd: *mut FILE = 0 as *mut FILE;
     if strcmp(filename, b"-\0" as *const u8 as *const std::ffi::c_char) == 0 {
         fd = stdout;
@@ -4557,7 +4603,7 @@ pub unsafe extern "C" fn xmlFileClose(mut context: *mut std::ffi::c_void) -> std
     if fil == stdin {
         return 0 as std::ffi::c_int;
     }
-    ret = if fclose(context as *mut FILE) == -(1 as std::ffi::c_int) {
+    ret = if fclose(context as *mut FILE) == EOF {
         -(1 as std::ffi::c_int)
     } else {
         0 as std::ffi::c_int
@@ -4576,7 +4622,7 @@ unsafe extern "C" fn xmlFileFlush(mut context: *mut std::ffi::c_void) -> std::ff
     if context.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    ret = if fflush(context as *mut FILE) == -(1 as std::ffi::c_int) {
+    ret = if fflush(context as *mut FILE) == EOF {
         -(1 as std::ffi::c_int)
     } else {
         0 as std::ffi::c_int
@@ -4610,7 +4656,7 @@ unsafe extern "C" fn xmlGzfileMatch(mut filename: *const std::ffi::c_char) -> st
 unsafe extern "C" fn xmlGzfileOpen_real(
     mut filename: *const std::ffi::c_char,
 ) -> *mut std::ffi::c_void {
-    let mut path: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+    let mut path: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
     let mut fd: gzFile = 0 as *mut gzFile_s;
     if strcmp(filename, b"-\0" as *const u8 as *const std::ffi::c_char) == 0 {
         let mut duped_fd: std::ffi::c_int = dup(fileno(stdin));
@@ -4652,8 +4698,11 @@ unsafe extern "C" fn xmlGzfileOpen(mut filename: *const std::ffi::c_char) -> *mu
     let mut retval: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
     retval = xmlGzfileOpen_real(filename);
     if retval.is_null() {
-        unescaped =
-            xmlURIUnescapeString(filename, 0 as std::ffi::c_int, 0 as *mut std::ffi::c_char);
+        unescaped = xmlURIUnescapeString(
+            filename,
+            0 as std::ffi::c_int,
+            NULL as *mut std::ffi::c_char,
+        );
         if !unescaped.is_null() {
             retval = xmlGzfileOpen_real(unescaped);
         }
@@ -4666,7 +4715,7 @@ unsafe extern "C" fn xmlGzfileOpenW(
     mut filename: *const std::ffi::c_char,
     mut compression: std::ffi::c_int,
 ) -> *mut std::ffi::c_void {
-    let mut path: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+    let mut path: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
     let mut mode: [std::ffi::c_char; 15] = [0; 15];
     let mut fd: gzFile = 0 as *mut gzFile_s;
     snprintf(
@@ -4771,7 +4820,7 @@ unsafe extern "C" fn xmlXzfileMatch(mut filename: *const std::ffi::c_char) -> st
 unsafe extern "C" fn xmlXzfileOpen_real(
     mut filename: *const std::ffi::c_char,
 ) -> *mut std::ffi::c_void {
-    let mut path: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+    let mut path: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
     let mut fd: xzFile = 0 as *mut std::ffi::c_void;
     if strcmp(filename, b"-\0" as *const u8 as *const std::ffi::c_char) == 0 {
         fd = __libxml2_xzdopen(
@@ -4819,8 +4868,11 @@ unsafe extern "C" fn xmlXzfileOpen(mut filename: *const std::ffi::c_char) -> *mu
     let mut retval: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
     retval = xmlXzfileOpen_real(filename);
     if retval.is_null() {
-        unescaped =
-            xmlURIUnescapeString(filename, 0 as std::ffi::c_int, 0 as *mut std::ffi::c_char);
+        unescaped = xmlURIUnescapeString(
+            filename,
+            0 as std::ffi::c_int,
+            NULL as *mut std::ffi::c_char,
+        );
         if !unescaped.is_null() {
             retval = xmlXzfileOpen_real(unescaped);
         }
@@ -4866,11 +4918,15 @@ unsafe extern "C" fn xmlXzfileClose(mut context: *mut std::ffi::c_void) -> std::
     return ret;
 }
 #[c2rust::src_loc = "1387:9"]
-pub const GZ_MAGIC1: std::ffi::c_int = 0x1f as std::ffi::c_int;
+pub const GZ_MAGIC1: std::ffi::c_int = unsafe { 0x1f as std::ffi::c_int };
 #[c2rust::src_loc = "1388:9"]
-pub const GZ_MAGIC2: std::ffi::c_int = 0x8b as std::ffi::c_int;
+pub const GZ_MAGIC2: std::ffi::c_int = unsafe { 0x8b as std::ffi::c_int };
 #[c2rust::src_loc = "1389:9"]
-pub const LXML_ZLIB_OS_CODE: std::ffi::c_int = 0x3 as std::ffi::c_int;
+pub const LXML_ZLIB_OS_CODE: std::ffi::c_int = unsafe { 0x3 as std::ffi::c_int };
+#[c2rust::src_loc = "1390:9"]
+pub const INIT_HTTP_BUFF_SIZE: std::ffi::c_int = unsafe { 32768 as std::ffi::c_int };
+#[c2rust::src_loc = "1391:9"]
+pub const DFLT_ZLIB_RATIO: std::ffi::c_int = unsafe { 5 as std::ffi::c_int };
 #[c2rust::src_loc = "1416:1"]
 unsafe extern "C" fn append_reverse_ulong(mut buff: *mut xmlZMemBuff, mut data: std::ffi::c_ulong) {
     let mut idx: std::ffi::c_int = 0;
@@ -4882,9 +4938,7 @@ unsafe extern "C" fn append_reverse_ulong(mut buff: *mut xmlZMemBuff, mut data: 
         *(*buff).zctrl.next_out = (data & 0xff as std::ffi::c_ulong) as Bytef;
         data >>= 8 as std::ffi::c_int;
         (*buff).zctrl.next_out = ((*buff).zctrl.next_out).offset(1);
-        (*buff).zctrl.next_out;
         idx += 1;
-        idx;
     }
 }
 #[c2rust::src_loc = "1447:1"]
@@ -4900,7 +4954,7 @@ unsafe extern "C" fn xmlFreeZMemBuff(mut buff: xmlZMemBuffPtr) {
 unsafe extern "C" fn xmlCreateZMemBuff(mut compression: std::ffi::c_int) -> *mut std::ffi::c_void {
     let mut z_err: std::ffi::c_int = 0;
     let mut hdr_lgth: std::ffi::c_int = 0;
-    let mut buff: xmlZMemBuffPtr = 0 as xmlZMemBuffPtr;
+    let mut buff: xmlZMemBuffPtr = NULL as xmlZMemBuffPtr;
     if compression < 1 as std::ffi::c_int || compression > 9 as std::ffi::c_int {
         return 0 as *mut std::ffi::c_void;
     }
@@ -4916,7 +4970,7 @@ unsafe extern "C" fn xmlCreateZMemBuff(mut compression: std::ffi::c_int) -> *mut
         0 as std::ffi::c_int,
         ::core::mem::size_of::<xmlZMemBuff>() as size_t,
     );
-    (*buff).size = 32768 as std::ffi::c_ulong;
+    (*buff).size = INIT_HTTP_BUFF_SIZE as std::ffi::c_ulong;
     (*buff).zbuff = xmlMalloc.expect("non-null function pointer")((*buff).size as size_t)
         as *mut std::ffi::c_uchar;
     if ((*buff).zbuff).is_null() {
@@ -4931,13 +4985,13 @@ unsafe extern "C" fn xmlCreateZMemBuff(mut compression: std::ffi::c_int) -> *mut
         -(15 as std::ffi::c_int),
         8 as std::ffi::c_int,
         0 as std::ffi::c_int,
-        b"1.3.1\0" as *const u8 as *const std::ffi::c_char,
+        ZLIB_VERSION.as_ptr(),
         ::core::mem::size_of::<z_stream>() as std::ffi::c_int,
     );
     if z_err != Z_OK {
         let mut msg: [xmlChar; 500] = [0; 500];
         xmlFreeZMemBuff(buff);
-        buff = 0 as xmlZMemBuffPtr;
+        buff = NULL as xmlZMemBuffPtr;
         xmlStrPrintf(
             msg.as_mut_ptr(),
             500 as std::ffi::c_int,
@@ -4952,7 +5006,7 @@ unsafe extern "C" fn xmlCreateZMemBuff(mut compression: std::ffi::c_int) -> *mut
         );
         return 0 as *mut std::ffi::c_void;
     }
-    (*buff).crc = crc32(0 as uLong, 0 as *const Bytef, 0 as uInt) as std::ffi::c_ulong;
+    (*buff).crc = crc32(0 as uLong, NULL as *const Bytef, 0 as uInt) as std::ffi::c_ulong;
     hdr_lgth = snprintf(
         (*buff).zbuff as *mut std::ffi::c_char,
         (*buff).size as size_t,
@@ -4980,7 +5034,7 @@ unsafe extern "C" fn xmlZMemBuffExtend(
     let mut rc: std::ffi::c_int = -(1 as std::ffi::c_int);
     let mut new_size: size_t = 0;
     let mut cur_used: size_t = 0;
-    let mut tmp_ptr: *mut std::ffi::c_uchar = 0 as *mut std::ffi::c_uchar;
+    let mut tmp_ptr: *mut std::ffi::c_uchar = NULL as *mut std::ffi::c_uchar;
     if buff.is_null() {
         return -(1 as std::ffi::c_int);
     } else if ext_amt == 0 as size_t {
@@ -5029,7 +5083,7 @@ unsafe extern "C" fn xmlZMemBuffAppend(
     (*buff).zctrl.avail_in = len as uInt;
     (*buff).zctrl.next_in = src as *mut std::ffi::c_uchar as *mut Bytef;
     while (*buff).zctrl.avail_in > 0 as uInt {
-        min_accept = ((*buff).zctrl.avail_in).wrapping_div(5 as uInt) as size_t;
+        min_accept = ((*buff).zctrl.avail_in).wrapping_div(DFLT_ZLIB_RATIO as uInt) as size_t;
         if (*buff).zctrl.avail_out as size_t <= min_accept {
             if xmlZMemBuffExtend(buff, (*buff).size as size_t) == -(1 as std::ffi::c_int) {
                 return -(1 as std::ffi::c_int);
@@ -5083,9 +5137,8 @@ unsafe extern "C" fn xmlZMemBuffGetContent(
         }
     }
     if z_err == Z_STREAM_END {
-        if ((*buff).zctrl.avail_out as std::ffi::c_ulong)
-            < (2 as std::ffi::c_ulong)
-                .wrapping_mul(::core::mem::size_of::<std::ffi::c_ulong>() as std::ffi::c_ulong)
+        if ((*buff).zctrl.avail_out as usize)
+            < (2 as usize).wrapping_mul(::core::mem::size_of::<std::ffi::c_ulong>() as usize)
         {
             if xmlZMemBuffExtend(
                 buff,
@@ -5151,7 +5204,7 @@ pub unsafe extern "C" fn xmlIOHTTPMatch(mut filename: *const std::ffi::c_char) -
 pub unsafe extern "C" fn xmlIOHTTPOpen(
     mut filename: *const std::ffi::c_char,
 ) -> *mut std::ffi::c_void {
-    return xmlNanoHTTPOpen(filename, 0 as *mut *mut std::ffi::c_char);
+    return xmlNanoHTTPOpen(filename, NULL as *mut *mut std::ffi::c_char);
 }
 #[no_mangle]
 #[c2rust::src_loc = "1787:1"]
@@ -5159,7 +5212,7 @@ pub unsafe extern "C" fn xmlIOHTTPOpenW(
     mut post_uri: *const std::ffi::c_char,
     mut compression: std::ffi::c_int,
 ) -> *mut std::ffi::c_void {
-    let mut ctxt: xmlIOHTTPWriteCtxtPtr = 0 as xmlIOHTTPWriteCtxtPtr;
+    let mut ctxt: xmlIOHTTPWriteCtxtPtr = NULL as xmlIOHTTPWriteCtxtPtr;
     if post_uri.is_null() {
         return 0 as *mut std::ffi::c_void;
     }
@@ -5185,12 +5238,12 @@ pub unsafe extern "C" fn xmlIOHTTPOpenW(
         (*ctxt).compression = compression;
         (*ctxt).doc_buff = xmlCreateZMemBuff(compression);
     } else {
-        (*ctxt).doc_buff =
-            xmlAllocOutputBufferInternal(0 as xmlCharEncodingHandlerPtr) as *mut std::ffi::c_void;
+        (*ctxt).doc_buff = xmlAllocOutputBufferInternal(NULL as xmlCharEncodingHandlerPtr)
+            as *mut std::ffi::c_void;
     }
     if ((*ctxt).doc_buff).is_null() {
         xmlFreeHTTPWriteCtxt(ctxt);
-        ctxt = 0 as xmlIOHTTPWriteCtxtPtr;
+        ctxt = NULL as xmlIOHTTPWriteCtxtPtr;
     }
     return ctxt as *mut std::ffi::c_void;
 }
@@ -5266,11 +5319,11 @@ unsafe extern "C" fn xmlIOHTTPCloseWrite(
     let mut http_rtn: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut content_lgth: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut ctxt: xmlIOHTTPWriteCtxtPtr = context as xmlIOHTTPWriteCtxtPtr;
-    let mut http_content: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
-    let mut content_encoding: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut http_content: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
+    let mut content_encoding: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     let mut content_type: *mut std::ffi::c_char =
         b"text/xml\0" as *const u8 as *const std::ffi::c_char as *mut std::ffi::c_char;
-    let mut http_ctxt: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut http_ctxt: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if ctxt.is_null() || http_mthd.is_null() {
         return -(1 as std::ffi::c_int);
     }
@@ -5586,7 +5639,7 @@ pub unsafe extern "C" fn xmlAllocParserInputBuffer(
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlParserInputBuffer>() as size_t,
+        ::core::mem::size_of::<xmlParserInputBuffer>(),
     );
     (*ret).buffer = xmlBufCreateSize((2 as std::ffi::c_int * *__xmlDefaultBufferSize()) as size_t);
     if ((*ret).buffer).is_null() {
@@ -5598,11 +5651,13 @@ pub unsafe extern "C" fn xmlAllocParserInputBuffer(
     if !((*ret).encoder).is_null() {
         (*ret).raw = xmlBufCreateSize((2 as std::ffi::c_int * *__xmlDefaultBufferSize()) as size_t);
     } else {
-        (*ret).raw = 0 as xmlBufPtr;
+        (*ret).raw = NULL as xmlBufPtr;
     }
-    (*ret).readcallback = None;
-    (*ret).closecallback = None;
-    (*ret).context = 0 as *mut std::ffi::c_void;
+    (*ret).readcallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlInputReadCallback>(NULL as libc::intptr_t);
+    (*ret).closecallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlInputCloseCallback>(NULL as libc::intptr_t);
+    (*ret).context = NULL as *mut std::ffi::c_void;
     (*ret).compressed = -(1 as std::ffi::c_int);
     (*ret).rawconsumed = 0 as std::ffi::c_ulong;
     return ret;
@@ -5623,7 +5678,7 @@ pub unsafe extern "C" fn xmlAllocOutputBuffer(
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlOutputBuffer>() as size_t,
+        ::core::mem::size_of::<xmlOutputBuffer>(),
     );
     (*ret).buffer = xmlBufCreate();
     if ((*ret).buffer).is_null() {
@@ -5642,11 +5697,13 @@ pub unsafe extern "C" fn xmlAllocOutputBuffer(
         }
         xmlCharEncOutput(ret, 1 as std::ffi::c_int);
     } else {
-        (*ret).conv = 0 as xmlBufPtr;
+        (*ret).conv = NULL as xmlBufPtr;
     }
-    (*ret).writecallback = None;
-    (*ret).closecallback = None;
-    (*ret).context = 0 as *mut std::ffi::c_void;
+    (*ret).writecallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlOutputWriteCallback>(NULL as libc::intptr_t);
+    (*ret).closecallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlOutputCloseCallback>(NULL as libc::intptr_t);
+    (*ret).context = NULL as *mut std::ffi::c_void;
     (*ret).written = 0 as std::ffi::c_int;
     return ret;
 }
@@ -5666,7 +5723,7 @@ pub unsafe extern "C" fn xmlAllocOutputBufferInternal(
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlOutputBuffer>() as size_t,
+        ::core::mem::size_of::<xmlOutputBuffer>(),
     );
     (*ret).buffer = xmlBufCreate();
     if ((*ret).buffer).is_null() {
@@ -5684,11 +5741,13 @@ pub unsafe extern "C" fn xmlAllocOutputBufferInternal(
         }
         xmlCharEncOutput(ret, 1 as std::ffi::c_int);
     } else {
-        (*ret).conv = 0 as xmlBufPtr;
+        (*ret).conv = NULL as xmlBufPtr;
     }
-    (*ret).writecallback = None;
-    (*ret).closecallback = None;
-    (*ret).context = 0 as *mut std::ffi::c_void;
+    (*ret).writecallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlOutputWriteCallback>(NULL as libc::intptr_t);
+    (*ret).closecallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlOutputCloseCallback>(NULL as libc::intptr_t);
+    (*ret).context = NULL as *mut std::ffi::c_void;
     (*ret).written = 0 as std::ffi::c_int;
     return ret;
 }
@@ -5700,7 +5759,7 @@ pub unsafe extern "C" fn xmlFreeParserInputBuffer(mut in_0: xmlParserInputBuffer
     }
     if !((*in_0).raw).is_null() {
         xmlBufFree((*in_0).raw);
-        (*in_0).raw = 0 as xmlBufPtr;
+        (*in_0).raw = NULL as xmlBufPtr;
     }
     if !((*in_0).encoder).is_null() {
         xmlCharEncCloseFunc((*in_0).encoder as *mut xmlCharEncodingHandler);
@@ -5710,7 +5769,7 @@ pub unsafe extern "C" fn xmlFreeParserInputBuffer(mut in_0: xmlParserInputBuffer
     }
     if !((*in_0).buffer).is_null() {
         xmlBufFree((*in_0).buffer);
-        (*in_0).buffer = 0 as xmlBufPtr;
+        (*in_0).buffer = NULL as xmlBufPtr;
     }
     xmlFree.expect("non-null function pointer")(in_0 as *mut std::ffi::c_void);
 }
@@ -5731,14 +5790,14 @@ pub unsafe extern "C" fn xmlOutputBufferClose(mut out: xmlOutputBufferPtr) -> st
     written = (*out).written;
     if !((*out).conv).is_null() {
         xmlBufFree((*out).conv);
-        (*out).conv = 0 as xmlBufPtr;
+        (*out).conv = NULL as xmlBufPtr;
     }
     if !((*out).encoder).is_null() {
         xmlCharEncCloseFunc((*out).encoder as *mut xmlCharEncodingHandler);
     }
     if !((*out).buffer).is_null() {
         xmlBufFree((*out).buffer);
-        (*out).buffer = 0 as xmlBufPtr;
+        (*out).buffer = NULL as xmlBufPtr;
     }
     if (*out).error != 0 {
         err_rc = -(1 as std::ffi::c_int);
@@ -5758,7 +5817,7 @@ pub unsafe extern "C" fn __xmlParserInputBufferCreateFilename(
 ) -> xmlParserInputBufferPtr {
     let mut ret: xmlParserInputBufferPtr = 0 as *mut xmlParserInputBuffer;
     let mut i: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut context: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut context: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if xmlInputCallbackInitialized == 0 as std::ffi::c_int {
         xmlRegisterDefaultInputCallbacks();
     }
@@ -5780,7 +5839,6 @@ pub unsafe extern "C" fn __xmlParserInputBufferCreateFilename(
                 }
             }
             i -= 1;
-            i;
         }
     }
     if context.is_null() {
@@ -5839,8 +5897,8 @@ pub unsafe extern "C" fn __xmlOutputBufferCreateFilename(
     let mut ret: xmlOutputBufferPtr = 0 as *mut xmlOutputBuffer;
     let mut puri: xmlURIPtr = 0 as *mut xmlURI;
     let mut i: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut context: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
-    let mut unescaped: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut context: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
+    let mut unescaped: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     let mut is_file_uri: std::ffi::c_int = 1 as std::ffi::c_int;
     if xmlOutputCallbackInitialized == 0 as std::ffi::c_int {
         xmlRegisterDefaultOutputCallbacks();
@@ -5864,7 +5922,8 @@ pub unsafe extern "C" fn __xmlOutputBufferCreateFilename(
                 b"file\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
             ) != 0
         {
-            unescaped = xmlURIUnescapeString(URI, 0 as std::ffi::c_int, 0 as *mut std::ffi::c_char);
+            unescaped =
+                xmlURIUnescapeString(URI, 0 as std::ffi::c_int, NULL as *mut std::ffi::c_char);
         }
         xmlFreeURI(puri);
     }
@@ -5919,7 +5978,6 @@ pub unsafe extern "C" fn __xmlOutputBufferCreateFilename(
                 }
             }
             i -= 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")(unescaped as *mut std::ffi::c_void);
     }
@@ -5972,7 +6030,6 @@ pub unsafe extern "C" fn __xmlOutputBufferCreateFilename(
                 }
             }
             i -= 1;
-            i;
         }
     }
     if context.is_null() {
@@ -6081,7 +6138,7 @@ pub unsafe extern "C" fn xmlOutputBufferCreateBuffer(
                     std::ffi::c_int,
                 ) -> std::ffi::c_int,
         ),
-        None,
+        ::core::mem::transmute::<libc::intptr_t, xmlOutputCloseCallback>(NULL as libc::intptr_t),
         buffer as *mut std::ffi::c_void,
         encoder,
     );
@@ -6156,7 +6213,8 @@ pub unsafe extern "C" fn xmlParserInputBufferCreateMem(
                     std::ffi::c_int,
                 ) -> std::ffi::c_int,
         ) as xmlInputReadCallback;
-        (*ret).closecallback = None;
+        (*ret).closecallback =
+            ::core::mem::transmute::<libc::intptr_t, xmlInputCloseCallback>(NULL as libc::intptr_t);
         errcode = xmlBufAdd((*ret).buffer, mem as *const xmlChar, size);
         if errcode != 0 as std::ffi::c_int {
             xmlFree.expect("non-null function pointer")(ret as *mut std::ffi::c_void);
@@ -6189,7 +6247,7 @@ pub unsafe extern "C" fn xmlParserInputBufferCreateStatic(
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlParserInputBuffer>() as size_t,
+        ::core::mem::size_of::<xmlParserInputBuffer>(),
     );
     (*ret).buffer = xmlBufCreateStatic(mem as *mut std::ffi::c_void, size as size_t);
     if ((*ret).buffer).is_null() {
@@ -6200,12 +6258,14 @@ pub unsafe extern "C" fn xmlParserInputBufferCreateStatic(
     if !((*ret).encoder).is_null() {
         (*ret).raw = xmlBufCreateSize((2 as std::ffi::c_int * *__xmlDefaultBufferSize()) as size_t);
     } else {
-        (*ret).raw = 0 as xmlBufPtr;
+        (*ret).raw = NULL as xmlBufPtr;
     }
     (*ret).compressed = -(1 as std::ffi::c_int);
     (*ret).context = mem as *mut std::ffi::c_void;
-    (*ret).readcallback = None;
-    (*ret).closecallback = None;
+    (*ret).readcallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlInputReadCallback>(NULL as libc::intptr_t);
+    (*ret).closecallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlInputCloseCallback>(NULL as libc::intptr_t);
     return ret;
 }
 #[no_mangle]
@@ -6229,7 +6289,9 @@ pub unsafe extern "C" fn xmlOutputBufferCreateFd(
                     std::ffi::c_int,
                 ) -> std::ffi::c_int,
         ) as xmlOutputWriteCallback;
-        (*ret).closecallback = None;
+        (*ret).closecallback = ::core::mem::transmute::<libc::intptr_t, xmlOutputCloseCallback>(
+            NULL as libc::intptr_t,
+        );
     }
     return ret;
 }
@@ -6342,7 +6404,7 @@ pub unsafe extern "C" fn xmlParserInputBufferPush(
         if nbchars < 0 as std::ffi::c_int {
             xmlIOErr(
                 XML_IO_ENCODER as std::ffi::c_int,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
             (*in_0).error = XML_IO_ENCODER as std::ffi::c_int;
             return -(1 as std::ffi::c_int);
@@ -6373,19 +6435,19 @@ pub unsafe extern "C" fn xmlParserInputBufferGrow(
     mut in_0: xmlParserInputBufferPtr,
     mut len: std::ffi::c_int,
 ) -> std::ffi::c_int {
-    let mut buffer: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut buffer: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     let mut res: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut nbchars: std::ffi::c_int = 0 as std::ffi::c_int;
     if in_0.is_null() || (*in_0).error != 0 {
         return -(1 as std::ffi::c_int);
     }
-    if len <= 4000 as std::ffi::c_int && len != 4 as std::ffi::c_int {
-        len = 4000 as std::ffi::c_int;
+    if len <= MINLEN && len != 4 as std::ffi::c_int {
+        len = MINLEN;
     }
     if xmlBufAvail((*in_0).buffer) <= 0 as size_t {
         xmlIOErr(
             XML_IO_BUFFER_FULL as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
         );
         (*in_0).error = XML_IO_BUFFER_FULL as std::ffi::c_int;
         return -(1 as std::ffi::c_int);
@@ -6415,7 +6477,7 @@ pub unsafe extern "C" fn xmlParserInputBufferGrow(
     } else {
         xmlIOErr(
             XML_IO_NO_INPUT as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
         );
         (*in_0).error = XML_IO_NO_INPUT as std::ffi::c_int;
         return -(1 as std::ffi::c_int);
@@ -6452,7 +6514,7 @@ pub unsafe extern "C" fn xmlParserInputBufferGrow(
         if nbchars < 0 as std::ffi::c_int {
             xmlIOErr(
                 XML_IO_ENCODER as std::ffi::c_int,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
             (*in_0).error = XML_IO_ENCODER as std::ffi::c_int;
             return -(1 as std::ffi::c_int);
@@ -6507,8 +6569,8 @@ pub unsafe extern "C" fn xmlOutputBufferWrite(
     }
     loop {
         chunk = len;
-        if chunk > 4 as std::ffi::c_int * 4000 as std::ffi::c_int {
-            chunk = 4 as std::ffi::c_int * 4000 as std::ffi::c_int;
+        if chunk > 4 as std::ffi::c_int * MINLEN {
+            chunk = 4 as std::ffi::c_int * MINLEN;
         }
         if !((*out).encoder).is_null() {
             if ((*out).conv).is_null() {
@@ -6518,14 +6580,14 @@ pub unsafe extern "C" fn xmlOutputBufferWrite(
             if ret != 0 as std::ffi::c_int {
                 return -(1 as std::ffi::c_int);
             }
-            if xmlBufUse((*out).buffer) < 4000 as size_t && chunk == len {
+            if xmlBufUse((*out).buffer) < MINLEN as size_t && chunk == len {
                 break;
             }
             ret = xmlCharEncOutput(out, 0 as std::ffi::c_int);
             if ret < 0 as std::ffi::c_int && ret != -(3 as std::ffi::c_int) {
                 xmlIOErr(
                     XML_IO_ENCODER as std::ffi::c_int,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
                 (*out).error = XML_IO_ENCODER as std::ffi::c_int;
                 return -(1 as std::ffi::c_int);
@@ -6549,7 +6611,7 @@ pub unsafe extern "C" fn xmlOutputBufferWrite(
         buf = buf.offset(chunk as isize);
         len -= chunk;
         if ((*out).writecallback).is_some() {
-            if nbchars < 4000 as std::ffi::c_int && len <= 0 as std::ffi::c_int {
+            if nbchars < MINLEN && len <= 0 as std::ffi::c_int {
                 break;
             }
             if !((*out).encoder).is_null() {
@@ -6574,7 +6636,7 @@ pub unsafe extern "C" fn xmlOutputBufferWrite(
             if ret < 0 as std::ffi::c_int {
                 xmlIOErr(
                     XML_IO_WRITE as std::ffi::c_int,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
                 (*out).error = XML_IO_WRITE as std::ffi::c_int;
                 return ret;
@@ -6677,7 +6739,6 @@ unsafe extern "C" fn xmlEscapeContent(
             *fresh22 = *in_0;
         }
         in_0 = in_0.offset(1);
-        in_0;
     }
     *outlen = out.offset_from(outstart) as std::ffi::c_long as std::ffi::c_int;
     *inlen = in_0.offset_from(base) as std::ffi::c_long as std::ffi::c_int;
@@ -6747,14 +6808,14 @@ pub unsafe extern "C" fn xmlOutputBufferWriteEscape(
                     return -(1 as std::ffi::c_int);
                 }
                 xmlBufAddLen((*out).buffer, chunk as size_t);
-                if xmlBufUse((*out).buffer) < 4000 as size_t && cons == len {
+                if xmlBufUse((*out).buffer) < MINLEN as size_t && cons == len {
                     break;
                 }
                 ret = xmlCharEncOutput(out, 0 as std::ffi::c_int);
                 if ret < 0 as std::ffi::c_int && ret != -(3 as std::ffi::c_int) {
                     xmlIOErr(
                         XML_IO_ENCODER as std::ffi::c_int,
-                        0 as *const std::ffi::c_char,
+                        NULL as *const std::ffi::c_char,
                     );
                     (*out).error = XML_IO_ENCODER as std::ffi::c_int;
                     return -(1 as std::ffi::c_int);
@@ -6784,7 +6845,7 @@ pub unsafe extern "C" fn xmlOutputBufferWriteEscape(
             str = str.offset(cons as isize);
             len -= cons;
             if ((*out).writecallback).is_some() {
-                if nbchars < 4000 as std::ffi::c_int && len <= 0 as std::ffi::c_int {
+                if nbchars < MINLEN && len <= 0 as std::ffi::c_int {
                     break;
                 }
                 if !((*out).encoder).is_null() {
@@ -6809,14 +6870,14 @@ pub unsafe extern "C" fn xmlOutputBufferWriteEscape(
                 if ret < 0 as std::ffi::c_int {
                     xmlIOErr(
                         XML_IO_WRITE as std::ffi::c_int,
-                        0 as *const std::ffi::c_char,
+                        NULL as *const std::ffi::c_char,
                     );
                     (*out).error = XML_IO_WRITE as std::ffi::c_int;
                     return ret;
                 }
                 (*out).written += ret;
-            } else if xmlBufAvail((*out).buffer) < 4000 as size_t {
-                xmlBufGrow((*out).buffer, 4000 as std::ffi::c_int);
+            } else if xmlBufAvail((*out).buffer) < MINLEN as size_t {
+                xmlBufGrow((*out).buffer, MINLEN);
             }
             written += nbchars;
         }
@@ -6859,7 +6920,7 @@ pub unsafe extern "C" fn xmlOutputBufferFlush(mut out: xmlOutputBufferPtr) -> st
             if nbchars < 0 as std::ffi::c_int {
                 xmlIOErr(
                     XML_IO_ENCODER as std::ffi::c_int,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
                 (*out).error = XML_IO_ENCODER as std::ffi::c_int;
                 return -(1 as std::ffi::c_int);
@@ -6891,7 +6952,7 @@ pub unsafe extern "C" fn xmlOutputBufferFlush(mut out: xmlOutputBufferPtr) -> st
     if ret < 0 as std::ffi::c_int {
         xmlIOErr(
             XML_IO_FLUSH as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
         );
         (*out).error = XML_IO_FLUSH as std::ffi::c_int;
         return ret;
@@ -6904,7 +6965,7 @@ pub unsafe extern "C" fn xmlOutputBufferFlush(mut out: xmlOutputBufferPtr) -> st
 pub unsafe extern "C" fn xmlParserGetDirectory(
     mut filename: *const std::ffi::c_char,
 ) -> *mut std::ffi::c_char {
-    let mut ret: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut ret: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     let mut dir: [std::ffi::c_char; 1024] = [0; 1024];
     let mut cur: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
     if xmlInputCallbackInitialized == 0 as std::ffi::c_int {
@@ -6924,7 +6985,6 @@ pub unsafe extern "C" fn xmlParserGetDirectory(
             break;
         }
         cur = cur.offset(-1);
-        cur;
     }
     if *cur as std::ffi::c_int == '/' as i32 {
         if cur == dir.as_mut_ptr() {
@@ -6975,11 +7035,11 @@ pub unsafe extern "C" fn xmlCheckHTTPInput(
                 __xmlLoaderErr(
                     ctxt as *mut std::ffi::c_void,
                     b"failed to load HTTP resource\n\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
             }
             xmlFreeInputStream(ret);
-            ret = 0 as xmlParserInputPtr;
+            ret = NULL as xmlParserInputPtr;
         } else {
             mime = xmlNanoHTTPMimeType((*(*ret).buf).context);
             if !(xmlStrstr(
@@ -7005,7 +7065,7 @@ pub unsafe extern "C" fn xmlCheckHTTPInput(
                             XML_ERR_UNKNOWN_ENCODING,
                             b"Unknown encoding %s\0" as *const u8 as *const std::ffi::c_char,
                             encoding as *mut xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                     }
                     if ((*ret).encoding).is_null() {
@@ -7024,7 +7084,7 @@ pub unsafe extern "C" fn xmlCheckHTTPInput(
                     xmlFree.expect("non-null function pointer")(
                         (*ret).directory as *mut xmlChar as *mut std::ffi::c_void,
                     );
-                    (*ret).directory = 0 as *const std::ffi::c_char;
+                    (*ret).directory = NULL as *const std::ffi::c_char;
                 }
                 (*ret).filename = xmlStrdup(redir as *const xmlChar) as *mut std::ffi::c_char;
             }
@@ -7063,7 +7123,7 @@ unsafe extern "C" fn xmlResolveResourceFromCatalog(
     mut ID: *const std::ffi::c_char,
     mut ctxt: xmlParserCtxtPtr,
 ) -> *mut xmlChar {
-    let mut resource: *mut xmlChar = 0 as *mut xmlChar;
+    let mut resource: *mut xmlChar = NULL as *mut xmlChar;
     let mut pref: xmlCatalogAllow = XML_CATA_ALLOW_NONE;
     pref = xmlCatalogGetDefaults();
     if pref as std::ffi::c_uint != XML_CATA_ALLOW_NONE as std::ffi::c_int as std::ffi::c_uint
@@ -7094,7 +7154,7 @@ unsafe extern "C" fn xmlResolveResourceFromCatalog(
             resource = xmlStrdup(URL as *const xmlChar);
         }
         if !resource.is_null() && xmlNoNetExists(resource as *const std::ffi::c_char) == 0 {
-            let mut tmp: *mut xmlChar = 0 as *mut xmlChar;
+            let mut tmp: *mut xmlChar = NULL as *mut xmlChar;
             if !ctxt.is_null()
                 && !((*ctxt).catalogs).is_null()
                 && (pref as std::ffi::c_uint
@@ -7126,8 +7186,8 @@ unsafe extern "C" fn xmlDefaultExternalEntityLoader(
     mut ID: *const std::ffi::c_char,
     mut ctxt: xmlParserCtxtPtr,
 ) -> xmlParserInputPtr {
-    let mut ret: xmlParserInputPtr = 0 as xmlParserInputPtr;
-    let mut resource: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: xmlParserInputPtr = NULL as xmlParserInputPtr;
+    let mut resource: *mut xmlChar = NULL as *mut xmlChar;
     if !ctxt.is_null() && (*ctxt).options & XML_PARSE_NONET as std::ffi::c_int != 0 {
         let mut options: std::ffi::c_int = (*ctxt).options;
         (*ctxt).options -= XML_PARSE_NONET as std::ffi::c_int;
@@ -7209,8 +7269,8 @@ pub unsafe extern "C" fn xmlNoNetExternalEntityLoader(
     mut ID: *const std::ffi::c_char,
     mut ctxt: xmlParserCtxtPtr,
 ) -> xmlParserInputPtr {
-    let mut input: xmlParserInputPtr = 0 as xmlParserInputPtr;
-    let mut resource: *mut xmlChar = 0 as *mut xmlChar;
+    let mut input: xmlParserInputPtr = NULL as xmlParserInputPtr;
+    let mut resource: *mut xmlChar = NULL as *mut xmlChar;
     resource = xmlResolveResourceFromCatalog(URL, ID, ctxt);
     if resource.is_null() {
         resource = URL as *mut xmlChar;

@@ -48,6 +48,12 @@ pub mod string_h {
         ) -> std::ffi::c_int;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:19"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::chvalid_h::{
     _xmlChLRange, _xmlChRangeGroup, _xmlChSRange, xmlChLRange, xmlChRangeGroup, xmlChSRange,
     xmlCharInRange,
@@ -7406,7 +7412,7 @@ static mut xmlLmG: xmlChRangeGroup = unsafe {
             nbShortRange: 20 as std::ffi::c_int,
             nbLongRange: 0 as std::ffi::c_int,
             shortRange: xmlLmS.as_ptr(),
-            longRange: 0 as *const xmlChLRange,
+            longRange: NULL as *const xmlChLRange,
         };
         init
     }
@@ -9126,7 +9132,7 @@ static mut xmlLtG: xmlChRangeGroup = unsafe {
             nbShortRange: 10 as std::ffi::c_int,
             nbLongRange: 0 as std::ffi::c_int,
             shortRange: xmlLtS.as_ptr(),
-            longRange: 0 as *const xmlChLRange,
+            longRange: NULL as *const xmlChLRange,
         };
         init
     }
@@ -15578,7 +15584,7 @@ static mut xmlPdG: xmlChRangeGroup = unsafe {
             nbShortRange: 11 as std::ffi::c_int,
             nbLongRange: 0 as std::ffi::c_int,
             shortRange: xmlPdS.as_ptr(),
-            longRange: 0 as *const xmlChLRange,
+            longRange: NULL as *const xmlChLRange,
         };
         init
     }
@@ -16034,7 +16040,7 @@ static mut xmlPeG: xmlChRangeGroup = unsafe {
             nbShortRange: 63 as std::ffi::c_int,
             nbLongRange: 0 as std::ffi::c_int,
             shortRange: xmlPeS.as_ptr(),
-            longRange: 0 as *const xmlChLRange,
+            longRange: NULL as *const xmlChLRange,
         };
         init
     }
@@ -17040,7 +17046,7 @@ static mut xmlPsG: xmlChRangeGroup = unsafe {
             nbShortRange: 65 as std::ffi::c_int,
             nbLongRange: 0 as std::ffi::c_int,
             shortRange: xmlPsS.as_ptr(),
-            longRange: 0 as *const xmlChLRange,
+            longRange: NULL as *const xmlChLRange,
         };
         init
     }
@@ -18235,7 +18241,7 @@ static mut xmlScG: xmlChRangeGroup = unsafe {
             nbShortRange: 13 as std::ffi::c_int,
             nbLongRange: 0 as std::ffi::c_int,
             shortRange: xmlScS.as_ptr(),
-            longRange: 0 as *const xmlChLRange,
+            longRange: NULL as *const xmlChLRange,
         };
         init
     }
@@ -18404,7 +18410,7 @@ static mut xmlSkG: xmlChRangeGroup = unsafe {
             nbShortRange: 22 as std::ffi::c_int,
             nbLongRange: 0 as std::ffi::c_int,
             shortRange: xmlSkS.as_ptr(),
-            longRange: 0 as *const xmlChLRange,
+            longRange: NULL as *const xmlChLRange,
         };
         init
     }
@@ -19715,7 +19721,7 @@ static mut xmlZG: xmlChRangeGroup = unsafe {
             nbShortRange: 9 as std::ffi::c_int,
             nbLongRange: 0 as std::ffi::c_int,
             shortRange: xmlZS.as_ptr(),
-            longRange: 0 as *const xmlChLRange,
+            longRange: NULL as *const xmlChLRange,
         };
         init
     }

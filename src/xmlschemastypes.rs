@@ -2394,7 +2394,19 @@ pub mod schemasInternals_h {
     #[c2rust::src_loc = "246:1"]
     pub type xmlSchemaAttribute = _xmlSchemaAttribute;
     #[c2rust::src_loc = "188:9"]
-    pub const XML_SCHEMAS_ANY_LAX: std::ffi::c_int = 2 as std::ffi::c_int;
+    pub const XML_SCHEMAS_ANY_LAX: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
+    #[c2rust::src_loc = "448:9"]
+    pub const XML_SCHEMAS_TYPE_VARIETY_LIST: std::ffi::c_int =
+        unsafe { (1 as std::ffi::c_int) << 6 as std::ffi::c_int };
+    #[c2rust::src_loc = "460:9"]
+    pub const XML_SCHEMAS_TYPE_VARIETY_ATOMIC: std::ffi::c_int =
+        unsafe { (1 as std::ffi::c_int) << 8 as std::ffi::c_int };
+    #[c2rust::src_loc = "496:9"]
+    pub const XML_SCHEMAS_TYPE_BUILTIN_PRIMITIVE: std::ffi::c_int =
+        unsafe { (1 as std::ffi::c_int) << 14 as std::ffi::c_int };
+    #[c2rust::src_loc = "569:9"]
+    pub const XML_SCHEMAS_TYPE_HAS_FACETS: std::ffi::c_int =
+        unsafe { (1 as std::ffi::c_int) << 27 as std::ffi::c_int };
     use super::_xmlSchemaVal;
     use super::tree_h::xmlNodePtr;
     use super::xmlregexp_h::xmlRegexpPtr;
@@ -2521,6 +2533,12 @@ pub mod mathcalls_h {
         pub fn floor(__x: std::ffi::c_double) -> std::ffi::c_double;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:21"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 use self::dict_h::_xmlDict;
 pub use self::entities_h::{
@@ -2556,7 +2574,9 @@ pub use self::schemasInternals_h::{
     XML_SCHEMAS_LONG, XML_SCHEMAS_NAME, XML_SCHEMAS_NCNAME, XML_SCHEMAS_NINTEGER,
     XML_SCHEMAS_NMTOKEN, XML_SCHEMAS_NMTOKENS, XML_SCHEMAS_NNINTEGER, XML_SCHEMAS_NORMSTRING,
     XML_SCHEMAS_NOTATION, XML_SCHEMAS_NPINTEGER, XML_SCHEMAS_PINTEGER, XML_SCHEMAS_QNAME,
-    XML_SCHEMAS_SHORT, XML_SCHEMAS_STRING, XML_SCHEMAS_TIME, XML_SCHEMAS_TOKEN, XML_SCHEMAS_UBYTE,
+    XML_SCHEMAS_SHORT, XML_SCHEMAS_STRING, XML_SCHEMAS_TIME, XML_SCHEMAS_TOKEN,
+    XML_SCHEMAS_TYPE_BUILTIN_PRIMITIVE, XML_SCHEMAS_TYPE_HAS_FACETS,
+    XML_SCHEMAS_TYPE_VARIETY_ATOMIC, XML_SCHEMAS_TYPE_VARIETY_LIST, XML_SCHEMAS_UBYTE,
     XML_SCHEMAS_UINT, XML_SCHEMAS_ULONG, XML_SCHEMAS_UNKNOWN, XML_SCHEMAS_USHORT,
     XML_SCHEMA_CONTENT_ANY, XML_SCHEMA_CONTENT_BASIC, XML_SCHEMA_CONTENT_ELEMENTS,
     XML_SCHEMA_CONTENT_EMPTY, XML_SCHEMA_CONTENT_MIXED, XML_SCHEMA_CONTENT_MIXED_OR_ELEMENTS,
@@ -3011,127 +3031,108 @@ pub struct _xmlSchemaModelGroup {
 pub type xmlSchemaValDatePtr = *mut xmlSchemaValDate;
 #[c2rust::src_loc = "80:1"]
 pub type xmlSchemaValDurationPtr = *mut xmlSchemaValDuration;
+#[c2rust::src_loc = "53:9"]
+pub const XML_SCHEMAS_NAMESPACE_NAME: [std::ffi::c_char; 33] = unsafe {
+    *::core::mem::transmute::<&[u8; 33], &[std::ffi::c_char; 33]>(
+        b"http://www.w3.org/2001/XMLSchema\0",
+    )
+};
 #[c2rust::src_loc = "138:12"]
 static mut xmlSchemaTypesInitialized: std::ffi::c_int = 0 as std::ffi::c_int;
 #[c2rust::src_loc = "139:24"]
-static mut xmlSchemaTypesBank: xmlHashTablePtr = 0 as *const xmlHashTable as xmlHashTablePtr;
+static mut xmlSchemaTypesBank: xmlHashTablePtr = NULL as xmlHashTablePtr;
 #[c2rust::src_loc = "144:25"]
-static mut xmlSchemaTypeStringDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeStringDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "145:25"]
-static mut xmlSchemaTypeAnyTypeDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeAnyTypeDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "146:25"]
-static mut xmlSchemaTypeAnySimpleTypeDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeAnySimpleTypeDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "147:25"]
-static mut xmlSchemaTypeDecimalDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeDecimalDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "148:25"]
-static mut xmlSchemaTypeDatetimeDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeDatetimeDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "149:25"]
-static mut xmlSchemaTypeDateDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeDateDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "150:25"]
-static mut xmlSchemaTypeTimeDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeTimeDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "151:25"]
-static mut xmlSchemaTypeGYearDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeGYearDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "152:25"]
-static mut xmlSchemaTypeGYearMonthDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeGYearMonthDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "153:25"]
-static mut xmlSchemaTypeGDayDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeGDayDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "154:25"]
-static mut xmlSchemaTypeGMonthDayDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeGMonthDayDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "155:25"]
-static mut xmlSchemaTypeGMonthDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeGMonthDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "156:25"]
-static mut xmlSchemaTypeDurationDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeDurationDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "157:25"]
-static mut xmlSchemaTypeFloatDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeFloatDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "158:25"]
-static mut xmlSchemaTypeBooleanDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeBooleanDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "159:25"]
-static mut xmlSchemaTypeDoubleDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeDoubleDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "160:25"]
-static mut xmlSchemaTypeHexBinaryDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeHexBinaryDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "161:25"]
-static mut xmlSchemaTypeBase64BinaryDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeBase64BinaryDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "162:25"]
-static mut xmlSchemaTypeAnyURIDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeAnyURIDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "167:25"]
-static mut xmlSchemaTypePositiveIntegerDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypePositiveIntegerDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "168:25"]
-static mut xmlSchemaTypeNonPositiveIntegerDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeNonPositiveIntegerDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "169:25"]
-static mut xmlSchemaTypeNegativeIntegerDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeNegativeIntegerDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "170:25"]
-static mut xmlSchemaTypeNonNegativeIntegerDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeNonNegativeIntegerDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "171:25"]
-static mut xmlSchemaTypeIntegerDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeIntegerDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "172:25"]
-static mut xmlSchemaTypeLongDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeLongDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "173:25"]
-static mut xmlSchemaTypeIntDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeIntDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "174:25"]
-static mut xmlSchemaTypeShortDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeShortDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "175:25"]
-static mut xmlSchemaTypeByteDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeByteDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "176:25"]
-static mut xmlSchemaTypeUnsignedLongDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeUnsignedLongDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "177:25"]
-static mut xmlSchemaTypeUnsignedIntDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeUnsignedIntDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "178:25"]
-static mut xmlSchemaTypeUnsignedShortDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeUnsignedShortDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "179:25"]
-static mut xmlSchemaTypeUnsignedByteDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeUnsignedByteDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "180:25"]
-static mut xmlSchemaTypeNormStringDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeNormStringDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "181:25"]
-static mut xmlSchemaTypeTokenDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeTokenDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "182:25"]
-static mut xmlSchemaTypeLanguageDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeLanguageDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "183:25"]
-static mut xmlSchemaTypeNameDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeNameDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "184:25"]
-static mut xmlSchemaTypeQNameDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeQNameDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "185:25"]
-static mut xmlSchemaTypeNCNameDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeNCNameDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "186:25"]
-static mut xmlSchemaTypeIdDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeIdDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "187:25"]
-static mut xmlSchemaTypeIdrefDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeIdrefDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "188:25"]
-static mut xmlSchemaTypeIdrefsDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeIdrefsDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "189:25"]
-static mut xmlSchemaTypeEntityDef: xmlSchemaTypePtr = 0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeEntityDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "190:25"]
-static mut xmlSchemaTypeEntitiesDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeEntitiesDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "191:25"]
-static mut xmlSchemaTypeNotationDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeNotationDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "192:25"]
-static mut xmlSchemaTypeNmtokenDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeNmtokenDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "193:25"]
-static mut xmlSchemaTypeNmtokensDef: xmlSchemaTypePtr =
-    0 as *const xmlSchemaType as xmlSchemaTypePtr;
+static mut xmlSchemaTypeNmtokensDef: xmlSchemaTypePtr = NULL as xmlSchemaTypePtr;
 #[c2rust::src_loc = "206:1"]
 unsafe extern "C" fn xmlSchemaTypeErrMemory(
     mut node: xmlNodePtr,
@@ -3141,7 +3142,7 @@ unsafe extern "C" fn xmlSchemaTypeErrMemory(
         XML_FROM_DATATYPE as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
         node,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         extra,
     );
 }
@@ -3190,7 +3191,7 @@ unsafe extern "C" fn xmlSchemaInitBasicType(
     ) as xmlSchemaTypePtr;
     if ret.is_null() {
         xmlSchemaTypeErrMemory(
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             b"could not initialize basic types\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlSchemaTypePtr;
@@ -3201,47 +3202,47 @@ unsafe extern "C" fn xmlSchemaInitBasicType(
         ::core::mem::size_of::<xmlSchemaType>() as size_t,
     );
     (*ret).name = name as *const xmlChar;
-    (*ret).targetNamespace = b"http://www.w3.org/2001/XMLSchema\0" as *const u8
-        as *const std::ffi::c_char as *const xmlChar;
+    (*ret).targetNamespace = XML_SCHEMAS_NAMESPACE_NAME.as_ptr() as *const xmlChar;
     (*ret).type_0 = XML_SCHEMA_TYPE_BASIC;
     (*ret).baseType = baseType;
     (*ret).contentType = XML_SCHEMA_CONTENT_BASIC;
     match type_0 as std::ffi::c_uint {
         1 | 3 | 10 | 11 | 4 | 8 | 9 | 6 | 7 | 5 | 12 | 13 | 14 | 15 | 29 | 43 | 44 | 21 | 28 => {
-            (*ret).flags |= (1 as std::ffi::c_int) << 14 as std::ffi::c_int;
+            (*ret).flags |= XML_SCHEMAS_TYPE_BUILTIN_PRIMITIVE;
         }
         _ => {}
     }
     match type_0 as std::ffi::c_uint {
         45 | 46 => {}
         25 | 19 | 27 => {
-            (*ret).flags |= (1 as std::ffi::c_int) << 6 as std::ffi::c_int;
+            (*ret).flags |= XML_SCHEMAS_TYPE_VARIETY_LIST;
             (*ret).facets = xmlSchemaNewMinLengthFacet(1 as std::ffi::c_int);
-            (*ret).flags |= (1 as std::ffi::c_int) << 27 as std::ffi::c_int;
+            (*ret).flags |= XML_SCHEMAS_TYPE_HAS_FACETS;
         }
         _ => {
-            (*ret).flags |= (1 as std::ffi::c_int) << 8 as std::ffi::c_int;
+            (*ret).flags |= XML_SCHEMAS_TYPE_VARIETY_ATOMIC;
         }
     }
     xmlHashAddEntry2(
         xmlSchemaTypesBank,
         (*ret).name,
-        b"http://www.w3.org/2001/XMLSchema\0" as *const u8 as *const std::ffi::c_char
-            as *const xmlChar,
+        XML_SCHEMAS_NAMESPACE_NAME.as_ptr() as *const xmlChar,
         ret as *mut std::ffi::c_void,
     );
     (*ret).builtInType = type_0 as std::ffi::c_int;
     return ret;
 }
+#[c2rust::src_loc = "339:9"]
+pub const UNBOUNDED: std::ffi::c_int = unsafe { (1 as std::ffi::c_int) << 30 as std::ffi::c_int };
 #[c2rust::src_loc = "372:1"]
 unsafe extern "C" fn xmlSchemaAddParticle() -> xmlSchemaParticlePtr {
-    let mut ret: xmlSchemaParticlePtr = 0 as xmlSchemaParticlePtr;
+    let mut ret: xmlSchemaParticlePtr = NULL as xmlSchemaParticlePtr;
     ret = xmlMalloc.expect("non-null function pointer")(
         ::core::mem::size_of::<xmlSchemaParticle>() as size_t
     ) as xmlSchemaParticlePtr;
     if ret.is_null() {
         xmlSchemaTypeErrMemory(
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             b"allocating particle component\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlSchemaParticlePtr;
@@ -3266,7 +3267,7 @@ pub unsafe extern "C" fn xmlSchemaInitTypes() {
     xmlSchemaTypeAnyTypeDef = xmlSchemaInitBasicType(
         b"anyType\0" as *const u8 as *const std::ffi::c_char,
         XML_SCHEMAS_ANYTYPE,
-        0 as xmlSchemaTypePtr,
+        NULL as xmlSchemaTypePtr,
     );
     (*xmlSchemaTypeAnyTypeDef).baseType = xmlSchemaTypeAnyTypeDef;
     (*xmlSchemaTypeAnyTypeDef).contentType = XML_SCHEMA_CONTENT_MIXED;
@@ -3284,7 +3285,7 @@ pub unsafe extern "C" fn xmlSchemaInitTypes() {
     >() as size_t) as xmlSchemaModelGroupPtr;
     if sequence.is_null() {
         xmlSchemaTypeErrMemory(
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             b"allocating model group component\0" as *const u8 as *const std::ffi::c_char,
         );
         return;
@@ -3301,14 +3302,14 @@ pub unsafe extern "C" fn xmlSchemaInitTypes() {
         return;
     }
     (*particle).minOccurs = 0 as std::ffi::c_int;
-    (*particle).maxOccurs = (1 as std::ffi::c_int) << 30 as std::ffi::c_int;
+    (*particle).maxOccurs = UNBOUNDED;
     (*sequence).children = particle as xmlSchemaTreeItemPtr;
     wild = xmlMalloc.expect("non-null function pointer")(
         ::core::mem::size_of::<xmlSchemaWildcard>() as size_t,
     ) as xmlSchemaWildcardPtr;
     if wild.is_null() {
         xmlSchemaTypeErrMemory(
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             b"allocating wildcard component\0" as *const u8 as *const std::ffi::c_char,
         );
         return;
@@ -3327,7 +3328,7 @@ pub unsafe extern "C" fn xmlSchemaInitTypes() {
     ) as xmlSchemaWildcardPtr;
     if wild.is_null() {
         xmlSchemaTypeErrMemory(
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             b"could not create an attribute wildcard on anyType\0" as *const u8
                 as *const std::ffi::c_char,
         );
@@ -3595,7 +3596,7 @@ pub unsafe extern "C" fn xmlSchemaCleanupTypes() {
         (*particle).children as xmlSchemaModelGroupPtr as *mut std::ffi::c_void,
     );
     xmlFree.expect("non-null function pointer")(particle as *mut std::ffi::c_void);
-    (*xmlSchemaTypeAnyTypeDef).subtypes = 0 as xmlSchemaTypePtr;
+    (*xmlSchemaTypeAnyTypeDef).subtypes = NULL as xmlSchemaTypePtr;
     xmlHashFree(
         xmlSchemaTypesBank,
         Some(
@@ -3943,7 +3944,11 @@ static mut daysInMonthLeap: [std::ffi::c_uint; 12] = [
     31 as std::ffi::c_int as std::ffi::c_uint,
 ];
 #[c2rust::src_loc = "1163:9"]
-pub const SECS_PER_MIN: std::ffi::c_int = 60 as std::ffi::c_int;
+pub const SECS_PER_MIN: std::ffi::c_int = unsafe { 60 as std::ffi::c_int };
+#[c2rust::src_loc = "1164:9"]
+pub const SECS_PER_HOUR: std::ffi::c_int = unsafe { 60 as std::ffi::c_int * SECS_PER_MIN };
+#[c2rust::src_loc = "1165:9"]
+pub const SECS_PER_DAY: std::ffi::c_int = unsafe { 24 as std::ffi::c_int * SECS_PER_HOUR };
 #[c2rust::src_loc = "1167:19"]
 static mut dayInYearByMonth: [std::ffi::c_long; 12] = [
     0 as std::ffi::c_int as std::ffi::c_long,
@@ -3992,16 +3997,13 @@ unsafe extern "C" fn _xmlSchemaParseGYear(
     if *cur as std::ffi::c_int == '-' as i32 {
         isneg = 1 as std::ffi::c_int;
         cur = cur.offset(1);
-        cur;
     }
     firstChar = cur;
     while *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32 {
         (*dt).year = (*dt).year * 10 as std::ffi::c_long
             + (*cur as std::ffi::c_int - '0' as i32) as std::ffi::c_long;
         cur = cur.offset(1);
-        cur;
         digcnt += 1;
-        digcnt;
     }
     if digcnt < 4 as std::ffi::c_int
         || digcnt > 4 as std::ffi::c_int && *firstChar as std::ffi::c_int == '0' as i32
@@ -4111,7 +4113,6 @@ unsafe extern "C" fn _xmlSchemaParseTime(
         return 2 as std::ffi::c_int;
     }
     cur = cur.offset(1);
-    cur;
     (*dt).set_hour(value as std::ffi::c_uint as std::ffi::c_uint);
     if (*cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int) < '0' as i32
         || *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int > '9' as i32
@@ -4136,7 +4137,6 @@ unsafe extern "C" fn _xmlSchemaParseTime(
         return 1 as std::ffi::c_int;
     }
     cur = cur.offset(1);
-    cur;
     if (*cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int) < '0' as i32
         || *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int > '9' as i32
         || (*cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int) < '0' as i32
@@ -4153,7 +4153,6 @@ unsafe extern "C" fn _xmlSchemaParseTime(
     if ret == 0 && *cur as std::ffi::c_int == '.' as i32 {
         let mut mult: std::ffi::c_double = 1 as std::ffi::c_int as std::ffi::c_double;
         cur = cur.offset(1);
-        cur;
         if (*cur as std::ffi::c_int) < '0' as i32 || *cur as std::ffi::c_int > '9' as i32 {
             ret = 1 as std::ffi::c_int;
         }
@@ -4161,7 +4160,6 @@ unsafe extern "C" fn _xmlSchemaParseTime(
             mult /= 10 as std::ffi::c_int as std::ffi::c_double;
             (*dt).sec += (*cur as std::ffi::c_int - '0' as i32) as std::ffi::c_double * mult;
             cur = cur.offset(1);
-            cur;
         }
     }
     if ret != 0 as std::ffi::c_int {
@@ -4203,14 +4201,12 @@ unsafe extern "C" fn _xmlSchemaParseTimeZone(
             (*dt).set_tz_flag(1 as std::ffi::c_uint as std::ffi::c_uint);
             (*dt).set_tzo(0 as std::ffi::c_int as std::ffi::c_int);
             cur = cur.offset(1);
-            cur;
         }
         43 | 45 => {
             let mut isneg: std::ffi::c_int = 0 as std::ffi::c_int;
             let mut tmp: std::ffi::c_int = 0 as std::ffi::c_int;
             isneg = (*cur as std::ffi::c_int == '-' as i32) as std::ffi::c_int;
             cur = cur.offset(1);
-            cur;
             if (*cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int) < '0' as i32
                 || *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int > '9' as i32
                 || (*cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int) < '0' as i32
@@ -4233,7 +4229,6 @@ unsafe extern "C" fn _xmlSchemaParseTimeZone(
                 return 1 as std::ffi::c_int;
             }
             cur = cur.offset(1);
-            cur;
             (*dt).set_tzo((tmp * 60 as std::ffi::c_int) as std::ffi::c_int);
             if (*cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int) < '0' as i32
                 || *cur.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int > '9' as i32
@@ -4310,7 +4305,6 @@ unsafe extern "C" fn xmlSchemaValidateDates(
             || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             cur = cur.offset(1);
-            cur;
         }
     }
     if *cur as std::ffi::c_int != '-' as i32
@@ -4334,7 +4328,6 @@ unsafe extern "C" fn xmlSchemaValidateDates(
                 current_block = 2970774736411244169;
             } else {
                 cur = cur.offset(1);
-                cur;
                 ret = _xmlSchemaParseGDay(&mut (*dt).value.date, &mut cur);
                 if ret != 0 as std::ffi::c_int {
                     current_block = 2970774736411244169;
@@ -4366,7 +4359,6 @@ unsafe extern "C" fn xmlSchemaValidateDates(
                 if *cur as std::ffi::c_int == '-' as i32 {
                     let mut rewnd: *const xmlChar = cur;
                     cur = cur.offset(1);
-                    cur;
                     ret = _xmlSchemaParseGDay(&mut (*dt).value.date, &mut cur);
                     if ret == 0 as std::ffi::c_int
                         && (*cur as std::ffi::c_int == 0 as std::ffi::c_int
@@ -4517,7 +4509,6 @@ unsafe extern "C" fn xmlSchemaValidateDates(
                                 current_block = 2970774736411244169;
                             } else {
                                 cur = cur.offset(1);
-                                cur;
                                 ret = _xmlSchemaParseGMonth(&mut (*dt).value.date, &mut cur);
                                 if ret != 0 as std::ffi::c_int {
                                     current_block = 2970774736411244169;
@@ -4552,7 +4543,6 @@ unsafe extern "C" fn xmlSchemaValidateDates(
                                                 current_block = 2970774736411244169;
                                             } else {
                                                 cur = cur.offset(1);
-                                                cur;
                                                 ret = _xmlSchemaParseGDay(
                                                     &mut (*dt).value.date,
                                                     &mut cur,
@@ -4631,7 +4621,6 @@ unsafe extern "C" fn xmlSchemaValidateDates(
                                                                 current_block = 2970774736411244169;
                                                             } else {
                                                                 cur = cur.offset(1);
-                                                                cur;
                                                                 ret = _xmlSchemaParseTime(
                                                                     &mut (*dt).value.date,
                                                                     &mut cur,
@@ -4651,7 +4640,6 @@ unsafe extern "C" fn xmlSchemaValidateDates(
                                                                             || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
                                                                         {
                                                                             cur = cur.offset(1);
-                                                                            cur;
                                                                         }
                                                                     }
                                                                     if ret != 0 as std::ffi::c_int
@@ -4775,13 +4763,11 @@ unsafe extern "C" fn xmlSchemaValidateDuration(
             || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             cur = cur.offset(1);
-            cur;
         }
     }
     if *cur as std::ffi::c_int == '-' as i32 {
         isneg = 1 as std::ffi::c_int;
         cur = cur.offset(1);
-        cur;
     }
     let fresh0 = cur;
     cur = cur.offset(1);
@@ -4800,7 +4786,7 @@ unsafe extern "C" fn xmlSchemaValidateDuration(
             current_block = 17233182392562552756;
             break;
         }
-        if seq as std::ffi::c_ulong >= ::core::mem::size_of::<[xmlChar; 6]>() as std::ffi::c_ulong {
+        if seq as usize >= ::core::mem::size_of::<[xmlChar; 6]>() as usize {
             current_block = 10006305637097550234;
             break;
         }
@@ -4808,7 +4794,6 @@ unsafe extern "C" fn xmlSchemaValidateDuration(
             if seq <= 3 as std::ffi::c_uint {
                 seq = 3 as std::ffi::c_uint;
                 cur = cur.offset(1);
-                cur;
             } else {
                 return 1 as std::ffi::c_int;
             }
@@ -4824,13 +4809,11 @@ unsafe extern "C" fn xmlSchemaValidateDuration(
                 num = num * 10 as std::ffi::c_int as std::ffi::c_double
                     + (*cur as std::ffi::c_int - '0' as i32) as std::ffi::c_double;
                 cur = cur.offset(1);
-                cur;
             }
         }
         if num_type == 0 && *cur as std::ffi::c_int == '.' as i32 {
             let mut mult: std::ffi::c_double = 1 as std::ffi::c_int as std::ffi::c_double;
             cur = cur.offset(1);
-            cur;
             if (*cur as std::ffi::c_int) < '0' as i32 || *cur as std::ffi::c_int > '9' as i32 {
                 num_type = -(1 as std::ffi::c_int);
             } else {
@@ -4840,21 +4823,17 @@ unsafe extern "C" fn xmlSchemaValidateDuration(
                 mult /= 10 as std::ffi::c_int as std::ffi::c_double;
                 num += (*cur as std::ffi::c_int - '0' as i32) as std::ffi::c_double * mult;
                 cur = cur.offset(1);
-                cur;
             }
         }
         if num_type == -(1 as std::ffi::c_int) || *cur as std::ffi::c_int == 0 as std::ffi::c_int {
             current_block = 10006305637097550234;
             break;
         }
-        while (seq as std::ffi::c_ulong)
-            < ::core::mem::size_of::<[xmlChar; 6]>() as std::ffi::c_ulong
-        {
+        while (seq as usize) < ::core::mem::size_of::<[xmlChar; 6]>() as usize {
             if *cur as std::ffi::c_int == desig[seq as usize] as std::ffi::c_int {
                 if num_type != 0 as std::ffi::c_int
-                    && (seq as std::ffi::c_ulong)
-                        < (::core::mem::size_of::<[xmlChar; 6]>() as std::ffi::c_ulong)
-                            .wrapping_sub(1 as std::ffi::c_ulong)
+                    && (seq as usize)
+                        < (::core::mem::size_of::<[xmlChar; 6]>() as usize).wrapping_sub(1 as usize)
                 {
                     current_block = 10006305637097550234;
                     break 's_77;
@@ -4869,7 +4848,6 @@ unsafe extern "C" fn xmlSchemaValidateDuration(
                     _ => {
                         (*dur).value.dur.sec += num * multi[seq as usize];
                         seq = seq.wrapping_add(1);
-                        seq;
                     }
                 }
                 break;
@@ -4882,7 +4860,6 @@ unsafe extern "C" fn xmlSchemaValidateDuration(
             }
         }
         cur = cur.offset(1);
-        cur;
         if collapse != 0 {
             while *cur as std::ffi::c_int == 0x20 as std::ffi::c_int
                 || 0x9 as std::ffi::c_int <= *cur as std::ffi::c_int
@@ -4890,7 +4867,6 @@ unsafe extern "C" fn xmlSchemaValidateDuration(
                 || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 cur = cur.offset(1);
-                cur;
             }
         }
     }
@@ -4931,16 +4907,13 @@ unsafe extern "C" fn xmlSchemaStrip(mut value: *const xmlChar) -> *mut xmlChar {
             || *start as std::ffi::c_int == 0xd as std::ffi::c_int)
     {
         start = start.offset(1);
-        start;
     }
     end = start;
     while *end as std::ffi::c_int != 0 as std::ffi::c_int {
         end = end.offset(1);
-        end;
     }
     f = end;
     end = end.offset(-1);
-    end;
     while end > start
         && (*end as std::ffi::c_int == 0x20 as std::ffi::c_int
             || 0x9 as std::ffi::c_int <= *end as std::ffi::c_int
@@ -4948,10 +4921,8 @@ unsafe extern "C" fn xmlSchemaStrip(mut value: *const xmlChar) -> *mut xmlChar {
             || *end as std::ffi::c_int == 0xd as std::ffi::c_int)
     {
         end = end.offset(-1);
-        end;
     }
     end = end.offset(1);
-    end;
     if start == value && f == end {
         return 0 as *mut xmlChar;
     }
@@ -4964,7 +4935,7 @@ unsafe extern "C" fn xmlSchemaStrip(mut value: *const xmlChar) -> *mut xmlChar {
 #[c2rust::src_loc = "1927:1"]
 pub unsafe extern "C" fn xmlSchemaWhiteSpaceReplace(mut value: *const xmlChar) -> *mut xmlChar {
     let mut cur: *const xmlChar = value;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     let mut mcur: *mut xmlChar = 0 as *mut xmlChar;
     if value.is_null() {
         return 0 as *mut xmlChar;
@@ -4975,7 +4946,6 @@ pub unsafe extern "C" fn xmlSchemaWhiteSpaceReplace(mut value: *const xmlChar) -
             && *cur as std::ffi::c_int != 0xa as std::ffi::c_int)
     {
         cur = cur.offset(1);
-        cur;
     }
     if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
         return 0 as *mut xmlChar;
@@ -4990,7 +4960,6 @@ pub unsafe extern "C" fn xmlSchemaWhiteSpaceReplace(mut value: *const xmlChar) -
             *mcur = ' ' as i32 as xmlChar;
         }
         mcur = mcur.offset(1);
-        mcur;
         if !(*mcur as std::ffi::c_int != 0 as std::ffi::c_int) {
             break;
         }
@@ -5015,7 +4984,6 @@ pub unsafe extern "C" fn xmlSchemaCollapseString(mut value: *const xmlChar) -> *
             || *start as std::ffi::c_int == 0xd as std::ffi::c_int)
     {
         start = start.offset(1);
-        start;
     }
     end = start;
     while *end as std::ffi::c_int != 0 as std::ffi::c_int {
@@ -5039,13 +5007,11 @@ pub unsafe extern "C" fn xmlSchemaCollapseString(mut value: *const xmlChar) -> *
             break;
         } else {
             end = end.offset(1);
-            end;
         }
     }
     if col == 0 as std::ffi::c_int {
         f = end;
         end = end.offset(-1);
-        end;
         while end > start
             && (*end as std::ffi::c_int == 0x20 as std::ffi::c_int
                 || 0x9 as std::ffi::c_int <= *end as std::ffi::c_int
@@ -5053,10 +5019,8 @@ pub unsafe extern "C" fn xmlSchemaCollapseString(mut value: *const xmlChar) -> *
                 || *end as std::ffi::c_int == 0xd as std::ffi::c_int)
         {
             end = end.offset(-1);
-            end;
         }
         end = end.offset(1);
-        end;
         if start == value && f == end {
             return 0 as *mut xmlChar;
         }
@@ -5078,14 +5042,12 @@ pub unsafe extern "C" fn xmlSchemaCollapseString(mut value: *const xmlChar) -> *
             || *end as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             end = end.offset(1);
-            end;
             while *end as std::ffi::c_int == 0x20 as std::ffi::c_int
                 || 0x9 as std::ffi::c_int <= *end as std::ffi::c_int
                     && *end as std::ffi::c_int <= 0xa as std::ffi::c_int
                 || *end as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 end = end.offset(1);
-                end;
             }
             if *end as std::ffi::c_int != 0 as std::ffi::c_int {
                 let fresh1 = g;
@@ -5123,7 +5085,7 @@ unsafe extern "C" fn xmlSchemaValAtomicListNode(
         return -(1 as std::ffi::c_int);
     }
     if !ret.is_null() {
-        *ret = 0 as xmlSchemaValPtr;
+        *ret = NULL as xmlSchemaValPtr;
     }
     cur = val;
     while *cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -5143,7 +5105,6 @@ unsafe extern "C" fn xmlSchemaValAtomicListNode(
         {
             *cur = 0 as xmlChar;
             cur = cur.offset(1);
-            cur;
             while *cur as std::ffi::c_int == 0x20 as std::ffi::c_int
                 || 0x9 as std::ffi::c_int <= *cur as std::ffi::c_int
                     && *cur as std::ffi::c_int <= 0xa as std::ffi::c_int
@@ -5155,9 +5116,7 @@ unsafe extern "C" fn xmlSchemaValAtomicListNode(
             }
         } else {
             nb_values += 1;
-            nb_values;
             cur = cur.offset(1);
-            cur;
             while *cur as std::ffi::c_int != 0 as std::ffi::c_int
                 && !(*cur as std::ffi::c_int == 0x20 as std::ffi::c_int
                     || 0x9 as std::ffi::c_int <= *cur as std::ffi::c_int
@@ -5165,7 +5124,6 @@ unsafe extern "C" fn xmlSchemaValAtomicListNode(
                     || *cur as std::ffi::c_int == 0xd as std::ffi::c_int)
             {
                 cur = cur.offset(1);
-                cur;
             }
         }
     }
@@ -5177,20 +5135,17 @@ unsafe extern "C" fn xmlSchemaValAtomicListNode(
     cur = val;
     while *cur as std::ffi::c_int == 0 as std::ffi::c_int && cur != endval {
         cur = cur.offset(1);
-        cur;
     }
     while cur != endval {
-        tmp = xmlSchemaValPredefTypeNode(type_0, cur, 0 as *mut xmlSchemaValPtr, node);
+        tmp = xmlSchemaValPredefTypeNode(type_0, cur, NULL as *mut xmlSchemaValPtr, node);
         if tmp != 0 as std::ffi::c_int {
             break;
         }
         while *cur as std::ffi::c_int != 0 as std::ffi::c_int {
             cur = cur.offset(1);
-            cur;
         }
         while *cur as std::ffi::c_int == 0 as std::ffi::c_int && cur != endval {
             cur = cur.offset(1);
-            cur;
         }
     }
     xmlFree.expect("non-null function pointer")(val as *mut std::ffi::c_void);
@@ -5218,7 +5173,6 @@ unsafe extern "C" fn xmlSchemaParseUInt(
     }
     while *cur as std::ffi::c_int == '0' as i32 {
         cur = cur.offset(1);
-        cur;
     }
     tmp = cur;
     while *tmp as std::ffi::c_int != 0 as std::ffi::c_int
@@ -5226,11 +5180,8 @@ unsafe extern "C" fn xmlSchemaParseUInt(
         && *tmp as std::ffi::c_int <= '9' as i32
     {
         i += 1;
-        i;
         tmp = tmp.offset(1);
-        tmp;
         ret += 1;
-        ret;
     }
     if i > 24 as std::ffi::c_int {
         *str = tmp;
@@ -5243,7 +5194,6 @@ unsafe extern "C" fn xmlSchemaParseUInt(
             .wrapping_mul(10 as std::ffi::c_ulong)
             .wrapping_add((*fresh6 as std::ffi::c_int - '0' as i32) as std::ffi::c_ulong);
         i -= 1;
-        i;
     }
     while i > 8 as std::ffi::c_int {
         let fresh7 = cur;
@@ -5252,7 +5202,6 @@ unsafe extern "C" fn xmlSchemaParseUInt(
             .wrapping_mul(10 as std::ffi::c_ulong)
             .wrapping_add((*fresh7 as std::ffi::c_int - '0' as i32) as std::ffi::c_ulong);
         i -= 1;
-        i;
     }
     while i > 0 as std::ffi::c_int {
         let fresh8 = cur;
@@ -5261,7 +5210,6 @@ unsafe extern "C" fn xmlSchemaParseUInt(
             .wrapping_mul(10 as std::ffi::c_ulong)
             .wrapping_add((*fresh8 as std::ffi::c_int - '0' as i32) as std::ffi::c_ulong);
         i -= 1;
-        i;
     }
     *str = cur;
     *llo = lo;
@@ -5283,7 +5231,7 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
 ) -> std::ffi::c_int {
     let mut current_block: u64;
     let mut v: xmlSchemaValPtr = 0 as *mut xmlSchemaVal;
-    let mut norm: *mut xmlChar = 0 as *mut xmlChar;
+    let mut norm: *mut xmlChar = NULL as *mut xmlChar;
     let mut ret: std::ffi::c_int = 0 as std::ffi::c_int;
     if xmlSchemaTypesInitialized == 0 as std::ffi::c_int {
         xmlSchemaInitTypes();
@@ -5295,7 +5243,7 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
         value = b"\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar;
     }
     if !val.is_null() {
-        *val = 0 as xmlSchemaValPtr;
+        *val = NULL as xmlSchemaValPtr;
     }
     if flags == 0 as std::ffi::c_int && !value.is_null() {
         if (*type_0).builtInType != XML_SCHEMAS_STRING as std::ffi::c_int
@@ -5349,7 +5297,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                             break;
                         }
                         cur = cur.offset(1);
-                        cur;
                     }
                 } else if ws as std::ffi::c_uint
                     == XML_SCHEMA_WHITESPACE_COLLAPSE as std::ffi::c_int as std::ffi::c_uint
@@ -5368,14 +5315,12 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                         }
                         if *cur as std::ffi::c_int == 0x20 as std::ffi::c_int {
                             cur = cur.offset(1);
-                            cur;
                             if *cur as std::ffi::c_int == 0x20 as std::ffi::c_int {
                                 current_block = 10031625735863751430;
                                 break;
                             }
                         } else {
                             cur = cur.offset(1);
-                            cur;
                         }
                     }
                 } else {
@@ -5448,7 +5393,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                         break;
                     }
                     cur_0 = cur_0.offset(1);
-                    cur_0;
                 }
             }
             match current_block {
@@ -5487,17 +5431,14 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                         || *cur_1 as std::ffi::c_int == 0xd as std::ffi::c_int
                     {
                         cur_1 = cur_1.offset(1);
-                        cur_1;
                     }
                 }
                 neg = 0 as std::ffi::c_uint;
                 if *cur_1 as std::ffi::c_int == '-' as i32 {
                     neg = 1 as std::ffi::c_uint;
                     cur_1 = cur_1.offset(1);
-                    cur_1;
                 } else if *cur_1 as std::ffi::c_int == '+' as i32 {
                     cur_1 = cur_1.offset(1);
-                    cur_1;
                 }
                 if *cur_1 as std::ffi::c_int == 0 as std::ffi::c_int {
                     current_block = 10031625735863751430;
@@ -5507,7 +5448,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                     hasLeadingZeroes = 0 as std::ffi::c_uint;
                     while *cur_1 as std::ffi::c_int == '0' as i32 {
                         cur_1 = cur_1.offset(1);
-                        cur_1;
                         hasLeadingZeroes = 1 as std::ffi::c_uint;
                     }
                     if *cur_1 as std::ffi::c_int != 0 as std::ffi::c_int {
@@ -5521,7 +5461,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                 cptr = cptr.offset(1);
                                 *fresh10 = *fresh9;
                                 len = len.wrapping_add(1);
-                                len;
                                 if !(len < 24 as std::ffi::c_uint) {
                                     current_block = 9521147444787763968;
                                     break;
@@ -5532,7 +5471,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                     break;
                                 }
                                 cur_1 = cur_1.offset(1);
-                                cur_1;
                                 integ = len;
                                 while *cur_1 as std::ffi::c_int >= '0' as i32
                                     && *cur_1 as std::ffi::c_int <= '9' as i32
@@ -5543,7 +5481,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                     cptr = cptr.offset(1);
                                     *fresh12 = *fresh11;
                                     len = len.wrapping_add(1);
-                                    len;
                                     if !(len < 24 as std::ffi::c_uint) {
                                         break;
                                     }
@@ -5570,7 +5507,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                     || *cur_1 as std::ffi::c_int == 0xd as std::ffi::c_int
                                 {
                                     cur_1 = cur_1.offset(1);
-                                    cur_1;
                                 }
                             }
                             if *cur_1 as std::ffi::c_int != 0 as std::ffi::c_int {
@@ -5588,9 +5524,7 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                                         == '0' as i32
                                                 {
                                                     cptr = cptr.offset(-1);
-                                                    cptr;
                                                     len = len.wrapping_sub(1);
-                                                    len;
                                                 }
                                             }
                                             if len != 0 as std::ffi::c_uint {
@@ -5657,7 +5591,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                     || *cur_2 as std::ffi::c_int == 0xd as std::ffi::c_int
                 {
                     cur_2 = cur_2.offset(1);
-                    cur_2;
                 }
             }
             if *cur_2.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == 'N' as i32
@@ -5701,7 +5634,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                 if *cur_2 as std::ffi::c_int == '-' as i32 {
                     neg_0 = 1 as std::ffi::c_int;
                     cur_2 = cur_2.offset(1);
-                    cur_2;
                 }
                 if *cur_2.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == 'I' as i32
                     && *cur_2.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int == 'N' as i32
@@ -5751,7 +5683,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                 } else {
                     if neg_0 == 0 as std::ffi::c_int && *cur_2 as std::ffi::c_int == '+' as i32 {
                         cur_2 = cur_2.offset(1);
-                        cur_2;
                     }
                     if *cur_2.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int
                         == 0 as std::ffi::c_int
@@ -5766,20 +5697,15 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                             && *cur_2 as std::ffi::c_int <= '9' as i32
                         {
                             cur_2 = cur_2.offset(1);
-                            cur_2;
                             digits_before += 1;
-                            digits_before;
                         }
                         if *cur_2 as std::ffi::c_int == '.' as i32 {
                             cur_2 = cur_2.offset(1);
-                            cur_2;
                             while *cur_2 as std::ffi::c_int >= '0' as i32
                                 && *cur_2 as std::ffi::c_int <= '9' as i32
                             {
                                 cur_2 = cur_2.offset(1);
-                                cur_2;
                                 digits_after += 1;
-                                digits_after;
                             }
                         }
                         if digits_before == 0 as std::ffi::c_int
@@ -5791,18 +5717,15 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                 || *cur_2 as std::ffi::c_int == 'E' as i32
                             {
                                 cur_2 = cur_2.offset(1);
-                                cur_2;
                                 if *cur_2 as std::ffi::c_int == '-' as i32
                                     || *cur_2 as std::ffi::c_int == '+' as i32
                                 {
                                     cur_2 = cur_2.offset(1);
-                                    cur_2;
                                 }
                                 while *cur_2 as std::ffi::c_int >= '0' as i32
                                     && *cur_2 as std::ffi::c_int <= '9' as i32
                                 {
                                     cur_2 = cur_2.offset(1);
-                                    cur_2;
                                 }
                             }
                             if normOnTheFly != 0 {
@@ -5812,7 +5735,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                     || *cur_2 as std::ffi::c_int == 0xd as std::ffi::c_int
                                 {
                                     cur_2 = cur_2.offset(1);
-                                    cur_2;
                                 }
                             }
                             if *cur_2 as std::ffi::c_int != 0 as std::ffi::c_int {
@@ -5872,21 +5794,17 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                     || *cur_3 as std::ffi::c_int == 0xd as std::ffi::c_int
                 {
                     cur_3 = cur_3.offset(1);
-                    cur_3;
                 }
                 if *cur_3 as std::ffi::c_int == '0' as i32 {
                     ret = 0 as std::ffi::c_int;
                     cur_3 = cur_3.offset(1);
-                    cur_3;
                     current_block = 13675415059418534261;
                 } else if *cur_3 as std::ffi::c_int == '1' as i32 {
                     ret = 1 as std::ffi::c_int;
                     cur_3 = cur_3.offset(1);
-                    cur_3;
                     current_block = 13675415059418534261;
                 } else if *cur_3 as std::ffi::c_int == 't' as i32 {
                     cur_3 = cur_3.offset(1);
-                    cur_3;
                     let fresh13 = cur_3;
                     cur_3 = cur_3.offset(1);
                     if *fresh13 as std::ffi::c_int == 'r' as i32
@@ -5908,7 +5826,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                     }
                 } else if *cur_3 as std::ffi::c_int == 'f' as i32 {
                     cur_3 = cur_3.offset(1);
-                    cur_3;
                     let fresh16 = cur_3;
                     cur_3 = cur_3.offset(1);
                     if *fresh16 as std::ffi::c_int == 'a' as i32
@@ -5946,7 +5863,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                 || *cur_3 as std::ffi::c_int == 0xd as std::ffi::c_int
                             {
                                 cur_3 = cur_3.offset(1);
-                                cur_3;
                             }
                             if *cur_3 as std::ffi::c_int != 0 as std::ffi::c_int {
                                 current_block = 10031625735863751430;
@@ -6027,7 +5943,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                     }
                     if *cur_4 as std::ffi::c_int == ' ' as i32 {
                         cur_4 = cur_4.offset(1);
-                        cur_4;
                         if *cur_4 as std::ffi::c_int == 0 as std::ffi::c_int {
                             current_block = 10031625735863751430;
                             break;
@@ -6038,7 +5953,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                         }
                     } else {
                         cur_4 = cur_4.offset(1);
-                        cur_4;
                     }
                 }
             } else {
@@ -6126,7 +6040,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                         || *start as std::ffi::c_int == 0xd as std::ffi::c_int
                     {
                         start = start.offset(1);
-                        start;
                     }
                     end = start;
                     while *end as std::ffi::c_int != 0 as std::ffi::c_int
@@ -6136,7 +6049,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                             || *end as std::ffi::c_int == 0xd as std::ffi::c_int)
                     {
                         end = end.offset(1);
-                        end;
                     }
                     (*v).value.str_0 = xmlStrndup(
                         start,
@@ -6152,8 +6064,8 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
             }
         }
         21 => {
-            let mut uri: *const xmlChar = 0 as *const xmlChar;
-            let mut local: *mut xmlChar = 0 as *mut xmlChar;
+            let mut uri: *const xmlChar = NULL as *const xmlChar;
+            let mut local: *mut xmlChar = NULL as *mut xmlChar;
             ret = xmlValidateQName(value, 1 as std::ffi::c_int);
             if ret != 0 as std::ffi::c_int {
                 current_block = 14870892777103815225;
@@ -6269,7 +6181,7 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                             strip = xmlSchemaStrip(value);
                             if !strip.is_null() {
                                 res = xmlAddID(
-                                    0 as xmlValidCtxtPtr,
+                                    NULL as xmlValidCtxtPtr,
                                     (*node).doc as xmlDocPtr,
                                     strip,
                                     attr,
@@ -6279,7 +6191,7 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                 );
                             } else {
                                 res = xmlAddID(
-                                    0 as xmlValidCtxtPtr,
+                                    NULL as xmlValidCtxtPtr,
                                     (*node).doc as xmlDocPtr,
                                     value,
                                     attr,
@@ -6323,7 +6235,7 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                         strip_0 = xmlSchemaStrip(value);
                         if !strip_0.is_null() {
                             xmlAddRef(
-                                0 as xmlValidCtxtPtr,
+                                NULL as xmlValidCtxtPtr,
                                 (*node).doc as xmlDocPtr,
                                 strip_0,
                                 attr_0,
@@ -6333,7 +6245,7 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                             );
                         } else {
                             xmlAddRef(
-                                0 as xmlValidCtxtPtr,
+                                NULL as xmlValidCtxtPtr,
                                 (*node).doc as xmlDocPtr,
                                 value,
                                 attr_0,
@@ -6428,8 +6340,8 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
             current_block = 14870892777103815225;
         }
         28 => {
-            let mut uri_0: *mut xmlChar = 0 as *mut xmlChar;
-            let mut local_0: *mut xmlChar = 0 as *mut xmlChar;
+            let mut uri_0: *mut xmlChar = NULL as *mut xmlChar;
+            let mut local_0: *mut xmlChar = NULL as *mut xmlChar;
             ret = xmlValidateQName(value, 1 as std::ffi::c_int);
             if ret == 0 as std::ffi::c_int && !node.is_null() {
                 let mut prefix_0: *mut xmlChar = 0 as *mut xmlChar;
@@ -6454,7 +6366,11 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                 ret = 3 as std::ffi::c_int;
             }
             if ret == 0 as std::ffi::c_int {
-                ret = xmlValidateNotationUse(0 as xmlValidCtxtPtr, (*node).doc as xmlDocPtr, value);
+                ret = xmlValidateNotationUse(
+                    NULL as xmlValidCtxtPtr,
+                    (*node).doc as xmlDocPtr,
+                    value,
+                );
                 if ret == 1 as std::ffi::c_int {
                     ret = 0 as std::ffi::c_int;
                 } else {
@@ -6520,7 +6436,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                         *cur_5 = '_' as i32 as xmlChar;
                     }
                     cur_5 = cur_5.offset(1);
-                    cur_5;
                 }
                 uri_1 = xmlParseURI(tmpval as *const std::ffi::c_char);
                 xmlFree.expect("non-null function pointer")(tmpval as *mut std::ffi::c_void);
@@ -6567,7 +6482,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                         || *cur_6 as std::ffi::c_int == 0xd as std::ffi::c_int
                     {
                         cur_6 = cur_6.offset(1);
-                        cur_6;
                     }
                 }
                 start_0 = cur_6;
@@ -6579,9 +6493,7 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                         && *cur_6 as std::ffi::c_int <= 'f' as i32
                 {
                     i += 1;
-                    i;
                     cur_6 = cur_6.offset(1);
-                    cur_6;
                 }
                 if normOnTheFly != 0 {
                     while *cur_6 as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -6590,7 +6502,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                         || *cur_6 as std::ffi::c_int == 0xd as std::ffi::c_int
                     {
                         cur_6 = cur_6.offset(1);
-                        cur_6;
                     }
                 }
                 if *cur_6 as std::ffi::c_int != 0 as std::ffi::c_int {
@@ -6624,7 +6535,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                         as xmlChar;
                                 }
                                 base = base.offset(1);
-                                base;
                             }
                             (*v).value.hex.str_0 = cur_6 as *mut xmlChar;
                             (*v).value.hex.total = total as std::ffi::c_uint;
@@ -6654,10 +6564,8 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                             break;
                         }
                         i_0 += 1;
-                        i_0;
                     }
                     cur_7 = cur_7.offset(1);
-                    cur_7;
                 }
                 loop {
                     if !(*cur_7 != 0) {
@@ -6674,10 +6582,8 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                     }
                     if decc_0 == 64 as std::ffi::c_int {
                         pad += 1;
-                        pad;
                     }
                     cur_7 = cur_7.offset(1);
-                    cur_7;
                 }
                 match current_block {
                     10031625735863751430 => {}
@@ -6699,7 +6605,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                     || decc_1 > 63 as std::ffi::c_int
                                 {
                                     cur_7 = cur_7.offset(-1);
-                                    cur_7;
                                     decc_1 = _xmlSchemaBase64Decode(*cur_7);
                                 }
                                 if decc_1 & !(0x3c as std::ffi::c_int) != 0 {
@@ -6719,7 +6624,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                     || decc_2 > 63 as std::ffi::c_int
                                 {
                                     cur_7 = cur_7.offset(-1);
-                                    cur_7;
                                     decc_2 = _xmlSchemaBase64Decode(*cur_7);
                                 }
                                 if decc_2 & !(0x30 as std::ffi::c_int) != 0 {
@@ -6766,10 +6670,8 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                                 {
                                                     *base_0 = *cur_7;
                                                     base_0 = base_0.offset(1);
-                                                    base_0;
                                                 }
                                                 cur_7 = cur_7.offset(1);
-                                                cur_7;
                                             }
                                             *base_0 = 0 as xmlChar;
                                             (*v).value.base64.total = total_0 as std::ffi::c_uint;
@@ -6802,16 +6704,13 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                         || *cur_8 as std::ffi::c_int == 0xd as std::ffi::c_int
                     {
                         cur_8 = cur_8.offset(1);
-                        cur_8;
                     }
                 }
                 if *cur_8 as std::ffi::c_int == '-' as i32 {
                     sign = 1 as std::ffi::c_int;
                     cur_8 = cur_8.offset(1);
-                    cur_8;
                 } else if *cur_8 as std::ffi::c_int == '+' as i32 {
                     cur_8 = cur_8.offset(1);
-                    cur_8;
                 }
                 ret = xmlSchemaParseUInt(&mut cur_8, &mut lo, &mut mi, &mut hi);
                 if ret < 0 as std::ffi::c_int {
@@ -6824,7 +6723,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                             || *cur_8 as std::ffi::c_int == 0xd as std::ffi::c_int
                         {
                             cur_8 = cur_8.offset(1);
-                            cur_8;
                         }
                     }
                     if *cur_8 as std::ffi::c_int != 0 as std::ffi::c_int {
@@ -6886,7 +6784,6 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                                     if !v.is_null() {
                                         if ret == 0 as std::ffi::c_int {
                                             ret += 1;
-                                            ret;
                                         }
                                         (*v).value.decimal.lo = lo;
                                         (*v).value.decimal.mi = mi;
@@ -6919,10 +6816,8 @@ unsafe extern "C" fn xmlSchemaValAtomicType(
                 if *cur_9 as std::ffi::c_int == '-' as i32 {
                     sign_0 = 1 as std::ffi::c_int;
                     cur_9 = cur_9.offset(1);
-                    cur_9;
                 } else if *cur_9 as std::ffi::c_int == '+' as i32 {
                     cur_9 = cur_9.offset(1);
-                    cur_9;
                 }
                 ret = xmlSchemaParseUInt(&mut cur_9, &mut lo_0, &mut mi_0, &mut hi_0);
                 if ret < 0 as std::ffi::c_int {
@@ -7194,7 +7089,7 @@ pub unsafe extern "C" fn xmlSchemaValidatePredefinedType(
     mut value: *const xmlChar,
     mut val: *mut xmlSchemaValPtr,
 ) -> std::ffi::c_int {
-    return xmlSchemaValPredefTypeNode(type_0, value, val, 0 as xmlNodePtr);
+    return xmlSchemaValPredefTypeNode(type_0, value, val, NULL as xmlNodePtr);
 }
 #[c2rust::src_loc = "3423:1"]
 unsafe extern "C" fn xmlSchemaCompareDecimals(
@@ -7295,7 +7190,6 @@ unsafe extern "C" fn xmlSchemaCompareDecimals(
         mi = mi.wrapping_add(rem1).wrapping_div(10 as std::ffi::c_ulong);
         lo = lo.wrapping_add(rem2).wrapping_div(10 as std::ffi::c_ulong);
         dlen -= 1;
-        dlen;
     }
     if hi > (*swp).value.decimal.hi {
         return order;
@@ -7368,11 +7262,8 @@ unsafe extern "C" fn xmlSchemaCompareDurations(
     }
     mon = (*x).value.dur.mon - (*y).value.dur.mon;
     sec = (*x).value.dur.sec - (*y).value.dur.sec;
-    carry = (sec
-        / (24 as std::ffi::c_int * (60 as std::ffi::c_int * SECS_PER_MIN)) as std::ffi::c_double)
-        as std::ffi::c_long;
-    sec -= carry as std::ffi::c_double
-        * (24 as std::ffi::c_int * (60 as std::ffi::c_int * SECS_PER_MIN)) as std::ffi::c_double;
+    carry = (sec / SECS_PER_DAY as std::ffi::c_double) as std::ffi::c_long;
+    sec -= carry as std::ffi::c_double * SECS_PER_DAY as std::ffi::c_double;
     day = (*x).value.dur.day - (*y).value.dur.day + carry;
     if mon == 0 as std::ffi::c_long {
         if day == 0 as std::ffi::c_long {
@@ -7431,21 +7322,21 @@ unsafe extern "C" fn xmlSchemaCompareDurations(
 unsafe extern "C" fn xmlSchemaDupVal(mut v: xmlSchemaValPtr) -> xmlSchemaValPtr {
     let mut ret: xmlSchemaValPtr = xmlSchemaNewValue((*v).type_0);
     if ret.is_null() {
-        return 0 as xmlSchemaValPtr;
+        return NULL as xmlSchemaValPtr;
     }
     memcpy(
         ret as *mut std::ffi::c_void,
         v as *const std::ffi::c_void,
         ::core::mem::size_of::<xmlSchemaVal>() as size_t,
     );
-    (*ret).next = 0 as *mut _xmlSchemaVal;
+    (*ret).next = NULL as *mut _xmlSchemaVal;
     return ret;
 }
 #[no_mangle]
 #[c2rust::src_loc = "3688:1"]
 pub unsafe extern "C" fn xmlSchemaCopyValue(mut val: xmlSchemaValPtr) -> xmlSchemaValPtr {
-    let mut ret: xmlSchemaValPtr = 0 as xmlSchemaValPtr;
-    let mut prev: xmlSchemaValPtr = 0 as xmlSchemaValPtr;
+    let mut ret: xmlSchemaValPtr = NULL as xmlSchemaValPtr;
+    let mut prev: xmlSchemaValPtr = NULL as xmlSchemaValPtr;
     let mut cur: xmlSchemaValPtr = 0 as *mut xmlSchemaVal;
     while !val.is_null() {
         match (*val).type_0 as std::ffi::c_uint {
@@ -7508,16 +7399,16 @@ unsafe extern "C" fn _xmlSchemaDateAdd(
     let mut d: xmlSchemaValDatePtr = 0 as *mut xmlSchemaValDate;
     let mut u: xmlSchemaValDurationPtr = 0 as *mut xmlSchemaValDuration;
     if dt.is_null() || dur.is_null() {
-        return 0 as xmlSchemaValPtr;
+        return NULL as xmlSchemaValPtr;
     }
     ret = xmlSchemaNewValue((*dt).type_0);
     if ret.is_null() {
-        return 0 as xmlSchemaValPtr;
+        return NULL as xmlSchemaValPtr;
     }
     tmp = xmlSchemaDupVal(dt);
     if tmp.is_null() {
         xmlSchemaFreeValue(ret);
-        return 0 as xmlSchemaValPtr;
+        return NULL as xmlSchemaValPtr;
     }
     r = &mut (*ret).value.date as xmlSchemaValDatePtr;
     d = &mut (*tmp).value.date as xmlSchemaValDatePtr;
@@ -7548,10 +7439,8 @@ unsafe extern "C" fn _xmlSchemaDateAdd(
     if (*r).year == 0 as std::ffi::c_long {
         if (*d).year > 0 as std::ffi::c_long {
             (*r).year -= 1;
-            (*r).year;
         } else {
             (*r).year += 1;
-            (*r).year;
         }
     }
     (*r).set_tzo((*d).tzo() as std::ffi::c_int);
@@ -7630,7 +7519,6 @@ unsafe extern "C" fn _xmlSchemaDateAdd(
                 ) as std::ffi::c_long;
             if tyr == 0 as std::ffi::c_long {
                 tyr -= 1;
-                tyr;
             }
             if tmon < 1 as std::ffi::c_long {
                 tmon = 1 as std::ffi::c_long;
@@ -7693,10 +7581,8 @@ unsafe extern "C" fn _xmlSchemaDateAdd(
         if (*r).year == 0 as std::ffi::c_long {
             if temp < 1 as std::ffi::c_long {
                 (*r).year -= 1;
-                (*r).year;
             } else {
                 (*r).year += 1;
-                (*r).year;
             }
         }
     }
@@ -7735,7 +7621,7 @@ unsafe extern "C" fn xmlSchemaDateNormalize(
     let mut dur: xmlSchemaValPtr = 0 as *mut xmlSchemaVal;
     let mut ret: xmlSchemaValPtr = 0 as *mut xmlSchemaVal;
     if dt.is_null() {
-        return 0 as xmlSchemaValPtr;
+        return NULL as xmlSchemaValPtr;
     }
     if (*dt).type_0 as std::ffi::c_uint != XML_SCHEMAS_TIME as std::ffi::c_int as std::ffi::c_uint
         && (*dt).type_0 as std::ffi::c_uint
@@ -7748,12 +7634,12 @@ unsafe extern "C" fn xmlSchemaDateNormalize(
     }
     dur = xmlSchemaNewValue(XML_SCHEMAS_DURATION);
     if dur.is_null() {
-        return 0 as xmlSchemaValPtr;
+        return NULL as xmlSchemaValPtr;
     }
     (*dur).value.date.sec -= offset;
     ret = _xmlSchemaDateAdd(dt, dur);
     if ret.is_null() {
-        return 0 as xmlSchemaValPtr;
+        return NULL as xmlSchemaValPtr;
     }
     xmlSchemaFreeValue(dur);
     return ret;
@@ -7821,8 +7707,7 @@ unsafe extern "C" fn xmlSchemaCompareDates(
             p1d = _xmlSchemaDateCastYMToDays(p1) + ((*p1).value.date).day() as std::ffi::c_long;
             q1 = xmlSchemaDateNormalize(
                 y,
-                (14 as std::ffi::c_int * (60 as std::ffi::c_int * SECS_PER_MIN))
-                    as std::ffi::c_double,
+                (14 as std::ffi::c_int * SECS_PER_HOUR) as std::ffi::c_double,
             );
             q1d = _xmlSchemaDateCastYMToDays(q1) + ((*q1).value.date).day() as std::ffi::c_long;
             if p1d < q1d {
@@ -7831,14 +7716,12 @@ unsafe extern "C" fn xmlSchemaCompareDates(
                 return -(1 as std::ffi::c_int);
             } else if p1d == q1d {
                 let mut sec: std::ffi::c_double = 0.;
-                sec = (((*p1).value.date).hour() as std::ffi::c_int
-                    * (60 as std::ffi::c_int * SECS_PER_MIN)
+                sec = (((*p1).value.date).hour() as std::ffi::c_int * SECS_PER_HOUR
                     + ((*p1).value.date).min() as std::ffi::c_int * SECS_PER_MIN
                     + ((*p1).value.date).tzo() * SECS_PER_MIN)
                     as std::ffi::c_double
                     + (*p1).value.date.sec
-                    - ((((*q1).value.date).hour() as std::ffi::c_int
-                        * (60 as std::ffi::c_int * SECS_PER_MIN)
+                    - ((((*q1).value.date).hour() as std::ffi::c_int * SECS_PER_HOUR
                         + ((*q1).value.date).min() as std::ffi::c_int * SECS_PER_MIN
                         + ((*q1).value.date).tzo() * SECS_PER_MIN)
                         as std::ffi::c_double
@@ -7851,22 +7734,19 @@ unsafe extern "C" fn xmlSchemaCompareDates(
                     let mut ret: std::ffi::c_int = 0 as std::ffi::c_int;
                     q2 = xmlSchemaDateNormalize(
                         y,
-                        -(14 as std::ffi::c_int * (60 as std::ffi::c_int * SECS_PER_MIN))
-                            as std::ffi::c_double,
+                        -(14 as std::ffi::c_int * SECS_PER_HOUR) as std::ffi::c_double,
                     );
                     q2d = _xmlSchemaDateCastYMToDays(q2)
                         + ((*q2).value.date).day() as std::ffi::c_long;
                     if p1d > q2d {
                         ret = 1 as std::ffi::c_int;
                     } else if p1d == q2d {
-                        sec = (((*p1).value.date).hour() as std::ffi::c_int
-                            * (60 as std::ffi::c_int * SECS_PER_MIN)
+                        sec = (((*p1).value.date).hour() as std::ffi::c_int * SECS_PER_HOUR
                             + ((*p1).value.date).min() as std::ffi::c_int * SECS_PER_MIN
                             + ((*p1).value.date).tzo() * SECS_PER_MIN)
                             as std::ffi::c_double
                             + (*p1).value.date.sec
-                            - ((((*q2).value.date).hour() as std::ffi::c_int
-                                * (60 as std::ffi::c_int * SECS_PER_MIN)
+                            - ((((*q2).value.date).hour() as std::ffi::c_int * SECS_PER_HOUR
                                 + ((*q2).value.date).min() as std::ffi::c_int * SECS_PER_MIN
                                 + ((*q2).value.date).tzo() * SECS_PER_MIN)
                                 as std::ffi::c_double
@@ -7894,7 +7774,7 @@ unsafe extern "C" fn xmlSchemaCompareDates(
         q1d = _xmlSchemaDateCastYMToDays(q1) + ((*q1).value.date).day() as std::ffi::c_long;
         p1 = xmlSchemaDateNormalize(
             x,
-            -(14 as std::ffi::c_int * (60 as std::ffi::c_int * SECS_PER_MIN)) as std::ffi::c_double,
+            -(14 as std::ffi::c_int * SECS_PER_HOUR) as std::ffi::c_double,
         );
         p1d = _xmlSchemaDateCastYMToDays(p1) + ((*p1).value.date).day() as std::ffi::c_long;
         if p1d < q1d {
@@ -7903,14 +7783,12 @@ unsafe extern "C" fn xmlSchemaCompareDates(
             return -(1 as std::ffi::c_int);
         } else if p1d == q1d {
             let mut sec_0: std::ffi::c_double = 0.;
-            sec_0 = (((*p1).value.date).hour() as std::ffi::c_int
-                * (60 as std::ffi::c_int * SECS_PER_MIN)
+            sec_0 = (((*p1).value.date).hour() as std::ffi::c_int * SECS_PER_HOUR
                 + ((*p1).value.date).min() as std::ffi::c_int * SECS_PER_MIN
                 + ((*p1).value.date).tzo() * SECS_PER_MIN)
                 as std::ffi::c_double
                 + (*p1).value.date.sec
-                - ((((*q1).value.date).hour() as std::ffi::c_int
-                    * (60 as std::ffi::c_int * SECS_PER_MIN)
+                - ((((*q1).value.date).hour() as std::ffi::c_int * SECS_PER_HOUR
                     + ((*q1).value.date).min() as std::ffi::c_int * SECS_PER_MIN
                     + ((*q1).value.date).tzo() * SECS_PER_MIN)
                     as std::ffi::c_double
@@ -7923,21 +7801,18 @@ unsafe extern "C" fn xmlSchemaCompareDates(
                 let mut ret_0: std::ffi::c_int = 0 as std::ffi::c_int;
                 p2 = xmlSchemaDateNormalize(
                     x,
-                    (14 as std::ffi::c_int * (60 as std::ffi::c_int * SECS_PER_MIN))
-                        as std::ffi::c_double,
+                    (14 as std::ffi::c_int * SECS_PER_HOUR) as std::ffi::c_double,
                 );
                 p2d = _xmlSchemaDateCastYMToDays(p2) + ((*p2).value.date).day() as std::ffi::c_long;
                 if p2d > q1d {
                     ret_0 = 1 as std::ffi::c_int;
                 } else if p2d == q1d {
-                    sec_0 = (((*p2).value.date).hour() as std::ffi::c_int
-                        * (60 as std::ffi::c_int * SECS_PER_MIN)
+                    sec_0 = (((*p2).value.date).hour() as std::ffi::c_int * SECS_PER_HOUR
                         + ((*p2).value.date).min() as std::ffi::c_int * SECS_PER_MIN
                         + ((*p2).value.date).tzo() * SECS_PER_MIN)
                         as std::ffi::c_double
                         + (*p2).value.date.sec
-                        - ((((*q1).value.date).hour() as std::ffi::c_int
-                            * (60 as std::ffi::c_int * SECS_PER_MIN)
+                        - ((((*q1).value.date).hour() as std::ffi::c_int * SECS_PER_HOUR
                             + ((*q1).value.date).min() as std::ffi::c_int * SECS_PER_MIN
                             + ((*q1).value.date).tzo() * SECS_PER_MIN)
                             as std::ffi::c_double
@@ -7972,14 +7847,12 @@ unsafe extern "C" fn xmlSchemaCompareDates(
             ret_1 = 1 as std::ffi::c_int;
         } else {
             let mut sec_1: std::ffi::c_double = 0.;
-            sec_1 = (((*p1).value.date).hour() as std::ffi::c_int
-                * (60 as std::ffi::c_int * SECS_PER_MIN)
+            sec_1 = (((*p1).value.date).hour() as std::ffi::c_int * SECS_PER_HOUR
                 + ((*p1).value.date).min() as std::ffi::c_int * SECS_PER_MIN
                 + ((*p1).value.date).tzo() * SECS_PER_MIN)
                 as std::ffi::c_double
                 + (*p1).value.date.sec
-                - ((((*q1).value.date).hour() as std::ffi::c_int
-                    * (60 as std::ffi::c_int * SECS_PER_MIN)
+                - ((((*q1).value.date).hour() as std::ffi::c_int * SECS_PER_HOUR
                     + ((*q1).value.date).min() as std::ffi::c_int * SECS_PER_MIN
                     + ((*q1).value.date).tzo() * SECS_PER_MIN)
                     as std::ffi::c_double
@@ -8159,9 +8032,7 @@ unsafe extern "C" fn xmlSchemaComparePreserveReplaceStrings(
             }
         }
         x = x.offset(1);
-        x;
         y = y.offset(1);
-        y;
     }
     if *x as std::ffi::c_int != 0 as std::ffi::c_int {
         if invert != 0 {
@@ -8192,7 +8063,6 @@ unsafe extern "C" fn xmlSchemaComparePreserveCollapseStrings(
         || *y as std::ffi::c_int == 0xd as std::ffi::c_int
     {
         y = y.offset(1);
-        y;
     }
     while *x as std::ffi::c_int != 0 as std::ffi::c_int
         && *y as std::ffi::c_int != 0 as std::ffi::c_int
@@ -8216,16 +8086,13 @@ unsafe extern "C" fn xmlSchemaComparePreserveCollapseStrings(
                 }
             }
             x = x.offset(1);
-            x;
             y = y.offset(1);
-            y;
             while *y as std::ffi::c_int == 0x20 as std::ffi::c_int
                 || 0x9 as std::ffi::c_int <= *y as std::ffi::c_int
                     && *y as std::ffi::c_int <= 0xa as std::ffi::c_int
                 || *y as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 y = y.offset(1);
-                y;
             }
         } else {
             let fresh21 = x;
@@ -8263,7 +8130,6 @@ unsafe extern "C" fn xmlSchemaComparePreserveCollapseStrings(
             || *y as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             y = y.offset(1);
-            y;
         }
         if *y as std::ffi::c_int != 0 as std::ffi::c_int {
             if invert != 0 {
@@ -8288,7 +8154,6 @@ unsafe extern "C" fn xmlSchemaCompareReplaceCollapseStrings(
         || *y as std::ffi::c_int == 0xd as std::ffi::c_int
     {
         y = y.offset(1);
-        y;
     }
     while *x as std::ffi::c_int != 0 as std::ffi::c_int
         && *y as std::ffi::c_int != 0 as std::ffi::c_int
@@ -8316,16 +8181,13 @@ unsafe extern "C" fn xmlSchemaCompareReplaceCollapseStrings(
                 }
             }
             x = x.offset(1);
-            x;
             y = y.offset(1);
-            y;
             while *y as std::ffi::c_int == 0x20 as std::ffi::c_int
                 || 0x9 as std::ffi::c_int <= *y as std::ffi::c_int
                     && *y as std::ffi::c_int <= 0xa as std::ffi::c_int
                 || *y as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 y = y.offset(1);
-                y;
             }
         } else {
             if *x as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -8372,7 +8234,6 @@ unsafe extern "C" fn xmlSchemaCompareReplaceCollapseStrings(
             || *y as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             y = y.offset(1);
-            y;
         }
         if *y as std::ffi::c_int != 0 as std::ffi::c_int {
             if invert != 0 {
@@ -8430,9 +8291,7 @@ unsafe extern "C" fn xmlSchemaCompareReplacedStrings(
             }
         }
         x = x.offset(1);
-        x;
         y = y.offset(1);
-        y;
     }
     if *x as std::ffi::c_int != 0 as std::ffi::c_int {
         return 1 as std::ffi::c_int;
@@ -8454,7 +8313,6 @@ unsafe extern "C" fn xmlSchemaCompareNormStrings(
         || *x as std::ffi::c_int == 0xd as std::ffi::c_int
     {
         x = x.offset(1);
-        x;
     }
     while *y as std::ffi::c_int == 0x20 as std::ffi::c_int
         || 0x9 as std::ffi::c_int <= *y as std::ffi::c_int
@@ -8462,7 +8320,6 @@ unsafe extern "C" fn xmlSchemaCompareNormStrings(
         || *y as std::ffi::c_int == 0xd as std::ffi::c_int
     {
         y = y.offset(1);
-        y;
     }
     while *x as std::ffi::c_int != 0 as std::ffi::c_int
         && *y as std::ffi::c_int != 0 as std::ffi::c_int
@@ -8486,7 +8343,6 @@ unsafe extern "C" fn xmlSchemaCompareNormStrings(
                 || *x as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 x = x.offset(1);
-                x;
             }
             while *y as std::ffi::c_int == 0x20 as std::ffi::c_int
                 || 0x9 as std::ffi::c_int <= *y as std::ffi::c_int
@@ -8494,7 +8350,6 @@ unsafe extern "C" fn xmlSchemaCompareNormStrings(
                 || *y as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 y = y.offset(1);
-                y;
             }
         } else {
             let fresh25 = x;
@@ -8517,7 +8372,6 @@ unsafe extern "C" fn xmlSchemaCompareNormStrings(
             || *x as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             x = x.offset(1);
-            x;
         }
         if *x as std::ffi::c_int != 0 as std::ffi::c_int {
             return 1 as std::ffi::c_int;
@@ -8530,7 +8384,6 @@ unsafe extern "C" fn xmlSchemaCompareNormStrings(
             || *y as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             y = y.offset(1);
-            y;
         }
         if *y as std::ffi::c_int != 0 as std::ffi::c_int {
             return -(1 as std::ffi::c_int);
@@ -8971,11 +8824,11 @@ pub unsafe extern "C" fn xmlSchemaCompareValues(
     return xmlSchemaCompareValuesInternal(
         (*x).type_0,
         x,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
         xws,
         (*y).type_0,
         y,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
         yws,
     );
 }
@@ -8993,11 +8846,11 @@ pub unsafe extern "C" fn xmlSchemaCompareValuesWhtsp(
     return xmlSchemaCompareValuesInternal(
         (*x).type_0,
         x,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
         xws,
         (*y).type_0,
         y,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
         yws,
     );
 }
@@ -9028,7 +8881,6 @@ unsafe extern "C" fn xmlSchemaNormLen(mut value: *const xmlChar) -> std::ffi::c_
         || *utf as std::ffi::c_int == 0xd as std::ffi::c_int
     {
         utf = utf.offset(1);
-        utf;
     }
     while *utf as std::ffi::c_int != 0 as std::ffi::c_int {
         if *utf.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int & 0x80 as std::ffi::c_int
@@ -9081,17 +8933,14 @@ unsafe extern "C" fn xmlSchemaNormLen(mut value: *const xmlChar) -> std::ffi::c_
                 || *utf as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 utf = utf.offset(1);
-                utf;
             }
             if *utf as std::ffi::c_int == 0 as std::ffi::c_int {
                 break;
             }
         } else {
             utf = utf.offset(1);
-            utf;
         }
         ret += 1;
-        ret;
     }
     return ret;
 }
@@ -9144,7 +8993,12 @@ pub unsafe extern "C" fn xmlSchemaValidateListSimpleTypeFacet(
             return XML_SCHEMAV_CVC_MAXLENGTH_VALID as std::ffi::c_int;
         }
     } else {
-        return xmlSchemaValidateFacet(0 as xmlSchemaTypePtr, facet, value, 0 as xmlSchemaValPtr);
+        return xmlSchemaValidateFacet(
+            NULL as xmlSchemaTypePtr,
+            facet,
+            value,
+            NULL as xmlSchemaValPtr,
+        );
     }
     return 0 as std::ffi::c_int;
 }
@@ -9617,7 +9471,7 @@ pub unsafe extern "C" fn xmlSchemaGetCanonValue(
     if retValue.is_null() || val.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    *retValue = 0 as *const xmlChar;
+    *retValue = NULL as *const xmlChar;
     match (*val).type_0 as std::ffi::c_uint {
         1 => {
             if ((*val).value.str_0).is_null() {
@@ -9671,18 +9525,16 @@ pub unsafe extern "C" fn xmlSchemaGetCanonValue(
             } else {
                 let mut dec: xmlSchemaValDecimal = (*val).value.decimal;
                 let mut bufsize: std::ffi::c_int = 0;
-                let mut buf: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+                let mut buf: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
                 let mut offs: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
                 bufsize = dec.total() as std::ffi::c_int + 2 as std::ffi::c_int;
                 if dec.sign() != 0 {
                     bufsize += 1;
-                    bufsize;
                 }
                 if dec.frac() as std::ffi::c_int == 0 as std::ffi::c_int
                     || dec.frac() as std::ffi::c_int == dec.total() as std::ffi::c_int
                 {
                     bufsize += 1;
-                    bufsize;
                 }
                 buf = xmlMalloc.expect("non-null function pointer")(bufsize as size_t)
                     as *mut std::ffi::c_char;
@@ -9747,7 +9599,6 @@ pub unsafe extern "C" fn xmlSchemaGetCanonValue(
                         let mut i: std::ffi::c_uint = 0 as std::ffi::c_uint;
                         while *offs.offset(i as isize) as std::ffi::c_int != 0 as std::ffi::c_int {
                             i = i.wrapping_add(1);
-                            i;
                         }
                         if i < dec.total() {
                             memmove(
@@ -9792,7 +9643,6 @@ pub unsafe extern "C" fn xmlSchemaGetCanonValue(
                     dec_0.total() as std::ffi::c_int + 1 as std::ffi::c_int;
                 if dec_0.sign() != 0 {
                     bufsize_0 += 1;
-                    bufsize_0;
                 }
                 *retValue = xmlMalloc.expect("non-null function pointer")(bufsize_0 as size_t)
                     as *const xmlChar;
@@ -10138,7 +9988,7 @@ pub unsafe extern "C" fn xmlSchemaGetCanonValueWhtsp(
     {
         return -(1 as std::ffi::c_int);
     }
-    *retValue = 0 as *const xmlChar;
+    *retValue = NULL as *const xmlChar;
     match (*val).type_0 as std::ffi::c_uint {
         1 => {
             if ((*val).value.str_0).is_null() {

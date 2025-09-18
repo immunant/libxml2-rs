@@ -325,6 +325,12 @@ pub mod tree_h {
     pub type xmlDoc = _xmlDoc;
     #[c2rust::src_loc = "388:1"]
     pub type xmlNsPtr = *mut xmlNs;
+    #[c2rust::src_loc = "140:9"]
+    pub const XML_XML_NAMESPACE: [std::ffi::c_char; 37] = unsafe {
+        *::core::mem::transmute::<&[u8; 37], &[std::ffi::c_char; 37]>(
+            b"http://www.w3.org/XML/1998/namespace\0",
+        )
+    };
     use super::dict_h::_xmlDict;
     use super::xmlstring_h::xmlChar;
     extern "C" {
@@ -2279,6 +2285,12 @@ pub mod xpath_h {
     pub const XPATH_NUMBER_ERROR: C2RustUnnamed_1 = 1;
     #[c2rust::src_loc = "49:5"]
     pub const XPATH_EXPRESSION_OK: C2RustUnnamed_1 = 0;
+    #[c2rust::src_loc = "265:9"]
+    pub const XML_XPATH_CHECKNS: std::ffi::c_int =
+        unsafe { (1 as std::ffi::c_int) << 0 as std::ffi::c_int };
+    #[c2rust::src_loc = "271:9"]
+    pub const XML_XPATH_NOVAR: std::ffi::c_int =
+        unsafe { (1 as std::ffi::c_int) << 1 as std::ffi::c_int };
     use super::_xmlXPathCompExpr;
     use super::dict_h::xmlDictPtr;
     use super::hash_h::xmlHashTablePtr;
@@ -2415,6 +2427,9 @@ pub mod timsort_h {
         pub alloc: size_t,
         pub storage: *mut xmlNodePtr,
     }
+    #[c2rust::src_loc = "78:9"]
+    pub const CLZ: unsafe extern "C" fn(std::ffi::c_ulonglong) -> std::ffi::c_int =
+        unsafe { __builtin_clzll };
     #[inline]
     #[c2rust::src_loc = "129:1"]
     pub unsafe extern "C" fn compute_minrun(size: uint64_t) -> std::ffi::c_int {
@@ -2497,13 +2512,11 @@ pub mod timsort_h {
                         break;
                     }
                     j = j.wrapping_sub(1);
-                    j;
                 }
                 let ref mut fresh1 = *dst.offset(location as isize);
                 *fresh1 = x;
             }
             i = i.wrapping_add(1);
-            i;
         }
     }
     #[no_mangle]
@@ -2534,9 +2547,7 @@ pub mod timsort_h {
             let ref mut fresh3 = *dst.offset(end as isize);
             *fresh3 = __SORT_SWAP_t;
             start = start.wrapping_add(1);
-            start;
             end = end.wrapping_sub(1);
-            end;
         }
     }
     #[c2rust::src_loc = "270:1"]
@@ -2579,7 +2590,6 @@ pub mod timsort_h {
                     break;
                 }
                 curr = curr.wrapping_add(1);
-                curr;
             }
             return curr.wrapping_sub(start);
         } else {
@@ -2592,7 +2602,6 @@ pub mod timsort_h {
                     break;
                 }
                 curr = curr.wrapping_add(1);
-                curr;
             }
             libxml_domnode_reverse_elements(dst, start, curr.wrapping_sub(1 as size_t));
             return curr.wrapping_sub(start);
@@ -2640,7 +2649,7 @@ pub mod timsort_h {
                     stderr,
                     b"Error allocating temporary storage for tim sort: need %lu bytes\0"
                         as *const u8 as *const std::ffi::c_char,
-                    (::core::mem::size_of::<xmlNodePtr>() as size_t).wrapping_mul(new_size)
+                    (::core::mem::size_of::<xmlNodePtr>() as usize).wrapping_mul(new_size as usize)
                         as std::ffi::c_ulong,
                 );
                 exit(1 as std::ffi::c_int);
@@ -2699,7 +2708,6 @@ pub mod timsort_h {
                     *fresh11 = *storage.offset(fresh10 as isize);
                 }
                 k = k.wrapping_add(1);
-                k;
             }
         } else {
             memcpy(
@@ -2713,7 +2721,6 @@ pub mod timsort_h {
             k = curr.wrapping_add(A).wrapping_add(B);
             while k > curr {
                 k = k.wrapping_sub(1);
-                k;
                 if i > 0 as size_t && j > curr {
                     if wrap_cmp(
                         *dst.offset(j.wrapping_sub(1 as size_t) as isize),
@@ -2768,7 +2775,6 @@ pub mod timsort_h {
                 *fresh15 =
                     (*fresh15).wrapping_add((*stack.offset(1 as std::ffi::c_int as isize)).length);
                 stack_curr -= 1;
-                stack_curr;
                 break;
             } else if stack_curr == 2 as std::ffi::c_int
                 && (*stack.offset(0 as std::ffi::c_int as isize)).length
@@ -2779,7 +2785,6 @@ pub mod timsort_h {
                 *fresh16 =
                     (*fresh16).wrapping_add((*stack.offset(1 as std::ffi::c_int as isize)).length);
                 stack_curr -= 1;
-                stack_curr;
                 break;
             } else {
                 if stack_curr == 2 as std::ffi::c_int {
@@ -2814,7 +2819,6 @@ pub mod timsort_h {
                     *stack.offset((stack_curr - 2 as std::ffi::c_int) as isize) =
                         *stack.offset((stack_curr - 1 as std::ffi::c_int) as isize);
                     stack_curr -= 1;
-                    stack_curr;
                 } else {
                     libxml_domnode_tim_sort_merge(dst, stack, stack_curr, store);
                     let ref mut fresh18 =
@@ -2823,7 +2827,6 @@ pub mod timsort_h {
                         (*stack.offset((stack_curr - 1 as std::ffi::c_int) as isize)).length,
                     );
                     stack_curr -= 1;
-                    stack_curr;
                 }
             }
         }
@@ -2852,7 +2855,6 @@ pub mod timsort_h {
         (*run_stack.offset(*stack_curr as isize)).start = *curr;
         (*run_stack.offset(*stack_curr as isize)).length = len;
         *stack_curr = (*stack_curr).wrapping_add(1);
-        *stack_curr;
         *curr = (*curr).wrapping_add(len);
         if *curr == size {
             while *stack_curr > 1 as size_t {
@@ -2868,11 +2870,10 @@ pub mod timsort_h {
                     (*run_stack.offset((*stack_curr).wrapping_sub(1 as size_t) as isize)).length,
                 );
                 *stack_curr = (*stack_curr).wrapping_sub(1);
-                *stack_curr;
             }
             if !((*store).storage).is_null() {
                 free((*store).storage as *mut std::ffi::c_void);
-                (*store).storage = 0 as *mut xmlNodePtr;
+                (*store).storage = NULL as *mut xmlNodePtr;
             }
             return 0 as std::ffi::c_int;
         }
@@ -2903,7 +2904,7 @@ pub mod timsort_h {
         minrun = compute_minrun(size as uint64_t) as size_t;
         store = &mut _store;
         (*store).alloc = 0 as size_t;
-        (*store).storage = 0 as *mut xmlNodePtr;
+        (*store).storage = NULL as *mut xmlNodePtr;
         if PUSH_NEXT(
             dst,
             size,
@@ -2965,6 +2966,7 @@ pub mod timsort_h {
             }
         }
     }
+    use super::__stddef_null_h::NULL;
     use super::__stddef_size_t_h::size_t;
     use super::stdint_uintn_h::uint64_t;
     use super::stdio_h::{fprintf, stderr};
@@ -3150,8 +3152,10 @@ pub mod globals_h {
 }
 #[c2rust::header_src = "/mnt/ssd1/ahomescu/development/immunant/c2rust-testsuite/tests/libxml2/repo/include/libxml/parserInternals.h:50"]
 pub mod parserInternals_h {
+    #[c2rust::src_loc = "53:9"]
+    pub const XML_MAX_NAME_LENGTH: std::ffi::c_int = unsafe { 50000 as std::ffi::c_int };
     #[c2rust::src_loc = "81:9"]
-    pub const XML_MAX_NAMELEN: std::ffi::c_int = 100 as std::ffi::c_int;
+    pub const XML_MAX_NAMELEN: std::ffi::c_int = unsafe { 100 as std::ffi::c_int };
     use super::xmlstring_h::xmlChar;
     extern "C" {
         #[c2rust::src_loc = "567:11"]
@@ -3193,17 +3197,33 @@ pub mod buf_h {
         ) -> std::ffi::c_int;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/limits.h:25"]
+pub mod limits_h {
+    #[c2rust::src_loc = "50:9"]
+    pub const INT_MAX: std::ffi::c_int = unsafe { 2147483647 as std::ffi::c_int };
+    #[c2rust::src_loc = "55:9"]
+    pub const INT_MIN: std::ffi::c_int = unsafe { -__INT_MAX__ - 1 as std::ffi::c_int };
+    use super::internal::__INT_MAX__;
+}
 #[c2rust::header_src = "/usr/lib/clang/20/include/float.h:36"]
 pub mod float_h {
     #[c2rust::src_loc = "124:9"]
-    pub const DBL_DIG: std::ffi::c_int = __DBL_DIG__;
+    pub const DBL_DIG: std::ffi::c_int = unsafe { __DBL_DIG__ };
     use super::internal::__DBL_DIG__;
+}
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:45"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
 }
 #[c2rust::header_src = "internal:0"]
 pub mod internal {
+    #[c2rust::src_loc = "60:9"]
+    pub const __INT_MAX__: std::ffi::c_int = unsafe { 2147483647 as std::ffi::c_int };
     #[c2rust::src_loc = "159:9"]
-    pub const __DBL_DIG__: std::ffi::c_int = 15 as std::ffi::c_int;
+    pub const __DBL_DIG__: std::ffi::c_int = unsafe { 15 as std::ffi::c_int };
 }
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 use self::buf_h::{xmlBufAdd, xmlBufCreate, xmlBufFree};
 pub use self::chvalid_h::{
@@ -3216,14 +3236,10 @@ pub use self::float_h::DBL_DIG;
 use self::globals_h::{
     __xmlGenericError, __xmlGenericErrorContext, xmlFree, xmlMalloc, xmlMallocAtomic, xmlRealloc,
 };
-pub use self::hash_h::{
-    _xmlHashTable, xmlHashAddEntry, xmlHashAddEntry2, xmlHashCreate, xmlHashDeallocator,
-    xmlHashDefaultDeallocator, xmlHashFree, xmlHashLookup, xmlHashLookup2, xmlHashRemoveEntry,
-    xmlHashRemoveEntry2, xmlHashTable, xmlHashTablePtr, xmlHashUpdateEntry, xmlHashUpdateEntry2,
-};
-pub use self::internal::__DBL_DIG__;
+pub use self::internal::{__DBL_DIG__, __INT_MAX__};
+pub use self::limits_h::{INT_MAX, INT_MIN};
 use self::mathcalls_h::{ceil, fabs, floor, fmod, log10, pow};
-pub use self::parserInternals_h::{xmlCopyChar, XML_MAX_NAMELEN};
+pub use self::parserInternals_h::{xmlCopyChar, XML_MAX_NAMELEN, XML_MAX_NAME_LENGTH};
 pub use self::pattern_h::{
     xmlFreeStreamCtxt, xmlPattern, xmlPatternFromRoot, xmlPatternGetStreamCtxt, xmlPatternMaxDepth,
     xmlPatternMinDepth, xmlPatternPtr, xmlPatternStreamable, xmlStreamCtxt, xmlStreamCtxtPtr,
@@ -3241,10 +3257,61 @@ pub use self::timsort_h::{
     libxml_domnode_binary_insertion_sort_start, libxml_domnode_check_invariant,
     libxml_domnode_count_run, libxml_domnode_reverse_elements, libxml_domnode_tim_sort,
     libxml_domnode_tim_sort_collapse, libxml_domnode_tim_sort_merge,
-    libxml_domnode_tim_sort_resize, PUSH_NEXT, TEMP_STORAGE_T, TIM_SORT_RUN_T,
+    libxml_domnode_tim_sort_resize, CLZ, PUSH_NEXT, TEMP_STORAGE_T, TIM_SORT_RUN_T,
 };
 pub use self::types_h::{__int32_t, __off64_t, __off_t, __uint64_t};
 use self::valid_h::xmlGetID;
+pub use self::xmlstring_h::{
+    xmlChar, xmlStrEqual, xmlStrPrintf, xmlStrcat, xmlStrchr, xmlStrdup, xmlStrlen, xmlStrncmp,
+    xmlStrndup, xmlStrstr, xmlUTF8Strlen, xmlUTF8Strloc, xmlUTF8Strpos, xmlUTF8Strsize,
+    xmlUTF8Strsub,
+};
+pub use self::xpath_h::{
+    C2RustUnnamed_1, _xmlNodeSet, _xmlXPathAxis, _xmlXPathContext, _xmlXPathObject,
+    _xmlXPathParserContext, _xmlXPathType, xmlNodeSet, xmlNodeSetPtr, xmlXPathAxis,
+    xmlXPathAxisFunc, xmlXPathAxisPtr, xmlXPathCompExpr, xmlXPathCompExprPtr, xmlXPathContext,
+    xmlXPathContextPtr, xmlXPathConvertFunc, xmlXPathFuncLookupFunc, xmlXPathFunction,
+    xmlXPathObject, xmlXPathObjectPtr, xmlXPathObjectType, xmlXPathParserContext,
+    xmlXPathParserContextPtr, xmlXPathType, xmlXPathTypePtr, xmlXPathVariableLookupFunc,
+    XML_XPATH_CHECKNS, XML_XPATH_NOVAR, XPATH_BOOLEAN, XPATH_ENCODING_ERROR, XPATH_EXPRESSION_OK,
+    XPATH_EXPR_ERROR, XPATH_FORBID_VARIABLE_ERROR, XPATH_INVALID_ARITY, XPATH_INVALID_CHAR_ERROR,
+    XPATH_INVALID_CTXT, XPATH_INVALID_CTXT_POSITION, XPATH_INVALID_CTXT_SIZE,
+    XPATH_INVALID_OPERAND, XPATH_INVALID_PREDICATE_ERROR, XPATH_INVALID_TYPE, XPATH_LOCATIONSET,
+    XPATH_MEMORY_ERROR, XPATH_NODESET, XPATH_NUMBER, XPATH_NUMBER_ERROR, XPATH_OP_LIMIT_EXCEEDED,
+    XPATH_POINT, XPATH_RANGE, XPATH_RECURSION_LIMIT_EXCEEDED, XPATH_STACK_ERROR,
+    XPATH_START_LITERAL_ERROR, XPATH_STRING, XPATH_UNCLOSED_ERROR, XPATH_UNDEFINED,
+    XPATH_UNDEF_PREFIX_ERROR, XPATH_UNDEF_VARIABLE_ERROR, XPATH_UNFINISHED_LITERAL_ERROR,
+    XPATH_UNKNOWN_FUNC_ERROR, XPATH_USERS, XPATH_VARIABLE_REF_ERROR, XPATH_XSLT_TREE,
+    XPTR_RESOURCE_ERROR, XPTR_SUB_RESOURCE_ERROR, XPTR_SYNTAX_ERROR,
+};
+pub use self::xpointer_h::{
+    _xmlLocationSet, xmlLocationSet, xmlLocationSetPtr, xmlXPtrFreeLocationSet,
+    xmlXPtrLocationSetAdd, xmlXPtrLocationSetCreate, xmlXPtrLocationSetMerge, xmlXPtrNewRange,
+    xmlXPtrNewRangeNodeObject, xmlXPtrWrapLocationSet,
+};
+pub use self::FILE_h::FILE;
+pub use self::__stddef_ptrdiff_t_h::ptrdiff_t;
+pub use self::dict_h::{
+    _xmlDict, xmlDict, xmlDictFree, xmlDictLookup, xmlDictPtr, xmlDictReference,
+};
+pub use self::hash_h::{
+    _xmlHashTable, xmlHashAddEntry, xmlHashAddEntry2, xmlHashCreate, xmlHashDeallocator,
+    xmlHashDefaultDeallocator, xmlHashFree, xmlHashLookup, xmlHashLookup2, xmlHashRemoveEntry,
+    xmlHashRemoveEntry2, xmlHashTable, xmlHashTablePtr, xmlHashUpdateEntry, xmlHashUpdateEntry2,
+};
+pub use self::tree_h::{
+    _xmlAttr, _xmlBuf, _xmlDoc, _xmlDtd, _xmlNode, _xmlNs, xmlAttr, xmlAttrPtr, xmlAttributeType,
+    xmlBuf, xmlBufContent, xmlBufPtr, xmlBuildQName, xmlDoc, xmlDocGetRootElement, xmlDocPtr,
+    xmlElementType, xmlFreeNodeList, xmlGetNsList, xmlNode, xmlNodeGetContent, xmlNodeGetLang,
+    xmlNodePtr, xmlNs, xmlNsPtr, xmlNsType, XML_ATTRIBUTE_CDATA, XML_ATTRIBUTE_DECL,
+    XML_ATTRIBUTE_ENTITIES, XML_ATTRIBUTE_ENTITY, XML_ATTRIBUTE_ENUMERATION, XML_ATTRIBUTE_ID,
+    XML_ATTRIBUTE_IDREF, XML_ATTRIBUTE_IDREFS, XML_ATTRIBUTE_NMTOKEN, XML_ATTRIBUTE_NMTOKENS,
+    XML_ATTRIBUTE_NODE, XML_ATTRIBUTE_NOTATION, XML_CDATA_SECTION_NODE, XML_COMMENT_NODE,
+    XML_DOCB_DOCUMENT_NODE, XML_DOCUMENT_FRAG_NODE, XML_DOCUMENT_NODE, XML_DOCUMENT_TYPE_NODE,
+    XML_DTD_NODE, XML_ELEMENT_DECL, XML_ELEMENT_NODE, XML_ENTITY_DECL, XML_ENTITY_NODE,
+    XML_ENTITY_REF_NODE, XML_HTML_DOCUMENT_NODE, XML_NAMESPACE_DECL, XML_NOTATION_NODE,
+    XML_PI_NODE, XML_TEXT_NODE, XML_XINCLUDE_END, XML_XINCLUDE_START, XML_XML_NAMESPACE,
+};
 pub use self::xmlerror_h::{
     C2RustUnnamed_0, __xmlRaiseError, _xmlError, xmlError, xmlErrorLevel, xmlErrorPtr,
     xmlGenericErrorFunc, xmlResetError, xmlStructuredErrorFunc, C2RustUnnamed, XML_BUF_OVERFLOW,
@@ -3502,52 +3569,6 @@ pub use self::xmlerror_h::{
     XML_XPTR_EVAL_FAILED, XML_XPTR_EXTRA_OBJECTS, XML_XPTR_RESOURCE_ERROR,
     XML_XPTR_SUB_RESOURCE_ERROR, XML_XPTR_SYNTAX_ERROR, XML_XPTR_UNKNOWN_SCHEME,
 };
-pub use self::xmlstring_h::{
-    xmlChar, xmlStrEqual, xmlStrPrintf, xmlStrcat, xmlStrchr, xmlStrdup, xmlStrlen, xmlStrncmp,
-    xmlStrndup, xmlStrstr, xmlUTF8Strlen, xmlUTF8Strloc, xmlUTF8Strpos, xmlUTF8Strsize,
-    xmlUTF8Strsub,
-};
-pub use self::xpath_h::{
-    _xmlNodeSet, _xmlXPathAxis, _xmlXPathContext, _xmlXPathObject, _xmlXPathParserContext,
-    _xmlXPathType, xmlNodeSet, xmlNodeSetPtr, xmlXPathAxis, xmlXPathAxisFunc, xmlXPathAxisPtr,
-    xmlXPathCompExpr, xmlXPathCompExprPtr, xmlXPathContext, xmlXPathContextPtr,
-    xmlXPathConvertFunc, xmlXPathFuncLookupFunc, xmlXPathFunction, xmlXPathObject,
-    xmlXPathObjectPtr, xmlXPathObjectType, xmlXPathParserContext, xmlXPathParserContextPtr,
-    xmlXPathType, xmlXPathTypePtr, xmlXPathVariableLookupFunc, C2RustUnnamed_1, XPATH_BOOLEAN,
-    XPATH_ENCODING_ERROR, XPATH_EXPRESSION_OK, XPATH_EXPR_ERROR, XPATH_FORBID_VARIABLE_ERROR,
-    XPATH_INVALID_ARITY, XPATH_INVALID_CHAR_ERROR, XPATH_INVALID_CTXT, XPATH_INVALID_CTXT_POSITION,
-    XPATH_INVALID_CTXT_SIZE, XPATH_INVALID_OPERAND, XPATH_INVALID_PREDICATE_ERROR,
-    XPATH_INVALID_TYPE, XPATH_LOCATIONSET, XPATH_MEMORY_ERROR, XPATH_NODESET, XPATH_NUMBER,
-    XPATH_NUMBER_ERROR, XPATH_OP_LIMIT_EXCEEDED, XPATH_POINT, XPATH_RANGE,
-    XPATH_RECURSION_LIMIT_EXCEEDED, XPATH_STACK_ERROR, XPATH_START_LITERAL_ERROR, XPATH_STRING,
-    XPATH_UNCLOSED_ERROR, XPATH_UNDEFINED, XPATH_UNDEF_PREFIX_ERROR, XPATH_UNDEF_VARIABLE_ERROR,
-    XPATH_UNFINISHED_LITERAL_ERROR, XPATH_UNKNOWN_FUNC_ERROR, XPATH_USERS,
-    XPATH_VARIABLE_REF_ERROR, XPATH_XSLT_TREE, XPTR_RESOURCE_ERROR, XPTR_SUB_RESOURCE_ERROR,
-    XPTR_SYNTAX_ERROR,
-};
-pub use self::xpointer_h::{
-    _xmlLocationSet, xmlLocationSet, xmlLocationSetPtr, xmlXPtrFreeLocationSet,
-    xmlXPtrLocationSetAdd, xmlXPtrLocationSetCreate, xmlXPtrLocationSetMerge, xmlXPtrNewRange,
-    xmlXPtrNewRangeNodeObject, xmlXPtrWrapLocationSet,
-};
-pub use self::FILE_h::FILE;
-pub use self::__stddef_ptrdiff_t_h::ptrdiff_t;
-pub use self::dict_h::{
-    _xmlDict, xmlDict, xmlDictFree, xmlDictLookup, xmlDictPtr, xmlDictReference,
-};
-pub use self::tree_h::{
-    _xmlAttr, _xmlBuf, _xmlDoc, _xmlDtd, _xmlNode, _xmlNs, xmlAttr, xmlAttrPtr, xmlAttributeType,
-    xmlBuf, xmlBufContent, xmlBufPtr, xmlBuildQName, xmlDoc, xmlDocGetRootElement, xmlDocPtr,
-    xmlElementType, xmlFreeNodeList, xmlGetNsList, xmlNode, xmlNodeGetContent, xmlNodeGetLang,
-    xmlNodePtr, xmlNs, xmlNsPtr, xmlNsType, XML_ATTRIBUTE_CDATA, XML_ATTRIBUTE_DECL,
-    XML_ATTRIBUTE_ENTITIES, XML_ATTRIBUTE_ENTITY, XML_ATTRIBUTE_ENUMERATION, XML_ATTRIBUTE_ID,
-    XML_ATTRIBUTE_IDREF, XML_ATTRIBUTE_IDREFS, XML_ATTRIBUTE_NMTOKEN, XML_ATTRIBUTE_NMTOKENS,
-    XML_ATTRIBUTE_NODE, XML_ATTRIBUTE_NOTATION, XML_CDATA_SECTION_NODE, XML_COMMENT_NODE,
-    XML_DOCB_DOCUMENT_NODE, XML_DOCUMENT_FRAG_NODE, XML_DOCUMENT_NODE, XML_DOCUMENT_TYPE_NODE,
-    XML_DTD_NODE, XML_ELEMENT_DECL, XML_ELEMENT_NODE, XML_ENTITY_DECL, XML_ENTITY_NODE,
-    XML_ENTITY_REF_NODE, XML_HTML_DOCUMENT_NODE, XML_NAMESPACE_DECL, XML_NOTATION_NODE,
-    XML_PI_NODE, XML_TEXT_NODE, XML_XINCLUDE_END, XML_XINCLUDE_START,
-};
 pub use self::xmlmemory_h::{xmlFreeFunc, xmlMallocFunc, xmlReallocFunc};
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -3710,11 +3731,11 @@ pub type xmlXPathTestVal = std::ffi::c_uint;
 pub type xmlXPathTraversalFunction =
     Option<unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr>;
 #[c2rust::src_loc = "117:9"]
-pub const XPATH_MAX_STEPS: std::ffi::c_int = 1000000 as std::ffi::c_int;
+pub const XPATH_MAX_STEPS: std::ffi::c_int = unsafe { 1000000 as std::ffi::c_int };
 #[c2rust::src_loc = "126:9"]
-pub const XPATH_MAX_STACK_DEPTH: std::ffi::c_int = 1000000 as std::ffi::c_int;
+pub const XPATH_MAX_STACK_DEPTH: std::ffi::c_int = unsafe { 1000000 as std::ffi::c_int };
 #[c2rust::src_loc = "136:9"]
-pub const XPATH_MAX_NODESET_LENGTH: std::ffi::c_int = 10000000 as std::ffi::c_int;
+pub const XPATH_MAX_NODESET_LENGTH: std::ffi::c_int = unsafe { 10000000 as std::ffi::c_int };
 #[c2rust::src_loc = "157:1"]
 unsafe extern "C" fn xmlXPathCmpNodesExt(
     mut node1: xmlNodePtr,
@@ -3726,8 +3747,8 @@ unsafe extern "C" fn xmlXPathCmpNodesExt(
     let mut misc: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut precedence1: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut precedence2: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut miscNode1: xmlNodePtr = 0 as xmlNodePtr;
-    let mut miscNode2: xmlNodePtr = 0 as xmlNodePtr;
+    let mut miscNode1: xmlNodePtr = NULL as xmlNodePtr;
+    let mut miscNode2: xmlNodePtr = NULL as xmlNodePtr;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
     let mut root: xmlNodePtr = 0 as *mut xmlNode;
     let mut l1: ptrdiff_t = 0;
@@ -3930,7 +3951,6 @@ unsafe extern "C" fn xmlXPathCmpNodesExt(
             return 1 as std::ffi::c_int;
         }
         depth2 += 1;
-        depth2;
         cur = (*cur).parent as xmlNodePtr;
     }
     root = cur;
@@ -3941,7 +3961,6 @@ unsafe extern "C" fn xmlXPathCmpNodesExt(
             return -(1 as std::ffi::c_int);
         }
         depth1 += 1;
-        depth1;
         cur = (*cur).parent as xmlNodePtr;
     }
     if root != cur {
@@ -3949,12 +3968,10 @@ unsafe extern "C" fn xmlXPathCmpNodesExt(
     }
     while depth1 > depth2 {
         depth1 -= 1;
-        depth1;
         node1 = (*node1).parent as xmlNodePtr;
     }
     while depth2 > depth1 {
         depth2 -= 1;
-        depth2;
         node2 = (*node2).parent as xmlNodePtr;
     }
     while (*node1).parent != (*node2).parent {
@@ -4051,13 +4068,12 @@ pub unsafe extern "C" fn xmlXPathIsInf(mut val: std::ffi::c_double) -> std::ffi:
 #[c2rust::src_loc = "552:14"]
 static mut xmlXPathXMLNamespaceStruct: xmlNs = {
     let mut init = _xmlNs {
-        next: 0 as *const _xmlNs as *mut _xmlNs,
+        next: NULL as *mut _xmlNs,
         type_0: XML_NAMESPACE_DECL,
-        href: b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-            as *const xmlChar,
+        href: XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
         prefix: b"xml\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        _private: 0 as *const std::ffi::c_void as *mut std::ffi::c_void,
-        context: 0 as *const _xmlDoc as *mut _xmlDoc,
+        _private: NULL as *mut std::ffi::c_void,
+        context: NULL as *mut _xmlDoc,
     };
     init
 };
@@ -4095,6 +4111,13 @@ static mut xmlXPathErrorMessages: [*const std::ffi::c_char; 28] = [
     b"Recursion limit exceeded\n\0" as *const u8 as *const std::ffi::c_char,
     b"?? Unknown error ??\n\0" as *const u8 as *const std::ffi::c_char,
 ];
+#[c2rust::src_loc = "617:9"]
+pub const MAXERRNO: std::ffi::c_int = unsafe {
+    (::core::mem::size_of::<[*const std::ffi::c_char; 28]>() as usize)
+        .wrapping_div(::core::mem::size_of::<*const std::ffi::c_char>() as usize)
+        as std::ffi::c_int
+        - 1 as std::ffi::c_int
+};
 #[c2rust::src_loc = "626:1"]
 unsafe extern "C" fn xmlXPathErrMemory(
     mut ctxt: xmlXPathContextPtr,
@@ -4126,19 +4149,21 @@ unsafe extern "C" fn xmlXPathErrMemory(
         }
     } else if !extra.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_XPATH as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             extra,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -4146,19 +4171,21 @@ unsafe extern "C" fn xmlXPathErrMemory(
         );
     } else {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_XPATH as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed\n\0" as *const u8 as *const std::ffi::c_char,
@@ -4171,7 +4198,7 @@ unsafe extern "C" fn xmlXPathPErrMemory(
     mut extra: *const std::ffi::c_char,
 ) {
     if ctxt.is_null() {
-        xmlXPathErrMemory(0 as xmlXPathContextPtr, extra);
+        xmlXPathErrMemory(NULL as xmlXPathContextPtr, extra);
     } else {
         (*ctxt).error = XPATH_MEMORY_ERROR as std::ffi::c_int;
         xmlXPathErrMemory((*ctxt).context, extra);
@@ -4183,37 +4210,27 @@ pub unsafe extern "C" fn xmlXPathErr(
     mut ctxt: xmlXPathParserContextPtr,
     mut error: std::ffi::c_int,
 ) {
-    if error < 0 as std::ffi::c_int
-        || error
-            > (::core::mem::size_of::<[*const std::ffi::c_char; 28]>()
-                as std::ffi::c_ulong)
-                .wrapping_div(
-                    ::core::mem::size_of::<*const std::ffi::c_char>()
-                        as std::ffi::c_ulong,
-                ) as std::ffi::c_int - 1 as std::ffi::c_int
-    {
-        error = (::core::mem::size_of::<[*const std::ffi::c_char; 28]>()
-            as std::ffi::c_ulong)
-            .wrapping_div(
-                ::core::mem::size_of::<*const std::ffi::c_char>() as std::ffi::c_ulong,
-            ) as std::ffi::c_int - 1 as std::ffi::c_int;
+    if error < 0 as std::ffi::c_int || error > MAXERRNO {
+        error = MAXERRNO;
     }
     if ctxt.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_XPATH as std::ffi::c_int,
             error + XML_XPATH_EXPRESSION_OK as std::ffi::c_int
                 - XPATH_EXPRESSION_OK as std::ffi::c_int,
             XML_ERR_ERROR,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"%s\0" as *const u8 as *const std::ffi::c_char,
@@ -4224,20 +4241,22 @@ pub unsafe extern "C" fn xmlXPathErr(
     (*ctxt).error = error;
     if ((*ctxt).context).is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_XPATH as std::ffi::c_int,
             error + XML_XPATH_EXPRESSION_OK as std::ffi::c_int
                 - XPATH_EXPRESSION_OK as std::ffi::c_int,
             XML_ERR_ERROR,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             (*ctxt).base as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             ((*ctxt).cur).offset_from((*ctxt).base) as std::ffi::c_long as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"%s\0" as *const u8 as *const std::ffi::c_char,
@@ -4261,20 +4280,22 @@ pub unsafe extern "C" fn xmlXPathErr(
         );
     } else {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             (*(*ctxt).context).debugNode as *mut std::ffi::c_void,
             XML_FROM_XPATH as std::ffi::c_int,
             error + XML_XPATH_EXPRESSION_OK as std::ffi::c_int
                 - XPATH_EXPRESSION_OK as std::ffi::c_int,
             XML_ERR_ERROR,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             (*ctxt).base as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             ((*ctxt).cur).offset_from((*ctxt).base) as std::ffi::c_long as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"%s\0" as *const u8 as *const std::ffi::c_char,
@@ -4323,7 +4344,7 @@ unsafe extern "C" fn xmlPointerListAddSize(
         ) as *mut *mut std::ffi::c_void;
         if ((*list).items).is_null() {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"xmlPointerListCreate: allocating item\n\0" as *const u8
                     as *const std::ffi::c_char,
             );
@@ -4334,7 +4355,7 @@ unsafe extern "C" fn xmlPointerListAddSize(
     } else if (*list).size <= (*list).number {
         if (*list).size > 50000000 as std::ffi::c_int {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"xmlPointerListAddSize: re-allocating item\n\0" as *const u8
                     as *const std::ffi::c_char,
             );
@@ -4348,7 +4369,7 @@ unsafe extern "C" fn xmlPointerListAddSize(
         ) as *mut *mut std::ffi::c_void;
         if ((*list).items).is_null() {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"xmlPointerListAddSize: re-allocating item\n\0" as *const u8
                     as *const std::ffi::c_char,
             );
@@ -4370,7 +4391,7 @@ unsafe extern "C" fn xmlPointerListCreate(mut initialSize: std::ffi::c_int) -> x
     ) as xmlPointerListPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"xmlPointerListCreate: allocating item\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlPointerListPtr;
@@ -4381,7 +4402,7 @@ unsafe extern "C" fn xmlPointerListCreate(mut initialSize: std::ffi::c_int) -> x
         ::core::mem::size_of::<xmlPointerList>() as size_t,
     );
     if initialSize > 0 as std::ffi::c_int {
-        xmlPointerListAddSize(ret, 0 as *mut std::ffi::c_void, initialSize);
+        xmlPointerListAddSize(ret, NULL as *mut std::ffi::c_void, initialSize);
         (*ret).number = 0 as std::ffi::c_int;
     }
     return ret;
@@ -4404,7 +4425,7 @@ unsafe extern "C" fn xmlXPathNewCompExpr() -> xmlXPathCompExprPtr {
     ) as xmlXPathCompExprPtr;
     if cur.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"allocating component\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathCompExprPtr;
@@ -4421,7 +4442,7 @@ unsafe extern "C" fn xmlXPathNewCompExpr() -> xmlXPathCompExprPtr {
     ) as *mut xmlXPathStepOp;
     if ((*cur).steps).is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"allocating steps\n\0" as *const u8 as *const std::ffi::c_char,
         );
         xmlFree.expect("non-null function pointer")(cur as *mut std::ffi::c_void);
@@ -4461,7 +4482,6 @@ pub unsafe extern "C" fn xmlXPathFreeCompExpr(mut comp: xmlXPathCompExprPtr) {
                 xmlFree.expect("non-null function pointer")((*op).value5);
             }
             i += 1;
-            i;
         }
     } else {
         i = 0 as std::ffi::c_int;
@@ -4476,7 +4496,6 @@ pub unsafe extern "C" fn xmlXPathFreeCompExpr(mut comp: xmlXPathCompExprPtr) {
                 }
             }
             i += 1;
-            i;
         }
         xmlDictFree((*comp).dict);
     }
@@ -4507,7 +4526,7 @@ unsafe extern "C" fn xmlXPathCompExprAdd(
         let mut real: *mut xmlXPathStepOp = 0 as *mut xmlXPathStepOp;
         if (*comp).maxStep >= XPATH_MAX_STEPS {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"adding step\n\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -4521,7 +4540,7 @@ unsafe extern "C" fn xmlXPathCompExprAdd(
         if real.is_null() {
             (*comp).maxStep /= 2 as std::ffi::c_int;
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"adding step\n\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -4551,7 +4570,7 @@ unsafe extern "C" fn xmlXPathCompExprAdd(
             xmlFree.expect("non-null function pointer")(value4);
         } else {
             let ref mut fresh23 = (*((*comp).steps).offset((*comp).nbStep as isize)).value4;
-            *fresh23 = 0 as *mut std::ffi::c_void;
+            *fresh23 = NULL as *mut std::ffi::c_void;
         }
         if !value5.is_null() {
             let ref mut fresh24 = (*((*comp).steps).offset((*comp).nbStep as isize)).value5;
@@ -4564,7 +4583,7 @@ unsafe extern "C" fn xmlXPathCompExprAdd(
             xmlFree.expect("non-null function pointer")(value5);
         } else {
             let ref mut fresh25 = (*((*comp).steps).offset((*comp).nbStep as isize)).value5;
-            *fresh25 = 0 as *mut std::ffi::c_void;
+            *fresh25 = NULL as *mut std::ffi::c_void;
         }
     } else {
         let ref mut fresh26 = (*((*comp).steps).offset((*comp).nbStep as isize)).value4;
@@ -4573,7 +4592,7 @@ unsafe extern "C" fn xmlXPathCompExprAdd(
         *fresh27 = value5;
     }
     let ref mut fresh28 = (*((*comp).steps).offset((*comp).nbStep as isize)).cache;
-    *fresh28 = None;
+    *fresh28 = ::core::mem::transmute::<libc::intptr_t, xmlXPathFunction>(NULL as libc::intptr_t);
     let fresh29 = (*comp).nbStep;
     (*comp).nbStep = (*comp).nbStep + 1;
     return fresh29;
@@ -4600,7 +4619,6 @@ unsafe extern "C" fn xmlXPathDebugDumpNode(
         shift[(2 as std::ffi::c_int * i) as usize] =
             shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize];
         i += 1;
-        i;
     }
     shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize] = 0 as std::ffi::c_char;
     shift[(2 as std::ffi::c_int * i) as usize] =
@@ -4651,7 +4669,6 @@ unsafe extern "C" fn xmlXPathDebugDumpNodeList(
         shift[(2 as std::ffi::c_int * i) as usize] =
             shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize];
         i += 1;
-        i;
     }
     shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize] = 0 as std::ffi::c_char;
     shift[(2 as std::ffi::c_int * i) as usize] =
@@ -4689,7 +4706,6 @@ unsafe extern "C" fn xmlXPathDebugDumpNodeSet(
         shift[(2 as std::ffi::c_int * i) as usize] =
             shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize];
         i += 1;
-        i;
     }
     shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize] = 0 as std::ffi::c_char;
     shift[(2 as std::ffi::c_int * i) as usize] =
@@ -4730,7 +4746,6 @@ unsafe extern "C" fn xmlXPathDebugDumpNodeSet(
                 depth + 1 as std::ffi::c_int,
             );
             i += 1;
-            i;
         }
     }
 }
@@ -4749,7 +4764,6 @@ unsafe extern "C" fn xmlXPathDebugDumpValueTree(
         shift[(2 as std::ffi::c_int * i) as usize] =
             shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize];
         i += 1;
-        i;
     }
     shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize] = 0 as std::ffi::c_char;
     shift[(2 as std::ffi::c_int * i) as usize] =
@@ -4800,7 +4814,6 @@ unsafe extern "C" fn xmlXPathDebugDumpLocationSet(
         shift[(2 as std::ffi::c_int * i) as usize] =
             shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize];
         i += 1;
-        i;
     }
     shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize] = 0 as std::ffi::c_char;
     shift[(2 as std::ffi::c_int * i) as usize] =
@@ -4835,7 +4848,6 @@ unsafe extern "C" fn xmlXPathDebugDumpLocationSet(
             depth + 1 as std::ffi::c_int,
         );
         i += 1;
-        i;
     }
 }
 #[no_mangle]
@@ -4857,7 +4869,6 @@ pub unsafe extern "C" fn xmlXPathDebugDumpObject(
         shift[(2 as std::ffi::c_int * i) as usize] =
             shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize];
         i += 1;
-        i;
     }
     shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize] = 0 as std::ffi::c_char;
     shift[(2 as std::ffi::c_int * i) as usize] =
@@ -5065,7 +5076,6 @@ unsafe extern "C" fn xmlXPathDebugDumpStepOp(
         shift[(2 as std::ffi::c_int * i) as usize] =
             shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize];
         i += 1;
-        i;
     }
     shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize] = 0 as std::ffi::c_char;
     shift[(2 as std::ffi::c_int * i) as usize] =
@@ -5433,7 +5443,6 @@ pub unsafe extern "C" fn xmlXPathDebugDumpCompExpr(
         shift[(2 as std::ffi::c_int * i) as usize] =
             shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize];
         i += 1;
-        i;
     }
     shift[(2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as usize] = 0 as std::ffi::c_char;
     shift[(2 as std::ffi::c_int * i) as usize] =
@@ -5471,7 +5480,7 @@ unsafe extern "C" fn xmlXPathNewCache() -> xmlXPathContextCachePtr {
     ) as xmlXPathContextCachePtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating object cache\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathContextCachePtr;
@@ -5479,7 +5488,7 @@ unsafe extern "C" fn xmlXPathNewCache() -> xmlXPathContextCachePtr {
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathContextCache>() as size_t,
+        ::core::mem::size_of::<xmlXPathContextCache>(),
     );
     (*ret).maxNodeset = 100 as std::ffi::c_int;
     (*ret).maxString = 100 as std::ffi::c_int;
@@ -5508,7 +5517,6 @@ unsafe extern "C" fn xmlXPathCacheFreeObjectList(mut list: xmlPointerListPtr) {
         }
         xmlFree.expect("non-null function pointer")(obj as *mut std::ffi::c_void);
         i += 1;
-        i;
     }
     xmlPointerListFree(list);
 }
@@ -5566,7 +5574,7 @@ pub unsafe extern "C" fn xmlXPathContextSetCache(
         }
     } else if !((*ctxt).cache).is_null() {
         xmlXPathFreeCache((*ctxt).cache as xmlXPathContextCachePtr);
-        (*ctxt).cache = 0 as *mut std::ffi::c_void;
+        (*ctxt).cache = NULL as *mut std::ffi::c_void;
     }
     return 0 as std::ffi::c_int;
 }
@@ -5805,7 +5813,7 @@ unsafe extern "C" fn xmlXPathCacheConvertString(
     mut ctxt: xmlXPathContextPtr,
     mut val: xmlXPathObjectPtr,
 ) -> xmlXPathObjectPtr {
-    let mut res: *mut xmlChar = 0 as *mut xmlChar;
+    let mut res: *mut xmlChar = NULL as *mut xmlChar;
     if val.is_null() {
         return xmlXPathCacheNewCString(ctxt, b"\0" as *const u8 as *const std::ffi::c_char);
     }
@@ -5849,7 +5857,7 @@ unsafe extern "C" fn xmlXPathCacheObjectCopy(
             1 => {
                 return xmlXPathCacheWrapNodeSet(
                     ctxt,
-                    xmlXPathNodeSetMerge(0 as xmlNodeSetPtr, (*val).nodesetval),
+                    xmlXPathNodeSetMerge(NULL as xmlNodeSetPtr, (*val).nodesetval),
                 );
             }
             4 => return xmlXPathCacheNewString(ctxt, (*val).stringval),
@@ -5937,16 +5945,15 @@ pub unsafe extern "C" fn valuePop(mut ctxt: xmlXPathParserContextPtr) -> xmlXPat
         return 0 as xmlXPathObjectPtr;
     }
     (*ctxt).valueNr -= 1;
-    (*ctxt).valueNr;
     if (*ctxt).valueNr > 0 as std::ffi::c_int {
         (*ctxt).value =
             *((*ctxt).valueTab).offset(((*ctxt).valueNr - 1 as std::ffi::c_int) as isize);
     } else {
-        (*ctxt).value = 0 as xmlXPathObjectPtr;
+        (*ctxt).value = NULL as xmlXPathObjectPtr;
     }
     ret = *((*ctxt).valueTab).offset((*ctxt).valueNr as isize);
     let ref mut fresh31 = *((*ctxt).valueTab).offset((*ctxt).valueNr as isize);
-    *fresh31 = 0 as xmlXPathObjectPtr;
+    *fresh31 = NULL as xmlXPathObjectPtr;
     return ret;
 }
 #[no_mangle]
@@ -5962,7 +5969,7 @@ pub unsafe extern "C" fn valuePush(
         let mut tmp: *mut xmlXPathObjectPtr = 0 as *mut xmlXPathObjectPtr;
         if (*ctxt).valueMax >= XPATH_MAX_STACK_DEPTH {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"XPath stack depth limit reached\n\0" as *const u8 as *const std::ffi::c_char,
             );
             (*ctxt).error = XPATH_MEMORY_ERROR as std::ffi::c_int;
@@ -5975,7 +5982,7 @@ pub unsafe extern "C" fn valuePush(
         ) as *mut xmlXPathObjectPtr;
         if tmp.is_null() {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"pushing value\n\0" as *const u8 as *const std::ffi::c_char,
             );
             (*ctxt).error = XPATH_MEMORY_ERROR as std::ffi::c_int;
@@ -6065,7 +6072,7 @@ pub unsafe extern "C" fn xmlXPathPopString(mut ctxt: xmlXPathParserContextPtr) -
     }
     ret = xmlXPathCastToString(obj);
     if (*obj).stringval == ret {
-        (*obj).stringval = 0 as *mut xmlChar;
+        (*obj).stringval = NULL as *mut xmlChar;
     }
     xmlXPathReleaseObject((*ctxt).context, obj);
     return ret;
@@ -6109,7 +6116,7 @@ pub unsafe extern "C" fn xmlXPathPopNodeSet(mut ctxt: xmlXPathParserContextPtr) 
     }
     obj = valuePop(ctxt);
     ret = (*obj).nodesetval;
-    (*obj).nodesetval = 0 as xmlNodeSetPtr;
+    (*obj).nodesetval = NULL as xmlNodeSetPtr;
     xmlXPathReleaseObject((*ctxt).context, obj);
     return ret;
 }
@@ -6148,14 +6155,16 @@ pub unsafe extern "C" fn xmlXPathPopExternal(
     }
     obj = valuePop(ctxt);
     ret = (*obj).user;
-    (*obj).user = 0 as *mut std::ffi::c_void;
+    (*obj).user = NULL as *mut std::ffi::c_void;
     xmlXPathReleaseObject((*ctxt).context, obj);
     return ret;
 }
 #[c2rust::src_loc = "3099:9"]
-pub const UPPER_DOUBLE: std::ffi::c_double = 1E9f64;
+pub const UPPER_DOUBLE: std::ffi::c_double = unsafe { 1E9f64 };
 #[c2rust::src_loc = "3100:9"]
-pub const LOWER_DOUBLE: std::ffi::c_double = 1E-5f64;
+pub const LOWER_DOUBLE: std::ffi::c_double = unsafe { 1E-5f64 };
+#[c2rust::src_loc = "3105:9"]
+pub const EXPONENT_DIGITS: std::ffi::c_int = unsafe { 3 as std::ffi::c_int + 2 as std::ffi::c_int };
 #[c2rust::src_loc = "3115:1"]
 unsafe extern "C" fn xmlXPathFormatNumber(
     mut number: std::ffi::c_double,
@@ -6196,9 +6205,8 @@ unsafe extern "C" fn xmlXPathFormatNumber(
                     buffersize as size_t,
                     b"0\0" as *const u8 as *const std::ffi::c_char,
                 );
-            } else if number
-                > (-(2147483647 as std::ffi::c_int) - 1 as std::ffi::c_int) as std::ffi::c_double
-                && number < 2147483647 as std::ffi::c_int as std::ffi::c_double
+            } else if number > INT_MIN as std::ffi::c_double
+                && number < INT_MAX as std::ffi::c_double
                 && number == number as std::ffi::c_int as std::ffi::c_double
             {
                 let mut work: [std::ffi::c_char; 30] = [0; 30];
@@ -6234,7 +6242,6 @@ unsafe extern "C" fn xmlXPathFormatNumber(
                     *ptr = 0 as std::ffi::c_char;
                 } else if buffersize > 0 as std::ffi::c_int {
                     ptr = ptr.offset(-1);
-                    ptr;
                     *ptr = 0 as std::ffi::c_char;
                 }
             } else {
@@ -6249,9 +6256,7 @@ unsafe extern "C" fn xmlXPathFormatNumber(
                 if (absolute_value > UPPER_DOUBLE || absolute_value < LOWER_DOUBLE)
                     && absolute_value != 0.0f64
                 {
-                    integer_place = DBL_DIG
-                        + (3 as std::ffi::c_int + 2 as std::ffi::c_int)
-                        + 1 as std::ffi::c_int;
+                    integer_place = DBL_DIG + EXPONENT_DIGITS + 1 as std::ffi::c_int;
                     fraction_place = DBL_DIG - 1 as std::ffi::c_int;
                     size = snprintf(
                         work_0.as_mut_ptr(),
@@ -6265,7 +6270,6 @@ unsafe extern "C" fn xmlXPathFormatNumber(
                         && work_0[size as usize] as std::ffi::c_int != 'e' as i32
                     {
                         size -= 1;
-                        size;
                     }
                 } else {
                     if absolute_value > 0.0f64 {
@@ -6296,10 +6300,8 @@ unsafe extern "C" fn xmlXPathFormatNumber(
                             break;
                         }
                         ptr_0 = ptr_0.offset(1);
-                        ptr_0;
                     }
                     size -= 1;
-                    size;
                 }
                 after_fraction = work_0.as_mut_ptr().offset(size as isize);
                 ptr_0 = after_fraction;
@@ -6311,7 +6313,6 @@ unsafe extern "C" fn xmlXPathFormatNumber(
                 }
                 if *ptr_0 as std::ffi::c_int != '.' as i32 {
                     ptr_0 = ptr_0.offset(1);
-                    ptr_0;
                 }
                 loop {
                     let fresh38 = after_fraction;
@@ -6366,7 +6367,7 @@ pub unsafe extern "C" fn xmlXPathOrderDocElems(mut doc: xmlDocPtr) -> std::ffi::
                     break;
                 }
                 if cur == doc as xmlNodePtr {
-                    cur = 0 as xmlNodePtr;
+                    cur = NULL as xmlNodePtr;
                     break;
                 } else if !((*cur).next).is_null() {
                     cur = (*cur).next as xmlNodePtr;
@@ -6389,8 +6390,8 @@ pub unsafe extern "C" fn xmlXPathCmpNodes(
     let mut depth2: std::ffi::c_int = 0;
     let mut attr1: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut attr2: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut attrNode1: xmlNodePtr = 0 as xmlNodePtr;
-    let mut attrNode2: xmlNodePtr = 0 as xmlNodePtr;
+    let mut attrNode1: xmlNodePtr = NULL as xmlNodePtr;
+    let mut attrNode2: xmlNodePtr = NULL as xmlNodePtr;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
     let mut root: xmlNodePtr = 0 as *mut xmlNode;
     if node1.is_null() || node2.is_null() {
@@ -6471,7 +6472,6 @@ pub unsafe extern "C" fn xmlXPathCmpNodes(
             return 1 as std::ffi::c_int;
         }
         depth2 += 1;
-        depth2;
         cur = (*cur).parent as xmlNodePtr;
     }
     root = cur;
@@ -6482,7 +6482,6 @@ pub unsafe extern "C" fn xmlXPathCmpNodes(
             return -(1 as std::ffi::c_int);
         }
         depth1 += 1;
-        depth1;
         cur = (*cur).parent as xmlNodePtr;
     }
     if root != cur {
@@ -6490,12 +6489,10 @@ pub unsafe extern "C" fn xmlXPathCmpNodes(
     }
     while depth1 > depth2 {
         depth1 -= 1;
-        depth1;
         node1 = (*node1).parent as xmlNodePtr;
     }
     while depth2 > depth1 {
         depth2 -= 1;
-        depth2;
         node2 = (*node2).parent as xmlNodePtr;
     }
     while (*node1).parent != (*node2).parent {
@@ -6547,6 +6544,8 @@ pub unsafe extern "C" fn xmlXPathNodeSetSort(mut set: xmlNodeSetPtr) {
     }
     libxml_domnode_tim_sort((*set).nodeTab, (*set).nodeNr as size_t);
 }
+#[c2rust::src_loc = "3485:9"]
+pub const XML_NODESET_DEFAULT: std::ffi::c_int = unsafe { 10 as std::ffi::c_int };
 #[c2rust::src_loc = "3497:1"]
 unsafe extern "C" fn xmlXPathNodeSetDupNs(mut node: xmlNodePtr, mut ns: xmlNsPtr) -> xmlNodePtr {
     let mut cur: xmlNsPtr = 0 as *mut xmlNs;
@@ -6566,7 +6565,7 @@ unsafe extern "C" fn xmlXPathNodeSetDupNs(mut node: xmlNodePtr, mut ns: xmlNsPtr
         as xmlNsPtr;
     if cur.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"duplicating namespace\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlNodePtr;
@@ -6621,7 +6620,7 @@ pub unsafe extern "C" fn xmlXPathNodeSetCreate(mut val: xmlNodePtr) -> xmlNodeSe
     ) as xmlNodeSetPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating nodeset\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlNodeSetPtr;
@@ -6629,15 +6628,16 @@ pub unsafe extern "C" fn xmlXPathNodeSetCreate(mut val: xmlNodePtr) -> xmlNodeSe
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlNodeSet>() as size_t,
+        ::core::mem::size_of::<xmlNodeSet>(),
     );
     if !val.is_null() {
         (*ret).nodeTab = xmlMalloc.expect("non-null function pointer")(
-            (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+            (XML_NODESET_DEFAULT as size_t)
+                .wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
         ) as *mut xmlNodePtr;
         if ((*ret).nodeTab).is_null() {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"creating nodeset\n\0" as *const u8 as *const std::ffi::c_char,
             );
             xmlFree.expect("non-null function pointer")(ret as *mut std::ffi::c_void);
@@ -6646,9 +6646,9 @@ pub unsafe extern "C" fn xmlXPathNodeSetCreate(mut val: xmlNodePtr) -> xmlNodeSe
         memset(
             (*ret).nodeTab as *mut std::ffi::c_void,
             0 as std::ffi::c_int,
-            (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+            (XML_NODESET_DEFAULT as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>()),
         );
-        (*ret).nodeMax = 10 as std::ffi::c_int;
+        (*ret).nodeMax = XML_NODESET_DEFAULT;
         if (*val).type_0 as std::ffi::c_uint
             == XML_NAMESPACE_DECL as std::ffi::c_int as std::ffi::c_uint
         {
@@ -6699,7 +6699,6 @@ pub unsafe extern "C" fn xmlXPathNodeSetContains(
                 }
             }
             i += 1;
-            i;
         }
     } else {
         i = 0 as std::ffi::c_int;
@@ -6708,7 +6707,6 @@ pub unsafe extern "C" fn xmlXPathNodeSetContains(
                 return 1 as std::ffi::c_int;
             }
             i += 1;
-            i;
         }
     }
     return 0 as std::ffi::c_int;
@@ -6745,15 +6743,15 @@ pub unsafe extern "C" fn xmlXPathNodeSetAddNs(
             return 0 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     if (*cur).nodeMax == 0 as std::ffi::c_int {
         (*cur).nodeTab = xmlMalloc.expect("non-null function pointer")(
-            (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+            (XML_NODESET_DEFAULT as size_t)
+                .wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
         ) as *mut xmlNodePtr;
         if ((*cur).nodeTab).is_null() {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"growing nodeset\n\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -6761,14 +6759,14 @@ pub unsafe extern "C" fn xmlXPathNodeSetAddNs(
         memset(
             (*cur).nodeTab as *mut std::ffi::c_void,
             0 as std::ffi::c_int,
-            (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+            (XML_NODESET_DEFAULT as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>()),
         );
-        (*cur).nodeMax = 10 as std::ffi::c_int;
+        (*cur).nodeMax = XML_NODESET_DEFAULT;
     } else if (*cur).nodeNr == (*cur).nodeMax {
         let mut temp: *mut xmlNodePtr = 0 as *mut xmlNodePtr;
         if (*cur).nodeMax >= XPATH_MAX_NODESET_LENGTH {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"growing nodeset hit limit\n\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -6780,7 +6778,7 @@ pub unsafe extern "C" fn xmlXPathNodeSetAddNs(
         ) as *mut xmlNodePtr;
         if temp.is_null() {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"growing nodeset\n\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -6810,15 +6808,15 @@ pub unsafe extern "C" fn xmlXPathNodeSetAdd(
             return 0 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     if (*cur).nodeMax == 0 as std::ffi::c_int {
         (*cur).nodeTab = xmlMalloc.expect("non-null function pointer")(
-            (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+            (XML_NODESET_DEFAULT as size_t)
+                .wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
         ) as *mut xmlNodePtr;
         if ((*cur).nodeTab).is_null() {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"growing nodeset\n\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -6826,14 +6824,14 @@ pub unsafe extern "C" fn xmlXPathNodeSetAdd(
         memset(
             (*cur).nodeTab as *mut std::ffi::c_void,
             0 as std::ffi::c_int,
-            (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+            (XML_NODESET_DEFAULT as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>()),
         );
-        (*cur).nodeMax = 10 as std::ffi::c_int;
+        (*cur).nodeMax = XML_NODESET_DEFAULT;
     } else if (*cur).nodeNr == (*cur).nodeMax {
         let mut temp: *mut xmlNodePtr = 0 as *mut xmlNodePtr;
         if (*cur).nodeMax >= XPATH_MAX_NODESET_LENGTH {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"growing nodeset hit limit\n\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -6845,7 +6843,7 @@ pub unsafe extern "C" fn xmlXPathNodeSetAdd(
         ) as *mut xmlNodePtr;
         if temp.is_null() {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"growing nodeset\n\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -6880,11 +6878,12 @@ pub unsafe extern "C" fn xmlXPathNodeSetAddUnique(
     }
     if (*cur).nodeMax == 0 as std::ffi::c_int {
         (*cur).nodeTab = xmlMalloc.expect("non-null function pointer")(
-            (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+            (XML_NODESET_DEFAULT as size_t)
+                .wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
         ) as *mut xmlNodePtr;
         if ((*cur).nodeTab).is_null() {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"growing nodeset\n\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -6892,14 +6891,14 @@ pub unsafe extern "C" fn xmlXPathNodeSetAddUnique(
         memset(
             (*cur).nodeTab as *mut std::ffi::c_void,
             0 as std::ffi::c_int,
-            (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+            (XML_NODESET_DEFAULT as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>()),
         );
-        (*cur).nodeMax = 10 as std::ffi::c_int;
+        (*cur).nodeMax = XML_NODESET_DEFAULT;
     } else if (*cur).nodeNr == (*cur).nodeMax {
         let mut temp: *mut xmlNodePtr = 0 as *mut xmlNodePtr;
         if (*cur).nodeMax >= XPATH_MAX_NODESET_LENGTH {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"growing nodeset hit limit\n\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -6911,7 +6910,7 @@ pub unsafe extern "C" fn xmlXPathNodeSetAddUnique(
         ) as *mut xmlNodePtr;
         if temp.is_null() {
             xmlXPathErrMemory(
-                0 as xmlXPathContextPtr,
+                NULL as xmlXPathContextPtr,
                 b"growing nodeset\n\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -6951,7 +6950,7 @@ pub unsafe extern "C" fn xmlXPathNodeSetMerge(
         return val1;
     }
     if val1.is_null() {
-        val1 = xmlXPathNodeSetCreate(0 as xmlNodePtr);
+        val1 = xmlXPathNodeSetCreate(NULL as xmlNodePtr);
         if val1.is_null() {
             return 0 as xmlNodeSetPtr;
         }
@@ -6981,17 +6980,17 @@ pub unsafe extern "C" fn xmlXPathNodeSetMerge(
                     }
                 }
                 j += 1;
-                j;
             }
         }
         if !(skip != 0) {
             if (*val1).nodeMax == 0 as std::ffi::c_int {
                 (*val1).nodeTab = xmlMalloc.expect("non-null function pointer")(
-                    (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+                    (XML_NODESET_DEFAULT as size_t)
+                        .wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
                 ) as *mut xmlNodePtr;
                 if ((*val1).nodeTab).is_null() {
                     xmlXPathErrMemory(
-                        0 as xmlXPathContextPtr,
+                        NULL as xmlXPathContextPtr,
                         b"merging nodeset\n\0" as *const u8 as *const std::ffi::c_char,
                     );
                     return 0 as xmlNodeSetPtr;
@@ -6999,14 +6998,15 @@ pub unsafe extern "C" fn xmlXPathNodeSetMerge(
                 memset(
                     (*val1).nodeTab as *mut std::ffi::c_void,
                     0 as std::ffi::c_int,
-                    (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+                    (XML_NODESET_DEFAULT as size_t)
+                        .wrapping_mul(::core::mem::size_of::<xmlNodePtr>()),
                 );
-                (*val1).nodeMax = 10 as std::ffi::c_int;
+                (*val1).nodeMax = XML_NODESET_DEFAULT;
             } else if (*val1).nodeNr == (*val1).nodeMax {
                 let mut temp: *mut xmlNodePtr = 0 as *mut xmlNodePtr;
                 if (*val1).nodeMax >= XPATH_MAX_NODESET_LENGTH {
                     xmlXPathErrMemory(
-                        0 as xmlXPathContextPtr,
+                        NULL as xmlXPathContextPtr,
                         b"merging nodeset hit limit\n\0" as *const u8 as *const std::ffi::c_char,
                     );
                     return 0 as xmlNodeSetPtr;
@@ -7018,7 +7018,7 @@ pub unsafe extern "C" fn xmlXPathNodeSetMerge(
                 ) as *mut xmlNodePtr;
                 if temp.is_null() {
                     xmlXPathErrMemory(
-                        0 as xmlXPathContextPtr,
+                        NULL as xmlXPathContextPtr,
                         b"merging nodeset\n\0" as *const u8 as *const std::ffi::c_char,
                     );
                     return 0 as xmlNodeSetPtr;
@@ -7042,7 +7042,6 @@ pub unsafe extern "C" fn xmlXPathNodeSetMerge(
             }
         }
         i += 1;
-        i;
     }
     return val1;
 }
@@ -7081,24 +7080,24 @@ unsafe extern "C" fn xmlXPathNodeSetMergeAndClear(
                     && xmlStrEqual((*(n1 as xmlNsPtr)).prefix, (*(n2 as xmlNsPtr)).prefix) != 0
                 {
                     let ref mut fresh58 = *((*set2).nodeTab).offset(i as isize);
-                    *fresh58 = 0 as xmlNodePtr;
+                    *fresh58 = NULL as xmlNodePtr;
                     xmlXPathNodeSetFreeNs(n2 as xmlNsPtr);
                     current_block = 8258075665625361029;
                     break;
                 }
             }
             j += 1;
-            j;
         }
         match current_block {
             1856101646708284338 => {
                 if (*set1).nodeMax == 0 as std::ffi::c_int {
                     (*set1).nodeTab = xmlMalloc.expect("non-null function pointer")(
-                        (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+                        (XML_NODESET_DEFAULT as size_t)
+                            .wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
                     ) as *mut xmlNodePtr;
                     if ((*set1).nodeTab).is_null() {
                         xmlXPathErrMemory(
-                            0 as xmlXPathContextPtr,
+                            NULL as xmlXPathContextPtr,
                             b"merging nodeset\n\0" as *const u8 as *const std::ffi::c_char,
                         );
                         return 0 as xmlNodeSetPtr;
@@ -7106,14 +7105,15 @@ unsafe extern "C" fn xmlXPathNodeSetMergeAndClear(
                     memset(
                         (*set1).nodeTab as *mut std::ffi::c_void,
                         0 as std::ffi::c_int,
-                        (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+                        (XML_NODESET_DEFAULT as size_t)
+                            .wrapping_mul(::core::mem::size_of::<xmlNodePtr>()),
                     );
-                    (*set1).nodeMax = 10 as std::ffi::c_int;
+                    (*set1).nodeMax = XML_NODESET_DEFAULT;
                 } else if (*set1).nodeNr >= (*set1).nodeMax {
                     let mut temp: *mut xmlNodePtr = 0 as *mut xmlNodePtr;
                     if (*set1).nodeMax >= XPATH_MAX_NODESET_LENGTH {
                         xmlXPathErrMemory(
-                            0 as xmlXPathContextPtr,
+                            NULL as xmlXPathContextPtr,
                             b"merging nodeset hit limit\n\0" as *const u8
                                 as *const std::ffi::c_char,
                         );
@@ -7126,7 +7126,7 @@ unsafe extern "C" fn xmlXPathNodeSetMergeAndClear(
                     ) as *mut xmlNodePtr;
                     if temp.is_null() {
                         xmlXPathErrMemory(
-                            0 as xmlXPathContextPtr,
+                            NULL as xmlXPathContextPtr,
                             b"merging nodeset\n\0" as *const u8 as *const std::ffi::c_char,
                         );
                         return 0 as xmlNodeSetPtr;
@@ -7142,7 +7142,6 @@ unsafe extern "C" fn xmlXPathNodeSetMergeAndClear(
             _ => {}
         }
         i += 1;
-        i;
     }
     (*set2).nodeNr = 0 as std::ffi::c_int;
     return set1;
@@ -7159,11 +7158,12 @@ unsafe extern "C" fn xmlXPathNodeSetMergeAndClearNoDupls(
         n2 = *((*set2).nodeTab).offset(i as isize);
         if (*set1).nodeMax == 0 as std::ffi::c_int {
             (*set1).nodeTab = xmlMalloc.expect("non-null function pointer")(
-                (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+                (XML_NODESET_DEFAULT as size_t)
+                    .wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
             ) as *mut xmlNodePtr;
             if ((*set1).nodeTab).is_null() {
                 xmlXPathErrMemory(
-                    0 as xmlXPathContextPtr,
+                    NULL as xmlXPathContextPtr,
                     b"merging nodeset\n\0" as *const u8 as *const std::ffi::c_char,
                 );
                 return 0 as xmlNodeSetPtr;
@@ -7171,14 +7171,14 @@ unsafe extern "C" fn xmlXPathNodeSetMergeAndClearNoDupls(
             memset(
                 (*set1).nodeTab as *mut std::ffi::c_void,
                 0 as std::ffi::c_int,
-                (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>() as size_t),
+                (XML_NODESET_DEFAULT as size_t).wrapping_mul(::core::mem::size_of::<xmlNodePtr>()),
             );
-            (*set1).nodeMax = 10 as std::ffi::c_int;
+            (*set1).nodeMax = XML_NODESET_DEFAULT;
         } else if (*set1).nodeNr >= (*set1).nodeMax {
             let mut temp: *mut xmlNodePtr = 0 as *mut xmlNodePtr;
             if (*set1).nodeMax >= XPATH_MAX_NODESET_LENGTH {
                 xmlXPathErrMemory(
-                    0 as xmlXPathContextPtr,
+                    NULL as xmlXPathContextPtr,
                     b"merging nodeset hit limit\n\0" as *const u8 as *const std::ffi::c_char,
                 );
                 return 0 as xmlNodeSetPtr;
@@ -7190,7 +7190,7 @@ unsafe extern "C" fn xmlXPathNodeSetMergeAndClearNoDupls(
             ) as *mut xmlNodePtr;
             if temp.is_null() {
                 xmlXPathErrMemory(
-                    0 as xmlXPathContextPtr,
+                    NULL as xmlXPathContextPtr,
                     b"merging nodeset\n\0" as *const u8 as *const std::ffi::c_char,
                 );
                 return 0 as xmlNodeSetPtr;
@@ -7203,7 +7203,6 @@ unsafe extern "C" fn xmlXPathNodeSetMergeAndClearNoDupls(
         let ref mut fresh62 = *((*set1).nodeTab).offset(fresh61 as isize);
         *fresh62 = n2;
         i += 1;
-        i;
     }
     (*set2).nodeNr = 0 as std::ffi::c_int;
     return set1;
@@ -7224,7 +7223,6 @@ pub unsafe extern "C" fn xmlXPathNodeSetDel(mut cur: xmlNodeSetPtr, mut val: xml
             break;
         }
         i += 1;
-        i;
     }
     if i >= (*cur).nodeNr {
         return;
@@ -7236,15 +7234,13 @@ pub unsafe extern "C" fn xmlXPathNodeSetDel(mut cur: xmlNodeSetPtr, mut val: xml
         xmlXPathNodeSetFreeNs(*((*cur).nodeTab).offset(i as isize) as xmlNsPtr);
     }
     (*cur).nodeNr -= 1;
-    (*cur).nodeNr;
     while i < (*cur).nodeNr {
         let ref mut fresh63 = *((*cur).nodeTab).offset(i as isize);
         *fresh63 = *((*cur).nodeTab).offset((i + 1 as std::ffi::c_int) as isize);
         i += 1;
-        i;
     }
     let ref mut fresh64 = *((*cur).nodeTab).offset((*cur).nodeNr as isize);
-    *fresh64 = 0 as xmlNodePtr;
+    *fresh64 = NULL as xmlNodePtr;
 }
 #[no_mangle]
 #[c2rust::src_loc = "4099:1"]
@@ -7262,15 +7258,13 @@ pub unsafe extern "C" fn xmlXPathNodeSetRemove(mut cur: xmlNodeSetPtr, mut val: 
         xmlXPathNodeSetFreeNs(*((*cur).nodeTab).offset(val as isize) as xmlNsPtr);
     }
     (*cur).nodeNr -= 1;
-    (*cur).nodeNr;
     while val < (*cur).nodeNr {
         let ref mut fresh65 = *((*cur).nodeTab).offset(val as isize);
         *fresh65 = *((*cur).nodeTab).offset((val + 1 as std::ffi::c_int) as isize);
         val += 1;
-        val;
     }
     let ref mut fresh66 = *((*cur).nodeTab).offset((*cur).nodeNr as isize);
-    *fresh66 = 0 as xmlNodePtr;
+    *fresh66 = NULL as xmlNodePtr;
 }
 #[no_mangle]
 #[c2rust::src_loc = "4118:1"]
@@ -7289,7 +7283,6 @@ pub unsafe extern "C" fn xmlXPathFreeNodeSet(mut obj: xmlNodeSetPtr) {
                 xmlXPathNodeSetFreeNs(*((*obj).nodeTab).offset(i as isize) as xmlNsPtr);
             }
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*obj).nodeTab as *mut std::ffi::c_void);
     }
@@ -7316,7 +7309,6 @@ unsafe extern "C" fn xmlXPathNodeSetClearFromPos(
                 xmlXPathNodeSetFreeNs(node as xmlNsPtr);
             }
             i += 1;
-            i;
         }
     }
     (*set).nodeNr = pos;
@@ -7342,7 +7334,6 @@ unsafe extern "C" fn xmlXPathNodeSetKeepLast(mut set: xmlNodeSetPtr) {
             xmlXPathNodeSetFreeNs(node as xmlNsPtr);
         }
         i += 1;
-        i;
     }
     let ref mut fresh67 = *((*set).nodeTab).offset(0 as std::ffi::c_int as isize);
     *fresh67 = *((*set).nodeTab).offset(((*set).nodeNr - 1 as std::ffi::c_int) as isize);
@@ -7367,7 +7358,6 @@ unsafe extern "C" fn xmlXPathFreeValueTree(mut obj: xmlNodeSetPtr) {
                 }
             }
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*obj).nodeTab as *mut std::ffi::c_void);
     }
@@ -7382,7 +7372,7 @@ pub unsafe extern "C" fn xmlXPathNewNodeSet(mut val: xmlNodePtr) -> xmlXPathObje
     ) as xmlXPathObjectPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating nodeset\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathObjectPtr;
@@ -7390,7 +7380,7 @@ pub unsafe extern "C" fn xmlXPathNewNodeSet(mut val: xmlNodePtr) -> xmlXPathObje
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathObject>() as size_t,
+        ::core::mem::size_of::<xmlXPathObject>(),
     );
     (*ret).type_0 = XPATH_NODESET;
     (*ret).boolval = 0 as std::ffi::c_int;
@@ -7406,7 +7396,7 @@ pub unsafe extern "C" fn xmlXPathNewValueTree(mut val: xmlNodePtr) -> xmlXPathOb
     ) as xmlXPathObjectPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating result value tree\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathObjectPtr;
@@ -7414,7 +7404,7 @@ pub unsafe extern "C" fn xmlXPathNewValueTree(mut val: xmlNodePtr) -> xmlXPathOb
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathObject>() as size_t,
+        ::core::mem::size_of::<xmlXPathObject>(),
     );
     (*ret).type_0 = XPATH_XSLT_TREE;
     (*ret).boolval = 1 as std::ffi::c_int;
@@ -7428,9 +7418,9 @@ pub unsafe extern "C" fn xmlXPathNewNodeSetList(mut val: xmlNodeSetPtr) -> xmlXP
     let mut ret: xmlXPathObjectPtr = 0 as *mut xmlXPathObject;
     let mut i: std::ffi::c_int = 0;
     if val.is_null() {
-        ret = 0 as xmlXPathObjectPtr;
+        ret = NULL as xmlXPathObjectPtr;
     } else if ((*val).nodeTab).is_null() {
-        ret = xmlXPathNewNodeSet(0 as xmlNodePtr);
+        ret = xmlXPathNewNodeSet(NULL as xmlNodePtr);
     } else {
         ret = xmlXPathNewNodeSet(*((*val).nodeTab).offset(0 as std::ffi::c_int as isize));
         if !ret.is_null() {
@@ -7442,7 +7432,6 @@ pub unsafe extern "C" fn xmlXPathNewNodeSetList(mut val: xmlNodeSetPtr) -> xmlXP
                     break;
                 }
                 i += 1;
-                i;
             }
         }
     }
@@ -7457,7 +7446,7 @@ pub unsafe extern "C" fn xmlXPathWrapNodeSet(mut val: xmlNodeSetPtr) -> xmlXPath
     ) as xmlXPathObjectPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating node set object\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathObjectPtr;
@@ -7465,7 +7454,7 @@ pub unsafe extern "C" fn xmlXPathWrapNodeSet(mut val: xmlNodeSetPtr) -> xmlXPath
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathObject>() as size_t,
+        ::core::mem::size_of::<xmlXPathObject>(),
     );
     (*ret).type_0 = XPATH_NODESET;
     (*ret).nodesetval = val;
@@ -7493,7 +7482,7 @@ pub unsafe extern "C" fn xmlXPathDifference(
     {
         return nodes1;
     }
-    ret = xmlXPathNodeSetCreate(0 as xmlNodePtr);
+    ret = xmlXPathNodeSetCreate(NULL as xmlNodePtr);
     if nodes1.is_null() || (*nodes1).nodeNr == 0 as std::ffi::c_int || ((*nodes1).nodeTab).is_null()
     {
         return ret;
@@ -7508,7 +7497,7 @@ pub unsafe extern "C" fn xmlXPathDifference(
         cur = if !nodes1.is_null() && i >= 0 as std::ffi::c_int && i < (*nodes1).nodeNr {
             *((*nodes1).nodeTab).offset(i as isize)
         } else {
-            0 as xmlNodePtr
+            NULL as xmlNodePtr
         };
         if xmlXPathNodeSetContains(nodes2, cur) == 0 {
             if xmlXPathNodeSetAddUnique(ret, cur) < 0 as std::ffi::c_int {
@@ -7516,7 +7505,6 @@ pub unsafe extern "C" fn xmlXPathDifference(
             }
         }
         i += 1;
-        i;
     }
     return ret;
 }
@@ -7526,7 +7514,7 @@ pub unsafe extern "C" fn xmlXPathIntersection(
     mut nodes1: xmlNodeSetPtr,
     mut nodes2: xmlNodeSetPtr,
 ) -> xmlNodeSetPtr {
-    let mut ret: xmlNodeSetPtr = xmlXPathNodeSetCreate(0 as xmlNodePtr);
+    let mut ret: xmlNodeSetPtr = xmlXPathNodeSetCreate(NULL as xmlNodePtr);
     let mut i: std::ffi::c_int = 0;
     let mut l1: std::ffi::c_int = 0;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
@@ -7551,7 +7539,7 @@ pub unsafe extern "C" fn xmlXPathIntersection(
         cur = if !nodes1.is_null() && i >= 0 as std::ffi::c_int && i < (*nodes1).nodeNr {
             *((*nodes1).nodeTab).offset(i as isize)
         } else {
-            0 as xmlNodePtr
+            NULL as xmlNodePtr
         };
         if xmlXPathNodeSetContains(nodes2, cur) != 0 {
             if xmlXPathNodeSetAddUnique(ret, cur) < 0 as std::ffi::c_int {
@@ -7559,7 +7547,6 @@ pub unsafe extern "C" fn xmlXPathIntersection(
             }
         }
         i += 1;
-        i;
     }
     return ret;
 }
@@ -7575,7 +7562,7 @@ pub unsafe extern "C" fn xmlXPathDistinctSorted(mut nodes: xmlNodeSetPtr) -> xml
     if nodes.is_null() || (*nodes).nodeNr == 0 as std::ffi::c_int || ((*nodes).nodeTab).is_null() {
         return nodes;
     }
-    ret = xmlXPathNodeSetCreate(0 as xmlNodePtr);
+    ret = xmlXPathNodeSetCreate(NULL as xmlNodePtr);
     if ret.is_null() {
         return ret;
     }
@@ -7590,7 +7577,7 @@ pub unsafe extern "C" fn xmlXPathDistinctSorted(mut nodes: xmlNodeSetPtr) -> xml
         cur = if !nodes.is_null() && i >= 0 as std::ffi::c_int && i < (*nodes).nodeNr {
             *((*nodes).nodeTab).offset(i as isize)
         } else {
-            0 as xmlNodePtr
+            NULL as xmlNodePtr
         };
         strval = xmlXPathCastNodeToString(cur);
         if (xmlHashLookup(hash, strval)).is_null() {
@@ -7602,7 +7589,6 @@ pub unsafe extern "C" fn xmlXPathDistinctSorted(mut nodes: xmlNodeSetPtr) -> xml
             xmlFree.expect("non-null function pointer")(strval as *mut std::ffi::c_void);
         }
         i += 1;
-        i;
     }
     xmlHashFree(
         hash,
@@ -7650,13 +7636,12 @@ pub unsafe extern "C" fn xmlXPathHasSameNodes(
         cur = if !nodes1.is_null() && i >= 0 as std::ffi::c_int && i < (*nodes1).nodeNr {
             *((*nodes1).nodeTab).offset(i as isize)
         } else {
-            0 as xmlNodePtr
+            NULL as xmlNodePtr
         };
         if xmlXPathNodeSetContains(nodes2, cur) != 0 {
             return 1 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     return 0 as std::ffi::c_int;
 }
@@ -7673,7 +7658,7 @@ pub unsafe extern "C" fn xmlXPathNodeLeadingSorted(
     if node.is_null() {
         return nodes;
     }
-    ret = xmlXPathNodeSetCreate(0 as xmlNodePtr);
+    ret = xmlXPathNodeSetCreate(NULL as xmlNodePtr);
     if ret.is_null() {
         return ret;
     }
@@ -7694,7 +7679,7 @@ pub unsafe extern "C" fn xmlXPathNodeLeadingSorted(
         cur = if !nodes.is_null() && i >= 0 as std::ffi::c_int && i < (*nodes).nodeNr {
             *((*nodes).nodeTab).offset(i as isize)
         } else {
-            0 as xmlNodePtr
+            NULL as xmlNodePtr
         };
         if cur == node {
             break;
@@ -7703,7 +7688,6 @@ pub unsafe extern "C" fn xmlXPathNodeLeadingSorted(
             break;
         }
         i += 1;
-        i;
     }
     return ret;
 }
@@ -7734,7 +7718,7 @@ pub unsafe extern "C" fn xmlXPathLeadingSorted(
         {
             *((*nodes2).nodeTab).offset(1 as std::ffi::c_int as isize)
         } else {
-            0 as xmlNodePtr
+            NULL as xmlNodePtr
         },
     );
 }
@@ -7750,7 +7734,7 @@ pub unsafe extern "C" fn xmlXPathLeading(
     }
     if nodes1.is_null() || (*nodes1).nodeNr == 0 as std::ffi::c_int || ((*nodes1).nodeTab).is_null()
     {
-        return xmlXPathNodeSetCreate(0 as xmlNodePtr);
+        return xmlXPathNodeSetCreate(NULL as xmlNodePtr);
     }
     xmlXPathNodeSetSort(nodes1);
     xmlXPathNodeSetSort(nodes2);
@@ -7762,7 +7746,7 @@ pub unsafe extern "C" fn xmlXPathLeading(
         {
             *((*nodes2).nodeTab).offset(1 as std::ffi::c_int as isize)
         } else {
-            0 as xmlNodePtr
+            NULL as xmlNodePtr
         },
     );
 }
@@ -7779,7 +7763,7 @@ pub unsafe extern "C" fn xmlXPathNodeTrailingSorted(
     if node.is_null() {
         return nodes;
     }
-    ret = xmlXPathNodeSetCreate(0 as xmlNodePtr);
+    ret = xmlXPathNodeSetCreate(NULL as xmlNodePtr);
     if ret.is_null() {
         return ret;
     }
@@ -7800,7 +7784,7 @@ pub unsafe extern "C" fn xmlXPathNodeTrailingSorted(
         cur = if !nodes.is_null() && i >= 0 as std::ffi::c_int && i < (*nodes).nodeNr {
             *((*nodes).nodeTab).offset(i as isize)
         } else {
-            0 as xmlNodePtr
+            NULL as xmlNodePtr
         };
         if cur == node {
             break;
@@ -7809,7 +7793,6 @@ pub unsafe extern "C" fn xmlXPathNodeTrailingSorted(
             break;
         }
         i -= 1;
-        i;
     }
     xmlXPathNodeSetSort(ret);
     return ret;
@@ -7841,7 +7824,7 @@ pub unsafe extern "C" fn xmlXPathTrailingSorted(
         {
             *((*nodes2).nodeTab).offset(0 as std::ffi::c_int as isize)
         } else {
-            0 as xmlNodePtr
+            NULL as xmlNodePtr
         },
     );
 }
@@ -7857,7 +7840,7 @@ pub unsafe extern "C" fn xmlXPathTrailing(
     }
     if nodes1.is_null() || (*nodes1).nodeNr == 0 as std::ffi::c_int || ((*nodes1).nodeTab).is_null()
     {
-        return xmlXPathNodeSetCreate(0 as xmlNodePtr);
+        return xmlXPathNodeSetCreate(NULL as xmlNodePtr);
     }
     xmlXPathNodeSetSort(nodes1);
     xmlXPathNodeSetSort(nodes2);
@@ -7869,7 +7852,7 @@ pub unsafe extern "C" fn xmlXPathTrailing(
         {
             *((*nodes2).nodeTab).offset(0 as std::ffi::c_int as isize)
         } else {
-            0 as xmlNodePtr
+            NULL as xmlNodePtr
         },
     );
 }
@@ -7880,7 +7863,7 @@ pub unsafe extern "C" fn xmlXPathRegisterFunc(
     mut name: *const xmlChar,
     mut f: xmlXPathFunction,
 ) -> std::ffi::c_int {
-    return xmlXPathRegisterFuncNS(ctxt, name, 0 as *const xmlChar, f);
+    return xmlXPathRegisterFuncNS(ctxt, name, NULL as *const xmlChar, f);
 }
 #[no_mangle]
 #[c2rust::src_loc = "4810:1"]
@@ -7903,7 +7886,12 @@ pub unsafe extern "C" fn xmlXPathRegisterFuncNS(
         return -(1 as std::ffi::c_int);
     }
     if f.is_none() {
-        return xmlHashRemoveEntry2((*ctxt).funcHash, name, ns_uri, None);
+        return xmlHashRemoveEntry2(
+            (*ctxt).funcHash,
+            name,
+            ns_uri,
+            ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(NULL as libc::intptr_t),
+        );
     }
     return xmlHashAddEntry2(
         (*ctxt).funcHash,
@@ -7941,13 +7929,13 @@ pub unsafe extern "C" fn xmlXPathFunctionLookup(
         ret = f.expect("non-null function pointer")(
             (*ctxt).funcLookupData,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         if ret.is_some() {
             return ret;
         }
     }
-    return xmlXPathFunctionLookupNS(ctxt, name, 0 as *const xmlChar);
+    return xmlXPathFunctionLookupNS(ctxt, name, NULL as *const xmlChar);
 }
 #[no_mangle]
 #[c2rust::src_loc = "4885:1"]
@@ -7987,8 +7975,11 @@ pub unsafe extern "C" fn xmlXPathRegisteredFuncsCleanup(mut ctxt: xmlXPathContex
     if ctxt.is_null() {
         return;
     }
-    xmlHashFree((*ctxt).funcHash, None);
-    (*ctxt).funcHash = 0 as xmlHashTablePtr;
+    xmlHashFree(
+        (*ctxt).funcHash,
+        ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(NULL as libc::intptr_t),
+    );
+    (*ctxt).funcHash = NULL as xmlHashTablePtr;
 }
 #[no_mangle]
 #[c2rust::src_loc = "4945:1"]
@@ -7997,7 +7988,7 @@ pub unsafe extern "C" fn xmlXPathRegisterVariable(
     mut name: *const xmlChar,
     mut value: xmlXPathObjectPtr,
 ) -> std::ffi::c_int {
-    return xmlXPathRegisterVariableNS(ctxt, name, 0 as *const xmlChar, value);
+    return xmlXPathRegisterVariableNS(ctxt, name, NULL as *const xmlChar, value);
 }
 #[no_mangle]
 #[c2rust::src_loc = "4963:1"]
@@ -8068,11 +8059,11 @@ pub unsafe extern "C" fn xmlXPathVariableLookup(
         ret = ((*ctxt).varLookupFunc).expect("non-null function pointer")(
             (*ctxt).varLookupData,
             name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return ret;
     }
-    return xmlXPathVariableLookupNS(ctxt, name, 0 as *const xmlChar);
+    return xmlXPathVariableLookupNS(ctxt, name, NULL as *const xmlChar);
 }
 #[no_mangle]
 #[c2rust::src_loc = "5036:1"]
@@ -8119,7 +8110,7 @@ pub unsafe extern "C" fn xmlXPathRegisteredVariablesCleanup(mut ctxt: xmlXPathCo
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> (),
         ),
     );
-    (*ctxt).varHash = 0 as xmlHashTablePtr;
+    (*ctxt).varHash = NULL as xmlHashTablePtr;
 }
 #[no_mangle]
 #[c2rust::src_loc = "5085:1"]
@@ -8193,7 +8184,6 @@ pub unsafe extern "C" fn xmlXPathNsLookup(
                 return (**((*ctxt).namespaces).offset(i as isize)).href;
             }
             i += 1;
-            i;
         }
     }
     return xmlHashLookup((*ctxt).nsHash, prefix) as *const xmlChar;
@@ -8211,7 +8201,7 @@ pub unsafe extern "C" fn xmlXPathRegisteredNsCleanup(mut ctxt: xmlXPathContextPt
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> (),
         ),
     );
-    (*ctxt).nsHash = 0 as xmlHashTablePtr;
+    (*ctxt).nsHash = NULL as xmlHashTablePtr;
 }
 #[no_mangle]
 #[c2rust::src_loc = "5172:1"]
@@ -8222,7 +8212,7 @@ pub unsafe extern "C" fn xmlXPathNewFloat(mut val: std::ffi::c_double) -> xmlXPa
     ) as xmlXPathObjectPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating float object\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathObjectPtr;
@@ -8230,7 +8220,7 @@ pub unsafe extern "C" fn xmlXPathNewFloat(mut val: std::ffi::c_double) -> xmlXPa
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathObject>() as size_t,
+        ::core::mem::size_of::<xmlXPathObject>(),
     );
     (*ret).type_0 = XPATH_NUMBER;
     (*ret).floatval = val;
@@ -8245,7 +8235,7 @@ pub unsafe extern "C" fn xmlXPathNewBoolean(mut val: std::ffi::c_int) -> xmlXPat
     ) as xmlXPathObjectPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating boolean object\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathObjectPtr;
@@ -8253,7 +8243,7 @@ pub unsafe extern "C" fn xmlXPathNewBoolean(mut val: std::ffi::c_int) -> xmlXPat
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathObject>() as size_t,
+        ::core::mem::size_of::<xmlXPathObject>(),
     );
     (*ret).type_0 = XPATH_BOOLEAN;
     (*ret).boolval = (val != 0 as std::ffi::c_int) as std::ffi::c_int;
@@ -8268,7 +8258,7 @@ pub unsafe extern "C" fn xmlXPathNewString(mut val: *const xmlChar) -> xmlXPathO
     ) as xmlXPathObjectPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating string object\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathObjectPtr;
@@ -8276,7 +8266,7 @@ pub unsafe extern "C" fn xmlXPathNewString(mut val: *const xmlChar) -> xmlXPathO
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathObject>() as size_t,
+        ::core::mem::size_of::<xmlXPathObject>(),
     );
     (*ret).type_0 = XPATH_STRING;
     if !val.is_null() {
@@ -8296,7 +8286,7 @@ pub unsafe extern "C" fn xmlXPathWrapString(mut val: *mut xmlChar) -> xmlXPathOb
     ) as xmlXPathObjectPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating string object\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathObjectPtr;
@@ -8304,7 +8294,7 @@ pub unsafe extern "C" fn xmlXPathWrapString(mut val: *mut xmlChar) -> xmlXPathOb
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathObject>() as size_t,
+        ::core::mem::size_of::<xmlXPathObject>(),
     );
     (*ret).type_0 = XPATH_STRING;
     (*ret).stringval = val;
@@ -8319,7 +8309,7 @@ pub unsafe extern "C" fn xmlXPathNewCString(mut val: *const std::ffi::c_char) ->
     ) as xmlXPathObjectPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating string object\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathObjectPtr;
@@ -8327,7 +8317,7 @@ pub unsafe extern "C" fn xmlXPathNewCString(mut val: *const std::ffi::c_char) ->
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathObject>() as size_t,
+        ::core::mem::size_of::<xmlXPathObject>(),
     );
     (*ret).type_0 = XPATH_STRING;
     (*ret).stringval = xmlStrdup(val as *mut xmlChar);
@@ -8347,7 +8337,7 @@ pub unsafe extern "C" fn xmlXPathWrapExternal(mut val: *mut std::ffi::c_void) ->
     ) as xmlXPathObjectPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating user object\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathObjectPtr;
@@ -8355,7 +8345,7 @@ pub unsafe extern "C" fn xmlXPathWrapExternal(mut val: *mut std::ffi::c_void) ->
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathObject>() as size_t,
+        ::core::mem::size_of::<xmlXPathObject>(),
     );
     (*ret).type_0 = XPATH_USERS;
     (*ret).user = val;
@@ -8373,7 +8363,7 @@ pub unsafe extern "C" fn xmlXPathObjectCopy(mut val: xmlXPathObjectPtr) -> xmlXP
     ) as xmlXPathObjectPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"copying object\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathObjectPtr;
@@ -8381,20 +8371,20 @@ pub unsafe extern "C" fn xmlXPathObjectCopy(mut val: xmlXPathObjectPtr) -> xmlXP
     memcpy(
         ret as *mut std::ffi::c_void,
         val as *const std::ffi::c_void,
-        ::core::mem::size_of::<xmlXPathObject>() as size_t,
+        ::core::mem::size_of::<xmlXPathObject>(),
     );
     match (*val).type_0 as std::ffi::c_uint {
         4 => {
             (*ret).stringval = xmlStrdup((*val).stringval);
         }
         9 | 1 => {
-            (*ret).nodesetval = xmlXPathNodeSetMerge(0 as xmlNodeSetPtr, (*val).nodesetval);
+            (*ret).nodesetval = xmlXPathNodeSetMerge(NULL as xmlNodeSetPtr, (*val).nodesetval);
             (*ret).boolval = 0 as std::ffi::c_int;
         }
         7 => {
             let mut loc: xmlLocationSetPtr = (*val).user as xmlLocationSetPtr;
             (*ret).user =
-                xmlXPtrLocationSetMerge(0 as xmlLocationSetPtr, loc) as *mut std::ffi::c_void;
+                xmlXPtrLocationSetMerge(NULL as xmlLocationSetPtr, loc) as *mut std::ffi::c_void;
         }
         8 => {
             (*ret).user = (*val).user;
@@ -8470,7 +8460,7 @@ unsafe extern "C" fn xmlXPathReleaseObject(
                     if (*obj).boolval != 0 {
                         (*obj).type_0 = XPATH_XSLT_TREE;
                         xmlXPathFreeValueTree((*obj).nodesetval);
-                        (*obj).nodesetval = 0 as xmlNodeSetPtr;
+                        (*obj).nodesetval = NULL as xmlNodeSetPtr;
                         current_block = 9441801433784995173;
                     } else if (*(*obj).nodesetval).nodeMax <= 40 as std::ffi::c_int
                         && (((*cache).nodesetObjs).is_null()
@@ -8503,7 +8493,7 @@ unsafe extern "C" fn xmlXPathReleaseObject(
                         }
                     } else {
                         xmlXPathFreeNodeSet((*obj).nodesetval);
-                        (*obj).nodesetval = 0 as xmlNodeSetPtr;
+                        (*obj).nodesetval = NULL as xmlNodeSetPtr;
                         current_block = 9441801433784995173;
                     }
                 } else {
@@ -8681,7 +8671,6 @@ unsafe extern "C" fn xmlXPathReleaseObject(
                                 xmlXPathNodeSetFreeNs(node as xmlNsPtr);
                             }
                             i += 1;
-                            i;
                         }
                     } else if (*tmpset).nodeNr == 1 as std::ffi::c_int {
                         if !(*((*tmpset).nodeTab).offset(0 as std::ffi::c_int as isize)).is_null()
@@ -8777,7 +8766,7 @@ pub unsafe extern "C" fn xmlXPathCastNodeSetToString(mut ns: xmlNodeSetPtr) -> *
 #[no_mangle]
 #[c2rust::src_loc = "5717:1"]
 pub unsafe extern "C" fn xmlXPathCastToString(mut val: xmlXPathObjectPtr) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if val.is_null() {
         return xmlStrdup(b"\0" as *const u8 as *const std::ffi::c_char as *const xmlChar);
     }
@@ -8811,7 +8800,7 @@ pub unsafe extern "C" fn xmlXPathCastToString(mut val: xmlXPathObjectPtr) -> *mu
 #[no_mangle]
 #[c2rust::src_loc = "5763:1"]
 pub unsafe extern "C" fn xmlXPathConvertString(mut val: xmlXPathObjectPtr) -> xmlXPathObjectPtr {
-    let mut res: *mut xmlChar = 0 as *mut xmlChar;
+    let mut res: *mut xmlChar = NULL as *mut xmlChar;
     if val.is_null() {
         return xmlXPathNewCString(b"\0" as *const u8 as *const std::ffi::c_char);
     }
@@ -9021,7 +9010,7 @@ pub unsafe extern "C" fn xmlXPathNewContext(mut doc: xmlDocPtr) -> xmlXPathConte
     ) as xmlXPathContextPtr;
     if ret.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"creating context\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlXPathContextPtr;
@@ -9029,24 +9018,24 @@ pub unsafe extern "C" fn xmlXPathNewContext(mut doc: xmlDocPtr) -> xmlXPathConte
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathContext>() as size_t,
+        ::core::mem::size_of::<xmlXPathContext>(),
     );
     (*ret).doc = doc;
-    (*ret).node = 0 as xmlNodePtr;
-    (*ret).varHash = 0 as xmlHashTablePtr;
+    (*ret).node = NULL as xmlNodePtr;
+    (*ret).varHash = NULL as xmlHashTablePtr;
     (*ret).nb_types = 0 as std::ffi::c_int;
     (*ret).max_types = 0 as std::ffi::c_int;
-    (*ret).types = 0 as xmlXPathTypePtr;
+    (*ret).types = NULL as xmlXPathTypePtr;
     (*ret).funcHash = xmlHashCreate(0 as std::ffi::c_int);
     (*ret).nb_axis = 0 as std::ffi::c_int;
     (*ret).max_axis = 0 as std::ffi::c_int;
-    (*ret).axis = 0 as xmlXPathAxisPtr;
-    (*ret).nsHash = 0 as xmlHashTablePtr;
-    (*ret).user = 0 as *mut std::ffi::c_void;
+    (*ret).axis = NULL as xmlXPathAxisPtr;
+    (*ret).nsHash = NULL as xmlHashTablePtr;
+    (*ret).user = NULL as *mut std::ffi::c_void;
     (*ret).contextSize = -(1 as std::ffi::c_int);
     (*ret).proximityPosition = -(1 as std::ffi::c_int);
-    (*ret).maxDepth = 2147483647 as std::ffi::c_int;
-    (*ret).maxParserDepth = 2147483647 as std::ffi::c_int;
+    (*ret).maxDepth = INT_MAX;
+    (*ret).maxParserDepth = INT_MAX;
     xmlXPathRegisterAllFunctions(ret);
     return ret;
 }
@@ -9085,7 +9074,7 @@ pub unsafe extern "C" fn xmlXPathNewParserContext(
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathParserContext>() as size_t,
+        ::core::mem::size_of::<xmlXPathParserContext>(),
     );
     (*ret).base = str;
     (*ret).cur = (*ret).base;
@@ -9121,7 +9110,7 @@ unsafe extern "C" fn xmlXPathCompParserContext(
     memset(
         ret as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlXPathParserContext>() as size_t,
+        ::core::mem::size_of::<xmlXPathParserContext>(),
     );
     (*ret).valueTab = xmlMalloc.expect("non-null function pointer")(
         (10 as size_t).wrapping_mul(::core::mem::size_of::<xmlXPathObjectPtr>() as size_t),
@@ -9136,7 +9125,7 @@ unsafe extern "C" fn xmlXPathCompParserContext(
     }
     (*ret).valueNr = 0 as std::ffi::c_int;
     (*ret).valueMax = 10 as std::ffi::c_int;
-    (*ret).value = 0 as xmlXPathObjectPtr;
+    (*ret).value = NULL as xmlXPathObjectPtr;
     (*ret).valueFrame = 0 as std::ffi::c_int;
     (*ret).context = ctxt;
     (*ret).comp = comp;
@@ -9155,14 +9144,13 @@ pub unsafe extern "C" fn xmlXPathFreeParserContext(mut ctxt: xmlXPathParserConte
                 xmlXPathFreeObject(*((*ctxt).valueTab).offset(i as isize));
             }
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*ctxt).valueTab as *mut std::ffi::c_void);
     }
     if !((*ctxt).comp).is_null() {
         if !((*(*ctxt).comp).stream).is_null() {
             xmlFreePatternList((*(*ctxt).comp).stream);
-            (*(*ctxt).comp).stream = 0 as xmlPatternPtr;
+            (*(*ctxt).comp).stream = NULL as xmlPatternPtr;
         }
         xmlXPathFreeCompExpr((*ctxt).comp);
     }
@@ -9171,8 +9159,8 @@ pub unsafe extern "C" fn xmlXPathFreeParserContext(mut ctxt: xmlXPathParserConte
 #[c2rust::src_loc = "6291:1"]
 unsafe extern "C" fn xmlXPathNodeValHash(mut node: xmlNodePtr) -> std::ffi::c_uint {
     let mut len: std::ffi::c_int = 2 as std::ffi::c_int;
-    let mut string: *const xmlChar = 0 as *const xmlChar;
-    let mut tmp: xmlNodePtr = 0 as xmlNodePtr;
+    let mut string: *const xmlChar = NULL as *const xmlChar;
+    let mut tmp: xmlNodePtr = NULL as xmlNodePtr;
     let mut ret: std::ffi::c_uint = 0 as std::ffi::c_uint;
     if node.is_null() {
         return 0 as std::ffi::c_uint;
@@ -9237,7 +9225,7 @@ unsafe extern "C" fn xmlXPathNodeValHash(mut node: xmlNodePtr) -> std::ffi::c_ui
                 string = (*tmp).content;
             }
             _ => {
-                string = 0 as *const xmlChar;
+                string = NULL as *const xmlChar;
             }
         }
         if !string.is_null()
@@ -9286,7 +9274,7 @@ unsafe extern "C" fn xmlXPathNodeValHash(mut node: xmlNodePtr) -> std::ffi::c_ui
                     break;
                 }
                 if tmp == node {
-                    tmp = 0 as xmlNodePtr;
+                    tmp = NULL as xmlNodePtr;
                     break;
                 } else if !((*tmp).next).is_null() {
                     tmp = (*tmp).next as xmlNodePtr;
@@ -9349,7 +9337,6 @@ unsafe extern "C" fn xmlXPathCompareNodeSetFloat(
                 }
             }
             i += 1;
-            i;
         }
     }
     xmlXPathReleaseObject((*ctxt).context, arg);
@@ -9393,7 +9380,6 @@ unsafe extern "C" fn xmlXPathCompareNodeSetString(
                 }
             }
             i += 1;
-            i;
         }
     }
     xmlXPathReleaseObject((*ctxt).context, arg);
@@ -9452,7 +9438,7 @@ unsafe extern "C" fn xmlXPathCompareNodeSets(
     ) as *mut std::ffi::c_double;
     if values2.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"comparing nodesets\n\0" as *const u8 as *const std::ffi::c_char,
         );
         xmlXPathFreeObject(arg1);
@@ -9484,7 +9470,6 @@ unsafe extern "C" fn xmlXPathCompareNodeSets(
                     }
                 }
                 j += 1;
-                j;
             }
             if ret != 0 {
                 break;
@@ -9492,7 +9477,6 @@ unsafe extern "C" fn xmlXPathCompareNodeSets(
             init = 1 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     xmlFree.expect("non-null function pointer")(values2 as *mut std::ffi::c_void);
     xmlXPathFreeObject(arg1);
@@ -9595,7 +9579,6 @@ unsafe extern "C" fn xmlXPathEqualNodeSetString(
             return 1 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     return 0 as std::ffi::c_int;
 }
@@ -9644,7 +9627,6 @@ unsafe extern "C" fn xmlXPathEqualNodeSetFloat(
                 }
             }
             i += 1;
-            i;
         }
     }
     return ret;
@@ -9697,10 +9679,8 @@ unsafe extern "C" fn xmlXPathEqualNodeSets(
                     return 1 as std::ffi::c_int;
                 }
                 j += 1;
-                j;
             }
             i += 1;
-            i;
         }
     }
     values1 = xmlMalloc.expect("non-null function pointer")(
@@ -9708,7 +9688,7 @@ unsafe extern "C" fn xmlXPathEqualNodeSets(
     ) as *mut *mut xmlChar;
     if values1.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"comparing nodesets\n\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as std::ffi::c_int;
@@ -9719,7 +9699,7 @@ unsafe extern "C" fn xmlXPathEqualNodeSets(
     ) as *mut std::ffi::c_uint;
     if hashs1.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"comparing nodesets\n\0" as *const u8 as *const std::ffi::c_char,
         );
         xmlFree.expect("non-null function pointer")(values1 as *mut std::ffi::c_void);
@@ -9735,7 +9715,7 @@ unsafe extern "C" fn xmlXPathEqualNodeSets(
     ) as *mut *mut xmlChar;
     if values2.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"comparing nodesets\n\0" as *const u8 as *const std::ffi::c_char,
         );
         xmlFree.expect("non-null function pointer")(hashs1 as *mut std::ffi::c_void);
@@ -9748,7 +9728,7 @@ unsafe extern "C" fn xmlXPathEqualNodeSets(
     ) as *mut std::ffi::c_uint;
     if hashs2.is_null() {
         xmlXPathErrMemory(
-            0 as xmlXPathContextPtr,
+            NULL as xmlXPathContextPtr,
             b"comparing nodesets\n\0" as *const u8 as *const std::ffi::c_char,
         );
         xmlFree.expect("non-null function pointer")(hashs1 as *mut std::ffi::c_void);
@@ -9792,13 +9772,11 @@ unsafe extern "C" fn xmlXPathEqualNodeSets(
                 }
             }
             j += 1;
-            j;
         }
         if ret != 0 {
             break;
         }
         i += 1;
-        i;
     }
     i = 0 as std::ffi::c_int;
     while i < (*ns1).nodeNr {
@@ -9808,7 +9786,6 @@ unsafe extern "C" fn xmlXPathEqualNodeSets(
             );
         }
         i += 1;
-        i;
     }
     j = 0 as std::ffi::c_int;
     while j < (*ns2).nodeNr {
@@ -9818,7 +9795,6 @@ unsafe extern "C" fn xmlXPathEqualNodeSets(
             );
         }
         j += 1;
-        j;
     }
     xmlFree.expect("non-null function pointer")(values1 as *mut std::ffi::c_void);
     xmlFree.expect("non-null function pointer")(values2 as *mut std::ffi::c_void);
@@ -11131,7 +11107,6 @@ pub unsafe extern "C" fn xmlXPathNextNamespace(
                 .is_null()
             {
                 (*(*ctxt).context).tmpNsNr += 1;
-                (*(*ctxt).context).tmpNsNr;
             }
         }
         return xmlXPathXMLNamespace as xmlNodePtr;
@@ -11146,7 +11121,7 @@ pub unsafe extern "C" fn xmlXPathNextNamespace(
                 (*(*ctxt).context).tmpNsList as *mut std::ffi::c_void,
             );
         }
-        (*(*ctxt).context).tmpNsList = 0 as *mut xmlNsPtr;
+        (*(*ctxt).context).tmpNsList = NULL as *mut xmlNsPtr;
         return 0 as xmlNodePtr;
     };
 }
@@ -11299,11 +11274,11 @@ unsafe extern "C" fn xmlXPathGetElementsByIds(
     let mut cur: *const xmlChar = ids;
     let mut ID: *mut xmlChar = 0 as *mut xmlChar;
     let mut attr: xmlAttrPtr = 0 as *mut xmlAttr;
-    let mut elem: xmlNodePtr = 0 as xmlNodePtr;
+    let mut elem: xmlNodePtr = NULL as xmlNodePtr;
     if ids.is_null() {
         return 0 as xmlNodeSetPtr;
     }
-    ret = xmlXPathNodeSetCreate(0 as xmlNodePtr);
+    ret = xmlXPathNodeSetCreate(NULL as xmlNodePtr);
     if ret.is_null() {
         return ret;
     }
@@ -11313,7 +11288,6 @@ unsafe extern "C" fn xmlXPathGetElementsByIds(
         || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
     {
         cur = cur.offset(1);
-        cur;
     }
     while *cur as std::ffi::c_int != 0 as std::ffi::c_int {
         while !(*cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -11323,7 +11297,6 @@ unsafe extern "C" fn xmlXPathGetElementsByIds(
             && *cur as std::ffi::c_int != 0 as std::ffi::c_int
         {
             cur = cur.offset(1);
-            cur;
         }
         ID = xmlStrndup(
             ids,
@@ -11341,7 +11314,7 @@ unsafe extern "C" fn xmlXPathGetElementsByIds(
                 {
                     elem = attr as xmlNodePtr;
                 } else {
-                    elem = 0 as xmlNodePtr;
+                    elem = NULL as xmlNodePtr;
                 }
                 if !elem.is_null() {
                     xmlXPathNodeSetAdd(ret, elem);
@@ -11355,7 +11328,6 @@ unsafe extern "C" fn xmlXPathGetElementsByIds(
             || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             cur = cur.offset(1);
-            cur;
         }
         ids = cur;
     }
@@ -11392,7 +11364,7 @@ pub unsafe extern "C" fn xmlXPathIdFunction(
     {
         let mut ns: xmlNodeSetPtr = 0 as *mut xmlNodeSet;
         let mut i: std::ffi::c_int = 0;
-        ret = xmlXPathNodeSetCreate(0 as xmlNodePtr);
+        ret = xmlXPathNodeSetCreate(NULL as xmlNodePtr);
         if !((*obj).nodesetval).is_null() {
             i = 0 as std::ffi::c_int;
             while i < (*(*obj).nodesetval).nodeNr {
@@ -11405,7 +11377,6 @@ pub unsafe extern "C" fn xmlXPathIdFunction(
                     xmlFree.expect("non-null function pointer")(tokens as *mut std::ffi::c_void);
                 }
                 i += 1;
-                i;
             }
         }
         xmlXPathReleaseObject((*ctxt).context, obj);
@@ -11664,7 +11635,7 @@ unsafe extern "C" fn xmlXPathNameFunction(
                     fullname = xmlBuildQName(
                         (**((*(*cur).nodesetval).nodeTab).offset(i as isize)).name,
                         (*(**((*(*cur).nodesetval).nodeTab).offset(i as isize)).ns).prefix,
-                        0 as *mut xmlChar,
+                        NULL as *mut xmlChar,
                         0 as std::ffi::c_int,
                     );
                     if fullname
@@ -11836,7 +11807,6 @@ pub unsafe extern "C" fn xmlXPathConcatFunction(
         return;
     }
     nargs -= 1;
-    nargs;
     while nargs > 0 as std::ffi::c_int {
         if !((*ctxt).value).is_null()
             && (*(*ctxt).value).type_0 as std::ffi::c_uint
@@ -11859,7 +11829,6 @@ pub unsafe extern "C" fn xmlXPathConcatFunction(
         (*cur).stringval = tmp;
         xmlXPathReleaseObject((*ctxt).context, newobj);
         nargs -= 1;
-        nargs;
     }
     valuePush(ctxt, cur);
 }
@@ -12001,7 +11970,7 @@ pub unsafe extern "C" fn xmlXPathSubstringFunction(
     let mut le: std::ffi::c_double = 0 as std::ffi::c_int as std::ffi::c_double;
     let mut in_0: std::ffi::c_double = 0.;
     let mut i: std::ffi::c_int = 1 as std::ffi::c_int;
-    let mut j: std::ffi::c_int = 2147483647 as std::ffi::c_int;
+    let mut j: std::ffi::c_int = INT_MAX;
     if nargs < 2 as std::ffi::c_int {
         if ctxt.is_null() {
             return;
@@ -12076,8 +12045,8 @@ pub unsafe extern "C" fn xmlXPathSubstringFunction(
         return;
     }
     str = valuePop(ctxt);
-    if !(in_0 < 2147483647 as std::ffi::c_int as std::ffi::c_double) {
-        i = 2147483647 as std::ffi::c_int;
+    if !(in_0 < INT_MAX as std::ffi::c_double) {
+        i = INT_MAX;
     } else if in_0 >= 1.0f64 {
         i = in_0 as std::ffi::c_int;
         if in_0 - floor(in_0) >= 0.5f64 {
@@ -12099,7 +12068,7 @@ pub unsafe extern "C" fn xmlXPathSubstringFunction(
         end = rin + rle;
         if !(end >= 1.0f64) {
             j = 1 as std::ffi::c_int;
-        } else if end < 2147483647 as std::ffi::c_int as std::ffi::c_double {
+        } else if end < INT_MAX as std::ffi::c_double {
             j = end as std::ffi::c_int;
         }
     }
@@ -12234,8 +12203,8 @@ pub unsafe extern "C" fn xmlXPathNormalizeFunction(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: std::ffi::c_int,
 ) {
-    let mut obj: xmlXPathObjectPtr = 0 as xmlXPathObjectPtr;
-    let mut source: *mut xmlChar = 0 as *mut xmlChar;
+    let mut obj: xmlXPathObjectPtr = NULL as xmlXPathObjectPtr;
+    let mut source: *mut xmlChar = NULL as *mut xmlChar;
     let mut target: xmlBufPtr = 0 as *mut xmlBuf;
     let mut blank: xmlChar = 0;
     if ctxt.is_null() {
@@ -12285,7 +12254,6 @@ pub unsafe extern "C" fn xmlXPathNormalizeFunction(
             || *source as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             source = source.offset(1);
-            source;
         }
         blank = 0 as xmlChar;
         while *source != 0 {
@@ -12303,7 +12271,6 @@ pub unsafe extern "C" fn xmlXPathNormalizeFunction(
                 xmlBufAdd(target, source, 1 as std::ffi::c_int);
             }
             source = source.offset(1);
-            source;
         }
         valuePush(
             ctxt,
@@ -12381,7 +12348,6 @@ pub unsafe extern "C" fn xmlXPathTranslateFunction(
                 xmlBufAdd(target, cptr, xmlUTF8Strsize(cptr, 1 as std::ffi::c_int));
             }
             cptr = cptr.offset(1);
-            cptr;
             if !(ch as std::ffi::c_int & 0x80 as std::ffi::c_int != 0) {
                 continue;
             }
@@ -12536,8 +12502,8 @@ pub unsafe extern "C" fn xmlXPathLangFunction(
     mut nargs: std::ffi::c_int,
 ) {
     let mut current_block: u64;
-    let mut val: xmlXPathObjectPtr = 0 as xmlXPathObjectPtr;
-    let mut theLang: *const xmlChar = 0 as *const xmlChar;
+    let mut val: xmlXPathObjectPtr = NULL as xmlXPathObjectPtr;
+    let mut theLang: *const xmlChar = NULL as *const xmlChar;
     let mut lang: *const xmlChar = 0 as *const xmlChar;
     let mut ret: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut i: std::ffi::c_int = 0;
@@ -12577,7 +12543,7 @@ pub unsafe extern "C" fn xmlXPathLangFunction(
             }
             if ({
                 let mut __res: std::ffi::c_int = 0;
-                if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+                if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                     if 0 != 0 {
                         let mut __c: std::ffi::c_int = *lang.offset(i as isize) as std::ffi::c_int;
                         __res = (if __c < -(128 as std::ffi::c_int) || __c > 255 as std::ffi::c_int
@@ -12597,7 +12563,7 @@ pub unsafe extern "C" fn xmlXPathLangFunction(
                 __res
             }) != ({
                 let mut __res: std::ffi::c_int = 0;
-                if ::core::mem::size_of::<xmlChar>() as std::ffi::c_ulong > 1 as std::ffi::c_ulong {
+                if ::core::mem::size_of::<xmlChar>() as usize > 1 as usize {
                     if 0 != 0 {
                         let mut __c: std::ffi::c_int =
                             *theLang.offset(i as isize) as std::ffi::c_int;
@@ -12621,7 +12587,6 @@ pub unsafe extern "C" fn xmlXPathLangFunction(
                 break;
             }
             i += 1;
-            i;
         }
         match current_block {
             7960614093602540973 => {}
@@ -12712,7 +12677,6 @@ pub unsafe extern "C" fn xmlXPathSumFunction(
         while i < (*(*cur).nodesetval).nodeNr {
             res += xmlXPathCastNodeToNumber(*((*(*cur).nodesetval).nodeTab).offset(i as isize));
             i += 1;
-            i;
         }
     }
     valuePush(ctxt, xmlXPathCacheNewFloat((*ctxt).context, res));
@@ -12946,7 +12910,6 @@ pub unsafe extern "C" fn xmlXPathParseNCName(mut ctxt: xmlXPathParserContextPtr)
         || *in_0 as std::ffi::c_int == '_' as i32
     {
         in_0 = in_0.offset(1);
-        in_0;
         while *in_0 as std::ffi::c_int >= 0x61 as std::ffi::c_int
             && *in_0 as std::ffi::c_int <= 0x7a as std::ffi::c_int
             || *in_0 as std::ffi::c_int >= 0x41 as std::ffi::c_int
@@ -12958,7 +12921,6 @@ pub unsafe extern "C" fn xmlXPathParseNCName(mut ctxt: xmlXPathParserContextPtr)
             || *in_0 as std::ffi::c_int == '-' as i32
         {
             in_0 = in_0.offset(1);
-            in_0;
         }
         if *in_0 as std::ffi::c_int == ' ' as i32
             || *in_0 as std::ffi::c_int == '>' as i32
@@ -12985,14 +12947,13 @@ unsafe extern "C" fn xmlXPathParseQName(
     mut ctxt: xmlXPathParserContextPtr,
     mut prefix: *mut *mut xmlChar,
 ) -> *mut xmlChar {
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
-    *prefix = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
+    *prefix = NULL as *mut xmlChar;
     ret = xmlXPathParseNCName(ctxt);
     if !ret.is_null() && *(*ctxt).cur as std::ffi::c_int == ':' as i32 {
         *prefix = ret;
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         ret = xmlXPathParseNCName(ctxt);
@@ -13017,7 +12978,6 @@ pub unsafe extern "C" fn xmlXPathParseName(mut ctxt: xmlXPathParserContextPtr) -
         || *in_0 as std::ffi::c_int == ':' as i32
     {
         in_0 = in_0.offset(1);
-        in_0;
         while *in_0 as std::ffi::c_int >= 0x61 as std::ffi::c_int
             && *in_0 as std::ffi::c_int <= 0x7a as std::ffi::c_int
             || *in_0 as std::ffi::c_int >= 0x41 as std::ffi::c_int
@@ -13030,13 +12990,12 @@ pub unsafe extern "C" fn xmlXPathParseName(mut ctxt: xmlXPathParserContextPtr) -
             || *in_0 as std::ffi::c_int == '.' as i32
         {
             in_0 = in_0.offset(1);
-            in_0;
         }
         if *in_0 as std::ffi::c_int > 0 as std::ffi::c_int
             && (*in_0 as std::ffi::c_int) < 0x80 as std::ffi::c_int
         {
             count = in_0.offset_from((*ctxt).cur) as std::ffi::c_long as size_t;
-            if count > 50000 as size_t {
+            if count > XML_MAX_NAME_LENGTH as size_t {
                 (*ctxt).cur = in_0;
                 xmlXPathErr(ctxt, XPATH_EXPR_ERROR as std::ffi::c_int);
                 return 0 as *mut xmlChar;
@@ -13139,7 +13098,7 @@ unsafe extern "C" fn xmlXPathParseNameComplex(
         if len >= XML_MAX_NAMELEN {
             let mut buffer: *mut xmlChar = 0 as *mut xmlChar;
             let mut max: std::ffi::c_int = len * 2 as std::ffi::c_int;
-            if len > 50000 as std::ffi::c_int {
+            if len > XML_MAX_NAME_LENGTH {
                 xmlXPathErr(ctxt, XPATH_EXPR_ERROR as std::ffi::c_int);
                 return 0 as *mut xmlChar;
             }
@@ -13195,7 +13154,7 @@ unsafe extern "C" fn xmlXPathParseNameComplex(
             {
                 if len + 10 as std::ffi::c_int > max {
                     let mut tmp: *mut xmlChar = 0 as *mut xmlChar;
-                    if max > 50000 as std::ffi::c_int {
+                    if max > XML_MAX_NAME_LENGTH {
                         xmlFree.expect("non-null function pointer")(
                             buffer as *mut std::ffi::c_void,
                         );
@@ -13236,7 +13195,7 @@ unsafe extern "C" fn xmlXPathParseNameComplex(
     return xmlStrndup(buf.as_mut_ptr(), len);
 }
 #[c2rust::src_loc = "9931:9"]
-pub const MAX_FRAC: std::ffi::c_int = 20 as std::ffi::c_int;
+pub const MAX_FRAC: std::ffi::c_int = unsafe { 20 as std::ffi::c_int };
 #[no_mangle]
 #[c2rust::src_loc = "9949:1"]
 pub unsafe extern "C" fn xmlXPathStringEvalNumber(mut str: *const xmlChar) -> std::ffi::c_double {
@@ -13257,7 +13216,6 @@ pub unsafe extern "C" fn xmlXPathStringEvalNumber(mut str: *const xmlChar) -> st
         || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
     {
         cur = cur.offset(1);
-        cur;
     }
     if *cur as std::ffi::c_int != '.' as i32
         && ((*cur as std::ffi::c_int) < '0' as i32 || *cur as std::ffi::c_int > '9' as i32)
@@ -13268,7 +13226,6 @@ pub unsafe extern "C" fn xmlXPathStringEvalNumber(mut str: *const xmlChar) -> st
     if *cur as std::ffi::c_int == '-' as i32 {
         isneg = 1 as std::ffi::c_int;
         cur = cur.offset(1);
-        cur;
     }
     ret = 0 as std::ffi::c_int as std::ffi::c_double;
     while *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32 {
@@ -13276,7 +13233,6 @@ pub unsafe extern "C" fn xmlXPathStringEvalNumber(mut str: *const xmlChar) -> st
         tmp = (*cur as std::ffi::c_int - '0' as i32) as std::ffi::c_ulong;
         ok = 1 as std::ffi::c_int;
         cur = cur.offset(1);
-        cur;
         temp = tmp as std::ffi::c_double;
         ret = ret + temp;
     }
@@ -13286,7 +13242,6 @@ pub unsafe extern "C" fn xmlXPathStringEvalNumber(mut str: *const xmlChar) -> st
         let mut max: std::ffi::c_int = 0;
         let mut fraction: std::ffi::c_double = 0 as std::ffi::c_int as std::ffi::c_double;
         cur = cur.offset(1);
-        cur;
         if ((*cur as std::ffi::c_int) < '0' as i32 || *cur as std::ffi::c_int > '9' as i32)
             && ok == 0
         {
@@ -13295,7 +13250,6 @@ pub unsafe extern "C" fn xmlXPathStringEvalNumber(mut str: *const xmlChar) -> st
         while *cur as std::ffi::c_int == '0' as i32 {
             frac = frac + 1 as std::ffi::c_int;
             cur = cur.offset(1);
-            cur;
         }
         max = frac + MAX_FRAC;
         while *cur as std::ffi::c_int >= '0' as i32
@@ -13307,25 +13261,20 @@ pub unsafe extern "C" fn xmlXPathStringEvalNumber(mut str: *const xmlChar) -> st
                 fraction * 10 as std::ffi::c_int as std::ffi::c_double + v as std::ffi::c_double;
             frac = frac + 1 as std::ffi::c_int;
             cur = cur.offset(1);
-            cur;
         }
         fraction /= pow(10.0f64, frac as std::ffi::c_double);
         ret = ret + fraction;
         while *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32 {
             cur = cur.offset(1);
-            cur;
         }
     }
     if *cur as std::ffi::c_int == 'e' as i32 || *cur as std::ffi::c_int == 'E' as i32 {
         cur = cur.offset(1);
-        cur;
         if *cur as std::ffi::c_int == '-' as i32 {
             is_exponent_negative = 1 as std::ffi::c_int;
             cur = cur.offset(1);
-            cur;
         } else if *cur as std::ffi::c_int == '+' as i32 {
             cur = cur.offset(1);
-            cur;
         }
         while *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32 {
             if exponent < 1000000 as std::ffi::c_int {
@@ -13333,7 +13282,6 @@ pub unsafe extern "C" fn xmlXPathStringEvalNumber(mut str: *const xmlChar) -> st
                     exponent * 10 as std::ffi::c_int + (*cur as std::ffi::c_int - '0' as i32);
             }
             cur = cur.offset(1);
-            cur;
         }
     }
     while *cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -13342,7 +13290,6 @@ pub unsafe extern "C" fn xmlXPathStringEvalNumber(mut str: *const xmlChar) -> st
         || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
     {
         cur = cur.offset(1);
-        cur;
     }
     if *cur as std::ffi::c_int != 0 as std::ffi::c_int {
         return ::core::f32::NAN as std::ffi::c_double;
@@ -13383,7 +13330,6 @@ unsafe extern "C" fn xmlXPathCompNumber(mut ctxt: xmlXPathParserContextPtr) {
         ok = 1 as std::ffi::c_int;
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         temp = tmp as std::ffi::c_double;
@@ -13396,7 +13342,6 @@ unsafe extern "C" fn xmlXPathCompNumber(mut ctxt: xmlXPathParserContextPtr) {
         let mut fraction: std::ffi::c_double = 0 as std::ffi::c_int as std::ffi::c_double;
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         if ((*(*ctxt).cur as std::ffi::c_int) < '0' as i32
@@ -13410,7 +13355,6 @@ unsafe extern "C" fn xmlXPathCompNumber(mut ctxt: xmlXPathParserContextPtr) {
             frac = frac + 1 as std::ffi::c_int;
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13425,7 +13369,6 @@ unsafe extern "C" fn xmlXPathCompNumber(mut ctxt: xmlXPathParserContextPtr) {
             frac = frac + 1 as std::ffi::c_int;
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13436,7 +13379,6 @@ unsafe extern "C" fn xmlXPathCompNumber(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13446,20 +13388,17 @@ unsafe extern "C" fn xmlXPathCompNumber(mut ctxt: xmlXPathParserContextPtr) {
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         if *(*ctxt).cur as std::ffi::c_int == '-' as i32 {
             is_exponent_negative = 1 as std::ffi::c_int;
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         } else if *(*ctxt).cur as std::ffi::c_int == '+' as i32 {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13472,7 +13411,6 @@ unsafe extern "C" fn xmlXPathCompNumber(mut ctxt: xmlXPathParserContextPtr) {
             }
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13496,11 +13434,10 @@ unsafe extern "C" fn xmlXPathCompNumber(mut ctxt: xmlXPathParserContextPtr) {
 #[c2rust::src_loc = "10145:1"]
 unsafe extern "C" fn xmlXPathParseLiteral(mut ctxt: xmlXPathParserContextPtr) -> *mut xmlChar {
     let mut q: *const xmlChar = 0 as *const xmlChar;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if *(*ctxt).cur as std::ffi::c_int == '"' as i32 {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         q = (*ctxt).cur;
@@ -13512,7 +13449,6 @@ unsafe extern "C" fn xmlXPathParseLiteral(mut ctxt: xmlXPathParserContextPtr) ->
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13530,14 +13466,12 @@ unsafe extern "C" fn xmlXPathParseLiteral(mut ctxt: xmlXPathParserContextPtr) ->
             );
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
     } else if *(*ctxt).cur as std::ffi::c_int == '\'' as i32 {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         q = (*ctxt).cur;
@@ -13549,7 +13483,6 @@ unsafe extern "C" fn xmlXPathParseLiteral(mut ctxt: xmlXPathParserContextPtr) ->
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13567,7 +13500,6 @@ unsafe extern "C" fn xmlXPathParseLiteral(mut ctxt: xmlXPathParserContextPtr) ->
             );
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13580,11 +13512,10 @@ unsafe extern "C" fn xmlXPathParseLiteral(mut ctxt: xmlXPathParserContextPtr) ->
 #[c2rust::src_loc = "10189:1"]
 unsafe extern "C" fn xmlXPathCompLiteral(mut ctxt: xmlXPathParserContextPtr) {
     let mut q: *const xmlChar = 0 as *const xmlChar;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if *(*ctxt).cur as std::ffi::c_int == '"' as i32 {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         q = (*ctxt).cur;
@@ -13596,7 +13527,6 @@ unsafe extern "C" fn xmlXPathCompLiteral(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13614,14 +13544,12 @@ unsafe extern "C" fn xmlXPathCompLiteral(mut ctxt: xmlXPathParserContextPtr) {
             );
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
     } else if *(*ctxt).cur as std::ffi::c_int == '\'' as i32 {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         q = (*ctxt).cur;
@@ -13633,7 +13561,6 @@ unsafe extern "C" fn xmlXPathCompLiteral(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13651,7 +13578,6 @@ unsafe extern "C" fn xmlXPathCompLiteral(mut ctxt: xmlXPathParserContextPtr) {
             );
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13686,7 +13612,6 @@ unsafe extern "C" fn xmlXPathCompVariableReference(mut ctxt: xmlXPathParserConte
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -13696,7 +13621,6 @@ unsafe extern "C" fn xmlXPathCompVariableReference(mut ctxt: xmlXPathParserConte
     }
     if *(*ctxt).cur as std::ffi::c_int != 0 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     } else {
     };
     name = xmlXPathParseQName(ctxt, &mut prefix);
@@ -13724,13 +13648,10 @@ unsafe extern "C" fn xmlXPathCompVariableReference(mut ctxt: xmlXPathParserConte
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
-    if !((*ctxt).context).is_null()
-        && (*(*ctxt).context).flags & (1 as std::ffi::c_int) << 1 as std::ffi::c_int != 0
-    {
+    if !((*ctxt).context).is_null() && (*(*ctxt).context).flags & XML_XPATH_NOVAR != 0 {
         xmlXPathErr(ctxt, XPATH_FORBID_VARIABLE_ERROR as std::ffi::c_int);
         return;
     }
@@ -13790,7 +13711,6 @@ unsafe extern "C" fn xmlXPathCompFunctionCall(mut ctxt: xmlXPathParserContextPtr
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -13802,7 +13722,6 @@ unsafe extern "C" fn xmlXPathCompFunctionCall(mut ctxt: xmlXPathParserContextPtr
     }
     if *(*ctxt).cur as std::ffi::c_int != 0 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     } else {
     };
     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -13812,7 +13731,6 @@ unsafe extern "C" fn xmlXPathCompFunctionCall(mut ctxt: xmlXPathParserContextPtr
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -13844,11 +13762,10 @@ unsafe extern "C" fn xmlXPathCompFunctionCall(mut ctxt: xmlXPathParserContextPtr
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
-                0 as *mut std::ffi::c_void,
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
             );
             nbargs += 1;
-            nbargs;
             if *(*ctxt).cur as std::ffi::c_int == ')' as i32 {
                 break;
             }
@@ -13860,7 +13777,6 @@ unsafe extern "C" fn xmlXPathCompFunctionCall(mut ctxt: xmlXPathParserContextPtr
             }
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
             while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -13870,7 +13786,6 @@ unsafe extern "C" fn xmlXPathCompFunctionCall(mut ctxt: xmlXPathParserContextPtr
             {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
             }
@@ -13889,7 +13804,6 @@ unsafe extern "C" fn xmlXPathCompFunctionCall(mut ctxt: xmlXPathParserContextPtr
     );
     if *(*ctxt).cur as std::ffi::c_int != 0 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     } else {
     };
     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -13899,7 +13813,6 @@ unsafe extern "C" fn xmlXPathCompFunctionCall(mut ctxt: xmlXPathParserContextPtr
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -13913,7 +13826,6 @@ unsafe extern "C" fn xmlXPathCompPrimaryExpr(mut ctxt: xmlXPathParserContextPtr)
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -13922,7 +13834,6 @@ unsafe extern "C" fn xmlXPathCompPrimaryExpr(mut ctxt: xmlXPathParserContextPtr)
     } else if *(*ctxt).cur as std::ffi::c_int == '(' as i32 {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -13932,7 +13843,6 @@ unsafe extern "C" fn xmlXPathCompPrimaryExpr(mut ctxt: xmlXPathParserContextPtr)
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13946,7 +13856,6 @@ unsafe extern "C" fn xmlXPathCompPrimaryExpr(mut ctxt: xmlXPathParserContextPtr)
         }
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -13956,7 +13865,6 @@ unsafe extern "C" fn xmlXPathCompPrimaryExpr(mut ctxt: xmlXPathParserContextPtr)
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -13983,7 +13891,6 @@ unsafe extern "C" fn xmlXPathCompPrimaryExpr(mut ctxt: xmlXPathParserContextPtr)
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14001,7 +13908,6 @@ unsafe extern "C" fn xmlXPathCompFilterExpr(mut ctxt: xmlXPathParserContextPtr) 
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14014,7 +13920,6 @@ unsafe extern "C" fn xmlXPathCompFilterExpr(mut ctxt: xmlXPathParserContextPtr) 
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14108,7 +14013,7 @@ unsafe extern "C" fn xmlXPathScanName(mut ctxt: xmlXPathParserContextPtr) -> *mu
 #[c2rust::src_loc = "10503:1"]
 unsafe extern "C" fn xmlXPathCompPathExpr(mut ctxt: xmlXPathParserContextPtr) {
     let mut lc: std::ffi::c_int = 1 as std::ffi::c_int;
-    let mut name: *mut xmlChar = 0 as *mut xmlChar;
+    let mut name: *mut xmlChar = NULL as *mut xmlChar;
     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
         || 0x9 as std::ffi::c_int <= *(*ctxt).cur as std::ffi::c_int
             && *(*ctxt).cur as std::ffi::c_int <= 0xa as std::ffi::c_int
@@ -14116,7 +14021,6 @@ unsafe extern "C" fn xmlXPathCompPathExpr(mut ctxt: xmlXPathParserContextPtr) {
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14149,7 +14053,6 @@ unsafe extern "C" fn xmlXPathCompPathExpr(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14179,7 +14082,6 @@ unsafe extern "C" fn xmlXPathCompPathExpr(mut ctxt: xmlXPathParserContextPtr) {
                         == 0xd as std::ffi::c_int
                 {
                     len += 1;
-                    len;
                 } else if *((*ctxt).cur).offset(len as isize) as std::ffi::c_int == ':' as i32 {
                     lc = 1 as std::ffi::c_int;
                     break;
@@ -14230,8 +14132,8 @@ unsafe extern "C" fn xmlXPathCompPathExpr(mut ctxt: xmlXPathParserContextPtr) {
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
-                0 as *mut std::ffi::c_void,
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
             );
         } else {
             xmlXPathCompExprAdd(
@@ -14242,8 +14144,8 @@ unsafe extern "C" fn xmlXPathCompPathExpr(mut ctxt: xmlXPathParserContextPtr) {
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
-                0 as *mut std::ffi::c_void,
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
             );
         }
         xmlXPathCompLocationPath(ctxt);
@@ -14263,7 +14165,6 @@ unsafe extern "C" fn xmlXPathCompPathExpr(mut ctxt: xmlXPathParserContextPtr) {
             {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
             }
@@ -14290,7 +14191,6 @@ unsafe extern "C" fn xmlXPathCompPathExpr(mut ctxt: xmlXPathParserContextPtr) {
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14308,7 +14208,6 @@ unsafe extern "C" fn xmlXPathCompUnionExpr(mut ctxt: xmlXPathParserContextPtr) {
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14322,12 +14221,11 @@ unsafe extern "C" fn xmlXPathCompUnionExpr(mut ctxt: xmlXPathParserContextPtr) {
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -14337,7 +14235,6 @@ unsafe extern "C" fn xmlXPathCompUnionExpr(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14350,8 +14247,8 @@ unsafe extern "C" fn xmlXPathCompUnionExpr(mut ctxt: xmlXPathParserContextPtr) {
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
             || 0x9 as std::ffi::c_int <= *(*ctxt).cur as std::ffi::c_int
@@ -14360,7 +14257,6 @@ unsafe extern "C" fn xmlXPathCompUnionExpr(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14377,7 +14273,6 @@ unsafe extern "C" fn xmlXPathCompUnaryExpr(mut ctxt: xmlXPathParserContextPtr) {
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14386,7 +14281,6 @@ unsafe extern "C" fn xmlXPathCompUnaryExpr(mut ctxt: xmlXPathParserContextPtr) {
         found = 1 as std::ffi::c_int;
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -14396,7 +14290,6 @@ unsafe extern "C" fn xmlXPathCompUnaryExpr(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14415,8 +14308,8 @@ unsafe extern "C" fn xmlXPathCompUnaryExpr(mut ctxt: xmlXPathParserContextPtr) {
                 2 as std::ffi::c_int,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
-                0 as *mut std::ffi::c_void,
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
             );
         } else {
             xmlXPathCompExprAdd(
@@ -14427,8 +14320,8 @@ unsafe extern "C" fn xmlXPathCompUnaryExpr(mut ctxt: xmlXPathParserContextPtr) {
                 3 as std::ffi::c_int,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
-                0 as *mut std::ffi::c_void,
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
             );
         }
     }
@@ -14446,7 +14339,6 @@ unsafe extern "C" fn xmlXPathCompMultiplicativeExpr(mut ctxt: xmlXPathParserCont
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14464,7 +14356,6 @@ unsafe extern "C" fn xmlXPathCompMultiplicativeExpr(mut ctxt: xmlXPathParserCont
             op = 0 as std::ffi::c_int;
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         } else if *(*ctxt).cur as std::ffi::c_int == 'd' as i32 {
@@ -14481,7 +14372,6 @@ unsafe extern "C" fn xmlXPathCompMultiplicativeExpr(mut ctxt: xmlXPathParserCont
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14497,8 +14387,8 @@ unsafe extern "C" fn xmlXPathCompMultiplicativeExpr(mut ctxt: xmlXPathParserCont
             op,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
             || 0x9 as std::ffi::c_int <= *(*ctxt).cur as std::ffi::c_int
@@ -14507,7 +14397,6 @@ unsafe extern "C" fn xmlXPathCompMultiplicativeExpr(mut ctxt: xmlXPathParserCont
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14526,7 +14415,6 @@ unsafe extern "C" fn xmlXPathCompAdditiveExpr(mut ctxt: xmlXPathParserContextPtr
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14542,7 +14430,6 @@ unsafe extern "C" fn xmlXPathCompAdditiveExpr(mut ctxt: xmlXPathParserContextPtr
         }
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -14552,7 +14439,6 @@ unsafe extern "C" fn xmlXPathCompAdditiveExpr(mut ctxt: xmlXPathParserContextPtr
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14568,8 +14454,8 @@ unsafe extern "C" fn xmlXPathCompAdditiveExpr(mut ctxt: xmlXPathParserContextPtr
             plus,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
             || 0x9 as std::ffi::c_int <= *(*ctxt).cur as std::ffi::c_int
@@ -14578,7 +14464,6 @@ unsafe extern "C" fn xmlXPathCompAdditiveExpr(mut ctxt: xmlXPathParserContextPtr
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14597,7 +14482,6 @@ unsafe extern "C" fn xmlXPathCompRelationalExpr(mut ctxt: xmlXPathParserContextP
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14619,13 +14503,11 @@ unsafe extern "C" fn xmlXPathCompRelationalExpr(mut ctxt: xmlXPathParserContextP
         }
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         if strict == 0 {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14636,7 +14518,6 @@ unsafe extern "C" fn xmlXPathCompRelationalExpr(mut ctxt: xmlXPathParserContextP
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14652,8 +14533,8 @@ unsafe extern "C" fn xmlXPathCompRelationalExpr(mut ctxt: xmlXPathParserContextP
             inf,
             strict,
             0 as std::ffi::c_int,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
             || 0x9 as std::ffi::c_int <= *(*ctxt).cur as std::ffi::c_int
@@ -14662,7 +14543,6 @@ unsafe extern "C" fn xmlXPathCompRelationalExpr(mut ctxt: xmlXPathParserContextP
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14681,7 +14561,6 @@ unsafe extern "C" fn xmlXPathCompEqualityExpr(mut ctxt: xmlXPathParserContextPtr
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14698,13 +14577,11 @@ unsafe extern "C" fn xmlXPathCompEqualityExpr(mut ctxt: xmlXPathParserContextPtr
         }
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         if eq == 0 {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14715,7 +14592,6 @@ unsafe extern "C" fn xmlXPathCompEqualityExpr(mut ctxt: xmlXPathParserContextPtr
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14731,8 +14607,8 @@ unsafe extern "C" fn xmlXPathCompEqualityExpr(mut ctxt: xmlXPathParserContextPtr
             eq,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
             || 0x9 as std::ffi::c_int <= *(*ctxt).cur as std::ffi::c_int
@@ -14741,7 +14617,6 @@ unsafe extern "C" fn xmlXPathCompEqualityExpr(mut ctxt: xmlXPathParserContextPtr
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14760,7 +14635,6 @@ unsafe extern "C" fn xmlXPathCompAndExpr(mut ctxt: xmlXPathParserContextPtr) {
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14777,7 +14651,6 @@ unsafe extern "C" fn xmlXPathCompAndExpr(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14793,8 +14666,8 @@ unsafe extern "C" fn xmlXPathCompAndExpr(mut ctxt: xmlXPathParserContextPtr) {
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
             || 0x9 as std::ffi::c_int <= *(*ctxt).cur as std::ffi::c_int
@@ -14803,7 +14676,6 @@ unsafe extern "C" fn xmlXPathCompAndExpr(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14833,7 +14705,6 @@ unsafe extern "C" fn xmlXPathCompileExpr(
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14849,7 +14720,6 @@ unsafe extern "C" fn xmlXPathCompileExpr(
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14865,8 +14735,8 @@ unsafe extern "C" fn xmlXPathCompileExpr(
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
             || 0x9 as std::ffi::c_int <= *(*ctxt).cur as std::ffi::c_int
@@ -14875,7 +14745,6 @@ unsafe extern "C" fn xmlXPathCompileExpr(
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -14892,8 +14761,8 @@ unsafe extern "C" fn xmlXPathCompileExpr(
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
     }
     if !xpctxt.is_null() {
@@ -14913,7 +14782,6 @@ unsafe extern "C" fn xmlXPathCompPredicate(
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14923,7 +14791,6 @@ unsafe extern "C" fn xmlXPathCompPredicate(
     }
     if *(*ctxt).cur as std::ffi::c_int != 0 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     } else {
     };
     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -14933,7 +14800,6 @@ unsafe extern "C" fn xmlXPathCompPredicate(
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -14959,8 +14825,8 @@ unsafe extern "C" fn xmlXPathCompPredicate(
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
     } else {
         xmlXPathCompExprAdd(
@@ -14971,13 +14837,12 @@ unsafe extern "C" fn xmlXPathCompPredicate(
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
         );
     }
     if *(*ctxt).cur as std::ffi::c_int != 0 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     } else {
     };
     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -14987,7 +14852,6 @@ unsafe extern "C" fn xmlXPathCompPredicate(
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -15012,7 +14876,7 @@ unsafe extern "C" fn xmlXPathCompNodeTest(
     }
     *type_0 = NODE_TYPE_NODE;
     *test = NODE_TEST_NONE;
-    *prefix = 0 as *const xmlChar;
+    *prefix = NULL as *const xmlChar;
     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
         || 0x9 as std::ffi::c_int <= *(*ctxt).cur as std::ffi::c_int
             && *(*ctxt).cur as std::ffi::c_int <= 0xa as std::ffi::c_int
@@ -15020,14 +14884,12 @@ unsafe extern "C" fn xmlXPathCompNodeTest(
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
     if name.is_null() && *(*ctxt).cur as std::ffi::c_int == '*' as i32 {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         *test = NODE_TEST_ALL;
@@ -15052,14 +14914,12 @@ unsafe extern "C" fn xmlXPathCompNodeTest(
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
     if *(*ctxt).cur as std::ffi::c_int == '(' as i32 {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         if xmlStrEqual(
@@ -15101,7 +14961,6 @@ unsafe extern "C" fn xmlXPathCompNodeTest(
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -15109,11 +14968,11 @@ unsafe extern "C" fn xmlXPathCompNodeTest(
             if !name.is_null() {
                 xmlFree.expect("non-null function pointer")(name as *mut std::ffi::c_void);
             }
-            name = 0 as *mut xmlChar;
+            name = NULL as *mut xmlChar;
             if *(*ctxt).cur as std::ffi::c_int != ')' as i32 {
                 name = xmlXPathParseLiteral(ctxt);
                 if (*ctxt).error != XPATH_EXPRESSION_OK as std::ffi::c_int {
-                    return 0 as *mut xmlChar;
+                    return NULL as *mut xmlChar;
                 }
                 *test = NODE_TEST_PI;
                 while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -15123,7 +14982,6 @@ unsafe extern "C" fn xmlXPathCompNodeTest(
                 {
                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                        (*ctxt).cur;
                     } else {
                     };
                 }
@@ -15138,7 +14996,6 @@ unsafe extern "C" fn xmlXPathCompNodeTest(
         }
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         return name;
@@ -15147,14 +15004,12 @@ unsafe extern "C" fn xmlXPathCompNodeTest(
     if blanks == 0 && *(*ctxt).cur as std::ffi::c_int == ':' as i32 {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         *prefix = name;
         if *(*ctxt).cur as std::ffi::c_int == '*' as i32 {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
             *test = NODE_TEST_ALL;
@@ -15292,7 +15147,6 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -15307,7 +15161,6 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -15325,7 +15178,6 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
     } else if *(*ctxt).cur as std::ffi::c_int == '.' as i32 {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -15335,14 +15187,13 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
     } else {
         let mut current_block_88: u64;
-        let mut name: *mut xmlChar = 0 as *mut xmlChar;
-        let mut prefix: *const xmlChar = 0 as *const xmlChar;
+        let mut name: *mut xmlChar = NULL as *mut xmlChar;
+        let mut prefix: *const xmlChar = NULL as *const xmlChar;
         let mut test: xmlXPathTestVal = NODE_TEST_NONE;
         let mut axis: xmlXPathAxisVal = 0 as xmlXPathAxisVal;
         let mut type_0: xmlXPathTypeVal = NODE_TYPE_NODE;
@@ -15364,7 +15215,6 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
                 {
                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                        (*ctxt).cur;
                     } else {
                     };
                 }
@@ -15374,7 +15224,6 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
                 }
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
                 while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -15384,7 +15233,6 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
                 {
                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                        (*ctxt).cur;
                     } else {
                     };
                 }
@@ -15399,7 +15247,6 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
                 {
                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                        (*ctxt).cur;
                     } else {
                     };
                 }
@@ -15409,7 +15256,6 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
                 }
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
                 rangeto = 1 as std::ffi::c_int;
@@ -15438,7 +15284,6 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
                             {
                                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                    (*ctxt).cur;
                                 } else {
                                 };
                             }
@@ -15451,7 +15296,7 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
                                 xmlFree.expect("non-null function pointer")(
                                     name as *mut std::ffi::c_void,
                                 );
-                                name = 0 as *mut xmlChar;
+                                name = NULL as *mut xmlChar;
                             } else {
                                 axis = AXIS_CHILD;
                             }
@@ -15461,7 +15306,6 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
                     } else if *(*ctxt).cur as std::ffi::c_int == '@' as i32 {
                         if *(*ctxt).cur as std::ffi::c_int != 0 {
                             (*ctxt).cur = ((*ctxt).cur).offset(1);
-                            (*ctxt).cur;
                         } else {
                         };
                         axis = AXIS_ATTRIBUTE;
@@ -15479,8 +15323,7 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
                 }
                 if !prefix.is_null()
                     && !((*ctxt).context).is_null()
-                    && (*(*ctxt).context).flags & (1 as std::ffi::c_int) << 0 as std::ffi::c_int
-                        != 0
+                    && (*(*ctxt).context).flags & XML_XPATH_CHECKNS != 0
                 {
                     if (xmlXPathNsLookup((*ctxt).context, prefix)).is_null() {
                         xmlXPathErr(ctxt, XPATH_UNDEF_PREFIX_ERROR as std::ffi::c_int);
@@ -15498,7 +15341,6 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -15514,8 +15356,8 @@ unsafe extern "C" fn xmlXPathCompStep(mut ctxt: xmlXPathParserContextPtr) {
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
-                0 as *mut std::ffi::c_void,
-                0 as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
+                NULL as *mut std::ffi::c_void,
             );
         } else {
             xmlXPathCompExprAdd(
@@ -15541,7 +15383,6 @@ unsafe extern "C" fn xmlXPathCompRelativeLocationPath(mut ctxt: xmlXPathParserCo
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -15556,7 +15397,6 @@ unsafe extern "C" fn xmlXPathCompRelativeLocationPath(mut ctxt: xmlXPathParserCo
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -15574,7 +15414,6 @@ unsafe extern "C" fn xmlXPathCompRelativeLocationPath(mut ctxt: xmlXPathParserCo
     } else if *(*ctxt).cur as std::ffi::c_int == '/' as i32 {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -15584,7 +15423,6 @@ unsafe extern "C" fn xmlXPathCompRelativeLocationPath(mut ctxt: xmlXPathParserCo
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -15600,7 +15438,6 @@ unsafe extern "C" fn xmlXPathCompRelativeLocationPath(mut ctxt: xmlXPathParserCo
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -15616,7 +15453,6 @@ unsafe extern "C" fn xmlXPathCompRelativeLocationPath(mut ctxt: xmlXPathParserCo
             {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
             }
@@ -15635,7 +15471,6 @@ unsafe extern "C" fn xmlXPathCompRelativeLocationPath(mut ctxt: xmlXPathParserCo
         } else if *(*ctxt).cur as std::ffi::c_int == '/' as i32 {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
             while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -15645,7 +15480,6 @@ unsafe extern "C" fn xmlXPathCompRelativeLocationPath(mut ctxt: xmlXPathParserCo
             {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
             }
@@ -15658,7 +15492,6 @@ unsafe extern "C" fn xmlXPathCompRelativeLocationPath(mut ctxt: xmlXPathParserCo
         {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
         }
@@ -15673,7 +15506,6 @@ unsafe extern "C" fn xmlXPathCompLocationPath(mut ctxt: xmlXPathParserContextPtr
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -15693,7 +15525,6 @@ unsafe extern "C" fn xmlXPathCompLocationPath(mut ctxt: xmlXPathParserContextPtr
                 {
                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                        (*ctxt).cur;
                     } else {
                     };
                 }
@@ -15712,7 +15543,6 @@ unsafe extern "C" fn xmlXPathCompLocationPath(mut ctxt: xmlXPathParserContextPtr
             } else if *(*ctxt).cur as std::ffi::c_int == '/' as i32 {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
                 while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -15722,7 +15552,6 @@ unsafe extern "C" fn xmlXPathCompLocationPath(mut ctxt: xmlXPathParserContextPtr
                 {
                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                        (*ctxt).cur;
                     } else {
                     };
                 }
@@ -15812,12 +15641,12 @@ unsafe extern "C" fn xmlXPathNodeSetFilter(
                     let ref mut fresh73 = *((*set).nodeTab).offset(j as isize);
                     *fresh73 = node;
                     let ref mut fresh74 = *((*set).nodeTab).offset(i as isize);
-                    *fresh74 = 0 as xmlNodePtr;
+                    *fresh74 = NULL as xmlNodePtr;
                 }
                 j += 1 as std::ffi::c_int;
             } else {
                 let ref mut fresh75 = *((*set).nodeTab).offset(i as isize);
-                *fresh75 = 0 as xmlNodePtr;
+                *fresh75 = NULL as xmlNodePtr;
                 if (*node).type_0 as std::ffi::c_uint
                     == XML_NAMESPACE_DECL as std::ffi::c_int as std::ffi::c_uint
                 {
@@ -15828,7 +15657,6 @@ unsafe extern "C" fn xmlXPathNodeSetFilter(
                 if pos == maxPos {
                     if hasNsNodes != 0 {
                         i += 1;
-                        i;
                         while i < (*set).nodeNr {
                             node = *((*set).nodeTab).offset(i as isize);
                             if !node.is_null()
@@ -15838,7 +15666,6 @@ unsafe extern "C" fn xmlXPathNodeSetFilter(
                                 xmlXPathNodeSetFreeNs(node as xmlNsPtr);
                             }
                             i += 1;
-                            i;
                         }
                     }
                     current_block = 13131896068329595644;
@@ -15848,19 +15675,18 @@ unsafe extern "C" fn xmlXPathNodeSetFilter(
                 }
             }
             i += 1;
-            i;
         }
     }
     match current_block {
         13131896068329595644 => {
             (*set).nodeNr = j;
-            if (*set).nodeMax > 10 as std::ffi::c_int
+            if (*set).nodeMax > XML_NODESET_DEFAULT
                 && (*set).nodeNr < (*set).nodeMax / 2 as std::ffi::c_int
             {
                 let mut tmp: *mut xmlNodePtr = 0 as *mut xmlNodePtr;
                 let mut nodeMax: std::ffi::c_int = (*set).nodeNr;
-                if nodeMax < 10 as std::ffi::c_int {
-                    nodeMax = 10 as std::ffi::c_int;
+                if nodeMax < XML_NODESET_DEFAULT {
+                    nodeMax = XML_NODESET_DEFAULT;
                 }
                 tmp = xmlRealloc.expect("non-null function pointer")(
                     (*set).nodeTab as *mut std::ffi::c_void,
@@ -15951,22 +15777,20 @@ unsafe extern "C" fn xmlXPathLocationSetFilter(
                     let ref mut fresh76 = *((*locset).locTab).offset(j as isize);
                     *fresh76 = *((*locset).locTab).offset(i as isize);
                     let ref mut fresh77 = *((*locset).locTab).offset(i as isize);
-                    *fresh77 = 0 as xmlXPathObjectPtr;
+                    *fresh77 = NULL as xmlXPathObjectPtr;
                 }
                 j += 1 as std::ffi::c_int;
             } else {
                 xmlXPathFreeObject(*((*locset).locTab).offset(i as isize));
                 let ref mut fresh78 = *((*locset).locTab).offset(i as isize);
-                *fresh78 = 0 as xmlXPathObjectPtr;
+                *fresh78 = NULL as xmlXPathObjectPtr;
             }
             if res != 0 as std::ffi::c_int {
                 if pos == maxPos {
                     i += 1;
-                    i;
                     while i < (*locset).locNr {
                         xmlXPathFreeObject(*((*locset).locTab).offset(i as isize));
                         i += 1;
-                        i;
                     }
                     current_block = 652864300344834934;
                     break;
@@ -15975,19 +15799,18 @@ unsafe extern "C" fn xmlXPathLocationSetFilter(
                 }
             }
             i += 1;
-            i;
         }
     }
     match current_block {
         652864300344834934 => {
             (*locset).locNr = j;
-            if (*locset).locMax > 10 as std::ffi::c_int
+            if (*locset).locMax > XML_NODESET_DEFAULT
                 && (*locset).locNr < (*locset).locMax / 2 as std::ffi::c_int
             {
                 let mut tmp: *mut xmlXPathObjectPtr = 0 as *mut xmlXPathObjectPtr;
                 let mut locMax: std::ffi::c_int = (*locset).locNr;
-                if locMax < 10 as std::ffi::c_int {
-                    locMax = 10 as std::ffi::c_int;
+                if locMax < XML_NODESET_DEFAULT {
+                    locMax = XML_NODESET_DEFAULT;
                 }
                 tmp = xmlRealloc.expect("non-null function pointer")(
                     (*locset).locTab as *mut std::ffi::c_void,
@@ -16081,10 +15904,7 @@ unsafe extern "C" fn xmlXPathIsPositionalPredicate(
             == XPATH_NUMBER as std::ffi::c_int as std::ffi::c_uint
     {
         let mut floatval: std::ffi::c_double = (*((*exprOp).value4 as xmlXPathObjectPtr)).floatval;
-        if floatval
-            > (-(2147483647 as std::ffi::c_int) - 1 as std::ffi::c_int) as std::ffi::c_double
-            && floatval < 2147483647 as std::ffi::c_int as std::ffi::c_double
-        {
+        if floatval > INT_MIN as std::ffi::c_double && floatval < INT_MAX as std::ffi::c_double {
             *maxPos = floatval as std::ffi::c_int;
             if floatval == *maxPos as std::ffi::c_double {
                 return 1 as std::ffi::c_int;
@@ -16107,7 +15927,7 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
     let mut type_0: xmlXPathTypeVal = (*op).value3 as xmlXPathTypeVal;
     let mut prefix: *const xmlChar = (*op).value4 as *const xmlChar;
     let mut name: *const xmlChar = (*op).value5 as *const xmlChar;
-    let mut URI: *const xmlChar = 0 as *const xmlChar;
+    let mut URI: *const xmlChar = NULL as *const xmlChar;
     let mut total: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut hasNsNodes: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut obj: xmlXPathObjectPtr = 0 as *mut xmlXPathObject;
@@ -16123,7 +15943,8 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
     let mut hasAxisRange: std::ffi::c_int = 0;
     let mut pos: std::ffi::c_int = 0;
     let mut breakOnFirstHit: std::ffi::c_int = 0;
-    let mut next: xmlXPathTraversalFunction = None;
+    let mut next: xmlXPathTraversalFunction =
+        ::core::mem::transmute::<libc::intptr_t, xmlXPathTraversalFunction>(NULL as libc::intptr_t);
     let mut addNode: Option<unsafe extern "C" fn(xmlNodeSetPtr, xmlNodePtr) -> std::ffi::c_int> =
         None;
     let mut mergeAndClear: xmlXPathNodeSetMergeFunction = None;
@@ -16151,22 +15972,22 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
     ) as xmlXPathNodeSetMergeFunction;
     match axis as std::ffi::c_uint {
         1 => {
-            first = 0 as *mut xmlNodePtr;
+            first = NULL as *mut xmlNodePtr;
             next = Some(
                 xmlXPathNextAncestor
                     as unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr,
             ) as xmlXPathTraversalFunction;
         }
         2 => {
-            first = 0 as *mut xmlNodePtr;
+            first = NULL as *mut xmlNodePtr;
             next = Some(
                 xmlXPathNextAncestorOrSelf
                     as unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr,
             ) as xmlXPathTraversalFunction;
         }
         3 => {
-            first = 0 as *mut xmlNodePtr;
-            last = 0 as *mut xmlNodePtr;
+            first = NULL as *mut xmlNodePtr;
+            last = NULL as *mut xmlNodePtr;
             next = Some(
                 xmlXPathNextAttribute
                     as unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr,
@@ -16177,7 +15998,7 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
             ) as xmlXPathNodeSetMergeFunction;
         }
         4 => {
-            last = 0 as *mut xmlNodePtr;
+            last = NULL as *mut xmlNodePtr;
             if (test as std::ffi::c_uint == NODE_TEST_NAME as std::ffi::c_int as std::ffi::c_uint
                 || test as std::ffi::c_uint == NODE_TEST_ALL as std::ffi::c_int as std::ffi::c_uint)
                 && type_0 as std::ffi::c_uint
@@ -16199,36 +16020,36 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
             ) as xmlXPathNodeSetMergeFunction;
         }
         5 => {
-            last = 0 as *mut xmlNodePtr;
+            last = NULL as *mut xmlNodePtr;
             next = Some(
                 xmlXPathNextDescendant
                     as unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr,
             ) as xmlXPathTraversalFunction;
         }
         6 => {
-            last = 0 as *mut xmlNodePtr;
+            last = NULL as *mut xmlNodePtr;
             next = Some(
                 xmlXPathNextDescendantOrSelf
                     as unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr,
             ) as xmlXPathTraversalFunction;
         }
         7 => {
-            last = 0 as *mut xmlNodePtr;
+            last = NULL as *mut xmlNodePtr;
             next = Some(
                 xmlXPathNextFollowing
                     as unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr,
             ) as xmlXPathTraversalFunction;
         }
         8 => {
-            last = 0 as *mut xmlNodePtr;
+            last = NULL as *mut xmlNodePtr;
             next = Some(
                 xmlXPathNextFollowingSibling
                     as unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr,
             ) as xmlXPathTraversalFunction;
         }
         9 => {
-            first = 0 as *mut xmlNodePtr;
-            last = 0 as *mut xmlNodePtr;
+            first = NULL as *mut xmlNodePtr;
+            last = NULL as *mut xmlNodePtr;
             next = ::core::mem::transmute::<
                 Option<unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr>,
                 xmlXPathTraversalFunction,
@@ -16242,29 +16063,29 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
             ) as xmlXPathNodeSetMergeFunction;
         }
         10 => {
-            first = 0 as *mut xmlNodePtr;
+            first = NULL as *mut xmlNodePtr;
             next = Some(
                 xmlXPathNextParent
                     as unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr,
             ) as xmlXPathTraversalFunction;
         }
         11 => {
-            first = 0 as *mut xmlNodePtr;
+            first = NULL as *mut xmlNodePtr;
             next = Some(
                 xmlXPathNextPrecedingInternal
                     as unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr,
             ) as xmlXPathTraversalFunction;
         }
         12 => {
-            first = 0 as *mut xmlNodePtr;
+            first = NULL as *mut xmlNodePtr;
             next = Some(
                 xmlXPathNextPrecedingSibling
                     as unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr,
             ) as xmlXPathTraversalFunction;
         }
         13 => {
-            first = 0 as *mut xmlNodePtr;
-            last = 0 as *mut xmlNodePtr;
+            first = NULL as *mut xmlNodePtr;
+            last = NULL as *mut xmlNodePtr;
             next = Some(
                 xmlXPathNextSelf
                     as unsafe extern "C" fn(xmlXPathParserContextPtr, xmlNodePtr) -> xmlNodePtr,
@@ -16283,11 +16104,14 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
     contextSeq = (*obj).nodesetval;
     if contextSeq.is_null() || (*contextSeq).nodeNr <= 0 as std::ffi::c_int {
         xmlXPathReleaseObject(xpctxt, obj);
-        valuePush(ctxt, xmlXPathCacheWrapNodeSet(xpctxt, 0 as xmlNodeSetPtr));
+        valuePush(
+            ctxt,
+            xmlXPathCacheWrapNodeSet(xpctxt, NULL as xmlNodeSetPtr),
+        );
         return 0 as std::ffi::c_int;
     }
     maxPos = 0 as std::ffi::c_int;
-    predOp = 0 as xmlXPathStepOpPtr;
+    predOp = NULL as xmlXPathStepOpPtr;
     hasPredicateRange = 0 as std::ffi::c_int;
     hasAxisRange = 0 as std::ffi::c_int;
     if (*op).ch2 != -(1 as std::ffi::c_int) {
@@ -16299,7 +16123,7 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
                     as *mut xmlXPathStepOp as xmlXPathStepOpPtr;
                 hasPredicateRange = 1 as std::ffi::c_int;
             } else {
-                predOp = 0 as xmlXPathStepOpPtr;
+                predOp = NULL as xmlXPathStepOpPtr;
                 hasAxisRange = 1 as std::ffi::c_int;
             }
         }
@@ -16314,9 +16138,9 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
         xmlXPathNodeSetAddUnique
             as unsafe extern "C" fn(xmlNodeSetPtr, xmlNodePtr) -> std::ffi::c_int,
     ) as Option<unsafe extern "C" fn(xmlNodeSetPtr, xmlNodePtr) -> std::ffi::c_int>;
-    outSeq = 0 as xmlNodeSetPtr;
-    seq = 0 as xmlNodeSetPtr;
-    contextNode = 0 as xmlNodePtr;
+    outSeq = NULL as xmlNodeSetPtr;
+    seq = NULL as xmlNodeSetPtr;
+    contextNode = NULL as xmlNodePtr;
     contextIdx = 0 as std::ffi::c_int;
     's_386: while (contextIdx < (*contextSeq).nodeNr || !contextNode.is_null())
         && (*ctxt).error == XPATH_EXPRESSION_OK as std::ffi::c_int
@@ -16325,14 +16149,14 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
         contextIdx = contextIdx + 1;
         (*xpctxt).node = *((*contextSeq).nodeTab).offset(fresh79 as isize);
         if seq.is_null() {
-            seq = xmlXPathNodeSetCreate(0 as xmlNodePtr);
+            seq = xmlXPathNodeSetCreate(NULL as xmlNodePtr);
             if seq.is_null() {
                 total = 0 as std::ffi::c_int;
                 break;
             }
         }
         pos = 0 as std::ffi::c_int;
-        cur = 0 as xmlNodePtr;
+        cur = NULL as xmlNodePtr;
         hasNsNodes = 0 as std::ffi::c_int;
         loop {
             if (*(*ctxt).context).opLimit != 0 as std::ffi::c_ulong
@@ -16370,7 +16194,6 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
                 }
             }
             total += 1;
-            total;
             match test as std::ffi::c_uint {
                 0 => {
                     total = 0 as std::ffi::c_int;
@@ -17445,7 +17268,7 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
             13250341981170891492 => {
                 if outSeq.is_null() {
                     outSeq = seq;
-                    seq = 0 as xmlNodeSetPtr;
+                    seq = NULL as xmlNodeSetPtr;
                 } else {
                     outSeq = mergeAndClear.expect("non-null function pointer")(outSeq, seq);
                 }
@@ -17478,7 +17301,7 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
                 }
                 if outSeq.is_null() {
                     outSeq = seq;
-                    seq = 0 as xmlNodeSetPtr;
+                    seq = NULL as xmlNodeSetPtr;
                 } else {
                     outSeq = mergeAndClear.expect("non-null function pointer")(outSeq, seq);
                 }
@@ -17489,7 +17312,7 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
             _ => {
                 if outSeq.is_null() {
                     outSeq = seq;
-                    seq = 0 as xmlNodeSetPtr;
+                    seq = NULL as xmlNodeSetPtr;
                 } else {
                     outSeq = mergeAndClear.expect("non-null function pointer")(outSeq, seq);
                 }
@@ -17502,7 +17325,7 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
     if (*obj).boolval != 0 && !((*obj).user).is_null() {
         (*(*ctxt).value).boolval = 1 as std::ffi::c_int;
         (*(*ctxt).value).user = (*obj).user;
-        (*obj).user = 0 as *mut std::ffi::c_void;
+        (*obj).user = NULL as *mut std::ffi::c_void;
         (*obj).boolval = 0 as std::ffi::c_int;
     }
     xmlXPathReleaseObject(xpctxt, obj);
@@ -17510,7 +17333,7 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
         if !seq.is_null() && (*seq).nodeNr == 0 as std::ffi::c_int {
             outSeq = seq;
         } else {
-            outSeq = xmlXPathNodeSetCreate(0 as xmlNodePtr);
+            outSeq = xmlXPathNodeSetCreate(NULL as xmlNodePtr);
         }
     }
     if !seq.is_null() && seq != outSeq {
@@ -17520,7 +17343,7 @@ unsafe extern "C" fn xmlXPathNodeCollectAndTest(
     (*xpctxt).node = oldContextNode;
     if !((*xpctxt).tmpNsList).is_null() {
         xmlFree.expect("non-null function pointer")((*xpctxt).tmpNsList as *mut std::ffi::c_void);
-        (*xpctxt).tmpNsList = 0 as *mut xmlNsPtr;
+        (*xpctxt).tmpNsList = NULL as *mut xmlNsPtr;
     }
     return total;
 }
@@ -17649,7 +17472,7 @@ unsafe extern "C" fn xmlXPathCompOpEvalFirst(
                     ctxt,
                     op,
                     first,
-                    0 as *mut xmlNodePtr,
+                    NULL as *mut xmlNodePtr,
                     0 as std::ffi::c_int,
                 );
             }
@@ -17820,7 +17643,7 @@ unsafe extern "C" fn xmlXPathCompOpEvalLast(
                 total += xmlXPathNodeCollectAndTest(
                     ctxt,
                     op,
-                    0 as *mut xmlNodePtr,
+                    NULL as *mut xmlNodePtr,
                     last,
                     0 as std::ffi::c_int,
                 );
@@ -17891,7 +17714,7 @@ unsafe extern "C" fn xmlXPathCompOpEvalFilterFirst(
                 b"last\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
             ) != 0
         {
-            let mut last: xmlNodePtr = 0 as xmlNodePtr;
+            let mut last: xmlNodePtr = NULL as xmlNodePtr;
             total += xmlXPathCompOpEvalLast(
                 ctxt,
                 &mut *((*comp).steps).offset((*op).ch1 as isize),
@@ -18192,8 +18015,8 @@ unsafe extern "C" fn xmlXPathCompOpEval(
                 total += xmlXPathNodeCollectAndTest(
                     ctxt,
                     op,
-                    0 as *mut xmlNodePtr,
-                    0 as *mut xmlNodePtr,
+                    NULL as *mut xmlNodePtr,
+                    NULL as *mut xmlNodePtr,
                     0 as std::ffi::c_int,
                 );
             }
@@ -18288,14 +18111,13 @@ unsafe extern "C" fn xmlXPathCompOpEval(
                                 break;
                             } else {
                                 i += 1;
-                                i;
                             }
                         }
                         if ((*op).cache).is_some() {
                             func = (*op).cache;
                             current_block = 7468767852762055642;
                         } else {
-                            let mut URI_0: *const xmlChar = 0 as *const xmlChar;
+                            let mut URI_0: *const xmlChar = NULL as *const xmlChar;
                             if ((*op).value5).is_null() {
                                 func = xmlXPathFunctionLookup(
                                     (*ctxt).context,
@@ -18408,7 +18230,7 @@ unsafe extern "C" fn xmlXPathCompOpEval(
                         == XPATH_NUMBER as std::ffi::c_int as std::ffi::c_uint
                     && (*val_0).floatval == 1.0f64
                 {
-                    let mut first: xmlNodePtr = 0 as xmlNodePtr;
+                    let mut first: xmlNodePtr = NULL as xmlNodePtr;
                     total += xmlXPathCompOpEvalFirst(
                         ctxt,
                         &mut *((*comp).steps).offset((*op).ch1 as isize),
@@ -18459,7 +18281,7 @@ unsafe extern "C" fn xmlXPathCompOpEval(
                                 b"last\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
                             ) != 0
                         {
-                            let mut last: xmlNodePtr = 0 as xmlNodePtr;
+                            let mut last: xmlNodePtr = NULL as xmlNodePtr;
                             total += xmlXPathCompOpEvalLast(
                                 ctxt,
                                 &mut *((*comp).steps).offset((*op).ch1 as isize),
@@ -18562,7 +18384,7 @@ unsafe extern "C" fn xmlXPathCompOpEval(
             let mut res: xmlXPathObjectPtr = 0 as *mut xmlXPathObject;
             let mut obj: xmlXPathObjectPtr = 0 as *mut xmlXPathObject;
             let mut tmp: xmlXPathObjectPtr = 0 as *mut xmlXPathObject;
-            let mut newlocset: xmlLocationSetPtr = 0 as xmlLocationSetPtr;
+            let mut newlocset: xmlLocationSetPtr = NULL as xmlLocationSetPtr;
             let mut oldlocset: xmlLocationSetPtr = 0 as *mut xmlLocationSet;
             let mut oldset: xmlNodeSetPtr = 0 as *mut xmlNodeSet;
             let mut oldnode: xmlNodePtr = (*(*ctxt).context).node;
@@ -18599,7 +18421,7 @@ unsafe extern "C" fn xmlXPathCompOpEval(
                     } else {
                         obj = valuePop(ctxt);
                         oldlocset = (*obj).user as xmlLocationSetPtr;
-                        newlocset = xmlXPtrLocationSetCreate(0 as xmlXPathObjectPtr);
+                        newlocset = xmlXPtrLocationSetCreate(NULL as xmlXPathObjectPtr);
                         i_0 = 0 as std::ffi::c_int;
                         loop {
                             if !(i_0 < (*oldlocset).locNr) {
@@ -18643,7 +18465,6 @@ unsafe extern "C" fn xmlXPathCompOpEval(
                                             xmlXPtrLocationSetAdd(newlocset, range);
                                         }
                                         j += 1;
-                                        j;
                                     }
                                 } else {
                                     range = xmlXPtrNewRangeNodeObject(
@@ -18663,7 +18484,6 @@ unsafe extern "C" fn xmlXPathCompOpEval(
                                     xmlXPathReleaseObject((*ctxt).context, res);
                                 }
                                 i_0 += 1;
-                                i_0;
                             }
                         }
                     }
@@ -18677,7 +18497,7 @@ unsafe extern "C" fn xmlXPathCompOpEval(
                     }
                     obj = valuePop(ctxt);
                     oldset = (*obj).nodesetval;
-                    newlocset = xmlXPtrLocationSetCreate(0 as xmlXPathObjectPtr);
+                    newlocset = xmlXPtrLocationSetCreate(NULL as xmlXPathObjectPtr);
                     if !oldset.is_null() {
                         i_0 = 0 as std::ffi::c_int;
                         loop {
@@ -18715,7 +18535,6 @@ unsafe extern "C" fn xmlXPathCompOpEval(
                                     xmlXPathReleaseObject((*ctxt).context, res);
                                 }
                                 i_0 += 1;
-                                i_0;
                             }
                         }
                     } else {
@@ -18758,7 +18577,7 @@ unsafe extern "C" fn xmlXPathCompOpEvalToBoolean(
     mut op: xmlXPathStepOpPtr,
     mut isPredicate: std::ffi::c_int,
 ) -> std::ffi::c_int {
-    let mut resObj: xmlXPathObjectPtr = 0 as xmlXPathObjectPtr;
+    let mut resObj: xmlXPathObjectPtr = NULL as xmlXPathObjectPtr;
     loop {
         if (*(*ctxt).context).opLimit != 0 as std::ffi::c_ulong
             && xmlXPathCheckOpLimit(ctxt, 1 as std::ffi::c_ulong) < 0 as std::ffi::c_int
@@ -18796,8 +18615,8 @@ unsafe extern "C" fn xmlXPathCompOpEvalToBoolean(
                 xmlXPathNodeCollectAndTest(
                     ctxt,
                     op,
-                    0 as *mut xmlNodePtr,
-                    0 as *mut xmlNodePtr,
+                    NULL as *mut xmlNodePtr,
+                    NULL as *mut xmlNodePtr,
                     1 as std::ffi::c_int,
                 );
                 if (*ctxt).error != XPATH_EXPRESSION_OK as std::ffi::c_int {
@@ -18852,9 +18671,9 @@ unsafe extern "C" fn xmlXPathRunStreamEval(
     let mut ret: std::ffi::c_int = 0;
     let mut depth: std::ffi::c_int = 0;
     let mut eval_all_nodes: std::ffi::c_int = 0;
-    let mut cur: xmlNodePtr = 0 as xmlNodePtr;
-    let mut limit: xmlNodePtr = 0 as xmlNodePtr;
-    let mut patstream: xmlStreamCtxtPtr = 0 as xmlStreamCtxtPtr;
+    let mut cur: xmlNodePtr = NULL as xmlNodePtr;
+    let mut limit: xmlNodePtr = NULL as xmlNodePtr;
+    let mut patstream: xmlStreamCtxtPtr = NULL as xmlStreamCtxtPtr;
     let mut nb_nodes: std::ffi::c_int = 0 as std::ffi::c_int;
     if ctxt.is_null() || comp.is_null() {
         return -(1 as std::ffi::c_int);
@@ -18878,7 +18697,7 @@ unsafe extern "C" fn xmlXPathRunStreamEval(
         if resultSeq.is_null() {
             return -(1 as std::ffi::c_int);
         }
-        *resultSeq = xmlXPathCacheNewNodeSet(ctxt, 0 as xmlNodePtr);
+        *resultSeq = xmlXPathCacheNewNodeSet(ctxt, NULL as xmlNodePtr);
         if (*resultSeq).is_null() {
             return -(1 as std::ffi::c_int);
         }
@@ -18919,7 +18738,7 @@ unsafe extern "C" fn xmlXPathRunStreamEval(
     }
     eval_all_nodes = xmlStreamWantsAnyNode(patstream);
     if from_root != 0 {
-        ret = xmlStreamPush(patstream, 0 as *const xmlChar, 0 as *const xmlChar);
+        ret = xmlStreamPush(patstream, NULL as *const xmlChar, NULL as *const xmlChar);
         if ret < 0 as std::ffi::c_int {
             current_block = 7420279277351916581;
         } else if ret == 1 as std::ffi::c_int {
@@ -18951,7 +18770,6 @@ unsafe extern "C" fn xmlXPathRunStreamEval(
                     {
                         cur = (*cur).children as xmlNodePtr;
                         depth += 1;
-                        depth;
                         if (*cur).type_0 as std::ffi::c_uint
                             != XML_DTD_NODE as std::ffi::c_int as std::ffi::c_uint
                         {
@@ -18992,7 +18810,6 @@ unsafe extern "C" fn xmlXPathRunStreamEval(
                                 loop {
                                     cur = (*cur).parent as xmlNodePtr;
                                     depth -= 1;
-                                    depth;
                                     if cur.is_null() || cur == limit {
                                         current_block = 12431386814200791805;
                                         break '_scan_children;
@@ -19050,10 +18867,8 @@ unsafe extern "C" fn xmlXPathRunStreamEval(
                             return -(1 as std::ffi::c_int);
                         }
                         (*ctxt).opCount = ((*ctxt).opCount).wrapping_add(1);
-                        (*ctxt).opCount;
                     }
                     nb_nodes += 1;
-                    nb_nodes;
                     match (*cur).type_0 as std::ffi::c_uint {
                         1 | 3 | 4 | 8 | 7 => {}
                         _ => {
@@ -19069,7 +18884,7 @@ unsafe extern "C" fn xmlXPathRunStreamEval(
                             if !((*cur).ns).is_null() {
                                 (*(*cur).ns).href
                             } else {
-                                0 as *const xmlChar
+                                NULL as *const xmlChar
                             },
                         );
                     } else {
@@ -19078,8 +18893,8 @@ unsafe extern "C" fn xmlXPathRunStreamEval(
                         }
                         ret = xmlStreamPushNode(
                             patstream,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                             (*cur).type_0 as std::ffi::c_int,
                         );
                     }
@@ -19156,7 +18971,7 @@ unsafe extern "C" fn xmlXPathRunEval(
         }
         (*ctxt).valueNr = 0 as std::ffi::c_int;
         (*ctxt).valueMax = 10 as std::ffi::c_int;
-        (*ctxt).value = 0 as xmlXPathObjectPtr;
+        (*ctxt).value = NULL as xmlXPathObjectPtr;
         (*ctxt).valueFrame = 0 as std::ffi::c_int;
     }
     if !((*(*ctxt).comp).stream).is_null() {
@@ -19165,14 +18980,14 @@ unsafe extern "C" fn xmlXPathRunEval(
             res = xmlXPathRunStreamEval(
                 (*ctxt).context,
                 (*(*ctxt).comp).stream,
-                0 as *mut xmlXPathObjectPtr,
+                NULL as *mut xmlXPathObjectPtr,
                 1 as std::ffi::c_int,
             );
             if res != -(1 as std::ffi::c_int) {
                 return res;
             }
         } else {
-            let mut resObj: xmlXPathObjectPtr = 0 as xmlXPathObjectPtr;
+            let mut resObj: xmlXPathObjectPtr = NULL as xmlXPathObjectPtr;
             res = xmlXPathRunStreamEval(
                 (*ctxt).context,
                 (*(*ctxt).comp).stream,
@@ -19295,8 +19110,8 @@ unsafe extern "C" fn xmlXPathTryStreamCompile(
 ) -> xmlXPathCompExprPtr {
     let mut stream: xmlPatternPtr = 0 as *mut xmlPattern;
     let mut comp: xmlXPathCompExprPtr = 0 as *mut xmlXPathCompExpr;
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
-    let mut namespaces: *mut *const xmlChar = 0 as *mut *const xmlChar;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
+    let mut namespaces: *mut *const xmlChar = NULL as *mut *const xmlChar;
     let mut ns: xmlNsPtr = 0 as *mut xmlNs;
     let mut i: std::ffi::c_int = 0;
     let mut j: std::ffi::c_int = 0;
@@ -19340,14 +19155,13 @@ unsafe extern "C" fn xmlXPathTryStreamCompile(
                     let ref mut fresh83 = *namespaces.offset(fresh82 as isize);
                     *fresh83 = (*ns).prefix;
                     j += 1;
-                    j;
                 }
                 let fresh84 = i;
                 i = i + 1;
                 let ref mut fresh85 = *namespaces.offset(fresh84 as isize);
-                *fresh85 = 0 as *const xmlChar;
+                *fresh85 = NULL as *const xmlChar;
                 let ref mut fresh86 = *namespaces.offset(i as isize);
-                *fresh86 = 0 as *const xmlChar;
+                *fresh86 = NULL as *const xmlChar;
             }
         }
         stream = xmlPatterncompile(
@@ -19452,7 +19266,7 @@ pub unsafe extern "C" fn xmlXPathCtxtCompile(
     xmlXPathInit();
     pctxt = xmlXPathNewParserContext(str, ctxt);
     if pctxt.is_null() {
-        return 0 as xmlXPathCompExprPtr;
+        return NULL as xmlXPathCompExprPtr;
     }
     if !ctxt.is_null() {
         (*ctxt).depth = 0 as std::ffi::c_int;
@@ -19469,7 +19283,7 @@ pub unsafe extern "C" fn xmlXPathCtxtCompile(
             14188 as std::ffi::c_int,
             XPATH_EXPR_ERROR as std::ffi::c_int,
         );
-        comp = 0 as xmlXPathCompExprPtr;
+        comp = NULL as xmlXPathCompExprPtr;
     } else {
         comp = (*pctxt).comp;
         if (*comp).nbStep > 1 as std::ffi::c_int && (*comp).last >= 0 as std::ffi::c_int {
@@ -19478,7 +19292,7 @@ pub unsafe extern "C" fn xmlXPathCtxtCompile(
             }
             xmlXPathOptimizeExpression(pctxt, &mut *((*comp).steps).offset((*comp).last as isize));
         }
-        (*pctxt).comp = 0 as xmlXPathCompExprPtr;
+        (*pctxt).comp = NULL as xmlXPathCompExprPtr;
     }
     xmlXPathFreeParserContext(pctxt);
     if !comp.is_null() {
@@ -19489,7 +19303,7 @@ pub unsafe extern "C" fn xmlXPathCtxtCompile(
 #[no_mangle]
 #[c2rust::src_loc = "14220:1"]
 pub unsafe extern "C" fn xmlXPathCompile(mut str: *const xmlChar) -> xmlXPathCompExprPtr {
-    return xmlXPathCtxtCompile(0 as xmlXPathContextPtr, str);
+    return xmlXPathCtxtCompile(NULL as xmlXPathContextPtr, str);
 }
 #[c2rust::src_loc = "14238:1"]
 unsafe extern "C" fn xmlXPathCompiledEvalInternal(
@@ -19503,19 +19317,21 @@ unsafe extern "C" fn xmlXPathCompiledEvalInternal(
     let mut res: std::ffi::c_int = 0;
     if ctxt.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_XPATH as std::ffi::c_int,
             XML_ERR_INTERNAL_ERROR as std::ffi::c_int,
             XML_ERR_FATAL,
             b"xpath.c\0" as *const u8 as *const std::ffi::c_char,
             14251 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"NULL context pointer\n\0" as *const u8 as *const std::ffi::c_char,
@@ -19529,7 +19345,7 @@ unsafe extern "C" fn xmlXPathCompiledEvalInternal(
     pctxt = xmlXPathCompParserContext(comp, ctxt);
     res = xmlXPathRunEval(pctxt, toBool);
     if (*pctxt).error != XPATH_EXPRESSION_OK as std::ffi::c_int {
-        resObj = 0 as xmlXPathObjectPtr;
+        resObj = NULL as xmlXPathObjectPtr;
     } else {
         resObj = valuePop(pctxt);
         if resObj.is_null() {
@@ -19554,7 +19370,7 @@ unsafe extern "C" fn xmlXPathCompiledEvalInternal(
     } else {
         xmlXPathReleaseObject(ctxt, resObj);
     }
-    (*pctxt).comp = 0 as xmlXPathCompExprPtr;
+    (*pctxt).comp = NULL as xmlXPathCompExprPtr;
     xmlXPathFreeParserContext(pctxt);
     return res;
 }
@@ -19564,7 +19380,7 @@ pub unsafe extern "C" fn xmlXPathCompiledEval(
     mut comp: xmlXPathCompExprPtr,
     mut ctx: xmlXPathContextPtr,
 ) -> xmlXPathObjectPtr {
-    let mut res: xmlXPathObjectPtr = 0 as xmlXPathObjectPtr;
+    let mut res: xmlXPathObjectPtr = NULL as xmlXPathObjectPtr;
     xmlXPathCompiledEvalInternal(comp, ctx, &mut res, 0 as std::ffi::c_int);
     return res;
 }
@@ -19577,7 +19393,7 @@ pub unsafe extern "C" fn xmlXPathCompiledEvalToBoolean(
     return xmlXPathCompiledEvalInternal(
         comp,
         ctxt,
-        0 as *mut xmlXPathObjectPtr,
+        NULL as *mut xmlXPathObjectPtr,
         1 as std::ffi::c_int,
     );
 }
@@ -19630,19 +19446,21 @@ pub unsafe extern "C" fn xmlXPathEval(
     let mut res: xmlXPathObjectPtr = 0 as *mut xmlXPathObject;
     if ctx.is_null() {
         __xmlRaiseError(
-            None,
-            None,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
+            ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_XPATH as std::ffi::c_int,
             XML_ERR_INTERNAL_ERROR as std::ffi::c_int,
             XML_ERR_FATAL,
             b"xpath.c\0" as *const u8 as *const std::ffi::c_char,
             14398 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"NULL context pointer\n\0" as *const u8 as *const std::ffi::c_char,
@@ -19652,11 +19470,11 @@ pub unsafe extern "C" fn xmlXPathEval(
     xmlXPathInit();
     ctxt = xmlXPathNewParserContext(str, ctx);
     if ctxt.is_null() {
-        return 0 as xmlXPathObjectPtr;
+        return NULL as xmlXPathObjectPtr;
     }
     xmlXPathEvalExpr(ctxt);
     if (*ctxt).error != XPATH_EXPRESSION_OK as std::ffi::c_int {
-        res = 0 as xmlXPathObjectPtr;
+        res = NULL as xmlXPathObjectPtr;
     } else {
         res = valuePop(ctxt);
         if res.is_null() {
@@ -19826,7 +19644,6 @@ unsafe extern "C" fn xmlXPathEscapeUriFunction(
                 );
             }
             cptr = cptr.offset(1);
-            cptr;
         }
     }
     valuePush(

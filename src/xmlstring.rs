@@ -1001,7 +1001,13 @@ pub mod parserInternals_h {
         pub fn xmlErrMemory(ctxt: xmlParserCtxtPtr, extra: *const std::ffi::c_char);
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:19"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 pub use self::__stdarg_va_list_h::va_list;
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::dict_h::{_xmlDict, xmlDict, xmlDictPtr};
 pub use self::encoding_h::{
@@ -1088,7 +1094,7 @@ pub unsafe extern "C" fn xmlStrndup(
             .wrapping_mul(::core::mem::size_of::<xmlChar>() as size_t),
     ) as *mut xmlChar;
     if ret.is_null() {
-        xmlErrMemory(0 as xmlParserCtxtPtr, 0 as *const std::ffi::c_char);
+        xmlErrMemory(NULL as xmlParserCtxtPtr, NULL as *const std::ffi::c_char);
         return 0 as *mut xmlChar;
     }
     memcpy(
@@ -1108,7 +1114,6 @@ pub unsafe extern "C" fn xmlStrdup(mut cur: *const xmlChar) -> *mut xmlChar {
     }
     while *p as std::ffi::c_int != 0 as std::ffi::c_int {
         p = p.offset(1);
-        p;
     }
     return xmlStrndup(
         cur,
@@ -1131,7 +1136,7 @@ pub unsafe extern "C" fn xmlCharStrndup(
             .wrapping_mul(::core::mem::size_of::<xmlChar>() as size_t),
     ) as *mut xmlChar;
     if ret.is_null() {
-        xmlErrMemory(0 as xmlParserCtxtPtr, 0 as *const std::ffi::c_char);
+        xmlErrMemory(NULL as xmlParserCtxtPtr, NULL as *const std::ffi::c_char);
         return 0 as *mut xmlChar;
     }
     i = 0 as std::ffi::c_int;
@@ -1141,7 +1146,6 @@ pub unsafe extern "C" fn xmlCharStrndup(
             return ret;
         }
         i += 1;
-        i;
     }
     *ret.offset(len as isize) = 0 as xmlChar;
     return ret;
@@ -1155,7 +1159,6 @@ pub unsafe extern "C" fn xmlCharStrdup(mut cur: *const std::ffi::c_char) -> *mut
     }
     while *p as std::ffi::c_int != '\0' as i32 {
         p = p.offset(1);
-        p;
     }
     return xmlCharStrndup(
         cur,
@@ -1637,7 +1640,6 @@ pub unsafe extern "C" fn xmlStrchr(mut str: *const xmlChar, mut val: xmlChar) ->
             return str as *mut xmlChar;
         }
         str = str.offset(1);
-        str;
     }
     return 0 as *const xmlChar;
 }
@@ -1665,7 +1667,6 @@ pub unsafe extern "C" fn xmlStrstr(
             }
         }
         str = str.offset(1);
-        str;
     }
     return 0 as *const xmlChar;
 }
@@ -1693,7 +1694,6 @@ pub unsafe extern "C" fn xmlStrcasestr(
             }
         }
         str = str.offset(1);
-        str;
     }
     return 0 as *const xmlChar;
 }
@@ -1720,9 +1720,7 @@ pub unsafe extern "C" fn xmlStrsub(
             return 0 as *mut xmlChar;
         }
         str = str.offset(1);
-        str;
         i += 1;
-        i;
     }
     if *str as std::ffi::c_int == 0 as std::ffi::c_int {
         return 0 as *mut xmlChar;
@@ -1738,9 +1736,7 @@ pub unsafe extern "C" fn xmlStrlen(mut str: *const xmlChar) -> std::ffi::c_int {
     }
     while *str as std::ffi::c_int != 0 as std::ffi::c_int {
         str = str.offset(1);
-        str;
         len += 1;
-        len;
     }
     return len;
 }
@@ -1772,7 +1768,7 @@ pub unsafe extern "C" fn xmlStrncat(
             .wrapping_mul(::core::mem::size_of::<xmlChar>() as size_t),
     ) as *mut xmlChar;
     if ret.is_null() {
-        xmlErrMemory(0 as xmlParserCtxtPtr, 0 as *const std::ffi::c_char);
+        xmlErrMemory(NULL as xmlParserCtxtPtr, NULL as *const std::ffi::c_char);
         return cur;
     }
     memcpy(
@@ -1813,7 +1809,7 @@ pub unsafe extern "C" fn xmlStrncatNew(
             .wrapping_mul(::core::mem::size_of::<xmlChar>() as size_t),
     ) as *mut xmlChar;
     if ret.is_null() {
-        xmlErrMemory(0 as xmlParserCtxtPtr, 0 as *const std::ffi::c_char);
+        xmlErrMemory(NULL as xmlParserCtxtPtr, NULL as *const std::ffi::c_char);
         return xmlStrndup(str1, size);
     }
     memcpy(
@@ -1841,7 +1837,6 @@ pub unsafe extern "C" fn xmlStrcat(mut cur: *mut xmlChar, mut add: *const xmlCha
     }
     while *p as std::ffi::c_int != 0 as std::ffi::c_int {
         p = p.offset(1);
-        p;
     }
     return xmlStrncat(
         cur,
@@ -1914,7 +1909,6 @@ pub unsafe extern "C" fn xmlUTF8Size(mut utf: *const xmlChar) -> std::ffi::c_int
             return len;
         }
         len += 1;
-        len;
         mask = (mask as std::ffi::c_int >> 1 as std::ffi::c_int) as xmlChar;
     }
     return -(1 as std::ffi::c_int);
@@ -1982,10 +1976,8 @@ pub unsafe extern "C" fn xmlUTF8Strlen(mut utf: *const xmlChar) -> std::ffi::c_i
             }
         } else {
             utf = utf.offset(1);
-            utf;
         }
         ret += 1;
-        ret;
     }
     return ret;
 }
@@ -2106,7 +2098,6 @@ pub unsafe extern "C" fn xmlCheckUTF8(mut utf: *const std::ffi::c_uchar) -> std:
         }
         if c as std::ffi::c_int & 0x80 as std::ffi::c_int == 0 as std::ffi::c_int {
             ix += 1;
-            ix;
         } else if c as std::ffi::c_int & 0xe0 as std::ffi::c_int == 0xc0 as std::ffi::c_int {
             if *utf.offset((ix + 1 as std::ffi::c_int) as isize) as std::ffi::c_int
                 & 0xc0 as std::ffi::c_int
@@ -2182,7 +2173,6 @@ pub unsafe extern "C" fn xmlUTF8Strsize(
                     break;
                 }
                 ptr = ptr.offset(1);
-                ptr;
             }
         }
     }
@@ -2289,7 +2279,6 @@ pub unsafe extern "C" fn xmlUTF8Strloc(
             return i;
         }
         utf = utf.offset(1);
-        utf;
         if ch as std::ffi::c_int & 0x80 as std::ffi::c_int != 0 {
             if ch as std::ffi::c_int & 0xc0 as std::ffi::c_int != 0xc0 as std::ffi::c_int {
                 return -(1 as std::ffi::c_int);
@@ -2308,7 +2297,6 @@ pub unsafe extern "C" fn xmlUTF8Strloc(
             }
         }
         i += 1;
-        i;
     }
     return -(1 as std::ffi::c_int);
 }
@@ -2356,16 +2344,15 @@ pub unsafe extern "C" fn xmlUTF8Strsub(
             }
         }
         i += 1;
-        i;
     }
     return xmlUTF8Strndup(utf, len);
 }
 #[no_mangle]
 #[c2rust::src_loc = "1000:1"]
 pub unsafe extern "C" fn xmlEscapeFormatString(mut msg: *mut *mut xmlChar) -> *mut xmlChar {
-    let mut msgPtr: *mut xmlChar = 0 as *mut xmlChar;
-    let mut result: *mut xmlChar = 0 as *mut xmlChar;
-    let mut resultPtr: *mut xmlChar = 0 as *mut xmlChar;
+    let mut msgPtr: *mut xmlChar = NULL as *mut xmlChar;
+    let mut result: *mut xmlChar = NULL as *mut xmlChar;
+    let mut resultPtr: *mut xmlChar = NULL as *mut xmlChar;
     let mut count: size_t = 0 as size_t;
     let mut msgLen: size_t = 0 as size_t;
     let mut resultLen: size_t = 0 as size_t;
@@ -2375,13 +2362,10 @@ pub unsafe extern "C" fn xmlEscapeFormatString(mut msg: *mut *mut xmlChar) -> *m
     msgPtr = *msg;
     while *msgPtr as std::ffi::c_int != '\0' as i32 {
         msgLen = msgLen.wrapping_add(1);
-        msgLen;
         if *msgPtr as std::ffi::c_int == '%' as i32 {
             count = count.wrapping_add(1);
-            count;
         }
         msgPtr = msgPtr.offset(1);
-        msgPtr;
     }
     if count == 0 as size_t {
         return *msg;
@@ -2392,8 +2376,8 @@ pub unsafe extern "C" fn xmlEscapeFormatString(mut msg: *mut *mut xmlChar) -> *m
     ) as *mut xmlChar;
     if result.is_null() {
         xmlFree.expect("non-null function pointer")(*msg as *mut std::ffi::c_void);
-        *msg = 0 as *mut xmlChar;
-        xmlErrMemory(0 as xmlParserCtxtPtr, 0 as *const std::ffi::c_char);
+        *msg = NULL as *mut xmlChar;
+        xmlErrMemory(NULL as xmlParserCtxtPtr, NULL as *const std::ffi::c_char);
         return 0 as *mut xmlChar;
     }
     msgPtr = *msg;
@@ -2405,9 +2389,7 @@ pub unsafe extern "C" fn xmlEscapeFormatString(mut msg: *mut *mut xmlChar) -> *m
             *resultPtr = '%' as i32 as xmlChar;
         }
         msgPtr = msgPtr.offset(1);
-        msgPtr;
         resultPtr = resultPtr.offset(1);
-        resultPtr;
     }
     *result.offset(resultLen.wrapping_sub(1 as size_t) as isize) = '\0' as i32 as xmlChar;
     xmlFree.expect("non-null function pointer")(*msg as *mut std::ffi::c_void);

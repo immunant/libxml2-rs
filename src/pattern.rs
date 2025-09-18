@@ -1044,6 +1044,12 @@ pub mod parserInternals_h {
         ) -> std::ffi::c_int;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:30"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::chvalid_h::{
     _xmlChLRange, _xmlChRangeGroup, _xmlChSRange, xmlChLRange, xmlChRangeGroup, xmlChSRange,
@@ -1246,19 +1252,39 @@ pub struct _xmlStreamCtxt {
     pub blockLevel: std::ffi::c_int,
 }
 #[c2rust::src_loc = "48:9"]
-pub const XML_STREAM_STEP_DESC: std::ffi::c_int = 1 as std::ffi::c_int;
+pub const XML_STREAM_STEP_DESC: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
 #[c2rust::src_loc = "49:9"]
-pub const XML_STREAM_STEP_FINAL: std::ffi::c_int = 2 as std::ffi::c_int;
+pub const XML_STREAM_STEP_FINAL: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
 #[c2rust::src_loc = "50:9"]
-pub const XML_STREAM_STEP_ROOT: std::ffi::c_int = 4 as std::ffi::c_int;
+pub const XML_STREAM_STEP_ROOT: std::ffi::c_int = unsafe { 4 as std::ffi::c_int };
 #[c2rust::src_loc = "51:9"]
-pub const XML_STREAM_STEP_ATTR: std::ffi::c_int = 8 as std::ffi::c_int;
+pub const XML_STREAM_STEP_ATTR: std::ffi::c_int = unsafe { 8 as std::ffi::c_int };
 #[c2rust::src_loc = "52:9"]
-pub const XML_STREAM_STEP_NODE: std::ffi::c_int = 16 as std::ffi::c_int;
+pub const XML_STREAM_STEP_NODE: std::ffi::c_int = unsafe { 16 as std::ffi::c_int };
 #[c2rust::src_loc = "53:9"]
-pub const XML_STREAM_STEP_IN_SET: std::ffi::c_int = 32 as std::ffi::c_int;
+pub const XML_STREAM_STEP_IN_SET: std::ffi::c_int = unsafe { 32 as std::ffi::c_int };
+#[c2rust::src_loc = "61:9"]
+pub const XML_STREAM_FINAL_IS_ANY_NODE: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 14 as std::ffi::c_int };
+#[c2rust::src_loc = "62:9"]
+pub const XML_STREAM_FROM_ROOT: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 15 as std::ffi::c_int };
+#[c2rust::src_loc = "63:9"]
+pub const XML_STREAM_DESC: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 16 as std::ffi::c_int };
 #[c2rust::src_loc = "69:9"]
-pub const XML_STREAM_ANY_NODE: std::ffi::c_int = 100 as std::ffi::c_int;
+pub const XML_STREAM_ANY_NODE: std::ffi::c_int = unsafe { 100 as std::ffi::c_int };
+#[c2rust::src_loc = "71:9"]
+pub const XML_PATTERN_NOTPATTERN: std::ffi::c_int = unsafe {
+    XML_PATTERN_XPATH as std::ffi::c_int
+        | XML_PATTERN_XSSEL as std::ffi::c_int
+        | XML_PATTERN_XSFIELD as std::ffi::c_int
+};
+#[c2rust::src_loc = "161:9"]
+pub const PAT_FROM_ROOT: std::ffi::c_int =
+    unsafe { (1 as std::ffi::c_int) << 8 as std::ffi::c_int };
+#[c2rust::src_loc = "162:9"]
+pub const PAT_FROM_CUR: std::ffi::c_int = unsafe { (1 as std::ffi::c_int) << 9 as std::ffi::c_int };
 #[c2rust::src_loc = "202:1"]
 unsafe extern "C" fn xmlNewPattern() -> xmlPatternPtr {
     let mut cur: xmlPatternPtr = 0 as *mut xmlPattern;
@@ -1319,7 +1345,6 @@ unsafe extern "C" fn xmlFreePatternInternal(mut comp: xmlPatternPtr) {
                     );
                 }
                 i += 1;
-                i;
             }
         }
         xmlFree.expect("non-null function pointer")((*comp).steps as *mut std::ffi::c_void);
@@ -1341,7 +1366,7 @@ pub unsafe extern "C" fn xmlFreePatternList(mut comp: xmlPatternPtr) {
     while !comp.is_null() {
         cur = comp;
         comp = (*comp).next as xmlPatternPtr;
-        (*cur).next = 0 as *mut _xmlPattern;
+        (*cur).next = NULL as *mut _xmlPattern;
         xmlFreePatternInternal(cur);
     }
 }
@@ -1374,7 +1399,6 @@ unsafe extern "C" fn xmlNewPatParserContext(
         i = 0 as std::ffi::c_int;
         while !(*namespaces.offset((2 as std::ffi::c_int * i) as isize)).is_null() {
             i += 1;
-            i;
         }
         (*cur).nb_namespaces = i;
     } else {
@@ -1422,7 +1446,6 @@ unsafe extern "C" fn xmlPatternAdd(
     let ref mut fresh1 = (*((*comp).steps).offset((*comp).nbStep as isize)).value2;
     *fresh1 = value2;
     (*comp).nbStep += 1;
-    (*comp).nbStep;
     return 0 as std::ffi::c_int;
 }
 #[c2rust::src_loc = "410:1"]
@@ -1442,12 +1465,9 @@ unsafe extern "C" fn xmlReversePattern(mut comp: xmlPatternPtr) -> std::ffi::c_i
             *fresh3 = (*((*comp).steps).offset(j as isize)).value2;
             (*((*comp).steps).offset(i as isize)).op = (*((*comp).steps).offset(j as isize)).op;
             i += 1;
-            i;
             j += 1;
-            j;
         }
         (*comp).nbStep -= 1;
-        (*comp).nbStep;
     }
     if (*comp).nbStep >= (*comp).maxStep {
         let mut temp: xmlStepOpPtr = 0 as *mut xmlStepOp;
@@ -1481,14 +1501,12 @@ unsafe extern "C" fn xmlReversePattern(mut comp: xmlPatternPtr) -> std::ffi::c_i
         (*((*comp).steps).offset(i as isize)).op = (*((*comp).steps).offset(j as isize)).op;
         (*((*comp).steps).offset(j as isize)).op = op;
         j -= 1;
-        j;
         i += 1;
-        i;
     }
     let ref mut fresh8 = (*((*comp).steps).offset((*comp).nbStep as isize)).value;
-    *fresh8 = 0 as *const xmlChar;
+    *fresh8 = NULL as *const xmlChar;
     let ref mut fresh9 = (*((*comp).steps).offset((*comp).nbStep as isize)).value2;
-    *fresh9 = 0 as *const xmlChar;
+    *fresh9 = NULL as *const xmlChar;
     let fresh10 = (*comp).nbStep;
     (*comp).nbStep = (*comp).nbStep + 1;
     (*((*comp).steps).offset(fresh10 as isize)).op = XML_OP_END;
@@ -1535,7 +1553,7 @@ unsafe extern "C" fn xmlPatMatch(mut comp: xmlPatternPtr, mut node: xmlNodePtr) 
         let mut init = _xmlStepStates {
             nbstates: 0 as std::ffi::c_int,
             maxstates: 0 as std::ffi::c_int,
-            states: 0 as xmlStepStatePtr,
+            states: NULL as xmlStepStatePtr,
         };
         init
     };
@@ -1726,7 +1744,6 @@ unsafe extern "C" fn xmlPatMatch(mut comp: xmlPatternPtr, mut node: xmlNodePtr) 
             6 => {
                 if ((*step).value).is_null() {
                     i += 1;
-                    i;
                     step =
                         &mut *((*comp).steps).offset(i as isize) as *mut xmlStepOp as xmlStepOpPtr;
                     if (*step).op as std::ffi::c_uint
@@ -1842,7 +1859,6 @@ unsafe extern "C" fn xmlPatMatch(mut comp: xmlPatternPtr, mut node: xmlNodePtr) 
         match current_block {
             4644295000439058019 => {
                 i += 1;
-                i;
             }
             _ => {
                 if (states.states).is_null() {
@@ -1855,7 +1871,6 @@ unsafe extern "C" fn xmlPatMatch(mut comp: xmlPatternPtr, mut node: xmlNodePtr) 
                     return 0 as std::ffi::c_int;
                 }
                 states.nbstates -= 1;
-                states.nbstates;
                 i = (*(states.states).offset(states.nbstates as isize)).step;
                 node = (*(states.states).offset(states.nbstates as isize)).node;
             }
@@ -1870,7 +1885,7 @@ unsafe extern "C" fn xmlPatMatch(mut comp: xmlPatternPtr, mut node: xmlNodePtr) 
 unsafe extern "C" fn xmlPatScanName(mut ctxt: xmlPatParserContextPtr) -> *mut xmlChar {
     let mut q: *const xmlChar = 0 as *const xmlChar;
     let mut cur: *const xmlChar = 0 as *const xmlChar;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     let mut val: std::ffi::c_int = 0;
     let mut len: std::ffi::c_int = 0;
     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -1880,13 +1895,12 @@ unsafe extern "C" fn xmlPatScanName(mut ctxt: xmlPatParserContextPtr) -> *mut xm
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
     q = (*ctxt).cur;
     cur = q;
-    val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+    val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
     if !((if val < 0x100 as std::ffi::c_int {
         (0x41 as std::ffi::c_int <= val && val <= 0x5a as std::ffi::c_int
             || 0x61 as std::ffi::c_int <= val && val <= 0x7a as std::ffi::c_int
@@ -1946,7 +1960,7 @@ unsafe extern "C" fn xmlPatScanName(mut ctxt: xmlPatParserContextPtr) -> *mut xm
         }) != 0
     {
         cur = cur.offset(len as isize);
-        val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+        val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
     }
     if !((*ctxt).dict).is_null() {
         ret = xmlDictLookup(
@@ -1964,7 +1978,7 @@ unsafe extern "C" fn xmlPatScanName(mut ctxt: xmlPatParserContextPtr) -> *mut xm
 unsafe extern "C" fn xmlPatScanNCName(mut ctxt: xmlPatParserContextPtr) -> *mut xmlChar {
     let mut q: *const xmlChar = 0 as *const xmlChar;
     let mut cur: *const xmlChar = 0 as *const xmlChar;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     let mut val: std::ffi::c_int = 0;
     let mut len: std::ffi::c_int = 0;
     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -1974,13 +1988,12 @@ unsafe extern "C" fn xmlPatScanNCName(mut ctxt: xmlPatParserContextPtr) -> *mut 
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
     q = (*ctxt).cur;
     cur = q;
-    val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+    val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
     if !((if val < 0x100 as std::ffi::c_int {
         (0x41 as std::ffi::c_int <= val && val <= 0x5a as std::ffi::c_int
             || 0x61 as std::ffi::c_int <= val && val <= 0x7a as std::ffi::c_int
@@ -2039,7 +2052,7 @@ unsafe extern "C" fn xmlPatScanNCName(mut ctxt: xmlPatParserContextPtr) -> *mut 
         }) != 0
     {
         cur = cur.offset(len as isize);
-        val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+        val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
     }
     if !((*ctxt).dict).is_null() {
         ret = xmlDictLookup(
@@ -2056,9 +2069,9 @@ unsafe extern "C" fn xmlPatScanNCName(mut ctxt: xmlPatParserContextPtr) -> *mut 
 #[c2rust::src_loc = "923:1"]
 unsafe extern "C" fn xmlCompileAttributeTest(mut ctxt: xmlPatParserContextPtr) {
     let mut current_block: u64;
-    let mut token: *mut xmlChar = 0 as *mut xmlChar;
-    let mut name: *mut xmlChar = 0 as *mut xmlChar;
-    let mut URL: *mut xmlChar = 0 as *mut xmlChar;
+    let mut token: *mut xmlChar = NULL as *mut xmlChar;
+    let mut name: *mut xmlChar = NULL as *mut xmlChar;
+    let mut URL: *mut xmlChar = NULL as *mut xmlChar;
     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
         || 0x9 as std::ffi::c_int <= *(*ctxt).cur as std::ffi::c_int
             && *(*ctxt).cur as std::ffi::c_int <= 0xa as std::ffi::c_int
@@ -2066,7 +2079,6 @@ unsafe extern "C" fn xmlCompileAttributeTest(mut ctxt: xmlPatParserContextPtr) {
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
@@ -2085,7 +2097,6 @@ unsafe extern "C" fn xmlCompileAttributeTest(mut ctxt: xmlPatParserContextPtr) {
             } else {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
                 current_block = 3640593987805443782;
@@ -2104,7 +2115,6 @@ unsafe extern "C" fn xmlCompileAttributeTest(mut ctxt: xmlPatParserContextPtr) {
             let mut prefix: *mut xmlChar = name;
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
             if *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -2170,7 +2180,6 @@ unsafe extern "C" fn xmlCompileAttributeTest(mut ctxt: xmlPatParserContextPtr) {
                             break;
                         } else {
                             i += 1;
-                            i;
                         }
                     }
                     if i >= (*ctxt).nb_namespaces {
@@ -2197,7 +2206,6 @@ unsafe extern "C" fn xmlCompileAttributeTest(mut ctxt: xmlPatParserContextPtr) {
                             if *(*ctxt).cur as std::ffi::c_int == '*' as i32 {
                                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                    (*ctxt).cur;
                                 } else {
                                 };
                                 if xmlPatternAdd(
@@ -2248,9 +2256,9 @@ unsafe extern "C" fn xmlCompileAttributeTest(mut ctxt: xmlPatParserContextPtr) {
 #[c2rust::src_loc = "1016:1"]
 unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
     let mut current_block: u64;
-    let mut token: *mut xmlChar = 0 as *mut xmlChar;
-    let mut name: *mut xmlChar = 0 as *mut xmlChar;
-    let mut URL: *mut xmlChar = 0 as *mut xmlChar;
+    let mut token: *mut xmlChar = NULL as *mut xmlChar;
+    let mut name: *mut xmlChar = NULL as *mut xmlChar;
+    let mut URL: *mut xmlChar = NULL as *mut xmlChar;
     let mut hasBlanks: std::ffi::c_int = 0 as std::ffi::c_int;
     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
         || 0x9 as std::ffi::c_int <= *(*ctxt).cur as std::ffi::c_int
@@ -2259,14 +2267,12 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
     if *(*ctxt).cur as std::ffi::c_int == '.' as i32 {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         if !(xmlPatternAdd(
@@ -2286,7 +2292,6 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
         }
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
         xmlCompileAttributeTest(ctxt);
@@ -2299,7 +2304,6 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
             if *(*ctxt).cur as std::ffi::c_int == '*' as i32 {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
                 if !(xmlPatternAdd(
@@ -2330,7 +2334,6 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
                 {
                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                        (*ctxt).cur;
                     } else {
                     };
                 }
@@ -2338,7 +2341,6 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
             if *(*ctxt).cur as std::ffi::c_int == ':' as i32 {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
                 if *(*ctxt).cur as std::ffi::c_int != ':' as i32 {
@@ -2410,7 +2412,6 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
                                     break;
                                 } else {
                                     i += 1;
-                                    i;
                                 }
                             }
                             if i >= (*ctxt).nb_namespaces {
@@ -2428,12 +2429,11 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
                                         prefix as *mut std::ffi::c_void,
                                     );
                                 }
-                                name = 0 as *mut xmlChar;
+                                name = NULL as *mut xmlChar;
                                 if token.is_null() {
                                     if *(*ctxt).cur as std::ffi::c_int == '*' as i32 {
                                         if *(*ctxt).cur as std::ffi::c_int != 0 {
                                             (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                            (*ctxt).cur;
                                         } else {
                                         };
                                         if xmlPatternAdd(
@@ -2465,7 +2465,6 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
                 } else {
                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                        (*ctxt).cur;
                     } else {
                     };
                     if xmlStrEqual(
@@ -2483,7 +2482,6 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
                             if *(*ctxt).cur as std::ffi::c_int == '*' as i32 {
                                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                    (*ctxt).cur;
                                 } else {
                                 };
                                 if !(xmlPatternAdd(
@@ -2505,7 +2503,6 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
                                 let mut i_0: std::ffi::c_int = 0;
                                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                    (*ctxt).cur;
                                 } else {
                                 };
                                 if *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -2582,7 +2579,6 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
                                                 break;
                                             } else {
                                                 i_0 += 1;
-                                                i_0;
                                             }
                                         }
                                         if i_0 >= (*ctxt).nb_namespaces {
@@ -2600,12 +2596,11 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
                                                     prefix_0 as *mut std::ffi::c_void,
                                                 );
                                             }
-                                            name = 0 as *mut xmlChar;
+                                            name = NULL as *mut xmlChar;
                                             if token.is_null() {
                                                 if *(*ctxt).cur as std::ffi::c_int == '*' as i32 {
                                                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                                                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                                        (*ctxt).cur;
                                                     } else {
                                                     };
                                                     if xmlPatternAdd(
@@ -2666,7 +2661,7 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
                                 name as *mut std::ffi::c_void,
                             );
                         }
-                        name = 0 as *mut xmlChar;
+                        name = NULL as *mut xmlChar;
                         if (*(*ctxt).comp).flags & XML_PATTERN_XSSEL as std::ffi::c_int != 0 {
                             (*ctxt).error = 1 as std::ffi::c_int;
                         } else {
@@ -2687,7 +2682,6 @@ unsafe extern "C" fn xmlCompileStepPattern(mut ctxt: xmlPatParserContextPtr) {
                 } else {
                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                        (*ctxt).cur;
                     } else {
                     };
                     if xmlPatternAdd(ctxt, (*ctxt).comp, XML_OP_ALL, token, 0 as *mut xmlChar) != 0
@@ -2734,20 +2728,15 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
     if *(*ctxt).cur as std::ffi::c_int == '/' as i32 {
-        (*(*ctxt).comp).flags |= (1 as std::ffi::c_int) << 8 as std::ffi::c_int;
+        (*(*ctxt).comp).flags |= PAT_FROM_ROOT;
     } else if *(*ctxt).cur as std::ffi::c_int == '.' as i32
-        || (*(*ctxt).comp).flags
-            & (XML_PATTERN_XPATH as std::ffi::c_int
-                | XML_PATTERN_XSSEL as std::ffi::c_int
-                | XML_PATTERN_XSFIELD as std::ffi::c_int)
-            != 0
+        || (*(*ctxt).comp).flags & XML_PATTERN_NOTPATTERN != 0
     {
-        (*(*ctxt).comp).flags |= (1 as std::ffi::c_int) << 9 as std::ffi::c_int;
+        (*(*ctxt).comp).flags |= PAT_FROM_CUR;
     }
     if *(*ctxt).cur as std::ffi::c_int == '/' as i32
         && *((*ctxt).cur).offset(1 as std::ffi::c_int as isize) as std::ffi::c_int == '/' as i32
@@ -2764,12 +2753,10 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
         } else {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
             current_block = 4808432441040389987;
@@ -2790,17 +2777,14 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
         } else {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
             while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -2810,7 +2794,6 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
             {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
             }
@@ -2829,7 +2812,6 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
             if *(*ctxt).cur as std::ffi::c_int == '@' as i32 {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
                 xmlCompileAttributeTest(ctxt);
@@ -2840,7 +2822,6 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
                 {
                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                        (*ctxt).cur;
                     } else {
                     };
                 }
@@ -2868,7 +2849,6 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
                     } else {
                         if *(*ctxt).cur as std::ffi::c_int != 0 {
                             (*ctxt).cur = ((*ctxt).cur).offset(1);
-                            (*ctxt).cur;
                         } else {
                         };
                         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -2878,7 +2858,6 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
                         {
                             if *(*ctxt).cur as std::ffi::c_int != 0 {
                                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                (*ctxt).cur;
                             } else {
                             };
                         }
@@ -2906,7 +2885,6 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
                             {
                                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                    (*ctxt).cur;
                                 } else {
                                 };
                             }
@@ -2932,12 +2910,10 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
                                     }
                                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                        (*ctxt).cur;
                                     } else {
                                     };
                                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                        (*ctxt).cur;
                                     } else {
                                     };
                                     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -2948,7 +2924,6 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
                                     {
                                         if *(*ctxt).cur as std::ffi::c_int != 0 {
                                             (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                            (*ctxt).cur;
                                         } else {
                                         };
                                     }
@@ -2971,7 +2946,6 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
                                     }
                                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                        (*ctxt).cur;
                                     } else {
                                     };
                                     while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -2982,7 +2956,6 @@ unsafe extern "C" fn xmlCompilePathPattern(mut ctxt: xmlPatParserContextPtr) {
                                     {
                                         if *(*ctxt).cur as std::ffi::c_int != 0 {
                                             (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                            (*ctxt).cur;
                                         } else {
                                         };
                                     }
@@ -3025,16 +2998,14 @@ unsafe extern "C" fn xmlCompileIDCXPathPath(mut ctxt: xmlPatParserContextPtr) {
     {
         if *(*ctxt).cur as std::ffi::c_int != 0 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
         };
     }
     if !(*(*ctxt).cur as std::ffi::c_int == '/' as i32) {
-        (*(*ctxt).comp).flags |= (1 as std::ffi::c_int) << 9 as std::ffi::c_int;
+        (*(*ctxt).comp).flags |= PAT_FROM_CUR;
         if *(*ctxt).cur as std::ffi::c_int == '.' as i32 {
             if *(*ctxt).cur as std::ffi::c_int != 0 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             } else {
             };
             while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -3044,7 +3015,6 @@ unsafe extern "C" fn xmlCompileIDCXPathPath(mut ctxt: xmlPatParserContextPtr) {
             {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
             }
@@ -3066,7 +3036,6 @@ unsafe extern "C" fn xmlCompileIDCXPathPath(mut ctxt: xmlPatParserContextPtr) {
             } else {
                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                    (*ctxt).cur;
                 } else {
                 };
                 while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -3076,7 +3045,6 @@ unsafe extern "C" fn xmlCompileIDCXPathPath(mut ctxt: xmlPatParserContextPtr) {
                 {
                     if *(*ctxt).cur as std::ffi::c_int != 0 {
                         (*ctxt).cur = ((*ctxt).cur).offset(1);
-                        (*ctxt).cur;
                     } else {
                     };
                 }
@@ -3106,7 +3074,6 @@ unsafe extern "C" fn xmlCompileIDCXPathPath(mut ctxt: xmlPatParserContextPtr) {
                     } else {
                         if *(*ctxt).cur as std::ffi::c_int != 0 {
                             (*ctxt).cur = ((*ctxt).cur).offset(1);
-                            (*ctxt).cur;
                         } else {
                         };
                         while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -3116,7 +3083,6 @@ unsafe extern "C" fn xmlCompileIDCXPathPath(mut ctxt: xmlPatParserContextPtr) {
                         {
                             if *(*ctxt).cur as std::ffi::c_int != 0 {
                                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                (*ctxt).cur;
                             } else {
                             };
                         }
@@ -3161,7 +3127,6 @@ unsafe extern "C" fn xmlCompileIDCXPathPath(mut ctxt: xmlPatParserContextPtr) {
                             {
                                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                    (*ctxt).cur;
                                 } else {
                                 };
                             }
@@ -3182,7 +3147,6 @@ unsafe extern "C" fn xmlCompileIDCXPathPath(mut ctxt: xmlPatParserContextPtr) {
                             }
                             if *(*ctxt).cur as std::ffi::c_int != 0 {
                                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                (*ctxt).cur;
                             } else {
                             };
                             while *(*ctxt).cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -3192,7 +3156,6 @@ unsafe extern "C" fn xmlCompileIDCXPathPath(mut ctxt: xmlPatParserContextPtr) {
                             {
                                 if *(*ctxt).cur as std::ffi::c_int != 0 {
                                     (*ctxt).cur = ((*ctxt).cur).offset(1);
-                                    (*ctxt).cur;
                                 } else {
                                 };
                             }
@@ -3324,7 +3287,7 @@ unsafe extern "C" fn xmlStreamCompile(mut comp: xmlPatternPtr) -> std::ffi::c_in
         if stream.is_null() {
             return -(1 as std::ffi::c_int);
         }
-        (*stream).flags |= (1 as std::ffi::c_int) << 14 as std::ffi::c_int;
+        (*stream).flags |= XML_STREAM_FINAL_IS_ANY_NODE;
         (*comp).stream = stream;
         return 0 as std::ffi::c_int;
     }
@@ -3337,8 +3300,8 @@ unsafe extern "C" fn xmlStreamCompile(mut comp: xmlPatternPtr) -> std::ffi::c_in
         xmlDictReference((*stream).dict as xmlDictPtr);
     }
     i = 0 as std::ffi::c_int;
-    if (*comp).flags & (1 as std::ffi::c_int) << 8 as std::ffi::c_int != 0 {
-        (*stream).flags |= (1 as std::ffi::c_int) << 15 as std::ffi::c_int;
+    if (*comp).flags & PAT_FROM_ROOT != 0 {
+        (*stream).flags |= XML_STREAM_FROM_ROOT;
     }
     loop {
         if !(i < (*comp).nbStep) {
@@ -3357,7 +3320,7 @@ unsafe extern "C" fn xmlStreamCompile(mut comp: xmlPatternPtr) -> std::ffi::c_in
             7 => {
                 s = xmlStreamCompAddStep(
                     stream,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                     step.value,
                     XML_ELEMENT_NODE as std::ffi::c_int,
                     flags,
@@ -3391,13 +3354,13 @@ unsafe extern "C" fn xmlStreamCompile(mut comp: xmlPatternPtr) -> std::ffi::c_in
                         && flags & XML_STREAM_STEP_DESC != 0
                     {
                         if (*comp).nbStep == i + 1 as std::ffi::c_int {
-                            (*stream).flags |= (1 as std::ffi::c_int) << 14 as std::ffi::c_int;
+                            (*stream).flags |= XML_STREAM_FINAL_IS_ANY_NODE;
                         }
                         flags |= XML_STREAM_STEP_NODE;
                         s = xmlStreamCompAddStep(
                             stream,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                             XML_STREAM_ANY_NODE,
                             flags,
                         );
@@ -3446,8 +3409,8 @@ unsafe extern "C" fn xmlStreamCompile(mut comp: xmlPatternPtr) -> std::ffi::c_in
             8 => {
                 s = xmlStreamCompAddStep(
                     stream,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                     XML_ELEMENT_NODE as std::ffi::c_int,
                     flags,
                 );
@@ -3461,31 +3424,20 @@ unsafe extern "C" fn xmlStreamCompile(mut comp: xmlPatternPtr) -> std::ffi::c_in
             6 => {
                 if !(flags & XML_STREAM_STEP_DESC != 0) {
                     flags |= XML_STREAM_STEP_DESC;
-                    if (*stream).flags & (1 as std::ffi::c_int) << 16 as std::ffi::c_int
-                        == 0 as std::ffi::c_int
-                    {
-                        (*stream).flags |= (1 as std::ffi::c_int) << 16 as std::ffi::c_int;
+                    if (*stream).flags & XML_STREAM_DESC == 0 as std::ffi::c_int {
+                        (*stream).flags |= XML_STREAM_DESC;
                     }
                 }
             }
             0 | 5 | _ => {}
         }
         i += 1;
-        i;
     }
     match current_block {
         10380409671385728102 => {
-            if root == 0
-                && (*comp).flags
-                    & (XML_PATTERN_XPATH as std::ffi::c_int
-                        | XML_PATTERN_XSSEL as std::ffi::c_int
-                        | XML_PATTERN_XSFIELD as std::ffi::c_int)
-                    == 0 as std::ffi::c_int
-            {
-                if (*stream).flags & (1 as std::ffi::c_int) << 16 as std::ffi::c_int
-                    == 0 as std::ffi::c_int
-                {
-                    (*stream).flags |= (1 as std::ffi::c_int) << 16 as std::ffi::c_int;
+            if root == 0 && (*comp).flags & XML_PATTERN_NOTPATTERN == 0 as std::ffi::c_int {
+                if (*stream).flags & XML_STREAM_DESC == 0 as std::ffi::c_int {
+                    (*stream).flags |= XML_STREAM_DESC;
                 }
                 if (*stream).nbStep > 0 as std::ffi::c_int {
                     if (*((*stream).steps).offset(0 as std::ffi::c_int as isize)).flags
@@ -3570,7 +3522,6 @@ unsafe extern "C" fn xmlStreamCtxtAddState(
             return i;
         }
         i += 1;
-        i;
     }
     if (*comp).nbState >= (*comp).maxState {
         let mut cur: *mut std::ffi::c_int = 0 as *mut std::ffi::c_int;
@@ -3625,7 +3576,7 @@ unsafe extern "C" fn xmlStreamPushInternal(
             (*stream).nbState = 0 as std::ffi::c_int;
             (*stream).level = 0 as std::ffi::c_int;
             (*stream).blockLevel = -(1 as std::ffi::c_int);
-            if (*comp).flags & (1 as std::ffi::c_int) << 15 as std::ffi::c_int != 0 {
+            if (*comp).flags & XML_STREAM_FROM_ROOT != 0 {
                 if (*comp).nbStep == 0 as std::ffi::c_int {
                     ret = 1 as std::ffi::c_int;
                 } else if (*comp).nbStep == 1 as std::ffi::c_int
@@ -3643,7 +3594,6 @@ unsafe extern "C" fn xmlStreamPushInternal(
                     tmp = xmlStreamCtxtAddState(stream, 0 as std::ffi::c_int, 0 as std::ffi::c_int);
                     if tmp < 0 as std::ffi::c_int {
                         err += 1;
-                        err;
                     }
                 }
             }
@@ -3655,35 +3605,25 @@ unsafe extern "C" fn xmlStreamPushInternal(
                     continue;
                 } else {
                     if nodeType != XML_ATTRIBUTE_NODE as std::ffi::c_int
-                        && ((*stream).flags
-                            & (XML_PATTERN_XPATH as std::ffi::c_int
-                                | XML_PATTERN_XSSEL as std::ffi::c_int
-                                | XML_PATTERN_XSFIELD as std::ffi::c_int)
-                            == 0 as std::ffi::c_int
+                        && ((*stream).flags & XML_PATTERN_NOTPATTERN == 0 as std::ffi::c_int
                             || (*stream).level == 0 as std::ffi::c_int)
                     {
                         ret = 1 as std::ffi::c_int;
                     }
                     (*stream).level += 1;
-                    (*stream).level;
                 }
             } else if (*stream).blockLevel != -(1 as std::ffi::c_int) {
                 (*stream).level += 1;
-                (*stream).level;
             } else if nodeType != XML_ELEMENT_NODE as std::ffi::c_int
                 && nodeType != XML_ATTRIBUTE_NODE as std::ffi::c_int
-                && (*comp).flags & (1 as std::ffi::c_int) << 14 as std::ffi::c_int
-                    == 0 as std::ffi::c_int
+                && (*comp).flags & XML_STREAM_FINAL_IS_ANY_NODE == 0 as std::ffi::c_int
             {
                 (*stream).level += 1;
-                (*stream).level;
             } else {
                 i = 0 as std::ffi::c_int;
                 m = (*stream).nbState;
                 while i < m {
-                    if (*comp).flags & (1 as std::ffi::c_int) << 16 as std::ffi::c_int
-                        == 0 as std::ffi::c_int
-                    {
+                    if (*comp).flags & XML_STREAM_DESC == 0 as std::ffi::c_int {
                         stepNr = *((*stream).states).offset(
                             (2 as std::ffi::c_int * ((*stream).nbState - 1 as std::ffi::c_int))
                                 as isize,
@@ -3723,10 +3663,7 @@ unsafe extern "C" fn xmlStreamPushInternal(
                             step = *((*comp).steps).offset(stepNr as isize);
                             if step.nodeType != nodeType {
                                 if step.nodeType == XML_ATTRIBUTE_NODE as std::ffi::c_int {
-                                    if (*comp).flags
-                                        & (1 as std::ffi::c_int) << 16 as std::ffi::c_int
-                                        == 0 as std::ffi::c_int
-                                    {
+                                    if (*comp).flags & XML_STREAM_DESC == 0 as std::ffi::c_int {
                                         (*stream).blockLevel =
                                             (*stream).level + 1 as std::ffi::c_int;
                                     }
@@ -3751,11 +3688,8 @@ unsafe extern "C" fn xmlStreamPushInternal(
                                         } else if !ns.is_null() {
                                             match_0 = xmlStrEqual(step.ns, ns);
                                         }
-                                    } else if (step.ns
-                                        != 0 as *mut std::ffi::c_void as *const xmlChar)
-                                        as std::ffi::c_int
-                                        == (ns != 0 as *mut std::ffi::c_void as *const xmlChar)
-                                            as std::ffi::c_int
+                                    } else if (step.ns != NULL as *const xmlChar) as std::ffi::c_int
+                                        == (ns != NULL as *const xmlChar) as std::ffi::c_int
                                         && !name.is_null()
                                         && *(step.name).offset(0 as std::ffi::c_int as isize)
                                             as std::ffi::c_int
@@ -3793,9 +3727,7 @@ unsafe extern "C" fn xmlStreamPushInternal(
                                             ret = 1 as std::ffi::c_int;
                                         }
                                     }
-                                    if (*comp).flags
-                                        & (1 as std::ffi::c_int) << 16 as std::ffi::c_int
-                                        == 0 as std::ffi::c_int
+                                    if (*comp).flags & XML_STREAM_DESC == 0 as std::ffi::c_int
                                         && (match_0 == 0 || final_0 != 0)
                                     {
                                         (*stream).blockLevel =
@@ -3807,19 +3739,12 @@ unsafe extern "C" fn xmlStreamPushInternal(
                         _ => {}
                     }
                     i += 1;
-                    i;
                 }
                 (*stream).level += 1;
-                (*stream).level;
                 step = *((*comp).steps).offset(0 as std::ffi::c_int as isize);
                 if !(step.flags & XML_STREAM_STEP_ROOT != 0) {
                     desc = step.flags & XML_STREAM_STEP_DESC;
-                    if (*stream).flags
-                        & (XML_PATTERN_XPATH as std::ffi::c_int
-                            | XML_PATTERN_XSSEL as std::ffi::c_int
-                            | XML_PATTERN_XSFIELD as std::ffi::c_int)
-                        != 0
-                    {
+                    if (*stream).flags & XML_PATTERN_NOTPATTERN != 0 {
                         if (*stream).level == 1 as std::ffi::c_int {
                             if (*stream).flags
                                 & (XML_PATTERN_XSSEL as std::ffi::c_int
@@ -3871,11 +3796,8 @@ unsafe extern "C" fn xmlStreamPushInternal(
                                         } else if !ns.is_null() {
                                             match_0 = xmlStrEqual(step.ns, ns);
                                         }
-                                    } else if (step.ns
-                                        != 0 as *mut std::ffi::c_void as *const xmlChar)
-                                        as std::ffi::c_int
-                                        == (ns != 0 as *mut std::ffi::c_void as *const xmlChar)
-                                            as std::ffi::c_int
+                                    } else if (step.ns != NULL as *const xmlChar) as std::ffi::c_int
+                                        == (ns != NULL as *const xmlChar) as std::ffi::c_int
                                         && !name.is_null()
                                         && *(step.name).offset(0 as std::ffi::c_int as isize)
                                             as std::ffi::c_int
@@ -3903,9 +3825,7 @@ unsafe extern "C" fn xmlStreamPushInternal(
                                             ret = 1 as std::ffi::c_int;
                                         }
                                     }
-                                    if (*comp).flags
-                                        & (1 as std::ffi::c_int) << 16 as std::ffi::c_int
-                                        == 0 as std::ffi::c_int
+                                    if (*comp).flags & XML_STREAM_DESC == 0 as std::ffi::c_int
                                         && (match_0 == 0 || final_0 != 0)
                                     {
                                         (*stream).blockLevel = (*stream).level;
@@ -3966,7 +3886,6 @@ pub unsafe extern "C" fn xmlStreamPop(mut stream: xmlStreamCtxtPtr) -> std::ffi:
         }
         if (*stream).level != 0 {
             (*stream).level -= 1;
-            (*stream).level;
         }
         i = (*stream).nbState - 1 as std::ffi::c_int;
         while i >= 0 as std::ffi::c_int {
@@ -3974,13 +3893,11 @@ pub unsafe extern "C" fn xmlStreamPop(mut stream: xmlStreamCtxtPtr) -> std::ffi:
                 .offset((2 as std::ffi::c_int * i + 1 as std::ffi::c_int) as isize);
             if lev > (*stream).level {
                 (*stream).nbState -= 1;
-                (*stream).nbState;
             }
             if lev <= (*stream).level {
                 break;
             }
             i -= 1;
-            i;
         }
         stream = (*stream).next as xmlStreamCtxtPtr;
     }
@@ -3995,7 +3912,7 @@ pub unsafe extern "C" fn xmlStreamWantsAnyNode(
         return -(1 as std::ffi::c_int);
     }
     while !streamCtxt.is_null() {
-        if (*(*streamCtxt).comp).flags & (1 as std::ffi::c_int) << 14 as std::ffi::c_int != 0 {
+        if (*(*streamCtxt).comp).flags & XML_STREAM_FINAL_IS_ANY_NODE != 0 {
             return 1 as std::ffi::c_int;
         }
         streamCtxt = (*streamCtxt).next as xmlStreamCtxtPtr;
@@ -4011,12 +3928,12 @@ pub unsafe extern "C" fn xmlPatterncompile(
     mut namespaces: *mut *const xmlChar,
 ) -> xmlPatternPtr {
     let mut current_block: u64;
-    let mut ret: xmlPatternPtr = 0 as xmlPatternPtr;
+    let mut ret: xmlPatternPtr = NULL as xmlPatternPtr;
     let mut cur: xmlPatternPtr = 0 as *mut xmlPattern;
-    let mut ctxt: xmlPatParserContextPtr = 0 as xmlPatParserContextPtr;
+    let mut ctxt: xmlPatParserContextPtr = NULL as xmlPatParserContextPtr;
     let mut or: *const xmlChar = 0 as *const xmlChar;
     let mut start: *const xmlChar = 0 as *const xmlChar;
-    let mut tmp: *mut xmlChar = 0 as *mut xmlChar;
+    let mut tmp: *mut xmlChar = NULL as *mut xmlChar;
     let mut type_0: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut streamable: std::ffi::c_int = 1 as std::ffi::c_int;
     if pattern.is_null() {
@@ -4029,11 +3946,10 @@ pub unsafe extern "C" fn xmlPatterncompile(
             current_block = 313581471991351815;
             break;
         }
-        tmp = 0 as *mut xmlChar;
+        tmp = NULL as *mut xmlChar;
         while *or as std::ffi::c_int != 0 as std::ffi::c_int && *or as std::ffi::c_int != '|' as i32
         {
             or = or.offset(1);
-            or;
         }
         if *or as std::ffi::c_int == 0 as std::ffi::c_int {
             ctxt = xmlNewPatParserContext(start, dict as xmlDictPtr, namespaces);
@@ -4046,7 +3962,6 @@ pub unsafe extern "C" fn xmlPatterncompile(
                 ctxt = xmlNewPatParserContext(tmp, dict as xmlDictPtr, namespaces);
             }
             or = or.offset(1);
-            or;
         }
         if ctxt.is_null() {
             current_block = 12454632282830956338;
@@ -4082,18 +3997,16 @@ pub unsafe extern "C" fn xmlPatterncompile(
             break;
         }
         xmlFreePatParserContext(ctxt);
-        ctxt = 0 as xmlPatParserContextPtr;
+        ctxt = NULL as xmlPatParserContextPtr;
         if streamable != 0 {
             if type_0 == 0 as std::ffi::c_int {
-                type_0 = (*cur).flags
-                    & ((1 as std::ffi::c_int) << 8 as std::ffi::c_int
-                        | (1 as std::ffi::c_int) << 9 as std::ffi::c_int);
-            } else if type_0 == (1 as std::ffi::c_int) << 8 as std::ffi::c_int {
-                if (*cur).flags & (1 as std::ffi::c_int) << 9 as std::ffi::c_int != 0 {
+                type_0 = (*cur).flags & (PAT_FROM_ROOT | PAT_FROM_CUR);
+            } else if type_0 == PAT_FROM_ROOT {
+                if (*cur).flags & PAT_FROM_CUR != 0 {
                     streamable = 0 as std::ffi::c_int;
                 }
-            } else if type_0 == (1 as std::ffi::c_int) << 9 as std::ffi::c_int {
-                if (*cur).flags & (1 as std::ffi::c_int) << 8 as std::ffi::c_int != 0 {
+            } else if type_0 == PAT_FROM_CUR {
+                if (*cur).flags & PAT_FROM_ROOT != 0 {
                     streamable = 0 as std::ffi::c_int;
                 }
             }
@@ -4107,7 +4020,7 @@ pub unsafe extern "C" fn xmlPatterncompile(
         }
         if !tmp.is_null() {
             xmlFree.expect("non-null function pointer")(tmp as *mut std::ffi::c_void);
-            tmp = 0 as *mut xmlChar;
+            tmp = NULL as *mut xmlChar;
         }
         start = or;
     }
@@ -4130,7 +4043,7 @@ pub unsafe extern "C" fn xmlPatterncompile(
                 while !cur.is_null() {
                     if !((*cur).stream).is_null() {
                         xmlFreeStreamComp((*cur).stream);
-                        (*cur).stream = 0 as xmlStreamCompPtr;
+                        (*cur).stream = NULL as xmlStreamCompPtr;
                     }
                     cur = (*cur).next as xmlPatternPtr;
                 }
@@ -4162,7 +4075,7 @@ pub unsafe extern "C" fn xmlPatternMatch(
 #[c2rust::src_loc = "2492:1"]
 pub unsafe extern "C" fn xmlPatternGetStreamCtxt(mut comp: xmlPatternPtr) -> xmlStreamCtxtPtr {
     let mut current_block: u64;
-    let mut ret: xmlStreamCtxtPtr = 0 as xmlStreamCtxtPtr;
+    let mut ret: xmlStreamCtxtPtr = NULL as xmlStreamCtxtPtr;
     let mut cur: xmlStreamCtxtPtr = 0 as *mut xmlStreamCtxt;
     if comp.is_null() || ((*comp).stream).is_null() {
         return 0 as xmlStreamCtxtPtr;
@@ -4230,7 +4143,6 @@ pub unsafe extern "C" fn xmlPatternMaxDepth(mut comp: xmlPatternPtr) -> std::ffi
                 return -(2 as std::ffi::c_int);
             }
             i += 1;
-            i;
         }
         if (*(*comp).stream).nbStep > ret {
             ret = (*(*comp).stream).nbStep;
@@ -4270,7 +4182,7 @@ pub unsafe extern "C" fn xmlPatternFromRoot(mut comp: xmlPatternPtr) -> std::ffi
         if ((*comp).stream).is_null() {
             return -(1 as std::ffi::c_int);
         }
-        if (*comp).flags & (1 as std::ffi::c_int) << 8 as std::ffi::c_int != 0 {
+        if (*comp).flags & PAT_FROM_ROOT != 0 {
             return 1 as std::ffi::c_int;
         }
         comp = (*comp).next as xmlPatternPtr;

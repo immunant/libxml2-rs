@@ -2846,14 +2846,20 @@ pub mod xmlunicode_h {
 #[c2rust::header_src = "/usr/lib/clang/20/include/limits.h:27"]
 pub mod limits_h {
     #[c2rust::src_loc = "50:9"]
-    pub const INT_MAX: std::ffi::c_int = __INT_MAX__;
+    pub const INT_MAX: std::ffi::c_int = unsafe { __INT_MAX__ };
     use super::internal::__INT_MAX__;
+}
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:30"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
 }
 #[c2rust::header_src = "internal:0"]
 pub mod internal {
     #[c2rust::src_loc = "60:9"]
-    pub const __INT_MAX__: std::ffi::c_int = 2147483647 as std::ffi::c_int;
+    pub const __INT_MAX__: std::ffi::c_int = unsafe { 2147483647 as std::ffi::c_int };
 }
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::chvalid_h::{
     _xmlChLRange, _xmlChRangeGroup, _xmlChSRange, xmlChLRange, xmlChRangeGroup, xmlChSRange,
@@ -3585,37 +3591,39 @@ pub const XML_EXP_NILABLE: C2RustUnnamed_4 = 1;
 #[c2rust::src_loc = "6442:9"]
 pub type C2RustUnnamed_4 = std::ffi::c_uint;
 #[c2rust::src_loc = "45:9"]
-pub const MAX_PUSH: std::ffi::c_int = 10000000 as std::ffi::c_int;
+pub const MAX_PUSH: std::ffi::c_int = unsafe { 10000000 as std::ffi::c_int };
+#[c2rust::src_loc = "59:9"]
+pub const XML_REG_STRING_SEPARATOR: std::ffi::c_int = unsafe { '|' as i32 };
 #[c2rust::src_loc = "240:9"]
-pub const AM_AUTOMATA_RNG: std::ffi::c_int = 1 as std::ffi::c_int;
+pub const AM_AUTOMATA_RNG: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
 #[c2rust::src_loc = "353:9"]
-pub const REGEXP_ALL_COUNTER: std::ffi::c_int = 0x123456 as std::ffi::c_int;
+pub const REGEXP_ALL_COUNTER: std::ffi::c_int = unsafe { 0x123456 as std::ffi::c_int };
 #[c2rust::src_loc = "354:9"]
-pub const REGEXP_ALL_LAX_COUNTER: std::ffi::c_int = 0x123457 as std::ffi::c_int;
+pub const REGEXP_ALL_LAX_COUNTER: std::ffi::c_int = unsafe { 0x123457 as std::ffi::c_int };
 #[c2rust::src_loc = "377:1"]
 unsafe extern "C" fn xmlRegexpErrMemory(
     mut ctxt: xmlRegParserCtxtPtr,
     mut extra: *const std::ffi::c_char,
 ) {
-    let mut regexp: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+    let mut regexp: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
     if !ctxt.is_null() {
         regexp = (*ctxt).string as *const std::ffi::c_char;
         (*ctxt).error = XML_ERR_NO_MEMORY as std::ffi::c_int;
     }
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_REGEXP as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
         XML_ERR_FATAL,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         extra,
         regexp,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
         b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3627,7 +3635,7 @@ unsafe extern "C" fn xmlRegexpErrCompile(
     mut ctxt: xmlRegParserCtxtPtr,
     mut extra: *const std::ffi::c_char,
 ) {
-    let mut regexp: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+    let mut regexp: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
     let mut idx: std::ffi::c_int = 0 as std::ffi::c_int;
     if !ctxt.is_null() {
         regexp = (*ctxt).string as *const std::ffi::c_char;
@@ -3635,19 +3643,19 @@ unsafe extern "C" fn xmlRegexpErrCompile(
         (*ctxt).error = XML_REGEXP_COMPILE_ERROR as std::ffi::c_int;
     }
     __xmlRaiseError(
-        None,
-        None,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
-        0 as *mut std::ffi::c_void,
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t),
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t),
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
+        NULL as *mut std::ffi::c_void,
         XML_FROM_REGEXP as std::ffi::c_int,
         XML_REGEXP_COMPILE_ERROR as std::ffi::c_int,
         XML_ERR_FATAL,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         extra,
         regexp,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         idx,
         0 as std::ffi::c_int,
         b"failed to compile: %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3720,12 +3728,10 @@ unsafe extern "C" fn xmlRegEpxFromParse(mut ctxt: xmlRegParserCtxtPtr) -> xmlReg
             if !(*((*ret).states).offset(i as isize)).is_null() {
                 *stateRemap.offset(i as isize) = nbstates;
                 nbstates += 1;
-                nbstates;
             } else {
                 *stateRemap.offset(i as isize) = -(1 as std::ffi::c_int);
             }
             i += 1;
-            i;
         }
         stringMap = xmlMalloc.expect("non-null function pointer")(
             ((*ret).nbAtoms as size_t)
@@ -3769,7 +3775,6 @@ unsafe extern "C" fn xmlRegEpxFromParse(mut ctxt: xmlRegParserCtxtPtr) -> xmlReg
                         break;
                     } else {
                         j += 1;
-                        j;
                     }
                 }
                 if j >= nbatoms {
@@ -3783,7 +3788,6 @@ unsafe extern "C" fn xmlRegEpxFromParse(mut ctxt: xmlRegParserCtxtPtr) -> xmlReg
                                 *stringMap.offset(i as isize) as *mut std::ffi::c_void,
                             );
                             i += 1;
-                            i;
                         }
                         xmlFree.expect("non-null function pointer")(
                             stringRemap as *mut std::ffi::c_void,
@@ -3798,7 +3802,6 @@ unsafe extern "C" fn xmlRegEpxFromParse(mut ctxt: xmlRegParserCtxtPtr) -> xmlReg
                         return 0 as xmlRegexpPtr;
                     }
                     nbatoms += 1;
-                    nbatoms;
                 }
             } else {
                 xmlFree.expect("non-null function pointer")(stateRemap as *mut std::ffi::c_void);
@@ -3809,14 +3812,12 @@ unsafe extern "C" fn xmlRegEpxFromParse(mut ctxt: xmlRegParserCtxtPtr) -> xmlReg
                         *stringMap.offset(i as isize) as *mut std::ffi::c_void
                     );
                     i += 1;
-                    i;
                 }
                 xmlFree.expect("non-null function pointer")(stringMap as *mut std::ffi::c_void);
                 xmlFree.expect("non-null function pointer")(ret as *mut std::ffi::c_void);
                 return 0 as xmlRegexpPtr;
             }
             i += 1;
-            i;
         }
         transitions = xmlMalloc.expect("non-null function pointer")(
             (((nbstates + 1 as std::ffi::c_int) * (nbatoms + 1 as std::ffi::c_int)) as size_t)
@@ -3835,7 +3836,7 @@ unsafe extern "C" fn xmlRegEpxFromParse(mut ctxt: xmlRegParserCtxtPtr) -> xmlReg
             (((nbstates + 1 as std::ffi::c_int) * (nbatoms + 1 as std::ffi::c_int)) as size_t)
                 .wrapping_mul(::core::mem::size_of::<std::ffi::c_int>() as size_t),
         );
-        transdata = 0 as *mut *mut std::ffi::c_void;
+        transdata = NULL as *mut *mut std::ffi::c_void;
         i = 0 as std::ffi::c_int;
         's_351: loop {
             if !(i < (*ret).nbStates) {
@@ -3910,7 +3911,6 @@ unsafe extern "C" fn xmlRegEpxFromParse(mut ctxt: xmlRegParserCtxtPtr) -> xmlReg
                                         *stringMap.offset(i as isize) as *mut std::ffi::c_void,
                                     );
                                     i += 1;
-                                    i;
                                 }
                                 xmlFree.expect("non-null function pointer")(
                                     stringMap as *mut std::ffi::c_void,
@@ -3933,11 +3933,9 @@ unsafe extern "C" fn xmlRegEpxFromParse(mut ctxt: xmlRegParserCtxtPtr) -> xmlReg
                         }
                     }
                     j += 1;
-                    j;
                 }
             }
             i += 1;
-            i;
         }
         match current_block {
             10075139459725335134 => {}
@@ -3948,26 +3946,24 @@ unsafe extern "C" fn xmlRegEpxFromParse(mut ctxt: xmlRegParserCtxtPtr) -> xmlReg
                     while i < (*ret).nbStates {
                         xmlRegFreeState(*((*ret).states).offset(i as isize));
                         i += 1;
-                        i;
                     }
                     xmlFree.expect("non-null function pointer")(
                         (*ret).states as *mut std::ffi::c_void,
                     );
                 }
-                (*ret).states = 0 as *mut xmlRegStatePtr;
+                (*ret).states = NULL as *mut xmlRegStatePtr;
                 (*ret).nbStates = 0 as std::ffi::c_int;
                 if !((*ret).atoms).is_null() {
                     i = 0 as std::ffi::c_int;
                     while i < (*ret).nbAtoms {
                         xmlRegFreeAtom(*((*ret).atoms).offset(i as isize));
                         i += 1;
-                        i;
                     }
                     xmlFree.expect("non-null function pointer")(
                         (*ret).atoms as *mut std::ffi::c_void,
                     );
                 }
-                (*ret).atoms = 0 as *mut xmlRegAtomPtr;
+                (*ret).atoms = NULL as *mut xmlRegAtomPtr;
                 (*ret).nbAtoms = 0 as std::ffi::c_int;
                 (*ret).compact = transitions;
                 (*ret).transdata = transdata;
@@ -3979,13 +3975,13 @@ unsafe extern "C" fn xmlRegEpxFromParse(mut ctxt: xmlRegParserCtxtPtr) -> xmlReg
             }
         }
     }
-    (*ctxt).string = 0 as *mut xmlChar;
+    (*ctxt).string = NULL as *mut xmlChar;
     (*ctxt).nbStates = 0 as std::ffi::c_int;
-    (*ctxt).states = 0 as *mut xmlRegStatePtr;
+    (*ctxt).states = NULL as *mut xmlRegStatePtr;
     (*ctxt).nbAtoms = 0 as std::ffi::c_int;
-    (*ctxt).atoms = 0 as *mut xmlRegAtomPtr;
+    (*ctxt).atoms = NULL as *mut xmlRegAtomPtr;
     (*ctxt).nbCounters = 0 as std::ffi::c_int;
-    (*ctxt).counters = 0 as *mut xmlRegCounter;
+    (*ctxt).counters = NULL as *mut xmlRegCounter;
     return ret;
 }
 #[c2rust::src_loc = "684:1"]
@@ -4116,7 +4112,6 @@ unsafe extern "C" fn xmlRegFreeAtom(mut atom: xmlRegAtomPtr) {
     while i < (*atom).nbRanges {
         xmlRegFreeRange(*((*atom).ranges).offset(i as isize));
         i += 1;
-        i;
     }
     if !((*atom).ranges).is_null() {
         xmlFree.expect("non-null function pointer")((*atom).ranges as *mut std::ffi::c_void);
@@ -4194,7 +4189,6 @@ unsafe extern "C" fn xmlRegCopyAtom(
                 }
                 (*ret).nbRanges = i + 1 as std::ffi::c_int;
                 i += 1;
-                i;
             }
         }
         match current_block {
@@ -4256,7 +4250,6 @@ unsafe extern "C" fn xmlRegFreeParserCtxt(mut ctxt: xmlRegParserCtxtPtr) {
         while i < (*ctxt).nbStates {
             xmlRegFreeState(*((*ctxt).states).offset(i as isize));
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*ctxt).states as *mut std::ffi::c_void);
     }
@@ -4265,7 +4258,6 @@ unsafe extern "C" fn xmlRegFreeParserCtxt(mut ctxt: xmlRegParserCtxtPtr) {
         while i < (*ctxt).nbAtoms {
             xmlRegFreeAtom(*((*ctxt).atoms).offset(i as isize));
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*ctxt).atoms as *mut std::ffi::c_void);
     }
@@ -4676,7 +4668,6 @@ unsafe extern "C" fn xmlRegPrintAtom(mut output: *mut FILE, mut atom: xmlRegAtom
         while i < (*atom).nbRanges {
             xmlRegPrintRange(output, *((*atom).ranges).offset(i as isize));
             i += 1;
-            i;
         }
     } else if (*atom).type_0 as std::ffi::c_uint
         == XML_REGEXP_SUBREG as std::ffi::c_int as std::ffi::c_uint
@@ -4795,7 +4786,6 @@ unsafe extern "C" fn xmlRegPrintState(mut output: *mut FILE, mut state: xmlRegSt
     while i < (*state).nbTrans {
         xmlRegPrintTrans(output, &mut *((*state).trans).offset(i as isize));
         i += 1;
-        i;
     }
 }
 #[c2rust::src_loc = "1216:1"]
@@ -5001,7 +4991,6 @@ unsafe extern "C" fn xmlRegStateAddTransTo(
     }
     *((*target).transTo).offset((*target).nbTransTo as isize) = from;
     (*target).nbTransTo += 1;
-    (*target).nbTransTo;
 }
 #[c2rust::src_loc = "1347:1"]
 unsafe extern "C" fn xmlRegStateAddTrans(
@@ -5041,7 +5030,6 @@ unsafe extern "C" fn xmlRegStateAddTrans(
             return;
         }
         nrtrans -= 1;
-        nrtrans;
     }
     if (*state).maxTrans == 0 as std::ffi::c_int {
         (*state).maxTrans = 8 as std::ffi::c_int;
@@ -5082,7 +5070,6 @@ unsafe extern "C" fn xmlRegStateAddTrans(
     (*((*state).trans).offset((*state).nbTrans as isize)).count = count;
     (*((*state).trans).offset((*state).nbTrans as isize)).nd = 0 as std::ffi::c_int;
     (*state).nbTrans += 1;
-    (*state).nbTrans;
     xmlRegStateAddTransTo(ctxt, target, (*state).no);
 }
 #[c2rust::src_loc = "1426:1"]
@@ -5148,7 +5135,7 @@ unsafe extern "C" fn xmlFAGenerateAllTransition(
         xmlRegStateAddTrans(
             ctxt,
             from,
-            0 as xmlRegAtomPtr,
+            NULL as xmlRegAtomPtr,
             to,
             -(1 as std::ffi::c_int),
             REGEXP_ALL_LAX_COUNTER,
@@ -5157,7 +5144,7 @@ unsafe extern "C" fn xmlFAGenerateAllTransition(
         xmlRegStateAddTrans(
             ctxt,
             from,
-            0 as xmlRegAtomPtr,
+            NULL as xmlRegAtomPtr,
             to,
             -(1 as std::ffi::c_int),
             REGEXP_ALL_COUNTER,
@@ -5178,7 +5165,7 @@ unsafe extern "C" fn xmlFAGenerateEpsilonTransition(
     xmlRegStateAddTrans(
         ctxt,
         from,
-        0 as xmlRegAtomPtr,
+        NULL as xmlRegAtomPtr,
         to,
         -(1 as std::ffi::c_int),
         -(1 as std::ffi::c_int),
@@ -5199,7 +5186,7 @@ unsafe extern "C" fn xmlFAGenerateCountedEpsilonTransition(
     xmlRegStateAddTrans(
         ctxt,
         from,
-        0 as xmlRegAtomPtr,
+        NULL as xmlRegAtomPtr,
         to,
         counter,
         -(1 as std::ffi::c_int),
@@ -5220,7 +5207,7 @@ unsafe extern "C" fn xmlFAGenerateCountedTransition(
     xmlRegStateAddTrans(
         ctxt,
         from,
-        0 as xmlRegAtomPtr,
+        NULL as xmlRegAtomPtr,
         to,
         -(1 as std::ffi::c_int),
         counter,
@@ -5294,7 +5281,7 @@ unsafe extern "C" fn xmlFAGenerateTransitions(
                     (*copy).quant = XML_REGEXP_QUANT_ONCE;
                     (*copy).min = 0 as std::ffi::c_int;
                     (*copy).max = 0 as std::ffi::c_int;
-                    if xmlFAGenerateTransitions(ctxt, (*atom).start, 0 as xmlRegStatePtr, copy)
+                    if xmlFAGenerateTransitions(ctxt, (*atom).start, NULL as xmlRegStatePtr, copy)
                         < 0 as std::ffi::c_int
                     {
                         return -(1 as std::ffi::c_int);
@@ -5478,7 +5465,7 @@ unsafe extern "C" fn xmlFAReduceEpsilonTransitions(
                         xmlRegStateAddTrans(
                             ctxt,
                             from,
-                            0 as xmlRegAtomPtr,
+                            NULL as xmlRegAtomPtr,
                             *((*ctxt).states).offset(newto as isize),
                             -(1 as std::ffi::c_int),
                             (*((*to).trans).offset(transnr as isize)).count,
@@ -5525,7 +5512,6 @@ unsafe extern "C" fn xmlFAReduceEpsilonTransitions(
             }
         }
         transnr += 1;
-        transnr;
     }
     (*to).mark = XML_REGEXP_MARK_NORMAL;
 }
@@ -5577,10 +5563,8 @@ unsafe extern "C" fn xmlFAEliminateSimpleEpsilonTransitions(mut ctxt: xmlRegPars
                                         );
                                     }
                                     j += 1;
-                                    j;
                                 }
                                 i += 1;
-                                i;
                             }
                             if (*state).type_0 as std::ffi::c_uint
                                 == XML_REGEXP_FINAL_STATE as std::ffi::c_int as std::ffi::c_uint
@@ -5596,7 +5580,6 @@ unsafe extern "C" fn xmlFAEliminateSimpleEpsilonTransitions(mut ctxt: xmlRegPars
             }
         }
         statenr += 1;
-        statenr;
     }
 }
 #[c2rust::src_loc = "1928:1"]
@@ -5618,10 +5601,9 @@ unsafe extern "C" fn xmlFAEliminateEpsilonTransitions(mut ctxt: xmlRegParserCtxt
         {
             xmlRegFreeState(state);
             let ref mut fresh11 = *((*ctxt).states).offset(statenr as isize);
-            *fresh11 = 0 as xmlRegStatePtr;
+            *fresh11 = NULL as xmlRegStatePtr;
         }
         statenr += 1;
-        statenr;
     }
     has_epsilon = 0 as std::ffi::c_int;
     statenr = (*ctxt).nbStates - 1 as std::ffi::c_int;
@@ -5659,11 +5641,9 @@ unsafe extern "C" fn xmlFAEliminateEpsilonTransitions(mut ctxt: xmlRegParserCtxt
                     }
                 }
                 transnr += 1;
-                transnr;
             }
         }
         statenr -= 1;
-        statenr;
     }
     if has_epsilon != 0 {
         statenr = 0 as std::ffi::c_int;
@@ -5681,11 +5661,9 @@ unsafe extern "C" fn xmlFAEliminateEpsilonTransitions(mut ctxt: xmlRegParserCtxt
                         (*trans).to = -(1 as std::ffi::c_int);
                     }
                     transnr += 1;
-                    transnr;
                 }
             }
             statenr += 1;
-            statenr;
         }
     }
     statenr = 0 as std::ffi::c_int;
@@ -5695,14 +5673,13 @@ unsafe extern "C" fn xmlFAEliminateEpsilonTransitions(mut ctxt: xmlRegParserCtxt
             (*state).reached = XML_REGEXP_MARK_NORMAL;
         }
         statenr += 1;
-        statenr;
     }
     state = *((*ctxt).states).offset(0 as std::ffi::c_int as isize);
     if !state.is_null() {
         (*state).reached = XML_REGEXP_MARK_START;
     }
     while !state.is_null() {
-        let mut target: xmlRegStatePtr = 0 as xmlRegStatePtr;
+        let mut target: xmlRegStatePtr = NULL as xmlRegStatePtr;
         (*state).reached = XML_REGEXP_MARK_VISITED;
         transnr = 0 as std::ffi::c_int;
         while transnr < (*state).nbTrans {
@@ -5722,7 +5699,6 @@ unsafe extern "C" fn xmlFAEliminateEpsilonTransitions(mut ctxt: xmlRegParserCtxt
                 }
             }
             transnr += 1;
-            transnr;
         }
         if target.is_null() {
             statenr = 1 as std::ffi::c_int;
@@ -5736,7 +5712,6 @@ unsafe extern "C" fn xmlFAEliminateEpsilonTransitions(mut ctxt: xmlRegParserCtxt
                     break;
                 } else {
                     statenr += 1;
-                    statenr;
                 }
             }
         }
@@ -5751,10 +5726,9 @@ unsafe extern "C" fn xmlFAEliminateEpsilonTransitions(mut ctxt: xmlRegParserCtxt
         {
             xmlRegFreeState(state);
             let ref mut fresh12 = *((*ctxt).states).offset(statenr as isize);
-            *fresh12 = 0 as xmlRegStatePtr;
+            *fresh12 = NULL as xmlRegStatePtr;
         }
         statenr += 1;
-        statenr;
     }
 }
 #[c2rust::src_loc = "2080:1"]
@@ -5835,7 +5809,6 @@ unsafe extern "C" fn xmlFACompareRanges(
                 return 1 as std::ffi::c_int;
             }
             codepoint += 1;
-            codepoint;
         }
         return 0 as std::ffi::c_int;
     } else if (*range1).type_0 as std::ffi::c_uint
@@ -6372,11 +6345,9 @@ unsafe extern "C" fn xmlFACompareAtoms(
                             break 's_125;
                         } else {
                             j += 1;
-                            j;
                         }
                     }
                     i += 1;
-                    i;
                 }
                 match current_block {
                     14457537806192392825 => {}
@@ -6455,7 +6426,6 @@ unsafe extern "C" fn xmlFARecurseDeterminism(
             }
         }
         transnr += 1;
-        transnr;
     }
     return ret;
 }
@@ -6504,24 +6474,21 @@ unsafe extern "C" fn xmlFAComputesDeterminism(mut ctxt: xmlRegParserCtxtPtr) -> 
                                     }
                                 }
                                 i += 1;
-                                i;
                             }
                         }
                     }
                     transnr += 1;
-                    transnr;
                 }
             }
         }
         statenr += 1;
-        statenr;
     }
     statenr = 0 as std::ffi::c_int;
     while statenr < (*ctxt).nbStates {
         state = *((*ctxt).states).offset(statenr as isize);
         if !state.is_null() {
             if !((*state).nbTrans < 2 as std::ffi::c_int) {
-                last = 0 as xmlRegTransPtr;
+                last = NULL as xmlRegTransPtr;
                 transnr = 0 as std::ffi::c_int;
                 while transnr < (*state).nbTrans {
                     t1 = &mut *((*state).trans).offset(transnr as isize) as *mut xmlRegTrans
@@ -6559,12 +6526,10 @@ unsafe extern "C" fn xmlFAComputesDeterminism(mut ctxt: xmlRegParserCtxtPtr) -> 
                                     }
                                 }
                                 i += 1;
-                                i;
                             }
                         }
                     }
                     transnr += 1;
-                    transnr;
                 }
                 if !last.is_null() {
                     (*last).nd = 2 as std::ffi::c_int;
@@ -6572,7 +6537,6 @@ unsafe extern "C" fn xmlFAComputesDeterminism(mut ctxt: xmlRegParserCtxtPtr) -> 
             }
         }
         statenr += 1;
-        statenr;
     }
     (*ctxt).determinist = ret;
     return ret;
@@ -6945,7 +6909,6 @@ unsafe extern "C" fn xmlRegCheckCharacter(
                     }
                 }
                 i += 1;
-                i;
             }
             return accept;
         }
@@ -6979,7 +6942,6 @@ unsafe extern "C" fn xmlFARegExecSave(mut exec: xmlRegExecCtxtPtr) {
         return;
     }
     (*exec).nbPush += 1;
-    (*exec).nbPush;
     if (*exec).maxRollbacks == 0 as std::ffi::c_int {
         (*exec).maxRollbacks = 4 as std::ffi::c_int;
         (*exec).rollbacks = xmlMalloc.expect("non-null function pointer")(
@@ -6988,7 +6950,7 @@ unsafe extern "C" fn xmlFARegExecSave(mut exec: xmlRegExecCtxtPtr) {
         ) as *mut xmlRegExecRollback;
         if ((*exec).rollbacks).is_null() {
             xmlRegexpErrMemory(
-                0 as xmlRegParserCtxtPtr,
+                NULL as xmlRegParserCtxtPtr,
                 b"saving regexp\0" as *const u8 as *const std::ffi::c_char,
             );
             (*exec).maxRollbacks = 0 as std::ffi::c_int;
@@ -7011,7 +6973,7 @@ unsafe extern "C" fn xmlFARegExecSave(mut exec: xmlRegExecCtxtPtr) {
         ) as *mut xmlRegExecRollback;
         if tmp.is_null() {
             xmlRegexpErrMemory(
-                0 as xmlRegParserCtxtPtr,
+                NULL as xmlRegParserCtxtPtr,
                 b"saving regexp\0" as *const u8 as *const std::ffi::c_char,
             );
             (*exec).maxRollbacks /= 2 as std::ffi::c_int;
@@ -7041,7 +7003,7 @@ unsafe extern "C" fn xmlFARegExecSave(mut exec: xmlRegExecCtxtPtr) {
             ) as *mut std::ffi::c_int;
             if ((*((*exec).rollbacks).offset((*exec).nbRollbacks as isize)).counts).is_null() {
                 xmlRegexpErrMemory(
-                    0 as xmlRegParserCtxtPtr,
+                    NULL as xmlRegParserCtxtPtr,
                     b"saving regexp\0" as *const u8 as *const std::ffi::c_char,
                 );
                 (*exec).status = -(5 as std::ffi::c_int);
@@ -7057,7 +7019,6 @@ unsafe extern "C" fn xmlFARegExecSave(mut exec: xmlRegExecCtxtPtr) {
         );
     }
     (*exec).nbRollbacks += 1;
-    (*exec).nbRollbacks;
 }
 #[c2rust::src_loc = "3156:1"]
 unsafe extern "C" fn xmlFARegExecRollBack(mut exec: xmlRegExecCtxtPtr) {
@@ -7066,7 +7027,6 @@ unsafe extern "C" fn xmlFARegExecRollBack(mut exec: xmlRegExecCtxtPtr) {
         return;
     }
     (*exec).nbRollbacks -= 1;
-    (*exec).nbRollbacks;
     (*exec).state = (*((*exec).rollbacks).offset((*exec).nbRollbacks as isize)).state;
     (*exec).index = (*((*exec).rollbacks).offset((*exec).nbRollbacks as isize)).index;
     (*exec).transno = (*((*exec).rollbacks).offset((*exec).nbRollbacks as isize)).nextbranch;
@@ -7132,13 +7092,13 @@ unsafe extern "C" fn xmlFARegExec(
     (*exec).determinist = 1 as std::ffi::c_int;
     (*exec).maxRollbacks = 0 as std::ffi::c_int;
     (*exec).nbRollbacks = 0 as std::ffi::c_int;
-    (*exec).rollbacks = 0 as *mut xmlRegExecRollback;
+    (*exec).rollbacks = NULL as *mut xmlRegExecRollback;
     (*exec).status = 0 as std::ffi::c_int;
     (*exec).comp = comp;
     (*exec).state = *((*comp).states).offset(0 as std::ffi::c_int as isize);
     (*exec).transno = 0 as std::ffi::c_int;
     (*exec).transcount = 0 as std::ffi::c_int;
-    (*exec).inputStack = 0 as xmlRegInputTokenPtr;
+    (*exec).inputStack = NULL as xmlRegInputTokenPtr;
     (*exec).inputStackMax = 0 as std::ffi::c_int;
     if (*comp).nbCounters > 0 as std::ffi::c_int {
         (*exec).counts = xmlMalloc.expect("non-null function pointer")(
@@ -7147,7 +7107,7 @@ unsafe extern "C" fn xmlFARegExec(
         ) as *mut std::ffi::c_int;
         if ((*exec).counts).is_null() {
             xmlRegexpErrMemory(
-                0 as xmlRegParserCtxtPtr,
+                NULL as xmlRegParserCtxtPtr,
                 b"running regexp\0" as *const u8 as *const std::ffi::c_char,
             );
             return -(1 as std::ffi::c_int);
@@ -7159,7 +7119,7 @@ unsafe extern "C" fn xmlFARegExec(
                 .wrapping_mul(::core::mem::size_of::<std::ffi::c_int>() as size_t),
         );
     } else {
-        (*exec).counts = 0 as *mut std::ffi::c_int;
+        (*exec).counts = NULL as *mut std::ffi::c_int;
     }
     's_81: while (*exec).status == 0 as std::ffi::c_int
         && !((*exec).state).is_null()
@@ -7243,7 +7203,7 @@ unsafe extern "C" fn xmlFARegExec(
                             != 0 as std::ffi::c_int
                         {
                             codepoint = xmlStringCurrentChar(
-                                0 as xmlParserCtxtPtr,
+                                NULL as xmlParserCtxtPtr,
                                 &*((*exec).inputString).offset((*exec).index as isize),
                                 &mut len,
                             );
@@ -7275,7 +7235,6 @@ unsafe extern "C" fn xmlFARegExec(
                                             let ref mut fresh15 =
                                                 *((*exec).counts).offset((*trans).counter as isize);
                                             *fresh15 += 1;
-                                            *fresh15;
                                             current_block = 16738040538446813684;
                                         }
                                     }
@@ -7311,14 +7270,13 @@ unsafe extern "C" fn xmlFARegExec(
                                                     (*exec).state = state;
                                                 }
                                                 codepoint = xmlStringCurrentChar(
-                                                    0 as xmlParserCtxtPtr,
+                                                    NULL as xmlParserCtxtPtr,
                                                     &*((*exec).inputString)
                                                         .offset((*exec).index as isize),
                                                     &mut len,
                                                 );
                                                 ret = xmlRegCheckCharacter(atom, codepoint);
                                                 (*exec).transcount += 1;
-                                                (*exec).transcount;
                                                 if !(ret == 1 as std::ffi::c_int) {
                                                     break;
                                                 }
@@ -7342,7 +7300,6 @@ unsafe extern "C" fn xmlFARegExec(
                                                 let ref mut fresh16 = *((*exec).counts)
                                                     .offset((*trans).counter as isize);
                                                 *fresh16 -= 1;
-                                                *fresh16;
                                             }
                                             current_block = 17711149709958600598;
                                         } else {
@@ -7405,7 +7362,6 @@ unsafe extern "C" fn xmlFARegExec(
                                                 let ref mut fresh17 = *((*exec).counts)
                                                     .offset((*trans).counter as isize);
                                                 *fresh17 += 1;
-                                                *fresh17;
                                                 current_block = 2616667235040759262;
                                             }
                                         }
@@ -7445,7 +7401,6 @@ unsafe extern "C" fn xmlFARegExec(
                         }
                     }
                     (*exec).transno += 1;
-                    (*exec).transno;
                 }
                 match current_block {
                     18090792416584351738 => {}
@@ -7474,7 +7429,6 @@ unsafe extern "C" fn xmlFARegExec(
                     );
                 }
                 i += 1;
-                i;
             }
         }
         xmlFree.expect("non-null function pointer")((*exec).rollbacks as *mut std::ffi::c_void);
@@ -7515,7 +7469,7 @@ pub unsafe extern "C" fn xmlRegNewExecCtxt(
     ) as xmlRegExecCtxtPtr;
     if exec.is_null() {
         xmlRegexpErrMemory(
-            0 as xmlRegParserCtxtPtr,
+            NULL as xmlRegParserCtxtPtr,
             b"creating execution context\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlRegExecCtxtPtr;
@@ -7525,12 +7479,12 @@ pub unsafe extern "C" fn xmlRegNewExecCtxt(
         0 as std::ffi::c_int,
         ::core::mem::size_of::<xmlRegExecCtxt>() as size_t,
     );
-    (*exec).inputString = 0 as *const xmlChar;
+    (*exec).inputString = NULL as *const xmlChar;
     (*exec).index = 0 as std::ffi::c_int;
     (*exec).determinist = 1 as std::ffi::c_int;
     (*exec).maxRollbacks = 0 as std::ffi::c_int;
     (*exec).nbRollbacks = 0 as std::ffi::c_int;
-    (*exec).rollbacks = 0 as *mut xmlRegExecRollback;
+    (*exec).rollbacks = NULL as *mut xmlRegExecRollback;
     (*exec).status = 0 as std::ffi::c_int;
     (*exec).comp = comp;
     if ((*comp).compact).is_null() {
@@ -7548,7 +7502,7 @@ pub unsafe extern "C" fn xmlRegNewExecCtxt(
         ) as *mut std::ffi::c_int;
         if ((*exec).counts).is_null() {
             xmlRegexpErrMemory(
-                0 as xmlRegParserCtxtPtr,
+                NULL as xmlRegParserCtxtPtr,
                 b"creating execution context\0" as *const u8 as *const std::ffi::c_char,
             );
             xmlFree.expect("non-null function pointer")(exec as *mut std::ffi::c_void);
@@ -7564,14 +7518,14 @@ pub unsafe extern "C" fn xmlRegNewExecCtxt(
         (*exec).errCounts =
             &mut *((*exec).counts).offset((*comp).nbCounters as isize) as *mut std::ffi::c_int;
     } else {
-        (*exec).counts = 0 as *mut std::ffi::c_int;
-        (*exec).errCounts = 0 as *mut std::ffi::c_int;
+        (*exec).counts = NULL as *mut std::ffi::c_int;
+        (*exec).errCounts = NULL as *mut std::ffi::c_int;
     }
     (*exec).inputStackMax = 0 as std::ffi::c_int;
     (*exec).inputStackNr = 0 as std::ffi::c_int;
-    (*exec).inputStack = 0 as xmlRegInputTokenPtr;
+    (*exec).inputStack = NULL as xmlRegInputTokenPtr;
     (*exec).errStateNo = -(1 as std::ffi::c_int);
-    (*exec).errString = 0 as *mut xmlChar;
+    (*exec).errString = NULL as *mut xmlChar;
     (*exec).nbPush = 0 as std::ffi::c_int;
     return exec;
 }
@@ -7592,7 +7546,6 @@ pub unsafe extern "C" fn xmlRegFreeExecCtxt(mut exec: xmlRegExecCtxtPtr) {
                     );
                 }
                 i += 1;
-                i;
             }
         }
         xmlFree.expect("non-null function pointer")((*exec).rollbacks as *mut std::ffi::c_void);
@@ -7610,7 +7563,6 @@ pub unsafe extern "C" fn xmlRegFreeExecCtxt(mut exec: xmlRegExecCtxtPtr) {
                 );
             }
             i_0 += 1;
-            i_0;
         }
         xmlFree.expect("non-null function pointer")((*exec).inputStack as *mut std::ffi::c_void);
     }
@@ -7633,7 +7585,7 @@ unsafe extern "C" fn xmlFARegExecSaveInputString(
         ) as xmlRegInputTokenPtr;
         if ((*exec).inputStack).is_null() {
             xmlRegexpErrMemory(
-                0 as xmlRegParserCtxtPtr,
+                NULL as xmlRegParserCtxtPtr,
                 b"pushing input string\0" as *const u8 as *const std::ffi::c_char,
             );
             (*exec).inputStackMax = 0 as std::ffi::c_int;
@@ -7649,7 +7601,7 @@ unsafe extern "C" fn xmlFARegExecSaveInputString(
         ) as xmlRegInputTokenPtr;
         if tmp.is_null() {
             xmlRegexpErrMemory(
-                0 as xmlRegParserCtxtPtr,
+                NULL as xmlRegParserCtxtPtr,
                 b"pushing input string\0" as *const u8 as *const std::ffi::c_char,
             );
             (*exec).inputStackMax /= 2 as std::ffi::c_int;
@@ -7662,11 +7614,10 @@ unsafe extern "C" fn xmlFARegExecSaveInputString(
     let ref mut fresh19 = (*((*exec).inputStack).offset((*exec).inputStackNr as isize)).data;
     *fresh19 = data;
     (*exec).inputStackNr += 1;
-    (*exec).inputStackNr;
     let ref mut fresh20 = (*((*exec).inputStack).offset((*exec).inputStackNr as isize)).value;
-    *fresh20 = 0 as *mut xmlChar;
+    *fresh20 = NULL as *mut xmlChar;
     let ref mut fresh21 = (*((*exec).inputStack).offset((*exec).inputStackNr as isize)).data;
-    *fresh21 = 0 as *mut std::ffi::c_void;
+    *fresh21 = NULL as *mut std::ffi::c_void;
 }
 #[c2rust::src_loc = "3650:1"]
 unsafe extern "C" fn xmlRegStrEqualWildcard(
@@ -7698,9 +7649,8 @@ unsafe extern "C" fn xmlRegStrEqualWildcard(
                     *fresh22 as std::ffi::c_int == '*' as i32
                 }
             {
-                while !(*valStr as std::ffi::c_int == '|' as i32) {
+                while !(*valStr as std::ffi::c_int == XML_REG_STRING_SEPARATOR) {
                     valStr = valStr.offset(1);
-                    valStr;
                     if !(*valStr as std::ffi::c_int != 0 as std::ffi::c_int) {
                         break;
                     }
@@ -7710,9 +7660,7 @@ unsafe extern "C" fn xmlRegStrEqualWildcard(
             }
         } else {
             expStr = expStr.offset(1);
-            expStr;
             valStr = valStr.offset(1);
-            valStr;
         }
         if !(*valStr as std::ffi::c_int != 0 as std::ffi::c_int) {
             break;
@@ -7753,7 +7701,6 @@ unsafe extern "C" fn xmlRegCompactPushString(
         );
         if target > 0 as std::ffi::c_int && target <= (*comp).nbstates {
             target -= 1;
-            target;
             if xmlRegStrEqualWildcard(*((*comp).stringMap).offset(i as isize), value) != 0 {
                 (*exec).index = target;
                 if ((*exec).callback).is_some() && !((*comp).transdata).is_null() {
@@ -7780,7 +7727,6 @@ unsafe extern "C" fn xmlRegCompactPushString(
             }
         }
         i += 1;
-        i;
     }
     if !((*exec).errString).is_null() {
         xmlFree.expect("non-null function pointer")((*exec).errString as *mut std::ffi::c_void);
@@ -7884,7 +7830,6 @@ unsafe extern "C" fn xmlRegExecPushStringInternal(
                                     }
                                 }
                                 i += 1;
-                                i;
                             }
                         }
                     } else if (*trans).count == REGEXP_ALL_COUNTER {
@@ -7910,7 +7855,6 @@ unsafe extern "C" fn xmlRegExecPushStringInternal(
                                 }
                             }
                             i_0 += 1;
-                            i_0;
                         }
                     } else if (*trans).count >= 0 as std::ffi::c_int {
                         let mut count_1: std::ffi::c_int = 0;
@@ -7965,13 +7909,11 @@ unsafe extern "C" fn xmlRegExecPushStringInternal(
                             (*exec).transcount = 1 as std::ffi::c_int;
                             while !((*exec).transcount == (*atom).max) {
                                 (*exec).index += 1;
-                                (*exec).index;
                                 value =
                                     (*((*exec).inputStack).offset((*exec).index as isize)).value;
                                 data = (*((*exec).inputStack).offset((*exec).index as isize)).data;
                                 if value.is_null() {
                                     (*exec).index -= 1;
-                                    (*exec).index;
                                     break;
                                 } else {
                                     if (*exec).transcount >= (*atom).min {
@@ -7988,7 +7930,6 @@ unsafe extern "C" fn xmlRegExecPushStringInternal(
                                     }
                                     ret = xmlStrEqual(value, (*atom).valuep as *const xmlChar);
                                     (*exec).transcount += 1;
-                                    (*exec).transcount;
                                     if !(ret == 1 as std::ffi::c_int) {
                                         break;
                                     }
@@ -8025,7 +7966,6 @@ unsafe extern "C" fn xmlRegExecPushStringInternal(
                             let ref mut fresh23 =
                                 *((*exec).counts).offset((*trans).counter as isize);
                             *fresh23 += 1;
-                            *fresh23;
                         }
                         if (*trans).count >= 0 as std::ffi::c_int
                             && (*trans).count < REGEXP_ALL_COUNTER
@@ -8058,19 +7998,18 @@ unsafe extern "C" fn xmlRegExecPushStringInternal(
                         if !((*trans).atom).is_null() {
                             if !((*exec).inputStack).is_null() {
                                 (*exec).index += 1;
-                                (*exec).index;
                                 if (*exec).index < (*exec).inputStackNr {
                                     value = (*((*exec).inputStack).offset((*exec).index as isize))
                                         .value;
                                     data =
                                         (*((*exec).inputStack).offset((*exec).index as isize)).data;
                                 } else {
-                                    value = 0 as *const xmlChar;
-                                    data = 0 as *mut std::ffi::c_void;
+                                    value = NULL as *const xmlChar;
+                                    data = NULL as *mut std::ffi::c_void;
                                 }
                             } else {
-                                value = 0 as *const xmlChar;
-                                data = 0 as *mut std::ffi::c_void;
+                                value = NULL as *const xmlChar;
+                                data = NULL as *mut std::ffi::c_void;
                             }
                         }
                         current_block = 8431805819332440949;
@@ -8082,7 +8021,6 @@ unsafe extern "C" fn xmlRegExecPushStringInternal(
                     }
                 }
                 (*exec).transno += 1;
-                (*exec).transno;
             }
             match current_block {
                 15261068269288689858 => {}
@@ -8189,7 +8127,7 @@ pub unsafe extern "C" fn xmlRegExecPushString2(
         value as *const std::ffi::c_void,
         lenp as size_t,
     );
-    *str.offset(lenp as isize) = '|' as i32 as xmlChar;
+    *str.offset(lenp as isize) = XML_REG_STRING_SEPARATOR as xmlChar;
     memcpy(
         &mut *str.offset((lenp + 1 as std::ffi::c_int) as isize) as *mut xmlChar
             as *mut std::ffi::c_void,
@@ -8271,10 +8209,8 @@ unsafe extern "C" fn xmlRegExecGetValues(
                 let ref mut fresh25 = *values.offset(fresh24 as isize);
                 *fresh25 = *((*comp).stringMap).offset(i as isize);
                 *nbval += 1;
-                *nbval;
             }
             i += 1;
-            i;
         }
         i = 0 as std::ffi::c_int;
         while i < (*comp).nbstrings && nb < maxval {
@@ -8294,10 +8230,8 @@ unsafe extern "C" fn xmlRegExecGetValues(
                 let ref mut fresh27 = *values.offset(fresh26 as isize);
                 *fresh27 = *((*comp).stringMap).offset(i as isize);
                 *nbneg += 1;
-                *nbneg;
             }
             i += 1;
-            i;
         }
     } else {
         let mut transno: std::ffi::c_int = 0;
@@ -8348,7 +8282,7 @@ unsafe extern "C" fn xmlRegExecGetValues(
                             4303 as std::ffi::c_int,
                         );
                     } else if (*trans).counter >= 0 as std::ffi::c_int {
-                        let mut counter: xmlRegCounterPtr = 0 as xmlRegCounterPtr;
+                        let mut counter: xmlRegCounterPtr = NULL as xmlRegCounterPtr;
                         let mut count: std::ffi::c_int = 0;
                         if err != 0 {
                             count = *((*exec).errCounts).offset((*trans).counter as isize);
@@ -8374,7 +8308,6 @@ unsafe extern "C" fn xmlRegExecGetValues(
                                 *fresh31 = (*atom).valuep as *mut xmlChar;
                             }
                             *nbval += 1;
-                            *nbval;
                         }
                     } else if !((*exec).comp).is_null()
                         && !(*((*(*exec).comp).states).offset((*trans).to as isize)).is_null()
@@ -8394,12 +8327,10 @@ unsafe extern "C" fn xmlRegExecGetValues(
                             *fresh35 = (*atom).valuep as *mut xmlChar;
                         }
                         *nbval += 1;
-                        *nbval;
                     }
                 }
             }
             transno += 1;
-            transno;
         }
         transno = 0 as std::ffi::c_int;
         while transno < (*state_0).nbTrans && nb < maxval {
@@ -8431,7 +8362,6 @@ unsafe extern "C" fn xmlRegExecGetValues(
                                         *fresh39 = (*atom).valuep as *mut xmlChar;
                                     }
                                     *nbneg += 1;
-                                    *nbneg;
                                 }
                             }
                         }
@@ -8439,7 +8369,6 @@ unsafe extern "C" fn xmlRegExecGetValues(
                 }
             }
             transno += 1;
-            transno;
         }
     }
     return 0 as std::ffi::c_int;
@@ -8472,7 +8401,7 @@ pub unsafe extern "C" fn xmlRegExecErrInfo(
         if (*exec).status != 0 as std::ffi::c_int {
             *string = (*exec).errString;
         } else {
-            *string = 0 as *const xmlChar;
+            *string = NULL as *const xmlChar;
         }
     }
     return xmlRegExecGetValues(exec, 1 as std::ffi::c_int, nbval, nbneg, values, terminal);
@@ -8481,7 +8410,7 @@ pub unsafe extern "C" fn xmlRegExecErrInfo(
 unsafe extern "C" fn xmlFAIsChar(mut ctxt: xmlRegParserCtxtPtr) -> std::ffi::c_int {
     let mut cur: std::ffi::c_int = 0;
     let mut len: std::ffi::c_int = 0;
-    cur = xmlStringCurrentChar(0 as xmlParserCtxtPtr, (*ctxt).cur, &mut len);
+    cur = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, (*ctxt).cur, &mut len);
     if cur == '.' as i32
         || cur == '\\' as i32
         || cur == '?' as i32
@@ -8502,169 +8431,133 @@ unsafe extern "C" fn xmlFAIsChar(mut ctxt: xmlRegParserCtxtPtr) -> std::ffi::c_i
 unsafe extern "C" fn xmlFAParseCharProp(mut ctxt: xmlRegParserCtxtPtr) {
     let mut cur: std::ffi::c_int = 0;
     let mut type_0: xmlRegAtomType = 0 as xmlRegAtomType;
-    let mut blockName: *mut xmlChar = 0 as *mut xmlChar;
+    let mut blockName: *mut xmlChar = NULL as *mut xmlChar;
     cur = *(*ctxt).cur as std::ffi::c_int;
     if cur == 'L' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         cur = *(*ctxt).cur as std::ffi::c_int;
         if cur == 'u' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_LETTER_UPPERCASE;
         } else if cur == 'l' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_LETTER_LOWERCASE;
         } else if cur == 't' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_LETTER_TITLECASE;
         } else if cur == 'm' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_LETTER_MODIFIER;
         } else if cur == 'o' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_LETTER_OTHERS;
         } else {
             type_0 = XML_REGEXP_LETTER;
         }
     } else if cur == 'M' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         cur = *(*ctxt).cur as std::ffi::c_int;
         if cur == 'n' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_MARK_NONSPACING;
         } else if cur == 'c' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_MARK_SPACECOMBINING;
         } else if cur == 'e' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_MARK_ENCLOSING;
         } else {
             type_0 = XML_REGEXP_MARK;
         }
     } else if cur == 'N' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         cur = *(*ctxt).cur as std::ffi::c_int;
         if cur == 'd' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_NUMBER_DECIMAL;
         } else if cur == 'l' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_NUMBER_LETTER;
         } else if cur == 'o' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_NUMBER_OTHERS;
         } else {
             type_0 = XML_REGEXP_NUMBER;
         }
     } else if cur == 'P' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         cur = *(*ctxt).cur as std::ffi::c_int;
         if cur == 'c' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_PUNCT_CONNECTOR;
         } else if cur == 'd' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_PUNCT_DASH;
         } else if cur == 's' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_PUNCT_OPEN;
         } else if cur == 'e' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_PUNCT_CLOSE;
         } else if cur == 'i' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_PUNCT_INITQUOTE;
         } else if cur == 'f' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_PUNCT_FINQUOTE;
         } else if cur == 'o' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_PUNCT_OTHERS;
         } else {
             type_0 = XML_REGEXP_PUNCT;
         }
     } else if cur == 'Z' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         cur = *(*ctxt).cur as std::ffi::c_int;
         if cur == 's' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_SEPAR_SPACE;
         } else if cur == 'l' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_SEPAR_LINE;
         } else if cur == 'p' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_SEPAR_PARA;
         } else {
             type_0 = XML_REGEXP_SEPAR;
         }
     } else if cur == 'S' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         cur = *(*ctxt).cur as std::ffi::c_int;
         if cur == 'm' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_SYMBOL_MATH;
         } else if cur == 'c' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_SYMBOL_CURRENCY;
         } else if cur == 'k' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_SYMBOL_MODIFIER;
         } else if cur == 'o' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_SYMBOL_OTHERS;
         } else {
             type_0 = XML_REGEXP_SYMBOL;
         }
     } else if cur == 'C' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         cur = *(*ctxt).cur as std::ffi::c_int;
         if cur == 'c' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_OTHER_CONTROL;
         } else if cur == 'f' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_OTHER_FORMAT;
         } else if cur == 'o' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_OTHER_PRIVATE;
         } else if cur == 'n' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             type_0 = XML_REGEXP_OTHER_NA;
         } else {
             type_0 = XML_REGEXP_OTHER;
@@ -8672,7 +8565,6 @@ unsafe extern "C" fn xmlFAParseCharProp(mut ctxt: xmlRegParserCtxtPtr) {
     } else if cur == 'I' as i32 {
         let mut start: *const xmlChar = 0 as *const xmlChar;
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         cur = *(*ctxt).cur as std::ffi::c_int;
         if cur != 's' as i32 {
             (*ctxt).error = XML_REGEXP_COMPILE_ERROR as std::ffi::c_int;
@@ -8683,7 +8575,6 @@ unsafe extern "C" fn xmlFAParseCharProp(mut ctxt: xmlRegParserCtxtPtr) {
             return;
         }
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         start = (*ctxt).cur;
         cur = *(*ctxt).cur as std::ffi::c_int;
         if cur >= 'a' as i32 && cur <= 'z' as i32
@@ -8692,7 +8583,6 @@ unsafe extern "C" fn xmlFAParseCharProp(mut ctxt: xmlRegParserCtxtPtr) {
             || cur == 0x2d as std::ffi::c_int
         {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             cur = *(*ctxt).cur as std::ffi::c_int;
             while cur >= 'a' as i32 && cur <= 'z' as i32
                 || cur >= 'A' as i32 && cur <= 'Z' as i32
@@ -8700,7 +8590,6 @@ unsafe extern "C" fn xmlFAParseCharProp(mut ctxt: xmlRegParserCtxtPtr) {
                 || cur == 0x2d as std::ffi::c_int
             {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
                 cur = *(*ctxt).cur as std::ffi::c_int;
             }
         }
@@ -8752,11 +8641,10 @@ unsafe extern "C" fn xmlFAParseCharClassEsc(mut ctxt: xmlRegParserCtxtPtr) {
                 XML_REGEXP_ANYCHAR,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
-                0 as *mut xmlChar,
+                NULL as *mut xmlChar,
             );
         }
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         return;
     }
     if *(*ctxt).cur as std::ffi::c_int != '\\' as i32 {
@@ -8768,11 +8656,9 @@ unsafe extern "C" fn xmlFAParseCharClassEsc(mut ctxt: xmlRegParserCtxtPtr) {
         return;
     }
     (*ctxt).cur = ((*ctxt).cur).offset(1);
-    (*ctxt).cur;
     cur = *(*ctxt).cur as std::ffi::c_int;
     if cur == 'p' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         if *(*ctxt).cur as std::ffi::c_int != '{' as i32 {
             (*ctxt).error = XML_REGEXP_COMPILE_ERROR as std::ffi::c_int;
             xmlRegexpErrCompile(
@@ -8782,7 +8668,6 @@ unsafe extern "C" fn xmlFAParseCharClassEsc(mut ctxt: xmlRegParserCtxtPtr) {
             return;
         }
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         xmlFAParseCharProp(ctxt);
         if *(*ctxt).cur as std::ffi::c_int != '}' as i32 {
             (*ctxt).error = XML_REGEXP_COMPILE_ERROR as std::ffi::c_int;
@@ -8793,10 +8678,8 @@ unsafe extern "C" fn xmlFAParseCharClassEsc(mut ctxt: xmlRegParserCtxtPtr) {
             return;
         }
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     } else if cur == 'P' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         if *(*ctxt).cur as std::ffi::c_int != '{' as i32 {
             (*ctxt).error = XML_REGEXP_COMPILE_ERROR as std::ffi::c_int;
             xmlRegexpErrCompile(
@@ -8806,7 +8689,6 @@ unsafe extern "C" fn xmlFAParseCharClassEsc(mut ctxt: xmlRegParserCtxtPtr) {
             return;
         }
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         xmlFAParseCharProp(ctxt);
         if !((*ctxt).atom).is_null() {
             (*(*ctxt).atom).neg = 1 as std::ffi::c_int;
@@ -8820,7 +8702,6 @@ unsafe extern "C" fn xmlFAParseCharClassEsc(mut ctxt: xmlRegParserCtxtPtr) {
             return;
         }
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     } else if cur == 'n' as i32
         || cur == 'r' as i32
         || cur == 't' as i32
@@ -8879,11 +8760,10 @@ unsafe extern "C" fn xmlFAParseCharClassEsc(mut ctxt: xmlRegParserCtxtPtr) {
                 XML_REGEXP_CHARVAL,
                 cur,
                 cur,
-                0 as *mut xmlChar,
+                NULL as *mut xmlChar,
             );
         }
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     } else if cur == 's' as i32
         || cur == 'S' as i32
         || cur == 'i' as i32
@@ -8930,7 +8810,6 @@ unsafe extern "C" fn xmlFAParseCharClassEsc(mut ctxt: xmlRegParserCtxtPtr) {
             _ => {}
         }
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         if ((*ctxt).atom).is_null() {
             (*ctxt).atom = xmlRegNewAtom(ctxt, type_0);
         } else if (*(*ctxt).atom).type_0 as std::ffi::c_uint
@@ -8943,7 +8822,7 @@ unsafe extern "C" fn xmlFAParseCharClassEsc(mut ctxt: xmlRegParserCtxtPtr) {
                 type_0,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
-                0 as *mut xmlChar,
+                NULL as *mut xmlChar,
             );
         }
     } else {
@@ -8972,7 +8851,6 @@ unsafe extern "C" fn xmlFAParseCharRange(mut ctxt: xmlRegParserCtxtPtr) {
     cur = *(*ctxt).cur as std::ffi::c_int;
     if cur == '\\' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         cur = *(*ctxt).cur as std::ffi::c_int;
         match cur {
             110 => {
@@ -8999,7 +8877,7 @@ unsafe extern "C" fn xmlFAParseCharRange(mut ctxt: xmlRegParserCtxtPtr) {
         end = start;
         len = 1 as std::ffi::c_int;
     } else if cur != 0x5b as std::ffi::c_int && cur != 0x5d as std::ffi::c_int {
-        start = xmlStringCurrentChar(0 as xmlParserCtxtPtr, (*ctxt).cur, &mut len);
+        start = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, (*ctxt).cur, &mut len);
         end = start;
     } else {
         (*ctxt).error = XML_REGEXP_COMPILE_ERROR as std::ffi::c_int;
@@ -9029,16 +8907,14 @@ unsafe extern "C" fn xmlFAParseCharRange(mut ctxt: xmlRegParserCtxtPtr) {
             XML_REGEXP_CHARVAL,
             start,
             end,
-            0 as *mut xmlChar,
+            NULL as *mut xmlChar,
         );
         return;
     }
     (*ctxt).cur = ((*ctxt).cur).offset(1);
-    (*ctxt).cur;
     cur = *(*ctxt).cur as std::ffi::c_int;
     if cur == '\\' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         cur = *(*ctxt).cur as std::ffi::c_int;
         match cur {
             110 => {
@@ -9065,7 +8941,7 @@ unsafe extern "C" fn xmlFAParseCharRange(mut ctxt: xmlRegParserCtxtPtr) {
         len = 1 as std::ffi::c_int;
     } else if cur != '\0' as i32 && cur != 0x5b as std::ffi::c_int && cur != 0x5d as std::ffi::c_int
     {
-        end = xmlStringCurrentChar(0 as xmlParserCtxtPtr, (*ctxt).cur, &mut len);
+        end = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, (*ctxt).cur, &mut len);
     } else {
         (*ctxt).error = XML_REGEXP_COMPILE_ERROR as std::ffi::c_int;
         xmlRegexpErrCompile(
@@ -9089,7 +8965,7 @@ unsafe extern "C" fn xmlFAParseCharRange(mut ctxt: xmlRegParserCtxtPtr) {
             XML_REGEXP_CHARVAL,
             start,
             end,
-            0 as *mut xmlChar,
+            NULL as *mut xmlChar,
         );
     };
 }
@@ -9118,7 +8994,6 @@ unsafe extern "C" fn xmlFAParseCharGroup(mut ctxt: xmlRegParserCtxtPtr) {
         if *(*ctxt).cur as std::ffi::c_int == '^' as i32 {
             let mut neg: std::ffi::c_int = (*ctxt).neg;
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             (*ctxt).neg = ((*ctxt).neg == 0) as std::ffi::c_int;
             xmlFAParsePosCharGroup(ctxt);
             (*ctxt).neg = neg;
@@ -9128,13 +9003,10 @@ unsafe extern "C" fn xmlFAParseCharGroup(mut ctxt: xmlRegParserCtxtPtr) {
             let mut neg_0: std::ffi::c_int = (*ctxt).neg;
             (*ctxt).neg = 2 as std::ffi::c_int;
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             xmlFAParseCharGroup(ctxt);
             if *(*ctxt).cur as std::ffi::c_int == ']' as i32 {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
                 (*ctxt).neg = neg_0;
                 break;
             } else {
@@ -9155,7 +9027,6 @@ unsafe extern "C" fn xmlFAParseCharGroup(mut ctxt: xmlRegParserCtxtPtr) {
 unsafe extern "C" fn xmlFAParseCharClass(mut ctxt: xmlRegParserCtxtPtr) {
     if *(*ctxt).cur as std::ffi::c_int == '[' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         (*ctxt).atom = xmlRegNewAtom(ctxt, XML_REGEXP_RANGES);
         if ((*ctxt).atom).is_null() {
             return;
@@ -9163,7 +9034,6 @@ unsafe extern "C" fn xmlFAParseCharClass(mut ctxt: xmlRegParserCtxtPtr) {
         xmlFAParseCharGroup(ctxt);
         if *(*ctxt).cur as std::ffi::c_int == ']' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
             (*ctxt).error = XML_REGEXP_COMPILE_ERROR as std::ffi::c_int;
             xmlRegexpErrCompile(
@@ -9185,7 +9055,6 @@ unsafe extern "C" fn xmlFAParseQuantExact(mut ctxt: xmlRegParserCtxtPtr) -> std:
         ret = ret * 10 as std::ffi::c_int + (*(*ctxt).cur as std::ffi::c_int - '0' as i32);
         ok = 1 as std::ffi::c_int;
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     }
     if ok != 1 as std::ffi::c_int {
         return -(1 as std::ffi::c_int);
@@ -9207,21 +9076,18 @@ unsafe extern "C" fn xmlFAParseQuantifier(mut ctxt: xmlRegParserCtxtPtr) -> std:
             }
         }
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         return 1 as std::ffi::c_int;
     }
     if cur == '{' as i32 {
         let mut min: std::ffi::c_int = 0 as std::ffi::c_int;
         let mut max: std::ffi::c_int = 0 as std::ffi::c_int;
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         cur = xmlFAParseQuantExact(ctxt);
         if cur >= 0 as std::ffi::c_int {
             min = cur;
         }
         if *(*ctxt).cur as std::ffi::c_int == ',' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             if *(*ctxt).cur as std::ffi::c_int == '}' as i32 {
                 max = INT_MAX;
             } else {
@@ -9239,7 +9105,6 @@ unsafe extern "C" fn xmlFAParseQuantifier(mut ctxt: xmlRegParserCtxtPtr) -> std:
         }
         if *(*ctxt).cur as std::ffi::c_int == '}' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
             (*ctxt).error = XML_REGEXP_COMPILE_ERROR as std::ffi::c_int;
             xmlRegexpErrCompile(
@@ -9269,7 +9134,7 @@ unsafe extern "C" fn xmlFAParseAtom(mut ctxt: xmlRegParserCtxtPtr) -> std::ffi::
         if ((*ctxt).atom).is_null() {
             return -(1 as std::ffi::c_int);
         }
-        codepoint = xmlStringCurrentChar(0 as xmlParserCtxtPtr, (*ctxt).cur, &mut len);
+        codepoint = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, (*ctxt).cur, &mut len);
         (*(*ctxt).atom).codepoint = codepoint;
         (*ctxt).cur = ((*ctxt).cur).offset(len as isize);
         return 1 as std::ffi::c_int;
@@ -9284,18 +9149,16 @@ unsafe extern "C" fn xmlFAParseAtom(mut ctxt: xmlRegParserCtxtPtr) -> std::ffi::
         let mut oldend: xmlRegStatePtr = 0 as *mut xmlRegState;
         let mut start0: xmlRegStatePtr = 0 as *mut xmlRegState;
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
-        xmlFAGenerateEpsilonTransition(ctxt, (*ctxt).state, 0 as xmlRegStatePtr);
+        xmlFAGenerateEpsilonTransition(ctxt, (*ctxt).state, NULL as xmlRegStatePtr);
         start0 = (*ctxt).state;
-        xmlFAGenerateEpsilonTransition(ctxt, (*ctxt).state, 0 as xmlRegStatePtr);
+        xmlFAGenerateEpsilonTransition(ctxt, (*ctxt).state, NULL as xmlRegStatePtr);
         start = (*ctxt).state;
         oldend = (*ctxt).end;
-        (*ctxt).end = 0 as xmlRegStatePtr;
-        (*ctxt).atom = 0 as xmlRegAtomPtr;
+        (*ctxt).end = NULL as xmlRegStatePtr;
+        (*ctxt).atom = NULL as xmlRegAtomPtr;
         xmlFAParseRegExp(ctxt, 0 as std::ffi::c_int);
         if *(*ctxt).cur as std::ffi::c_int == ')' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         } else {
             (*ctxt).error = XML_REGEXP_COMPILE_ERROR as std::ffi::c_int;
             xmlRegexpErrCompile(
@@ -9324,7 +9187,7 @@ unsafe extern "C" fn xmlFAParseAtom(mut ctxt: xmlRegParserCtxtPtr) -> std::ffi::
 #[c2rust::src_loc = "5318:1"]
 unsafe extern "C" fn xmlFAParsePiece(mut ctxt: xmlRegParserCtxtPtr) -> std::ffi::c_int {
     let mut ret: std::ffi::c_int = 0;
-    (*ctxt).atom = 0 as xmlRegAtomPtr;
+    (*ctxt).atom = NULL as xmlRegAtomPtr;
     ret = xmlFAParseAtom(ctxt);
     if ret == 0 as std::ffi::c_int {
         return 0 as std::ffi::c_int;
@@ -9357,7 +9220,7 @@ unsafe extern "C" fn xmlFAParseBranch(
             {
                 to
             } else {
-                0 as xmlRegStatePtr
+                NULL as xmlRegStatePtr
             }),
             (*ctxt).atom,
         ) < 0 as std::ffi::c_int
@@ -9365,7 +9228,7 @@ unsafe extern "C" fn xmlFAParseBranch(
             return -(1 as std::ffi::c_int);
         }
         previous = (*ctxt).state;
-        (*ctxt).atom = 0 as xmlRegAtomPtr;
+        (*ctxt).atom = NULL as xmlRegAtomPtr;
     }
     while ret != 0 as std::ffi::c_int && (*ctxt).error == 0 as std::ffi::c_int {
         ret = xmlFAParsePiece(ctxt);
@@ -9378,7 +9241,7 @@ unsafe extern "C" fn xmlFAParseBranch(
                 {
                     to
                 } else {
-                    0 as xmlRegStatePtr
+                    NULL as xmlRegStatePtr
                 }),
                 (*ctxt).atom,
             ) < 0 as std::ffi::c_int
@@ -9386,7 +9249,7 @@ unsafe extern "C" fn xmlFAParseBranch(
                 return -(1 as std::ffi::c_int);
             }
             previous = (*ctxt).state;
-            (*ctxt).atom = 0 as xmlRegAtomPtr;
+            (*ctxt).atom = NULL as xmlRegAtomPtr;
         }
     }
     return 0 as std::ffi::c_int;
@@ -9396,8 +9259,8 @@ unsafe extern "C" fn xmlFAParseRegExp(mut ctxt: xmlRegParserCtxtPtr, mut top: st
     let mut start: xmlRegStatePtr = 0 as *mut xmlRegState;
     let mut end: xmlRegStatePtr = 0 as *mut xmlRegState;
     start = (*ctxt).state;
-    (*ctxt).end = 0 as xmlRegStatePtr;
-    xmlFAParseBranch(ctxt, 0 as xmlRegStatePtr);
+    (*ctxt).end = NULL as xmlRegStatePtr;
+    xmlFAParseBranch(ctxt, NULL as xmlRegStatePtr);
     if top != 0 {
         (*(*ctxt).state).type_0 = XML_REGEXP_FINAL_STATE;
     }
@@ -9408,7 +9271,6 @@ unsafe extern "C" fn xmlFAParseRegExp(mut ctxt: xmlRegParserCtxtPtr, mut top: st
     end = (*ctxt).state;
     while *(*ctxt).cur as std::ffi::c_int == '|' as i32 && (*ctxt).error == 0 as std::ffi::c_int {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         if *(*ctxt).cur as std::ffi::c_int == 0 as std::ffi::c_int {
             (*ctxt).error = XML_REGEXP_COMPILE_ERROR as std::ffi::c_int;
             xmlRegexpErrCompile(
@@ -9418,7 +9280,7 @@ unsafe extern "C" fn xmlFAParseRegExp(mut ctxt: xmlRegParserCtxtPtr, mut top: st
             return;
         }
         (*ctxt).state = start;
-        (*ctxt).end = 0 as xmlRegStatePtr;
+        (*ctxt).end = NULL as xmlRegStatePtr;
         xmlFAParseBranch(ctxt, end);
     }
     if top == 0 {
@@ -9461,7 +9323,6 @@ pub unsafe extern "C" fn xmlRegexpPrint(mut output: *mut FILE, mut regexp: xmlRe
         );
         xmlRegPrintAtom(output, *((*regexp).atoms).offset(i as isize));
         i += 1;
-        i;
     }
     fprintf(
         output,
@@ -9473,7 +9334,6 @@ pub unsafe extern "C" fn xmlRegexpPrint(mut output: *mut FILE, mut regexp: xmlRe
     while i < (*regexp).nbStates {
         xmlRegPrintState(output, *((*regexp).states).offset(i as isize));
         i += 1;
-        i;
     }
     fprintf(
         output,
@@ -9490,7 +9350,6 @@ pub unsafe extern "C" fn xmlRegexpPrint(mut output: *mut FILE, mut regexp: xmlRe
             (*((*regexp).counters).offset(i as isize)).max,
         );
         i += 1;
-        i;
     }
 }
 #[no_mangle]
@@ -9502,7 +9361,7 @@ pub unsafe extern "C" fn xmlRegexpCompile(mut regexp: *const xmlChar) -> xmlRege
     if ctxt.is_null() {
         return 0 as xmlRegexpPtr;
     }
-    (*ctxt).end = 0 as xmlRegStatePtr;
+    (*ctxt).end = NULL as xmlRegStatePtr;
     (*ctxt).state = xmlRegNewState(ctxt);
     (*ctxt).start = (*ctxt).state;
     xmlRegStatePush(ctxt, (*ctxt).start);
@@ -9562,7 +9421,6 @@ pub unsafe extern "C" fn xmlRegexpIsDeterminist(mut comp: xmlRegexpPtr) -> std::
         while i < (*am).nbStates {
             xmlRegFreeState(*((*am).states).offset(i as isize));
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*am).states as *mut std::ffi::c_void);
     }
@@ -9573,8 +9431,8 @@ pub unsafe extern "C" fn xmlRegexpIsDeterminist(mut comp: xmlRegexpPtr) -> std::
     (*am).determinist = -(1 as std::ffi::c_int);
     (*am).flags = (*comp).flags;
     ret = xmlFAComputesDeterminism(am as xmlRegParserCtxtPtr);
-    (*am).atoms = 0 as *mut xmlRegAtomPtr;
-    (*am).states = 0 as *mut xmlRegStatePtr;
+    (*am).atoms = NULL as *mut xmlRegAtomPtr;
+    (*am).states = NULL as *mut xmlRegStatePtr;
     xmlFreeAutomata(am);
     (*comp).determinist = ret;
     return ret;
@@ -9594,7 +9452,6 @@ pub unsafe extern "C" fn xmlRegFreeRegexp(mut regexp: xmlRegexpPtr) {
         while i < (*regexp).nbStates {
             xmlRegFreeState(*((*regexp).states).offset(i as isize));
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*regexp).states as *mut std::ffi::c_void);
     }
@@ -9603,7 +9460,6 @@ pub unsafe extern "C" fn xmlRegFreeRegexp(mut regexp: xmlRegexpPtr) {
         while i < (*regexp).nbAtoms {
             xmlRegFreeAtom(*((*regexp).atoms).offset(i as isize));
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*regexp).atoms as *mut std::ffi::c_void);
     }
@@ -9623,7 +9479,6 @@ pub unsafe extern "C" fn xmlRegFreeRegexp(mut regexp: xmlRegexpPtr) {
                 *((*regexp).stringMap).offset(i as isize) as *mut std::ffi::c_void
             );
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*regexp).stringMap as *mut std::ffi::c_void);
     }
@@ -9633,11 +9488,11 @@ pub unsafe extern "C" fn xmlRegFreeRegexp(mut regexp: xmlRegexpPtr) {
 #[c2rust::src_loc = "5616:1"]
 pub unsafe extern "C" fn xmlNewAutomata() -> xmlAutomataPtr {
     let mut ctxt: xmlAutomataPtr = 0 as *mut xmlAutomata;
-    ctxt = xmlRegNewParserCtxt(0 as *const xmlChar) as xmlAutomataPtr;
+    ctxt = xmlRegNewParserCtxt(NULL as *const xmlChar) as xmlAutomataPtr;
     if ctxt.is_null() {
         return 0 as xmlAutomataPtr;
     }
-    (*ctxt).end = 0 as xmlRegStatePtr;
+    (*ctxt).end = NULL as xmlRegStatePtr;
     (*ctxt).state = xmlRegNewState(ctxt as xmlRegParserCtxtPtr);
     (*ctxt).start = (*ctxt).state;
     if ((*ctxt).start).is_null() {
@@ -9859,7 +9714,6 @@ pub unsafe extern "C" fn xmlAutomataNewNegTrans(
         return 0 as xmlAutomataStatePtr;
     }
     (*am).negs += 1;
-    (*am).negs;
     if to.is_null() {
         return (*am).state as xmlAutomataStatePtr;
     }
@@ -10359,7 +10213,7 @@ pub unsafe extern "C" fn xmlExpFreeCtxt(mut ctxt: xmlExpCtxtPtr) {
     xmlFree.expect("non-null function pointer")(ctxt as *mut std::ffi::c_void);
 }
 #[c2rust::src_loc = "6425:9"]
-pub const MAX_NODES: std::ffi::c_int = 10000 as std::ffi::c_int;
+pub const MAX_NODES: std::ffi::c_int = unsafe { 10000 as std::ffi::c_int };
 #[c2rust::src_loc = "6475:19"]
 static mut forbiddenExpNode: xmlExpNode = {
     let mut init = _xmlExpNode {
@@ -10368,8 +10222,8 @@ static mut forbiddenExpNode: xmlExpNode = {
         key: 0 as std::ffi::c_ushort,
         ref_0: 0 as std::ffi::c_uint,
         c_max: 0 as std::ffi::c_int,
-        exp_left: 0 as *const xmlExpNode as xmlExpNodePtr,
-        next: 0 as *const xmlExpNode as xmlExpNodePtr,
+        exp_left: NULL as xmlExpNodePtr,
+        next: NULL as xmlExpNodePtr,
         field: C2RustUnnamed {
             count: {
                 let mut init = C2RustUnnamed_1 {
@@ -10394,8 +10248,8 @@ static mut emptyExpNode: xmlExpNode = {
         key: 0 as std::ffi::c_ushort,
         ref_0: 0 as std::ffi::c_uint,
         c_max: 0 as std::ffi::c_int,
-        exp_left: 0 as *const xmlExpNode as xmlExpNodePtr,
-        next: 0 as *const xmlExpNode as xmlExpNodePtr,
+        exp_left: NULL as xmlExpNodePtr,
+        next: NULL as xmlExpNodePtr,
         field: C2RustUnnamed {
             count: {
                 let mut init = C2RustUnnamed_1 {
@@ -10489,11 +10343,9 @@ unsafe extern "C" fn xmlExpNewNode(
         ::core::mem::size_of::<xmlExpNode>() as size_t,
     );
     (*ret).type_0 = type_0 as std::ffi::c_uchar;
-    (*ret).next = 0 as xmlExpNodePtr;
+    (*ret).next = NULL as xmlExpNodePtr;
     (*ctxt).nb_nodes += 1;
-    (*ctxt).nb_nodes;
     (*ctxt).nb_cons += 1;
-    (*ctxt).nb_cons;
     return ret;
 }
 #[c2rust::src_loc = "6570:1"]
@@ -10546,7 +10398,6 @@ unsafe extern "C" fn xmlExpHashGetEntry(
         }
         if left == right {
             (*left).ref_0 = ((*left).ref_0).wrapping_sub(1);
-            (*left).ref_0;
             return left;
         }
         if (*left).type_0 as std::ffi::c_int == XML_EXP_OR as std::ffi::c_int
@@ -10575,24 +10426,22 @@ unsafe extern "C" fn xmlExpHashGetEntry(
             }
             (*(*left).field.children.f_right).ref_0 =
                 ((*(*left).field.children.f_right).ref_0).wrapping_add(1);
-            (*(*left).field.children.f_right).ref_0;
             tmp_0 = xmlExpHashGetEntry(
                 ctxt,
                 XML_EXP_OR,
                 (*left).field.children.f_right,
                 right,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
             );
             (*(*left).exp_left).ref_0 = ((*(*left).exp_left).ref_0).wrapping_add(1);
-            (*(*left).exp_left).ref_0;
             tmp_0 = xmlExpHashGetEntry(
                 ctxt,
                 XML_EXP_OR,
                 (*left).exp_left,
                 tmp_0,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
             );
@@ -10606,24 +10455,22 @@ unsafe extern "C" fn xmlExpHashGetEntry(
                 let mut tmp_1: xmlExpNodePtr = 0 as *mut xmlExpNode;
                 (*(*right).field.children.f_right).ref_0 =
                     ((*(*right).field.children.f_right).ref_0).wrapping_add(1);
-                (*(*right).field.children.f_right).ref_0;
                 tmp_1 = xmlExpHashGetEntry(
                     ctxt,
                     XML_EXP_OR,
                     (*right).field.children.f_right,
                     left,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                     0 as std::ffi::c_int,
                 );
                 (*(*right).exp_left).ref_0 = ((*(*right).exp_left).ref_0).wrapping_add(1);
-                (*(*right).exp_left).ref_0;
                 tmp_1 = xmlExpHashGetEntry(
                     ctxt,
                     XML_EXP_OR,
                     (*right).exp_left,
                     tmp_1,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                     0 as std::ffi::c_int,
                 );
@@ -10634,24 +10481,22 @@ unsafe extern "C" fn xmlExpHashGetEntry(
                 let mut tmp_2: xmlExpNodePtr = 0 as *mut xmlExpNode;
                 (*(*right).field.children.f_right).ref_0 =
                     ((*(*right).field.children.f_right).ref_0).wrapping_add(1);
-                (*(*right).field.children.f_right).ref_0;
                 tmp_2 = xmlExpHashGetEntry(
                     ctxt,
                     XML_EXP_OR,
                     left,
                     (*right).field.children.f_right,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                     0 as std::ffi::c_int,
                 );
                 (*(*right).exp_left).ref_0 = ((*(*right).exp_left).ref_0).wrapping_add(1);
-                (*(*right).exp_left).ref_0;
                 tmp_2 = xmlExpHashGetEntry(
                     ctxt,
                     XML_EXP_OR,
                     (*right).exp_left,
                     tmp_2,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                     0 as std::ffi::c_int,
                 );
@@ -10694,7 +10539,6 @@ unsafe extern "C" fn xmlExpHashGetEntry(
                 {
                     if name == (*insert).field.f_str {
                         (*insert).ref_0 = ((*insert).ref_0).wrapping_add(1);
-                        (*insert).ref_0;
                         return insert;
                     }
                 } else if type_0 as std::ffi::c_uint
@@ -10705,18 +10549,13 @@ unsafe extern "C" fn xmlExpHashGetEntry(
                         && (*insert).exp_left == left
                     {
                         (*insert).ref_0 = ((*insert).ref_0).wrapping_add(1);
-                        (*insert).ref_0;
                         (*left).ref_0 = ((*left).ref_0).wrapping_sub(1);
-                        (*left).ref_0;
                         return insert;
                     }
                 } else if (*insert).exp_left == left && (*insert).field.children.f_right == right {
                     (*insert).ref_0 = ((*insert).ref_0).wrapping_add(1);
-                    (*insert).ref_0;
                     (*left).ref_0 = ((*left).ref_0).wrapping_sub(1);
-                    (*left).ref_0;
                     (*right).ref_0 = ((*right).ref_0).wrapping_sub(1);
-                    (*right).ref_0;
                     return insert;
                 }
             }
@@ -10791,7 +10630,6 @@ unsafe extern "C" fn xmlExpHashGetEntry(
     let ref mut fresh41 = *((*ctxt).table).offset(key as isize);
     *fresh41 = entry;
     (*ctxt).nbElems += 1;
-    (*ctxt).nbElems;
     return entry;
 }
 #[no_mangle]
@@ -10801,7 +10639,6 @@ pub unsafe extern "C" fn xmlExpFree(mut ctxt: xmlExpCtxtPtr, mut exp: xmlExpNode
         return;
     }
     (*exp).ref_0 = ((*exp).ref_0).wrapping_sub(1);
-    (*exp).ref_0;
     if (*exp).ref_0 == 0 as std::ffi::c_uint {
         let mut key: std::ffi::c_ushort = 0;
         key = ((*exp).key as std::ffi::c_int % (*ctxt).size) as std::ffi::c_ushort;
@@ -10830,7 +10667,6 @@ pub unsafe extern "C" fn xmlExpFree(mut ctxt: xmlExpCtxtPtr, mut exp: xmlExpNode
         }
         xmlFree.expect("non-null function pointer")(exp as *mut std::ffi::c_void);
         (*ctxt).nb_nodes -= 1;
-        (*ctxt).nb_nodes;
     }
 }
 #[no_mangle]
@@ -10838,7 +10674,6 @@ pub unsafe extern "C" fn xmlExpFree(mut ctxt: xmlExpCtxtPtr, mut exp: xmlExpNode
 pub unsafe extern "C" fn xmlExpRef(mut exp: xmlExpNodePtr) {
     if !exp.is_null() {
         (*exp).ref_0 = ((*exp).ref_0).wrapping_add(1);
-        (*exp).ref_0;
     }
 }
 #[no_mangle]
@@ -10858,8 +10693,8 @@ pub unsafe extern "C" fn xmlExpNewAtom(
     return xmlExpHashGetEntry(
         ctxt,
         XML_EXP_ATOM,
-        0 as xmlExpNodePtr,
-        0 as xmlExpNodePtr,
+        NULL as xmlExpNodePtr,
+        NULL as xmlExpNodePtr,
         name,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
@@ -10885,7 +10720,7 @@ pub unsafe extern "C" fn xmlExpNewOr(
         XML_EXP_OR,
         left,
         right,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
     );
@@ -10910,7 +10745,7 @@ pub unsafe extern "C" fn xmlExpNewSeq(
         XML_EXP_SEQ,
         left,
         right,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
         0 as std::ffi::c_int,
         0 as std::ffi::c_int,
     );
@@ -10938,8 +10773,8 @@ pub unsafe extern "C" fn xmlExpNewRange(
         ctxt,
         XML_EXP_COUNT,
         subset,
-        0 as xmlExpNodePtr,
-        0 as *const xmlChar,
+        NULL as xmlExpNodePtr,
+        NULL as *const xmlChar,
         min,
         max,
     );
@@ -10965,7 +10800,6 @@ unsafe extern "C" fn xmlExpGetLanguageInt(
                             return 0 as std::ffi::c_int;
                         }
                         tmp += 1;
-                        tmp;
                     }
                     if nb >= len {
                         return -(2 as std::ffi::c_int);
@@ -11037,7 +10871,6 @@ unsafe extern "C" fn xmlExpGetStartInt(
                             return 0 as std::ffi::c_int;
                         }
                         tmp += 1;
-                        tmp;
                     }
                     if nb >= len {
                         return -(2 as std::ffi::c_int);
@@ -11148,7 +10981,7 @@ unsafe extern "C" fn xmlExpStringDeriveInt(
                 XML_EXP_OR,
                 tmp,
                 ret,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
             );
@@ -11167,13 +11000,12 @@ unsafe extern "C" fn xmlExpStringDeriveInt(
             } else {
                 (*(*exp).field.children.f_right).ref_0 =
                     ((*(*exp).field.children.f_right).ref_0).wrapping_add(1);
-                (*(*exp).field.children.f_right).ref_0;
                 ret = xmlExpHashGetEntry(
                     ctxt,
                     XML_EXP_SEQ,
                     ret,
                     (*exp).field.children.f_right,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                     0 as std::ffi::c_int,
                 );
@@ -11208,13 +11040,12 @@ unsafe extern "C" fn xmlExpStringDeriveInt(
                 min = 0 as std::ffi::c_int;
             }
             (*(*exp).exp_left).ref_0 = ((*(*exp).exp_left).ref_0).wrapping_add(1);
-            (*(*exp).exp_left).ref_0;
             tmp_0 = xmlExpHashGetEntry(
                 ctxt,
                 XML_EXP_COUNT,
                 (*exp).exp_left,
-                0 as xmlExpNodePtr,
-                0 as *const xmlChar,
+                NULL as xmlExpNodePtr,
+                NULL as *const xmlChar,
                 min,
                 max,
             );
@@ -11226,7 +11057,7 @@ unsafe extern "C" fn xmlExpStringDeriveInt(
                 XML_EXP_SEQ,
                 ret,
                 tmp_0,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
             );
@@ -11280,10 +11111,10 @@ unsafe extern "C" fn xmlExpDivide(
     let mut tmp: xmlExpNodePtr = 0 as *mut xmlExpNode;
     let mut tmp2: xmlExpNodePtr = 0 as *mut xmlExpNode;
     if !mult.is_null() {
-        *mult = 0 as xmlExpNodePtr;
+        *mult = NULL as xmlExpNodePtr;
     }
     if !remain.is_null() {
-        *remain = 0 as xmlExpNodePtr;
+        *remain = NULL as xmlExpNodePtr;
     }
     if (*exp).c_max == -(1 as std::ffi::c_int) {
         return 0 as std::ffi::c_int;
@@ -11296,13 +11127,12 @@ unsafe extern "C" fn xmlExpDivide(
     i = 1 as std::ffi::c_int;
     while i <= (*exp).c_max {
         (*sub).ref_0 = ((*sub).ref_0).wrapping_add(1);
-        (*sub).ref_0;
         tmp = xmlExpHashGetEntry(
             ctxt,
             XML_EXP_COUNT,
             sub,
-            0 as xmlExpNodePtr,
-            0 as *const xmlChar,
+            NULL as xmlExpNodePtr,
+            NULL as *const xmlChar,
             i,
             i,
         );
@@ -11336,7 +11166,6 @@ unsafe extern "C" fn xmlExpDivide(
             xmlExpFree(ctxt, tmp2);
         }
         i += 1;
-        i;
     }
     return 0 as std::ffi::c_int;
 }
@@ -11358,7 +11187,6 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
     }
     if (*sub).type_0 as std::ffi::c_int == XML_EXP_EMPTY as std::ffi::c_int {
         (*exp).ref_0 = ((*exp).ref_0).wrapping_add(1);
-        (*exp).ref_0;
         return exp;
     }
     if (*sub).type_0 as std::ffi::c_int == XML_EXP_SEQ as std::ffi::c_int {
@@ -11391,7 +11219,7 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
             XML_EXP_OR,
             tmp,
             ret,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
         );
@@ -11431,13 +11259,12 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
                 if ret != forbiddenExp && !ret.is_null() {
                     (*(*exp).field.children.f_right).ref_0 =
                         ((*(*exp).field.children.f_right).ref_0).wrapping_add(1);
-                    (*(*exp).field.children.f_right).ref_0;
                     return xmlExpHashGetEntry(
                         ctxt,
                         XML_EXP_SEQ,
                         ret,
                         (*exp).field.children.f_right,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                         0 as std::ffi::c_int,
                         0 as std::ffi::c_int,
                     );
@@ -11463,13 +11290,12 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
                     }
                     (*(*exp).field.children.f_right).ref_0 =
                         ((*(*exp).field.children.f_right).ref_0).wrapping_add(1);
-                    (*(*exp).field.children.f_right).ref_0;
                     tmp = xmlExpHashGetEntry(
                         ctxt,
                         XML_EXP_SEQ,
                         ret,
                         (*exp).field.children.f_right,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                         0 as std::ffi::c_int,
                         0 as std::ffi::c_int,
                     );
@@ -11477,13 +11303,12 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
                         return 0 as xmlExpNodePtr;
                     }
                     (*(*sub).exp_left).ref_0 = ((*(*sub).exp_left).ref_0).wrapping_add(1);
-                    (*(*sub).exp_left).ref_0;
                     tmp2 = xmlExpHashGetEntry(
                         ctxt,
                         XML_EXP_COUNT,
                         (*sub).exp_left,
-                        0 as xmlExpNodePtr,
-                        0 as *const xmlChar,
+                        NULL as xmlExpNodePtr,
+                        NULL as *const xmlChar,
                         min,
                         max,
                     );
@@ -11513,7 +11338,7 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
                 XML_EXP_OR,
                 ret,
                 tmp,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
             );
@@ -11532,7 +11357,7 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
                         ctxt,
                         (*sub).exp_left,
                         (*exp).exp_left,
-                        0 as *mut xmlExpNodePtr,
+                        NULL as *mut xmlExpNodePtr,
                         &mut tmp,
                     );
                     if mult <= 0 as std::ffi::c_int {
@@ -11610,13 +11435,12 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
                     max_0 = (*exp).field.count.f_max - (*sub).field.count.f_max;
                 }
                 (*(*exp).exp_left).ref_0 = ((*(*exp).exp_left).ref_0).wrapping_add(1);
-                (*(*exp).exp_left).ref_0;
                 tmp2 = xmlExpHashGetEntry(
                     ctxt,
                     XML_EXP_COUNT,
                     (*exp).exp_left,
-                    0 as xmlExpNodePtr,
-                    0 as *const xmlChar,
+                    NULL as xmlExpNodePtr,
+                    NULL as *const xmlChar,
                     min_0,
                     max_0,
                 );
@@ -11628,7 +11452,7 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
                     XML_EXP_SEQ,
                     tmp,
                     tmp2,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                     0 as std::ffi::c_int,
                     0 as std::ffi::c_int,
                 );
@@ -11652,13 +11476,12 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
                 max_0 = (*exp).field.count.f_max - 1 as std::ffi::c_int;
             }
             (*(*exp).exp_left).ref_0 = ((*(*exp).exp_left).ref_0).wrapping_add(1);
-            (*(*exp).exp_left).ref_0;
             tmp2 = xmlExpHashGetEntry(
                 ctxt,
                 XML_EXP_COUNT,
                 (*exp).exp_left,
-                0 as xmlExpNodePtr,
-                0 as *const xmlChar,
+                NULL as xmlExpNodePtr,
+                NULL as *const xmlChar,
                 min_0,
                 max_0,
             );
@@ -11670,7 +11493,7 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
                 XML_EXP_SEQ,
                 tmp,
                 tmp2,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
             );
@@ -11685,7 +11508,7 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
             ret = emptyExp;
         }
     } else {
-        ret = 0 as xmlExpNodePtr;
+        ret = NULL as xmlExpNodePtr;
     }
     if (*ctxt).tabSize == 0 as std::ffi::c_int {
         (*ctxt).tabSize = 40 as std::ffi::c_int;
@@ -11752,7 +11575,7 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
                 XML_EXP_OR,
                 ret,
                 tmp3,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
                 0 as std::ffi::c_int,
                 0 as std::ffi::c_int,
             );
@@ -11764,7 +11587,6 @@ unsafe extern "C" fn xmlExpExpDeriveInt(
             }
         }
         i += 1;
-        i;
     }
     xmlFree.expect("non-null function pointer")(tab as *mut *mut xmlChar as *mut std::ffi::c_void);
     return ret;
@@ -11834,11 +11656,9 @@ unsafe extern "C" fn xmlExpParseNumber(mut ctxt: xmlExpCtxtPtr) -> std::ffi::c_i
         || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
     {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     }
     if *(*ctxt).cur as std::ffi::c_int == '*' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         return -(1 as std::ffi::c_int);
     }
     if (*(*ctxt).cur as std::ffi::c_int) < '0' as i32
@@ -11851,7 +11671,6 @@ unsafe extern "C" fn xmlExpParseNumber(mut ctxt: xmlExpCtxtPtr) -> std::ffi::c_i
     {
         ret = ret * 10 as std::ffi::c_int + (*(*ctxt).cur as std::ffi::c_int - '0' as i32);
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     }
     return ret;
 }
@@ -11866,12 +11685,10 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
         || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
     {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     }
     base = (*ctxt).cur;
     if *(*ctxt).cur as std::ffi::c_int == '(' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         ret = xmlExpParseExpr(ctxt);
         while *(*ctxt).cur as std::ffi::c_int == ' ' as i32
             || *(*ctxt).cur as std::ffi::c_int == '\n' as i32
@@ -11879,7 +11696,6 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
         {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         }
         if *(*ctxt).cur as std::ffi::c_int != ')' as i32 {
             fprintf(
@@ -11891,14 +11707,12 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             return 0 as xmlExpNodePtr;
         }
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         while *(*ctxt).cur as std::ffi::c_int == ' ' as i32
             || *(*ctxt).cur as std::ffi::c_int == '\n' as i32
             || *(*ctxt).cur as std::ffi::c_int == '\r' as i32
             || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
         {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         }
     } else {
         while *(*ctxt).cur as std::ffi::c_int != 0 as std::ffi::c_int
@@ -11917,7 +11731,6 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             && *(*ctxt).cur as std::ffi::c_int != '}' as i32
         {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         }
         val = xmlDictLookup(
             (*ctxt).dict,
@@ -11930,8 +11743,8 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
         ret = xmlExpHashGetEntry(
             ctxt,
             XML_EXP_ATOM,
-            0 as xmlExpNodePtr,
-            0 as xmlExpNodePtr,
+            NULL as xmlExpNodePtr,
+            NULL as xmlExpNodePtr,
             val,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
@@ -11945,14 +11758,12 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
         {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         }
     }
     if *(*ctxt).cur as std::ffi::c_int == '{' as i32 {
         let mut min: std::ffi::c_int = 0;
         let mut max: std::ffi::c_int = 0;
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         min = xmlExpParseNumber(ctxt);
         if min < 0 as std::ffi::c_int {
             xmlExpFree(ctxt, ret);
@@ -11964,11 +11775,9 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
         {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         }
         if *(*ctxt).cur as std::ffi::c_int == ',' as i32 {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
             max = xmlExpParseNumber(ctxt);
             while *(*ctxt).cur as std::ffi::c_int == ' ' as i32
                 || *(*ctxt).cur as std::ffi::c_int == '\n' as i32
@@ -11976,7 +11785,6 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
                 || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
             {
                 (*ctxt).cur = ((*ctxt).cur).offset(1);
-                (*ctxt).cur;
             }
         } else {
             max = min;
@@ -11986,13 +11794,12 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             return 0 as xmlExpNodePtr;
         }
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         ret = xmlExpHashGetEntry(
             ctxt,
             XML_EXP_COUNT,
             ret,
-            0 as xmlExpNodePtr,
-            0 as *const xmlChar,
+            NULL as xmlExpNodePtr,
+            NULL as *const xmlChar,
             min,
             max,
         );
@@ -12002,17 +11809,15 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
         {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         }
     } else if *(*ctxt).cur as std::ffi::c_int == '?' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         ret = xmlExpHashGetEntry(
             ctxt,
             XML_EXP_COUNT,
             ret,
-            0 as xmlExpNodePtr,
-            0 as *const xmlChar,
+            NULL as xmlExpNodePtr,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
             1 as std::ffi::c_int,
         );
@@ -12022,17 +11827,15 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
         {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         }
     } else if *(*ctxt).cur as std::ffi::c_int == '+' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         ret = xmlExpHashGetEntry(
             ctxt,
             XML_EXP_COUNT,
             ret,
-            0 as xmlExpNodePtr,
-            0 as *const xmlChar,
+            NULL as xmlExpNodePtr,
+            NULL as *const xmlChar,
             1 as std::ffi::c_int,
             -(1 as std::ffi::c_int),
         );
@@ -12042,17 +11845,15 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
         {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         }
     } else if *(*ctxt).cur as std::ffi::c_int == '*' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         ret = xmlExpHashGetEntry(
             ctxt,
             XML_EXP_COUNT,
             ret,
-            0 as xmlExpNodePtr,
-            0 as *const xmlChar,
+            NULL as xmlExpNodePtr,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
             -(1 as std::ffi::c_int),
         );
@@ -12062,7 +11863,6 @@ unsafe extern "C" fn xmlExpParseOr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
         {
             (*ctxt).cur = ((*ctxt).cur).offset(1);
-            (*ctxt).cur;
         }
     }
     return ret;
@@ -12078,11 +11878,9 @@ unsafe extern "C" fn xmlExpParseSeq(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
         || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
     {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     }
     while *(*ctxt).cur as std::ffi::c_int == '|' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         right = xmlExpParseOr(ctxt);
         if right.is_null() {
             xmlExpFree(ctxt, ret);
@@ -12093,7 +11891,7 @@ unsafe extern "C" fn xmlExpParseSeq(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             XML_EXP_OR,
             ret,
             right,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
         );
@@ -12114,11 +11912,9 @@ unsafe extern "C" fn xmlExpParseExpr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
         || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
     {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     }
     while *(*ctxt).cur as std::ffi::c_int == ',' as i32 {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
         right = xmlExpParseSeq(ctxt);
         if right.is_null() {
             xmlExpFree(ctxt, ret);
@@ -12129,7 +11925,7 @@ unsafe extern "C" fn xmlExpParseExpr(mut ctxt: xmlExpCtxtPtr) -> xmlExpNodePtr {
             XML_EXP_SEQ,
             ret,
             right,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
         );
@@ -12155,7 +11951,6 @@ pub unsafe extern "C" fn xmlExpParse(
         || *(*ctxt).cur as std::ffi::c_int == '\t' as i32
     {
         (*ctxt).cur = ((*ctxt).cur).offset(1);
-        (*ctxt).cur;
     }
     if *(*ctxt).cur as std::ffi::c_int != 0 as std::ffi::c_int {
         xmlExpFree(ctxt, ret);

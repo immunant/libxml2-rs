@@ -571,6 +571,17 @@ pub mod tree_h {
     pub type xmlDOMWrapCtxtPtr = *mut xmlDOMWrapCtxt;
     #[c2rust::src_loc = "589:1"]
     pub type xmlDOMWrapCtxt = _xmlDOMWrapCtxt;
+    #[c2rust::src_loc = "56:9"]
+    pub const BASE_BUFFER_SIZE: std::ffi::c_int = unsafe { 4096 as std::ffi::c_int };
+    #[c2rust::src_loc = "140:9"]
+    pub const XML_XML_NAMESPACE: [std::ffi::c_char; 37] = unsafe {
+        *::core::mem::transmute::<&[u8; 37], &[std::ffi::c_char; 37]>(
+            b"http://www.w3.org/XML/1998/namespace\0",
+        )
+    };
+    #[c2rust::src_loc = "374:9"]
+    pub const XML_LOCAL_NAMESPACE: std::ffi::c_int =
+        unsafe { XML_NAMESPACE_DECL as std::ffi::c_int };
     use super::dict_h::_xmlDict;
     use super::entities_h::_xmlEntity;
     use super::parser_h::{_xmlParserCtxt, _xmlParserInput, _xmlSAXLocator};
@@ -617,55 +628,55 @@ pub mod encoding_h {
         ) -> std::ffi::c_int,
     >;
     #[c2rust::src_loc = "61:5"]
-    pub const XML_CHAR_ENCODING_UTF8: C2RustUnnamed_2x = 1;
+    pub const XML_CHAR_ENCODING_UTF8: C2RustUnnamed_2 = 1;
     #[c2rust::src_loc = "58:9"]
-    pub type C2RustUnnamed_2x = std::ffi::c_int;
+    pub type C2RustUnnamed_2 = std::ffi::c_int;
     #[c2rust::src_loc = "82:5"]
-    pub const XML_CHAR_ENCODING_ASCII: C2RustUnnamed_2x = 22;
+    pub const XML_CHAR_ENCODING_ASCII: C2RustUnnamed_2 = 22;
     #[c2rust::src_loc = "81:5"]
-    pub const XML_CHAR_ENCODING_EUC_JP: C2RustUnnamed_2x = 21;
+    pub const XML_CHAR_ENCODING_EUC_JP: C2RustUnnamed_2 = 21;
     #[c2rust::src_loc = "80:5"]
-    pub const XML_CHAR_ENCODING_SHIFT_JIS: C2RustUnnamed_2x = 20;
+    pub const XML_CHAR_ENCODING_SHIFT_JIS: C2RustUnnamed_2 = 20;
     #[c2rust::src_loc = "79:5"]
-    pub const XML_CHAR_ENCODING_2022_JP: C2RustUnnamed_2x = 19;
+    pub const XML_CHAR_ENCODING_2022_JP: C2RustUnnamed_2 = 19;
     #[c2rust::src_loc = "78:5"]
-    pub const XML_CHAR_ENCODING_8859_9: C2RustUnnamed_2x = 18;
+    pub const XML_CHAR_ENCODING_8859_9: C2RustUnnamed_2 = 18;
     #[c2rust::src_loc = "77:5"]
-    pub const XML_CHAR_ENCODING_8859_8: C2RustUnnamed_2x = 17;
+    pub const XML_CHAR_ENCODING_8859_8: C2RustUnnamed_2 = 17;
     #[c2rust::src_loc = "76:5"]
-    pub const XML_CHAR_ENCODING_8859_7: C2RustUnnamed_2x = 16;
+    pub const XML_CHAR_ENCODING_8859_7: C2RustUnnamed_2 = 16;
     #[c2rust::src_loc = "75:5"]
-    pub const XML_CHAR_ENCODING_8859_6: C2RustUnnamed_2x = 15;
+    pub const XML_CHAR_ENCODING_8859_6: C2RustUnnamed_2 = 15;
     #[c2rust::src_loc = "74:5"]
-    pub const XML_CHAR_ENCODING_8859_5: C2RustUnnamed_2x = 14;
+    pub const XML_CHAR_ENCODING_8859_5: C2RustUnnamed_2 = 14;
     #[c2rust::src_loc = "73:5"]
-    pub const XML_CHAR_ENCODING_8859_4: C2RustUnnamed_2x = 13;
+    pub const XML_CHAR_ENCODING_8859_4: C2RustUnnamed_2 = 13;
     #[c2rust::src_loc = "72:5"]
-    pub const XML_CHAR_ENCODING_8859_3: C2RustUnnamed_2x = 12;
+    pub const XML_CHAR_ENCODING_8859_3: C2RustUnnamed_2 = 12;
     #[c2rust::src_loc = "71:5"]
-    pub const XML_CHAR_ENCODING_8859_2: C2RustUnnamed_2x = 11;
+    pub const XML_CHAR_ENCODING_8859_2: C2RustUnnamed_2 = 11;
     #[c2rust::src_loc = "70:5"]
-    pub const XML_CHAR_ENCODING_8859_1: C2RustUnnamed_2x = 10;
+    pub const XML_CHAR_ENCODING_8859_1: C2RustUnnamed_2 = 10;
     #[c2rust::src_loc = "69:5"]
-    pub const XML_CHAR_ENCODING_UCS2: C2RustUnnamed_2x = 9;
+    pub const XML_CHAR_ENCODING_UCS2: C2RustUnnamed_2 = 9;
     #[c2rust::src_loc = "68:5"]
-    pub const XML_CHAR_ENCODING_UCS4_3412: C2RustUnnamed_2x = 8;
+    pub const XML_CHAR_ENCODING_UCS4_3412: C2RustUnnamed_2 = 8;
     #[c2rust::src_loc = "67:5"]
-    pub const XML_CHAR_ENCODING_UCS4_2143: C2RustUnnamed_2x = 7;
+    pub const XML_CHAR_ENCODING_UCS4_2143: C2RustUnnamed_2 = 7;
     #[c2rust::src_loc = "66:5"]
-    pub const XML_CHAR_ENCODING_EBCDIC: C2RustUnnamed_2x = 6;
+    pub const XML_CHAR_ENCODING_EBCDIC: C2RustUnnamed_2 = 6;
     #[c2rust::src_loc = "65:5"]
-    pub const XML_CHAR_ENCODING_UCS4BE: C2RustUnnamed_2x = 5;
+    pub const XML_CHAR_ENCODING_UCS4BE: C2RustUnnamed_2 = 5;
     #[c2rust::src_loc = "64:5"]
-    pub const XML_CHAR_ENCODING_UCS4LE: C2RustUnnamed_2x = 4;
+    pub const XML_CHAR_ENCODING_UCS4LE: C2RustUnnamed_2 = 4;
     #[c2rust::src_loc = "63:5"]
-    pub const XML_CHAR_ENCODING_UTF16BE: C2RustUnnamed_2x = 3;
+    pub const XML_CHAR_ENCODING_UTF16BE: C2RustUnnamed_2 = 3;
     #[c2rust::src_loc = "62:5"]
-    pub const XML_CHAR_ENCODING_UTF16LE: C2RustUnnamed_2x = 2;
+    pub const XML_CHAR_ENCODING_UTF16LE: C2RustUnnamed_2 = 2;
     #[c2rust::src_loc = "60:5"]
-    pub const XML_CHAR_ENCODING_NONE: C2RustUnnamed_2x = 0;
+    pub const XML_CHAR_ENCODING_NONE: C2RustUnnamed_2 = 0;
     #[c2rust::src_loc = "59:5"]
-    pub const XML_CHAR_ENCODING_ERROR: C2RustUnnamed_2x = -1;
+    pub const XML_CHAR_ENCODING_ERROR: C2RustUnnamed_2 = -1;
     use super::iconv_h::iconv_t;
 }
 #[c2rust::header_src = "/usr/include/iconv.h:34"]
@@ -3106,6 +3117,27 @@ pub mod save_h {
         pub fn xmlEncodeAttributeEntities(doc: xmlDocPtr, input: *const xmlChar) -> *mut xmlChar;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/limits.h:23"]
+pub mod limits_h {
+    #[c2rust::src_loc = "64:9"]
+    pub const UINT_MAX: std::ffi::c_uint = unsafe {
+        (__INT_MAX__ as std::ffi::c_uint)
+            .wrapping_mul(2 as std::ffi::c_uint)
+            .wrapping_add(1 as std::ffi::c_uint)
+    };
+    use super::internal::__INT_MAX__;
+}
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:28"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+#[c2rust::header_src = "internal:0"]
+pub mod internal {
+    #[c2rust::src_loc = "60:9"]
+    pub const __INT_MAX__: std::ffi::c_int = unsafe { 2147483647 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 use self::buf_h::{
     xmlBufAdd, xmlBufBackToBuffer, xmlBufCat, xmlBufCreate, xmlBufCreateSize, xmlBufDetach,
@@ -3116,18 +3148,6 @@ pub use self::chvalid_h::{
     xmlCharInRange, xmlIsBaseCharGroup, xmlIsCombiningGroup, xmlIsDigitGroup, xmlIsExtenderGroup,
 };
 pub use self::dict_h::{_xmlDict, xmlDict, xmlDictFree, xmlDictLookup, xmlDictOwns, xmlDictPtr};
-pub use self::encoding_h::{
-    _xmlCharEncodingHandler, xmlCharEncodingHandler, xmlCharEncodingHandlerPtr,
-    xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc, C2RustUnnamed_2x,
-    XML_CHAR_ENCODING_2022_JP, XML_CHAR_ENCODING_8859_1, XML_CHAR_ENCODING_8859_2,
-    XML_CHAR_ENCODING_8859_3, XML_CHAR_ENCODING_8859_4, XML_CHAR_ENCODING_8859_5,
-    XML_CHAR_ENCODING_8859_6, XML_CHAR_ENCODING_8859_7, XML_CHAR_ENCODING_8859_8,
-    XML_CHAR_ENCODING_8859_9, XML_CHAR_ENCODING_ASCII, XML_CHAR_ENCODING_EBCDIC,
-    XML_CHAR_ENCODING_ERROR, XML_CHAR_ENCODING_EUC_JP, XML_CHAR_ENCODING_NONE,
-    XML_CHAR_ENCODING_SHIFT_JIS, XML_CHAR_ENCODING_UCS2, XML_CHAR_ENCODING_UCS4BE,
-    XML_CHAR_ENCODING_UCS4LE, XML_CHAR_ENCODING_UCS4_2143, XML_CHAR_ENCODING_UCS4_3412,
-    XML_CHAR_ENCODING_UTF16BE, XML_CHAR_ENCODING_UTF16LE, XML_CHAR_ENCODING_UTF8,
-};
 pub use self::entities_h::{
     _xmlEntity, xmlCopyEntitiesTable, xmlEncodeEntitiesReentrant, xmlEncodeSpecialChars,
     xmlEntitiesTable, xmlEntitiesTablePtr, xmlEntityType, xmlFreeEntitiesTable, xmlGetDocEntity,
@@ -3145,6 +3165,8 @@ pub use self::hash_h::{
     xmlHashTablePtr,
 };
 pub use self::iconv_h::iconv_t;
+pub use self::internal::__INT_MAX__;
+pub use self::limits_h::UINT_MAX;
 use self::parserInternals_h::{xmlCopyCharMultiByte, xmlStringCurrentChar};
 pub use self::parser_h::{
     _xmlParserCtxt, _xmlParserInput, _xmlParserNodeInfo, _xmlParserNodeInfoSeq, _xmlSAXHandler,
@@ -3168,34 +3190,6 @@ use self::save_h::xmlEncodeAttributeEntities;
 use self::stdio_h::{fwrite, snprintf, stdout};
 use self::string_h::{memcpy, memmove, memset, strlen};
 pub use self::struct_FILE_h::{_IO_codecvt, _IO_lock_t, _IO_marker, _IO_wide_data, _IO_FILE};
-pub use self::tree_h::{
-    _xmlAttr, _xmlAttribute, _xmlBuf, _xmlBuffer, _xmlDOMWrapCtxt, _xmlDoc, _xmlDtd, _xmlElement,
-    _xmlElementContent, _xmlEnumeration, _xmlID, _xmlNode, _xmlNs, xmlAttr, xmlAttrPtr,
-    xmlAttribute, xmlAttributeDefault, xmlAttributePtr, xmlAttributeType, xmlBuf, xmlBufPtr,
-    xmlBuffer, xmlBufferAllocationScheme, xmlBufferPtr, xmlDOMWrapAcquireNsFunction,
-    xmlDOMWrapCtxt, xmlDOMWrapCtxtPtr, xmlDoc, xmlDocPtr, xmlDtd, xmlDtdPtr, xmlElement,
-    xmlElementContent, xmlElementContentOccur, xmlElementContentPtr, xmlElementContentType,
-    xmlElementPtr, xmlElementType, xmlElementTypeVal, xmlEntity, xmlEntityPtr, xmlEnumeration,
-    xmlEnumerationPtr, xmlID, xmlIDPtr, xmlNode, xmlNodePtr, xmlNs, xmlNsPtr, xmlNsType,
-    xmlParserCtxt, xmlParserCtxtPtr, xmlParserInput, xmlParserInputBuffer, xmlParserInputBufferPtr,
-    xmlParserInputPtr, xmlSAXLocator, xmlSAXLocatorPtr, C2RustUnnamed, XML_ATTRIBUTE_CDATA,
-    XML_ATTRIBUTE_DECL, XML_ATTRIBUTE_ENTITIES, XML_ATTRIBUTE_ENTITY, XML_ATTRIBUTE_ENUMERATION,
-    XML_ATTRIBUTE_FIXED, XML_ATTRIBUTE_ID, XML_ATTRIBUTE_IDREF, XML_ATTRIBUTE_IDREFS,
-    XML_ATTRIBUTE_IMPLIED, XML_ATTRIBUTE_NMTOKEN, XML_ATTRIBUTE_NMTOKENS, XML_ATTRIBUTE_NODE,
-    XML_ATTRIBUTE_NONE, XML_ATTRIBUTE_NOTATION, XML_ATTRIBUTE_REQUIRED, XML_BUFFER_ALLOC_BOUNDED,
-    XML_BUFFER_ALLOC_DOUBLEIT, XML_BUFFER_ALLOC_EXACT, XML_BUFFER_ALLOC_HYBRID,
-    XML_BUFFER_ALLOC_IMMUTABLE, XML_BUFFER_ALLOC_IO, XML_CDATA_SECTION_NODE, XML_COMMENT_NODE,
-    XML_DOCB_DOCUMENT_NODE, XML_DOCUMENT_FRAG_NODE, XML_DOCUMENT_NODE, XML_DOCUMENT_TYPE_NODE,
-    XML_DOC_DTDVALID, XML_DOC_HTML, XML_DOC_INTERNAL, XML_DOC_NSVALID, XML_DOC_OLD10,
-    XML_DOC_USERBUILT, XML_DOC_WELLFORMED, XML_DOC_XINCLUDE, XML_DTD_NODE,
-    XML_ELEMENT_CONTENT_ELEMENT, XML_ELEMENT_CONTENT_MULT, XML_ELEMENT_CONTENT_ONCE,
-    XML_ELEMENT_CONTENT_OPT, XML_ELEMENT_CONTENT_OR, XML_ELEMENT_CONTENT_PCDATA,
-    XML_ELEMENT_CONTENT_PLUS, XML_ELEMENT_CONTENT_SEQ, XML_ELEMENT_DECL, XML_ELEMENT_NODE,
-    XML_ELEMENT_TYPE_ANY, XML_ELEMENT_TYPE_ELEMENT, XML_ELEMENT_TYPE_EMPTY, XML_ELEMENT_TYPE_MIXED,
-    XML_ELEMENT_TYPE_UNDEFINED, XML_ENTITY_DECL, XML_ENTITY_NODE, XML_ENTITY_REF_NODE,
-    XML_HTML_DOCUMENT_NODE, XML_NAMESPACE_DECL, XML_NOTATION_NODE, XML_PI_NODE, XML_TEXT_NODE,
-    XML_XINCLUDE_END, XML_XINCLUDE_START,
-};
 pub use self::types_h::{__off64_t, __off_t};
 use self::uri_h::{xmlBuildURI, xmlPathToURI};
 pub use self::valid_h::{
@@ -3207,7 +3201,6 @@ pub use self::valid_h::{
     xmlNotationTablePtr, xmlRefTable, xmlRefTablePtr, xmlRemoveID, xmlValidCtxt, xmlValidCtxtPtr,
     xmlValidState, xmlValidityErrorFunc, xmlValidityWarningFunc,
 };
-pub use self::xmlIO_h::{_xmlParserInputBuffer, xmlInputCloseCallback, xmlInputReadCallback};
 pub use self::xmlautomata_h::{
     _xmlAutomata, _xmlAutomataState, xmlAutomata, xmlAutomataPtr, xmlAutomataState,
     xmlAutomataStatePtr,
@@ -3475,6 +3468,47 @@ pub use self::xmlstring_h::{
 };
 pub use self::FILE_h::FILE;
 pub use self::__stddef_ptrdiff_t_h::ptrdiff_t;
+pub use self::encoding_h::{
+    _xmlCharEncodingHandler, xmlCharEncodingHandler, xmlCharEncodingHandlerPtr,
+    xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc, C2RustUnnamed_2,
+    XML_CHAR_ENCODING_2022_JP, XML_CHAR_ENCODING_8859_1, XML_CHAR_ENCODING_8859_2,
+    XML_CHAR_ENCODING_8859_3, XML_CHAR_ENCODING_8859_4, XML_CHAR_ENCODING_8859_5,
+    XML_CHAR_ENCODING_8859_6, XML_CHAR_ENCODING_8859_7, XML_CHAR_ENCODING_8859_8,
+    XML_CHAR_ENCODING_8859_9, XML_CHAR_ENCODING_ASCII, XML_CHAR_ENCODING_EBCDIC,
+    XML_CHAR_ENCODING_ERROR, XML_CHAR_ENCODING_EUC_JP, XML_CHAR_ENCODING_NONE,
+    XML_CHAR_ENCODING_SHIFT_JIS, XML_CHAR_ENCODING_UCS2, XML_CHAR_ENCODING_UCS4BE,
+    XML_CHAR_ENCODING_UCS4LE, XML_CHAR_ENCODING_UCS4_2143, XML_CHAR_ENCODING_UCS4_3412,
+    XML_CHAR_ENCODING_UTF16BE, XML_CHAR_ENCODING_UTF16LE, XML_CHAR_ENCODING_UTF8,
+};
+pub use self::tree_h::{
+    _xmlAttr, _xmlAttribute, _xmlBuf, _xmlBuffer, _xmlDOMWrapCtxt, _xmlDoc, _xmlDtd, _xmlElement,
+    _xmlElementContent, _xmlEnumeration, _xmlID, _xmlNode, _xmlNs, xmlAttr, xmlAttrPtr,
+    xmlAttribute, xmlAttributeDefault, xmlAttributePtr, xmlAttributeType, xmlBuf, xmlBufPtr,
+    xmlBuffer, xmlBufferAllocationScheme, xmlBufferPtr, xmlDOMWrapAcquireNsFunction,
+    xmlDOMWrapCtxt, xmlDOMWrapCtxtPtr, xmlDoc, xmlDocPtr, xmlDtd, xmlDtdPtr, xmlElement,
+    xmlElementContent, xmlElementContentOccur, xmlElementContentPtr, xmlElementContentType,
+    xmlElementPtr, xmlElementType, xmlElementTypeVal, xmlEntity, xmlEntityPtr, xmlEnumeration,
+    xmlEnumerationPtr, xmlID, xmlIDPtr, xmlNode, xmlNodePtr, xmlNs, xmlNsPtr, xmlNsType,
+    xmlParserCtxt, xmlParserCtxtPtr, xmlParserInput, xmlParserInputBuffer, xmlParserInputBufferPtr,
+    xmlParserInputPtr, xmlSAXLocator, xmlSAXLocatorPtr, C2RustUnnamed, BASE_BUFFER_SIZE,
+    XML_ATTRIBUTE_CDATA, XML_ATTRIBUTE_DECL, XML_ATTRIBUTE_ENTITIES, XML_ATTRIBUTE_ENTITY,
+    XML_ATTRIBUTE_ENUMERATION, XML_ATTRIBUTE_FIXED, XML_ATTRIBUTE_ID, XML_ATTRIBUTE_IDREF,
+    XML_ATTRIBUTE_IDREFS, XML_ATTRIBUTE_IMPLIED, XML_ATTRIBUTE_NMTOKEN, XML_ATTRIBUTE_NMTOKENS,
+    XML_ATTRIBUTE_NODE, XML_ATTRIBUTE_NONE, XML_ATTRIBUTE_NOTATION, XML_ATTRIBUTE_REQUIRED,
+    XML_BUFFER_ALLOC_BOUNDED, XML_BUFFER_ALLOC_DOUBLEIT, XML_BUFFER_ALLOC_EXACT,
+    XML_BUFFER_ALLOC_HYBRID, XML_BUFFER_ALLOC_IMMUTABLE, XML_BUFFER_ALLOC_IO,
+    XML_CDATA_SECTION_NODE, XML_COMMENT_NODE, XML_DOCB_DOCUMENT_NODE, XML_DOCUMENT_FRAG_NODE,
+    XML_DOCUMENT_NODE, XML_DOCUMENT_TYPE_NODE, XML_DOC_DTDVALID, XML_DOC_HTML, XML_DOC_INTERNAL,
+    XML_DOC_NSVALID, XML_DOC_OLD10, XML_DOC_USERBUILT, XML_DOC_WELLFORMED, XML_DOC_XINCLUDE,
+    XML_DTD_NODE, XML_ELEMENT_CONTENT_ELEMENT, XML_ELEMENT_CONTENT_MULT, XML_ELEMENT_CONTENT_ONCE,
+    XML_ELEMENT_CONTENT_OPT, XML_ELEMENT_CONTENT_OR, XML_ELEMENT_CONTENT_PCDATA,
+    XML_ELEMENT_CONTENT_PLUS, XML_ELEMENT_CONTENT_SEQ, XML_ELEMENT_DECL, XML_ELEMENT_NODE,
+    XML_ELEMENT_TYPE_ANY, XML_ELEMENT_TYPE_ELEMENT, XML_ELEMENT_TYPE_EMPTY, XML_ELEMENT_TYPE_MIXED,
+    XML_ELEMENT_TYPE_UNDEFINED, XML_ENTITY_DECL, XML_ENTITY_NODE, XML_ENTITY_REF_NODE,
+    XML_HTML_DOCUMENT_NODE, XML_LOCAL_NAMESPACE, XML_NAMESPACE_DECL, XML_NOTATION_NODE,
+    XML_PI_NODE, XML_TEXT_NODE, XML_XINCLUDE_END, XML_XINCLUDE_START, XML_XML_NAMESPACE,
+};
+pub use self::xmlIO_h::{_xmlParserInputBuffer, xmlInputCloseCallback, xmlInputReadCallback};
 pub use self::xmlmemory_h::{xmlFreeFunc, xmlMallocFunc, xmlReallocFunc, xmlStrdupFunc};
 #[c2rust::src_loc = "7825:1"]
 pub type xmlNsMapPtr = *mut xmlNsMap;
@@ -3511,8 +3545,8 @@ unsafe extern "C" fn xmlTreeErrMemory(mut extra: *const std::ffi::c_char) {
     __xmlSimpleError(
         XML_FROM_TREE as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
-        0 as xmlNodePtr,
-        0 as *const std::ffi::c_char,
+        NULL as xmlNodePtr,
+        NULL as *const std::ffi::c_char,
         extra,
     );
 }
@@ -3522,7 +3556,7 @@ unsafe extern "C" fn xmlTreeErr(
     mut node: xmlNodePtr,
     mut extra: *const std::ffi::c_char,
 ) {
-    let mut msg: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+    let mut msg: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
     match code {
         1300 => {
             msg =
@@ -3658,11 +3692,11 @@ pub unsafe extern "C" fn xmlSplitQName2(
     mut prefix: *mut *mut xmlChar,
 ) -> *mut xmlChar {
     let mut len: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if prefix.is_null() {
         return 0 as *mut xmlChar;
     }
-    *prefix = 0 as *mut xmlChar;
+    *prefix = NULL as *mut xmlChar;
     if name.is_null() {
         return 0 as *mut xmlChar;
     }
@@ -3673,7 +3707,6 @@ pub unsafe extern "C" fn xmlSplitQName2(
         && *name.offset(len as isize) as std::ffi::c_int != ':' as i32
     {
         len += 1;
-        len;
     }
     if *name.offset(len as isize) as std::ffi::c_int == 0 as std::ffi::c_int {
         return 0 as *mut xmlChar;
@@ -3688,7 +3721,7 @@ pub unsafe extern "C" fn xmlSplitQName2(
         xmlTreeErrMemory(b"QName split\0" as *const u8 as *const std::ffi::c_char);
         if !(*prefix).is_null() {
             xmlFree.expect("non-null function pointer")(*prefix as *mut std::ffi::c_void);
-            *prefix = 0 as *mut xmlChar;
+            *prefix = NULL as *mut xmlChar;
         }
         return 0 as *mut xmlChar;
     }
@@ -3714,7 +3747,6 @@ pub unsafe extern "C" fn xmlSplitQName3(
         && *name.offset(l as isize) as std::ffi::c_int != ':' as i32
     {
         l += 1;
-        l;
     }
     if *name.offset(l as isize) as std::ffi::c_int == 0 as std::ffi::c_int {
         return 0 as *const xmlChar;
@@ -3741,7 +3773,6 @@ pub unsafe extern "C" fn xmlValidateNCName(
             || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             cur = cur.offset(1);
-            cur;
         }
     }
     if *cur as std::ffi::c_int >= 'a' as i32 && *cur as std::ffi::c_int <= 'z' as i32
@@ -3749,7 +3780,6 @@ pub unsafe extern "C" fn xmlValidateNCName(
         || *cur as std::ffi::c_int == '_' as i32
     {
         cur = cur.offset(1);
-        cur;
         while *cur as std::ffi::c_int >= 'a' as i32 && *cur as std::ffi::c_int <= 'z' as i32
             || *cur as std::ffi::c_int >= 'A' as i32 && *cur as std::ffi::c_int <= 'Z' as i32
             || *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32
@@ -3758,7 +3788,6 @@ pub unsafe extern "C" fn xmlValidateNCName(
             || *cur as std::ffi::c_int == '.' as i32
         {
             cur = cur.offset(1);
-            cur;
         }
         if space != 0 {
             while *cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -3767,7 +3796,6 @@ pub unsafe extern "C" fn xmlValidateNCName(
                 || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 cur = cur.offset(1);
-                cur;
             }
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
@@ -3775,7 +3803,7 @@ pub unsafe extern "C" fn xmlValidateNCName(
         }
     }
     cur = value;
-    c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+    c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     if space != 0 {
         while if c < 0x100 as std::ffi::c_int {
             (c == 0x20 as std::ffi::c_int
@@ -3786,7 +3814,7 @@ pub unsafe extern "C" fn xmlValidateNCName(
         } != 0
         {
             cur = cur.offset(l as isize);
-            c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+            c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
         }
     }
     if !((if c < 0x100 as std::ffi::c_int {
@@ -3811,7 +3839,7 @@ pub unsafe extern "C" fn xmlValidateNCName(
         return 1 as std::ffi::c_int;
     }
     cur = cur.offset(l as isize);
-    c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+    c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     while (if c < 0x100 as std::ffi::c_int {
         (0x41 as std::ffi::c_int <= c && c <= 0x5a as std::ffi::c_int
             || 0x61 as std::ffi::c_int <= c && c <= 0x7a as std::ffi::c_int
@@ -3849,7 +3877,7 @@ pub unsafe extern "C" fn xmlValidateNCName(
         }) != 0
     {
         cur = cur.offset(l as isize);
-        c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+        c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     }
     if space != 0 {
         while if c < 0x100 as std::ffi::c_int {
@@ -3861,7 +3889,7 @@ pub unsafe extern "C" fn xmlValidateNCName(
         } != 0
         {
             cur = cur.offset(l as isize);
-            c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+            c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
         }
     }
     if c != 0 as std::ffi::c_int {
@@ -3889,7 +3917,6 @@ pub unsafe extern "C" fn xmlValidateQName(
             || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             cur = cur.offset(1);
-            cur;
         }
     }
     if *cur as std::ffi::c_int >= 'a' as i32 && *cur as std::ffi::c_int <= 'z' as i32
@@ -3897,7 +3924,6 @@ pub unsafe extern "C" fn xmlValidateQName(
         || *cur as std::ffi::c_int == '_' as i32
     {
         cur = cur.offset(1);
-        cur;
         while *cur as std::ffi::c_int >= 'a' as i32 && *cur as std::ffi::c_int <= 'z' as i32
             || *cur as std::ffi::c_int >= 'A' as i32 && *cur as std::ffi::c_int <= 'Z' as i32
             || *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32
@@ -3906,17 +3932,14 @@ pub unsafe extern "C" fn xmlValidateQName(
             || *cur as std::ffi::c_int == '.' as i32
         {
             cur = cur.offset(1);
-            cur;
         }
         if *cur as std::ffi::c_int == ':' as i32 {
             cur = cur.offset(1);
-            cur;
             if *cur as std::ffi::c_int >= 'a' as i32 && *cur as std::ffi::c_int <= 'z' as i32
                 || *cur as std::ffi::c_int >= 'A' as i32 && *cur as std::ffi::c_int <= 'Z' as i32
                 || *cur as std::ffi::c_int == '_' as i32
             {
                 cur = cur.offset(1);
-                cur;
                 while *cur as std::ffi::c_int >= 'a' as i32 && *cur as std::ffi::c_int <= 'z' as i32
                     || *cur as std::ffi::c_int >= 'A' as i32
                         && *cur as std::ffi::c_int <= 'Z' as i32
@@ -3927,7 +3950,6 @@ pub unsafe extern "C" fn xmlValidateQName(
                     || *cur as std::ffi::c_int == '.' as i32
                 {
                     cur = cur.offset(1);
-                    cur;
                 }
                 current_block = 3512920355445576850;
             } else {
@@ -3946,7 +3968,6 @@ pub unsafe extern "C" fn xmlValidateQName(
                         || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
                     {
                         cur = cur.offset(1);
-                        cur;
                     }
                 }
                 if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
@@ -3956,7 +3977,7 @@ pub unsafe extern "C" fn xmlValidateQName(
         }
     }
     cur = value;
-    c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+    c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     if space != 0 {
         while if c < 0x100 as std::ffi::c_int {
             (c == 0x20 as std::ffi::c_int
@@ -3967,7 +3988,7 @@ pub unsafe extern "C" fn xmlValidateQName(
         } != 0
         {
             cur = cur.offset(l as isize);
-            c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+            c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
         }
     }
     if !((if c < 0x100 as std::ffi::c_int {
@@ -3992,7 +4013,7 @@ pub unsafe extern "C" fn xmlValidateQName(
         return 1 as std::ffi::c_int;
     }
     cur = cur.offset(l as isize);
-    c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+    c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     while (if c < 0x100 as std::ffi::c_int {
         (0x41 as std::ffi::c_int <= c && c <= 0x5a as std::ffi::c_int
             || 0x61 as std::ffi::c_int <= c && c <= 0x7a as std::ffi::c_int
@@ -4030,11 +4051,11 @@ pub unsafe extern "C" fn xmlValidateQName(
         }) != 0
     {
         cur = cur.offset(l as isize);
-        c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+        c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     }
     if c == ':' as i32 {
         cur = cur.offset(l as isize);
-        c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+        c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
         if !((if c < 0x100 as std::ffi::c_int {
             (0x41 as std::ffi::c_int <= c && c <= 0x5a as std::ffi::c_int
                 || 0x61 as std::ffi::c_int <= c && c <= 0x7a as std::ffi::c_int
@@ -4057,7 +4078,7 @@ pub unsafe extern "C" fn xmlValidateQName(
             return 1 as std::ffi::c_int;
         }
         cur = cur.offset(l as isize);
-        c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+        c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
         while (if c < 0x100 as std::ffi::c_int {
             (0x41 as std::ffi::c_int <= c && c <= 0x5a as std::ffi::c_int
                 || 0x61 as std::ffi::c_int <= c && c <= 0x7a as std::ffi::c_int
@@ -4095,7 +4116,7 @@ pub unsafe extern "C" fn xmlValidateQName(
             }) != 0
         {
             cur = cur.offset(l as isize);
-            c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+            c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
         }
     }
     if space != 0 {
@@ -4108,7 +4129,7 @@ pub unsafe extern "C" fn xmlValidateQName(
         } != 0
         {
             cur = cur.offset(l as isize);
-            c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+            c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
         }
     }
     if c != 0 as std::ffi::c_int {
@@ -4135,7 +4156,6 @@ pub unsafe extern "C" fn xmlValidateName(
             || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             cur = cur.offset(1);
-            cur;
         }
     }
     if *cur as std::ffi::c_int >= 'a' as i32 && *cur as std::ffi::c_int <= 'z' as i32
@@ -4144,7 +4164,6 @@ pub unsafe extern "C" fn xmlValidateName(
         || *cur as std::ffi::c_int == ':' as i32
     {
         cur = cur.offset(1);
-        cur;
         while *cur as std::ffi::c_int >= 'a' as i32 && *cur as std::ffi::c_int <= 'z' as i32
             || *cur as std::ffi::c_int >= 'A' as i32 && *cur as std::ffi::c_int <= 'Z' as i32
             || *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32
@@ -4154,7 +4173,6 @@ pub unsafe extern "C" fn xmlValidateName(
             || *cur as std::ffi::c_int == ':' as i32
         {
             cur = cur.offset(1);
-            cur;
         }
         if space != 0 {
             while *cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -4163,7 +4181,6 @@ pub unsafe extern "C" fn xmlValidateName(
                 || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 cur = cur.offset(1);
-                cur;
             }
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
@@ -4171,7 +4188,7 @@ pub unsafe extern "C" fn xmlValidateName(
         }
     }
     cur = value;
-    c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+    c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     if space != 0 {
         while if c < 0x100 as std::ffi::c_int {
             (c == 0x20 as std::ffi::c_int
@@ -4182,7 +4199,7 @@ pub unsafe extern "C" fn xmlValidateName(
         } != 0
         {
             cur = cur.offset(l as isize);
-            c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+            c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
         }
     }
     if !((if c < 0x100 as std::ffi::c_int {
@@ -4208,7 +4225,7 @@ pub unsafe extern "C" fn xmlValidateName(
         return 1 as std::ffi::c_int;
     }
     cur = cur.offset(l as isize);
-    c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+    c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     while (if c < 0x100 as std::ffi::c_int {
         (0x41 as std::ffi::c_int <= c && c <= 0x5a as std::ffi::c_int
             || 0x61 as std::ffi::c_int <= c && c <= 0x7a as std::ffi::c_int
@@ -4247,7 +4264,7 @@ pub unsafe extern "C" fn xmlValidateName(
         }) != 0
     {
         cur = cur.offset(l as isize);
-        c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+        c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     }
     if space != 0 {
         while if c < 0x100 as std::ffi::c_int {
@@ -4259,7 +4276,7 @@ pub unsafe extern "C" fn xmlValidateName(
         } != 0
         {
             cur = cur.offset(l as isize);
-            c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+            c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
         }
     }
     if c != 0 as std::ffi::c_int {
@@ -4286,7 +4303,6 @@ pub unsafe extern "C" fn xmlValidateNMToken(
             || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
         {
             cur = cur.offset(1);
-            cur;
         }
     }
     if *cur as std::ffi::c_int >= 'a' as i32 && *cur as std::ffi::c_int <= 'z' as i32
@@ -4298,7 +4314,6 @@ pub unsafe extern "C" fn xmlValidateNMToken(
         || *cur as std::ffi::c_int == ':' as i32
     {
         cur = cur.offset(1);
-        cur;
         while *cur as std::ffi::c_int >= 'a' as i32 && *cur as std::ffi::c_int <= 'z' as i32
             || *cur as std::ffi::c_int >= 'A' as i32 && *cur as std::ffi::c_int <= 'Z' as i32
             || *cur as std::ffi::c_int >= '0' as i32 && *cur as std::ffi::c_int <= '9' as i32
@@ -4308,7 +4323,6 @@ pub unsafe extern "C" fn xmlValidateNMToken(
             || *cur as std::ffi::c_int == ':' as i32
         {
             cur = cur.offset(1);
-            cur;
         }
         if space != 0 {
             while *cur as std::ffi::c_int == 0x20 as std::ffi::c_int
@@ -4317,7 +4331,6 @@ pub unsafe extern "C" fn xmlValidateNMToken(
                 || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 cur = cur.offset(1);
-                cur;
             }
         }
         if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
@@ -4325,7 +4338,7 @@ pub unsafe extern "C" fn xmlValidateNMToken(
         }
     }
     cur = value;
-    c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+    c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     if space != 0 {
         while if c < 0x100 as std::ffi::c_int {
             (c == 0x20 as std::ffi::c_int
@@ -4336,7 +4349,7 @@ pub unsafe extern "C" fn xmlValidateNMToken(
         } != 0
         {
             cur = cur.offset(l as isize);
-            c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+            c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
         }
     }
     if !((if c < 0x100 as std::ffi::c_int {
@@ -4379,7 +4392,7 @@ pub unsafe extern "C" fn xmlValidateNMToken(
         return 1 as std::ffi::c_int;
     }
     cur = cur.offset(l as isize);
-    c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+    c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     while (if c < 0x100 as std::ffi::c_int {
         (0x41 as std::ffi::c_int <= c && c <= 0x5a as std::ffi::c_int
             || 0x61 as std::ffi::c_int <= c && c <= 0x7a as std::ffi::c_int
@@ -4418,7 +4431,7 @@ pub unsafe extern "C" fn xmlValidateNMToken(
         }) != 0
     {
         cur = cur.offset(l as isize);
-        c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+        c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
     }
     if space != 0 {
         while if c < 0x100 as std::ffi::c_int {
@@ -4430,7 +4443,7 @@ pub unsafe extern "C" fn xmlValidateNMToken(
         } != 0
         {
             cur = cur.offset(l as isize);
-            c = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut l);
+            c = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut l);
         }
     }
     if c != 0 as std::ffi::c_int {
@@ -4475,12 +4488,7 @@ pub unsafe extern "C" fn xmlNewNs(
             b"xml\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
         ) != 0
     {
-        if xmlStrEqual(
-            href,
-            b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-                as *const xmlChar,
-        ) != 0
-        {
+        if xmlStrEqual(href, XML_XML_NAMESPACE.as_ptr() as *const xmlChar) != 0 {
             return 0 as xmlNsPtr;
         }
     }
@@ -4495,7 +4503,7 @@ pub unsafe extern "C" fn xmlNewNs(
         0 as std::ffi::c_int,
         ::core::mem::size_of::<xmlNs>() as size_t,
     );
-    (*cur).type_0 = XML_NAMESPACE_DECL;
+    (*cur).type_0 = XML_LOCAL_NAMESPACE as xmlNsType;
     if !href.is_null() {
         (*cur).href = xmlStrdup(href);
     }
@@ -4720,7 +4728,7 @@ pub unsafe extern "C" fn xmlCreateIntSubset(
             if next.is_null() {
                 (*cur).prev = (*doc).last;
                 (*(*cur).prev).next = cur as xmlNodePtr as *mut _xmlNode;
-                (*cur).next = 0 as *mut _xmlNode;
+                (*cur).next = NULL as *mut _xmlNode;
                 (*doc).last = cur as xmlNodePtr as *mut _xmlNode;
             } else {
                 (*cur).next = next as *mut _xmlNode;
@@ -4742,7 +4750,7 @@ pub unsafe extern "C" fn xmlCreateIntSubset(
 #[no_mangle]
 #[c2rust::src_loc = "1103:1"]
 pub unsafe extern "C" fn xmlFreeDtd(mut cur: xmlDtdPtr) {
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if cur.is_null() {
         return;
     }
@@ -4851,7 +4859,7 @@ pub unsafe extern "C" fn xmlNewDoc(mut version: *const xmlChar) -> xmlDocPtr {
 pub unsafe extern "C" fn xmlFreeDoc(mut cur: xmlDocPtr) {
     let mut extSubset: xmlDtdPtr = 0 as *mut xmlDtd;
     let mut intSubset: xmlDtdPtr = 0 as *mut xmlDtd;
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if cur.is_null() {
         return;
     }
@@ -4864,24 +4872,24 @@ pub unsafe extern "C" fn xmlFreeDoc(mut cur: xmlDocPtr) {
     if !((*cur).ids).is_null() {
         xmlFreeIDTable((*cur).ids as xmlIDTablePtr);
     }
-    (*cur).ids = 0 as *mut std::ffi::c_void;
+    (*cur).ids = NULL as *mut std::ffi::c_void;
     if !((*cur).refs).is_null() {
         xmlFreeRefTable((*cur).refs as xmlRefTablePtr);
     }
-    (*cur).refs = 0 as *mut std::ffi::c_void;
+    (*cur).refs = NULL as *mut std::ffi::c_void;
     extSubset = (*cur).extSubset as xmlDtdPtr;
     intSubset = (*cur).intSubset as xmlDtdPtr;
     if intSubset == extSubset {
-        extSubset = 0 as xmlDtdPtr;
+        extSubset = NULL as xmlDtdPtr;
     }
     if !extSubset.is_null() {
         xmlUnlinkNode((*cur).extSubset as xmlNodePtr);
-        (*cur).extSubset = 0 as *mut _xmlDtd;
+        (*cur).extSubset = NULL as *mut _xmlDtd;
         xmlFreeDtd(extSubset);
     }
     if !intSubset.is_null() {
         xmlUnlinkNode((*cur).intSubset as xmlNodePtr);
-        (*cur).intSubset = 0 as *mut _xmlDtd;
+        (*cur).intSubset = NULL as *mut _xmlDtd;
         xmlFreeDtd(intSubset);
     }
     if !((*cur).children).is_null() {
@@ -4930,8 +4938,8 @@ pub unsafe extern "C" fn xmlStringLenGetNodeList(
     mut len: std::ffi::c_int,
 ) -> xmlNodePtr {
     let mut current_block: u64;
-    let mut ret: xmlNodePtr = 0 as xmlNodePtr;
-    let mut last: xmlNodePtr = 0 as xmlNodePtr;
+    let mut ret: xmlNodePtr = NULL as xmlNodePtr;
+    let mut last: xmlNodePtr = NULL as xmlNodePtr;
     let mut node: xmlNodePtr = 0 as *mut xmlNode;
     let mut val: *mut xmlChar = 0 as *mut xmlChar;
     let mut cur: *const xmlChar = value;
@@ -4999,13 +5007,12 @@ pub unsafe extern "C" fn xmlStringLenGetNodeList(
                         xmlTreeErr(
                             XML_TREE_INVALID_HEX as std::ffi::c_int,
                             doc as xmlNodePtr,
-                            0 as *const std::ffi::c_char,
+                            NULL as *const std::ffi::c_char,
                         );
                         charval = 0 as std::ffi::c_int;
                         break;
                     }
                     cur = cur.offset(1);
-                    cur;
                     if cur < end {
                         tmp = *cur;
                     } else {
@@ -5014,7 +5021,6 @@ pub unsafe extern "C" fn xmlStringLenGetNodeList(
                 }
                 if tmp as std::ffi::c_int == ';' as i32 {
                     cur = cur.offset(1);
-                    cur;
                 }
                 q = cur;
             } else if cur.offset(1 as std::ffi::c_int as isize) < end
@@ -5032,7 +5038,6 @@ pub unsafe extern "C" fn xmlStringLenGetNodeList(
                         charval =
                             charval * 10 as std::ffi::c_int + (tmp as std::ffi::c_int - '0' as i32);
                         cur = cur.offset(1);
-                        cur;
                         if cur < end {
                             tmp = *cur;
                         } else {
@@ -5042,7 +5047,7 @@ pub unsafe extern "C" fn xmlStringLenGetNodeList(
                         xmlTreeErr(
                             XML_TREE_INVALID_DEC as std::ffi::c_int,
                             doc as xmlNodePtr,
-                            0 as *const std::ffi::c_char,
+                            NULL as *const std::ffi::c_char,
                         );
                         charval = 0 as std::ffi::c_int;
                         break;
@@ -5050,19 +5055,16 @@ pub unsafe extern "C" fn xmlStringLenGetNodeList(
                 }
                 if tmp as std::ffi::c_int == ';' as i32 {
                     cur = cur.offset(1);
-                    cur;
                 }
                 q = cur;
             } else {
                 cur = cur.offset(1);
-                cur;
                 q = cur;
                 while cur < end
                     && *cur as std::ffi::c_int != 0 as std::ffi::c_int
                     && *cur as std::ffi::c_int != ';' as i32
                 {
                     cur = cur.offset(1);
-                    cur;
                 }
                 if cur >= end || *cur as std::ffi::c_int == 0 as std::ffi::c_int {
                     xmlTreeErr(
@@ -5090,7 +5092,7 @@ pub unsafe extern "C" fn xmlStringLenGetNodeList(
                             }
                         } else {
                             if xmlBufIsEmpty(buf) == 0 {
-                                node = xmlNewDocText(doc, 0 as *const xmlChar);
+                                node = xmlNewDocText(doc, NULL as *const xmlChar);
                                 if node.is_null() {
                                     if !val.is_null() {
                                         xmlFree.expect("non-null function pointer")(
@@ -5147,7 +5149,6 @@ pub unsafe extern "C" fn xmlStringLenGetNodeList(
                         xmlFree.expect("non-null function pointer")(val as *mut std::ffi::c_void);
                     }
                     cur = cur.offset(1);
-                    cur;
                     q = cur;
                 }
             }
@@ -5165,7 +5166,6 @@ pub unsafe extern "C" fn xmlStringLenGetNodeList(
             charval = 0 as std::ffi::c_int;
         } else {
             cur = cur.offset(1);
-            cur;
         }
     }
     match current_block {
@@ -5188,7 +5188,7 @@ pub unsafe extern "C" fn xmlStringLenGetNodeList(
                 13481165261574869985 => {}
                 _ => {
                     if xmlBufIsEmpty(buf) == 0 {
-                        node = xmlNewDocText(doc, 0 as *const xmlChar);
+                        node = xmlNewDocText(doc, NULL as *const xmlChar);
                         if !node.is_null() {
                             (*node).content = xmlBufDetach(buf);
                             if last.is_null() {
@@ -5218,8 +5218,8 @@ pub unsafe extern "C" fn xmlStringGetNodeList(
     mut value: *const xmlChar,
 ) -> xmlNodePtr {
     let mut current_block: u64;
-    let mut ret: xmlNodePtr = 0 as xmlNodePtr;
-    let mut last: xmlNodePtr = 0 as xmlNodePtr;
+    let mut ret: xmlNodePtr = NULL as xmlNodePtr;
+    let mut last: xmlNodePtr = NULL as xmlNodePtr;
     let mut node: xmlNodePtr = 0 as *mut xmlNode;
     let mut val: *mut xmlChar = 0 as *mut xmlChar;
     let mut cur: *const xmlChar = value;
@@ -5281,18 +5281,16 @@ pub unsafe extern "C" fn xmlStringGetNodeList(
                         xmlTreeErr(
                             XML_TREE_INVALID_HEX as std::ffi::c_int,
                             doc as xmlNodePtr,
-                            0 as *const std::ffi::c_char,
+                            NULL as *const std::ffi::c_char,
                         );
                         charval = 0 as std::ffi::c_int;
                         break;
                     }
                     cur = cur.offset(1);
-                    cur;
                     tmp = *cur;
                 }
                 if tmp as std::ffi::c_int == ';' as i32 {
                     cur = cur.offset(1);
-                    cur;
                 }
                 q = cur;
             } else if *cur.offset(1 as std::ffi::c_int as isize) as std::ffi::c_int == '#' as i32 {
@@ -5304,13 +5302,12 @@ pub unsafe extern "C" fn xmlStringGetNodeList(
                         charval =
                             charval * 10 as std::ffi::c_int + (tmp as std::ffi::c_int - '0' as i32);
                         cur = cur.offset(1);
-                        cur;
                         tmp = *cur;
                     } else {
                         xmlTreeErr(
                             XML_TREE_INVALID_DEC as std::ffi::c_int,
                             doc as xmlNodePtr,
-                            0 as *const std::ffi::c_char,
+                            NULL as *const std::ffi::c_char,
                         );
                         charval = 0 as std::ffi::c_int;
                         break;
@@ -5318,18 +5315,15 @@ pub unsafe extern "C" fn xmlStringGetNodeList(
                 }
                 if tmp as std::ffi::c_int == ';' as i32 {
                     cur = cur.offset(1);
-                    cur;
                 }
                 q = cur;
             } else {
                 cur = cur.offset(1);
-                cur;
                 q = cur;
                 while *cur as std::ffi::c_int != 0 as std::ffi::c_int
                     && *cur as std::ffi::c_int != ';' as i32
                 {
                     cur = cur.offset(1);
-                    cur;
                 }
                 if *cur as std::ffi::c_int == 0 as std::ffi::c_int {
                     xmlTreeErr(
@@ -5357,7 +5351,7 @@ pub unsafe extern "C" fn xmlStringGetNodeList(
                             }
                         } else {
                             if xmlBufIsEmpty(buf) == 0 {
-                                node = xmlNewDocText(doc, 0 as *const xmlChar);
+                                node = xmlNewDocText(doc, NULL as *const xmlChar);
                                 (*node).content = xmlBufDetach(buf);
                                 if last.is_null() {
                                     ret = node;
@@ -5404,7 +5398,6 @@ pub unsafe extern "C" fn xmlStringGetNodeList(
                         xmlFree.expect("non-null function pointer")(val as *mut std::ffi::c_void);
                     }
                     cur = cur.offset(1);
-                    cur;
                     q = cur;
                 }
             }
@@ -5422,7 +5415,6 @@ pub unsafe extern "C" fn xmlStringGetNodeList(
             charval = 0 as std::ffi::c_int;
         } else {
             cur = cur.offset(1);
-            cur;
         }
     }
     match current_block {
@@ -5435,7 +5427,7 @@ pub unsafe extern "C" fn xmlStringGetNodeList(
                 );
             }
             if xmlBufIsEmpty(buf) == 0 {
-                node = xmlNewDocText(doc, 0 as *const xmlChar);
+                node = xmlNewDocText(doc, NULL as *const xmlChar);
                 (*node).content = xmlBufDetach(buf);
                 if last.is_null() {
                     ret = node;
@@ -5457,7 +5449,7 @@ pub unsafe extern "C" fn xmlNodeListGetString(
     mut inLine: std::ffi::c_int,
 ) -> *mut xmlChar {
     let mut node: *const xmlNode = list;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     let mut ent: xmlEntityPtr = 0 as *mut xmlEntity;
     let mut attr: std::ffi::c_int = 0;
     if list.is_null() {
@@ -5531,7 +5523,7 @@ pub unsafe extern "C" fn xmlNodeListGetRawString(
     mut inLine: std::ffi::c_int,
 ) -> *mut xmlChar {
     let mut node: *const xmlNode = list;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     let mut ent: xmlEntityPtr = 0 as *mut xmlEntity;
     if list.is_null() {
         return 0 as *mut xmlChar;
@@ -5593,7 +5585,7 @@ unsafe extern "C" fn xmlNewPropInternal(
     mut eatname: std::ffi::c_int,
 ) -> xmlAttrPtr {
     let mut cur: xmlAttrPtr = 0 as *mut xmlAttr;
-    let mut doc: xmlDocPtr = 0 as xmlDocPtr;
+    let mut doc: xmlDocPtr = NULL as xmlDocPtr;
     if !node.is_null()
         && (*node).type_0 as std::ffi::c_uint
             != XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
@@ -5651,7 +5643,7 @@ unsafe extern "C" fn xmlNewPropInternal(
             xmlTreeErr(
                 XML_TREE_NOT_UTF8 as std::ffi::c_int,
                 doc as xmlNodePtr,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
             if !doc.is_null() {
                 (*doc).encoding = xmlStrdup(
@@ -5660,7 +5652,7 @@ unsafe extern "C" fn xmlNewPropInternal(
             }
         }
         (*cur).children = xmlNewDocText(doc as *const xmlDoc, value) as *mut _xmlNode;
-        (*cur).last = 0 as *mut _xmlNode;
+        (*cur).last = NULL as *mut _xmlNode;
         tmp = (*cur).children as xmlNodePtr;
         while !tmp.is_null() {
             (*tmp).parent = cur as xmlNodePtr as *mut _xmlNode;
@@ -5686,7 +5678,12 @@ unsafe extern "C" fn xmlNewPropInternal(
         && !node.is_null()
         && xmlIsID((*node).doc as xmlDocPtr, node, cur) == 1 as std::ffi::c_int
     {
-        xmlAddID(0 as xmlValidCtxtPtr, (*node).doc as xmlDocPtr, value, cur);
+        xmlAddID(
+            NULL as xmlValidCtxtPtr,
+            (*node).doc as xmlDocPtr,
+            value,
+            cur,
+        );
     }
     if __xmlRegisterCallbacks != 0 && (*__xmlRegisterNodeDefaultValue()).is_some() {
         (*__xmlRegisterNodeDefaultValue()).expect("non-null function pointer")(cur as xmlNodePtr);
@@ -5703,7 +5700,7 @@ pub unsafe extern "C" fn xmlNewProp(
     if name.is_null() {
         return 0 as xmlAttrPtr;
     }
-    return xmlNewPropInternal(node, 0 as xmlNsPtr, name, value, 0 as std::ffi::c_int);
+    return xmlNewPropInternal(node, NULL as xmlNsPtr, name, value, 0 as std::ffi::c_int);
 }
 #[no_mangle]
 #[c2rust::src_loc = "1963:1"]
@@ -5763,7 +5760,7 @@ pub unsafe extern "C" fn xmlNewDocProp(
     if !value.is_null() {
         let mut tmp: xmlNodePtr = 0 as *mut xmlNode;
         (*cur).children = xmlStringGetNodeList(doc as *const xmlDoc, value) as *mut _xmlNode;
-        (*cur).last = 0 as *mut _xmlNode;
+        (*cur).last = NULL as *mut _xmlNode;
         tmp = (*cur).children as xmlNodePtr;
         while !tmp.is_null() {
             (*tmp).parent = cur as xmlNodePtr as *mut _xmlNode;
@@ -5794,7 +5791,7 @@ pub unsafe extern "C" fn xmlFreePropList(mut cur: xmlAttrPtr) {
 #[no_mangle]
 #[c2rust::src_loc = "2083:1"]
 pub unsafe extern "C" fn xmlFreeProp(mut cur: xmlAttrPtr) {
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if cur.is_null() {
         return;
     }
@@ -5836,7 +5833,7 @@ pub unsafe extern "C" fn xmlRemoveProp(mut cur: xmlAttrPtr) -> std::ffi::c_int {
     if tmp == cur {
         (*(*cur).parent).properties = (*cur).next;
         if !((*cur).next).is_null() {
-            (*(*cur).next).prev = 0 as *mut _xmlAttr;
+            (*(*cur).next).prev = NULL as *mut _xmlAttr;
         }
         xmlFreeProp(cur);
         return 0 as std::ffi::c_int;
@@ -5897,7 +5894,7 @@ pub unsafe extern "C" fn xmlNewPI(
     mut name: *const xmlChar,
     mut content: *const xmlChar,
 ) -> xmlNodePtr {
-    return xmlNewDocPI(0 as xmlDocPtr, name, content);
+    return xmlNewDocPI(NULL as xmlDocPtr, name, content);
 }
 #[no_mangle]
 #[c2rust::src_loc = "2224:1"]
@@ -5975,7 +5972,7 @@ pub unsafe extern "C" fn xmlNewDocNode(
             if !cur.is_null() {
                 let mut ulccur: xmlNodePtr = (*cur).children as xmlNodePtr;
                 if ulccur.is_null() {
-                    (*cur).last = 0 as *mut _xmlNode;
+                    (*cur).last = NULL as *mut _xmlNode;
                 } else {
                     while !((*ulccur).next).is_null() {
                         (*ulccur).parent = cur as *mut _xmlNode;
@@ -6006,7 +6003,7 @@ pub unsafe extern "C" fn xmlNewDocNodeEatName(
             if !cur.is_null() {
                 let mut ulccur: xmlNodePtr = (*cur).children as xmlNodePtr;
                 if ulccur.is_null() {
-                    (*cur).last = 0 as *mut _xmlNode;
+                    (*cur).last = NULL as *mut _xmlNode;
                 } else {
                     while !((*ulccur).next).is_null() {
                         (*ulccur).parent = cur as *mut _xmlNode;
@@ -6032,7 +6029,7 @@ pub unsafe extern "C" fn xmlNewDocRawNode(
     mut content: *const xmlChar,
 ) -> xmlNodePtr {
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
-    cur = xmlNewDocNode(doc, ns, name, 0 as *const xmlChar);
+    cur = xmlNewDocNode(doc, ns, name, NULL as *const xmlChar);
     if !cur.is_null() {
         (*cur).doc = doc as *mut _xmlDoc;
         if !content.is_null() {
@@ -6040,7 +6037,7 @@ pub unsafe extern "C" fn xmlNewDocRawNode(
             if !cur.is_null() {
                 let mut ulccur: xmlNodePtr = (*cur).children as xmlNodePtr;
                 if ulccur.is_null() {
-                    (*cur).last = 0 as *mut _xmlNode;
+                    (*cur).last = NULL as *mut _xmlNode;
                 } else {
                     while !((*ulccur).next).is_null() {
                         (*ulccur).parent = cur as *mut _xmlNode;
@@ -6136,7 +6133,7 @@ pub unsafe extern "C" fn xmlNewTextChild(
             == XML_HTML_DOCUMENT_NODE as std::ffi::c_int as std::ffi::c_uint
     {
         if ns.is_null() {
-            cur = xmlNewDocRawNode(parent as xmlDocPtr, 0 as xmlNsPtr, name, content);
+            cur = xmlNewDocRawNode(parent as xmlDocPtr, NULL as xmlNsPtr, name, content);
         } else {
             cur = xmlNewDocRawNode(parent as xmlDocPtr, ns, name, content);
         }
@@ -6187,7 +6184,6 @@ pub unsafe extern "C" fn xmlNewCharRef(mut doc: xmlDocPtr, mut name: *const xmlC
     if *name.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == '&' as i32 {
         let mut len: std::ffi::c_int = 0;
         name = name.offset(1);
-        name;
         len = xmlStrlen(name);
         if *name.offset((len - 1 as std::ffi::c_int) as isize) as std::ffi::c_int == ';' as i32 {
             (*cur).name = xmlStrndup(name, len - 1 as std::ffi::c_int);
@@ -6229,7 +6225,6 @@ pub unsafe extern "C" fn xmlNewReference(
     if *name.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == '&' as i32 {
         let mut len: std::ffi::c_int = 0;
         name = name.offset(1);
-        name;
         len = xmlStrlen(name);
         if *name.offset((len - 1 as std::ffi::c_int) as isize) as std::ffi::c_int == ';' as i32 {
             (*cur).name = xmlStrndup(name, len - 1 as std::ffi::c_int);
@@ -6457,7 +6452,7 @@ pub unsafe extern "C" fn xmlNewChild(
             == XML_HTML_DOCUMENT_NODE as std::ffi::c_int as std::ffi::c_uint
     {
         if ns.is_null() {
-            cur = xmlNewDocNode(parent as xmlDocPtr, 0 as xmlNsPtr, name, content);
+            cur = xmlNewDocNode(parent as xmlDocPtr, NULL as xmlNsPtr, name, content);
         } else {
             cur = xmlNewDocNode(parent as xmlDocPtr, ns, name, content);
         }
@@ -6505,7 +6500,7 @@ unsafe extern "C" fn xmlAddPropSibling(
         return 0 as xmlNodePtr;
     }
     if ((*prop).ns).is_null() {
-        attr = xmlHasNsProp((*cur).parent, (*prop).name, 0 as *const xmlChar);
+        attr = xmlHasNsProp((*cur).parent, (*prop).name, NULL as *const xmlChar);
     } else {
         attr = xmlHasNsProp((*cur).parent, (*prop).name, (*(*prop).ns).href);
     }
@@ -6710,7 +6705,7 @@ pub unsafe extern "C" fn xmlAddSibling(mut cur: xmlNodePtr, mut elem: xmlNodePtr
     }
     parent = (*cur).parent as xmlNodePtr;
     (*elem).prev = cur as *mut _xmlNode;
-    (*elem).next = 0 as *mut _xmlNode;
+    (*elem).next = NULL as *mut _xmlNode;
     (*elem).parent = parent as *mut _xmlNode;
     (*cur).next = elem as *mut _xmlNode;
     if !parent.is_null() {
@@ -6840,7 +6835,11 @@ pub unsafe extern "C" fn xmlAddChild(mut parent: xmlNodePtr, mut cur: xmlNodePtr
         if !((*parent).properties).is_null() {
             let mut lastattr: xmlAttrPtr = 0 as *mut xmlAttr;
             if ((*cur).ns).is_null() {
-                lastattr = xmlHasNsProp(parent as *const xmlNode, (*cur).name, 0 as *const xmlChar);
+                lastattr = xmlHasNsProp(
+                    parent as *const xmlNode,
+                    (*cur).name,
+                    NULL as *const xmlChar,
+                );
             } else {
                 lastattr = xmlHasNsProp(parent as *const xmlNode, (*cur).name, (*(*cur).ns).href);
             }
@@ -6893,7 +6892,7 @@ pub unsafe extern "C" fn xmlGetLastChild(mut parent: *const xmlNode) -> xmlNodeP
 #[c2rust::src_loc = "3478:1"]
 pub unsafe extern "C" fn xmlChildElementCount(mut parent: xmlNodePtr) -> std::ffi::c_ulong {
     let mut ret: std::ffi::c_ulong = 0 as std::ffi::c_ulong;
-    let mut cur: xmlNodePtr = 0 as xmlNodePtr;
+    let mut cur: xmlNodePtr = NULL as xmlNodePtr;
     if parent.is_null() {
         return 0 as std::ffi::c_ulong;
     }
@@ -6908,7 +6907,6 @@ pub unsafe extern "C" fn xmlChildElementCount(mut parent: xmlNodePtr) -> std::ff
             == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
         {
             ret = ret.wrapping_add(1);
-            ret;
         }
         cur = (*cur).next as xmlNodePtr;
     }
@@ -6917,7 +6915,7 @@ pub unsafe extern "C" fn xmlChildElementCount(mut parent: xmlNodePtr) -> std::ff
 #[no_mangle]
 #[c2rust::src_loc = "3515:1"]
 pub unsafe extern "C" fn xmlFirstElementChild(mut parent: xmlNodePtr) -> xmlNodePtr {
-    let mut cur: xmlNodePtr = 0 as xmlNodePtr;
+    let mut cur: xmlNodePtr = NULL as xmlNodePtr;
     if parent.is_null() {
         return 0 as xmlNodePtr;
     }
@@ -6940,7 +6938,7 @@ pub unsafe extern "C" fn xmlFirstElementChild(mut parent: xmlNodePtr) -> xmlNode
 #[no_mangle]
 #[c2rust::src_loc = "3551:1"]
 pub unsafe extern "C" fn xmlLastElementChild(mut parent: xmlNodePtr) -> xmlNodePtr {
-    let mut cur: xmlNodePtr = 0 as xmlNodePtr;
+    let mut cur: xmlNodePtr = NULL as xmlNodePtr;
     if parent.is_null() {
         return 0 as xmlNodePtr;
     }
@@ -7008,7 +7006,7 @@ pub unsafe extern "C" fn xmlNextElementSibling(mut node: xmlNodePtr) -> xmlNodeP
 #[c2rust::src_loc = "3664:1"]
 pub unsafe extern "C" fn xmlFreeNodeList(mut cur: xmlNodePtr) {
     let mut next: xmlNodePtr = 0 as *mut xmlNode;
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if cur.is_null() {
         return;
     }
@@ -7105,7 +7103,7 @@ pub unsafe extern "C" fn xmlFreeNodeList(mut cur: xmlNodePtr) {
 #[no_mangle]
 #[c2rust::src_loc = "3734:1"]
 pub unsafe extern "C" fn xmlFreeNode(mut cur: xmlNodePtr) {
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if cur.is_null() {
         return;
     }
@@ -7224,10 +7222,10 @@ pub unsafe extern "C" fn xmlUnlinkNode(mut cur: xmlNodePtr) {
         doc = (*cur).doc as xmlDocPtr;
         if !doc.is_null() {
             if (*doc).intSubset == cur as xmlDtdPtr {
-                (*doc).intSubset = 0 as *mut _xmlDtd;
+                (*doc).intSubset = NULL as *mut _xmlDtd;
             }
             if (*doc).extSubset == cur as xmlDtdPtr {
-                (*doc).extSubset = 0 as *mut _xmlDtd;
+                (*doc).extSubset = NULL as *mut _xmlDtd;
             }
         }
     }
@@ -7244,7 +7242,9 @@ pub unsafe extern "C" fn xmlUnlinkNode(mut cur: xmlNodePtr) {
                     xmlHashRemoveEntry(
                         (*(*doc_0).intSubset).entities as xmlHashTablePtr,
                         (*cur).name,
-                        None,
+                        ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(
+                            NULL as libc::intptr_t,
+                        ),
                     );
                 }
                 if xmlHashLookup(
@@ -7255,7 +7255,9 @@ pub unsafe extern "C" fn xmlUnlinkNode(mut cur: xmlNodePtr) {
                     xmlHashRemoveEntry(
                         (*(*doc_0).intSubset).pentities as xmlHashTablePtr,
                         (*cur).name,
-                        None,
+                        ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(
+                            NULL as libc::intptr_t,
+                        ),
                     );
                 }
             }
@@ -7268,7 +7270,9 @@ pub unsafe extern "C" fn xmlUnlinkNode(mut cur: xmlNodePtr) {
                     xmlHashRemoveEntry(
                         (*(*doc_0).extSubset).entities as xmlHashTablePtr,
                         (*cur).name,
-                        None,
+                        ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(
+                            NULL as libc::intptr_t,
+                        ),
                     );
                 }
                 if xmlHashLookup(
@@ -7279,7 +7283,9 @@ pub unsafe extern "C" fn xmlUnlinkNode(mut cur: xmlNodePtr) {
                     xmlHashRemoveEntry(
                         (*(*doc_0).extSubset).pentities as xmlHashTablePtr,
                         (*cur).name,
-                        None,
+                        ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(
+                            NULL as libc::intptr_t,
+                        ),
                     );
                 }
             }
@@ -7302,7 +7308,7 @@ pub unsafe extern "C" fn xmlUnlinkNode(mut cur: xmlNodePtr) {
                 (*parent).last = (*cur).prev;
             }
         }
-        (*cur).parent = 0 as *mut _xmlNode;
+        (*cur).parent = NULL as *mut _xmlNode;
     }
     if !((*cur).next).is_null() {
         (*(*cur).next).prev = (*cur).prev;
@@ -7310,7 +7316,7 @@ pub unsafe extern "C" fn xmlUnlinkNode(mut cur: xmlNodePtr) {
     if !((*cur).prev).is_null() {
         (*(*cur).prev).next = (*cur).next;
     }
-    (*cur).prev = 0 as *mut _xmlNode;
+    (*cur).prev = NULL as *mut _xmlNode;
     (*cur).next = (*cur).prev;
 }
 #[no_mangle]
@@ -7377,9 +7383,9 @@ pub unsafe extern "C" fn xmlReplaceNode(mut old: xmlNodePtr, mut cur: xmlNodePtr
             }
         }
     }
-    (*old).prev = 0 as *mut _xmlNode;
+    (*old).prev = NULL as *mut _xmlNode;
     (*old).next = (*old).prev;
-    (*old).parent = 0 as *mut _xmlNode;
+    (*old).parent = NULL as *mut _xmlNode;
     return old;
 }
 #[no_mangle]
@@ -7391,7 +7397,7 @@ pub unsafe extern "C" fn xmlCopyNamespace(mut cur: xmlNsPtr) -> xmlNsPtr {
     }
     match (*cur).type_0 as std::ffi::c_uint {
         18 => {
-            ret = xmlNewNs(0 as xmlNodePtr, (*cur).href, (*cur).prefix);
+            ret = xmlNewNs(NULL as xmlNodePtr, (*cur).href, (*cur).prefix);
         }
         _ => return 0 as xmlNsPtr,
     }
@@ -7400,8 +7406,8 @@ pub unsafe extern "C" fn xmlCopyNamespace(mut cur: xmlNsPtr) -> xmlNsPtr {
 #[no_mangle]
 #[c2rust::src_loc = "3984:1"]
 pub unsafe extern "C" fn xmlCopyNamespaceList(mut cur: xmlNsPtr) -> xmlNsPtr {
-    let mut ret: xmlNsPtr = 0 as xmlNsPtr;
-    let mut p: xmlNsPtr = 0 as xmlNsPtr;
+    let mut ret: xmlNsPtr = NULL as xmlNsPtr;
+    let mut p: xmlNsPtr = NULL as xmlNsPtr;
     let mut q: xmlNsPtr = 0 as *mut xmlNs;
     while !cur.is_null() {
         q = xmlCopyNamespace(cur);
@@ -7433,23 +7439,27 @@ unsafe extern "C" fn xmlCopyPropInternal(
         return 0 as xmlAttrPtr;
     }
     if !target.is_null() {
-        ret = xmlNewDocProp((*target).doc as xmlDocPtr, (*cur).name, 0 as *const xmlChar);
+        ret = xmlNewDocProp(
+            (*target).doc as xmlDocPtr,
+            (*cur).name,
+            NULL as *const xmlChar,
+        );
     } else if !doc.is_null() {
-        ret = xmlNewDocProp(doc, (*cur).name, 0 as *const xmlChar);
+        ret = xmlNewDocProp(doc, (*cur).name, NULL as *const xmlChar);
     } else if !((*cur).parent).is_null() {
         ret = xmlNewDocProp(
             (*(*cur).parent).doc as xmlDocPtr,
             (*cur).name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
     } else if !((*cur).children).is_null() {
         ret = xmlNewDocProp(
             (*(*cur).children).doc as xmlDocPtr,
             (*cur).name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
     } else {
-        ret = xmlNewDocProp(0 as xmlDocPtr, (*cur).name, 0 as *const xmlChar);
+        ret = xmlNewDocProp(NULL as xmlDocPtr, (*cur).name, NULL as *const xmlChar);
     }
     if ret.is_null() {
         return 0 as xmlAttrPtr;
@@ -7466,7 +7476,7 @@ unsafe extern "C" fn xmlCopyPropInternal(
             );
             if !ns.is_null() {
                 let mut root: xmlNodePtr = target;
-                let mut pred: xmlNodePtr = 0 as xmlNodePtr;
+                let mut pred: xmlNodePtr = NULL as xmlNodePtr;
                 while !((*root).parent).is_null() {
                     pred = root;
                     root = (*root).parent as xmlNodePtr;
@@ -7484,7 +7494,7 @@ unsafe extern "C" fn xmlCopyPropInternal(
                     as *mut xmlNs;
         }
     } else {
-        (*ret).ns = 0 as *mut xmlNs;
+        (*ret).ns = NULL as *mut xmlNs;
     }
     if !((*cur).children).is_null() {
         let mut tmp: xmlNodePtr = 0 as *mut xmlNode;
@@ -7493,7 +7503,7 @@ unsafe extern "C" fn xmlCopyPropInternal(
             (*ret).doc as xmlDocPtr,
             ret as xmlNodePtr,
         ) as *mut _xmlNode;
-        (*ret).last = 0 as *mut _xmlNode;
+        (*ret).last = NULL as *mut _xmlNode;
         tmp = (*ret).children as xmlNodePtr;
         while !tmp.is_null() {
             if ((*tmp).next).is_null() {
@@ -7517,7 +7527,7 @@ unsafe extern "C" fn xmlCopyPropInternal(
                 1 as std::ffi::c_int,
             );
             if !id.is_null() {
-                xmlAddID(0 as xmlValidCtxtPtr, (*target).doc as xmlDocPtr, id, ret);
+                xmlAddID(NULL as xmlValidCtxtPtr, (*target).doc as xmlDocPtr, id, ret);
                 xmlFree.expect("non-null function pointer")(id as *mut std::ffi::c_void);
             }
         }
@@ -7527,7 +7537,7 @@ unsafe extern "C" fn xmlCopyPropInternal(
 #[no_mangle]
 #[c2rust::src_loc = "4112:1"]
 pub unsafe extern "C" fn xmlCopyProp(mut target: xmlNodePtr, mut cur: xmlAttrPtr) -> xmlAttrPtr {
-    return xmlCopyPropInternal(0 as xmlDocPtr, target, cur);
+    return xmlCopyPropInternal(NULL as xmlDocPtr, target, cur);
 }
 #[no_mangle]
 #[c2rust::src_loc = "4126:1"]
@@ -7535,8 +7545,8 @@ pub unsafe extern "C" fn xmlCopyPropList(
     mut target: xmlNodePtr,
     mut cur: xmlAttrPtr,
 ) -> xmlAttrPtr {
-    let mut ret: xmlAttrPtr = 0 as xmlAttrPtr;
-    let mut p: xmlAttrPtr = 0 as xmlAttrPtr;
+    let mut ret: xmlAttrPtr = NULL as xmlAttrPtr;
+    let mut p: xmlAttrPtr = NULL as xmlAttrPtr;
     let mut q: xmlAttrPtr = 0 as *mut xmlAttr;
     if !target.is_null()
         && (*target).type_0 as std::ffi::c_uint
@@ -7687,7 +7697,7 @@ unsafe extern "C" fn xmlStaticCopyNode(
             if !ret.is_null() {
                 let mut ulccur: xmlNodePtr = (*ret).children as xmlNodePtr;
                 if ulccur.is_null() {
-                    (*ret).last = 0 as *mut _xmlNode;
+                    (*ret).last = NULL as *mut _xmlNode;
                 } else {
                     while !((*ulccur).next).is_null() {
                         (*ulccur).parent = ret as *mut _xmlNode;
@@ -7712,8 +7722,8 @@ unsafe extern "C" fn xmlStaticCopyNodeList(
     mut doc: xmlDocPtr,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
-    let mut ret: xmlNodePtr = 0 as xmlNodePtr;
-    let mut p: xmlNodePtr = 0 as xmlNodePtr;
+    let mut ret: xmlNodePtr = NULL as xmlNodePtr;
+    let mut p: xmlNodePtr = NULL as xmlNodePtr;
     let mut q: xmlNodePtr = 0 as *mut xmlNode;
     while !node.is_null() {
         if (*node).type_0 as std::ffi::c_uint == XML_DTD_NODE as std::ffi::c_int as std::ffi::c_uint
@@ -7741,7 +7751,7 @@ unsafe extern "C" fn xmlStaticCopyNodeList(
             return 0 as xmlNodePtr;
         }
         if ret.is_null() {
-            (*q).prev = 0 as *mut _xmlNode;
+            (*q).prev = NULL as *mut _xmlNode;
             p = q;
             ret = p;
         } else if p != q {
@@ -7760,7 +7770,7 @@ pub unsafe extern "C" fn xmlCopyNode(
     mut extended: std::ffi::c_int,
 ) -> xmlNodePtr {
     let mut ret: xmlNodePtr = 0 as *mut xmlNode;
-    ret = xmlStaticCopyNode(node, 0 as xmlDocPtr, 0 as xmlNodePtr, extended);
+    ret = xmlStaticCopyNode(node, NULL as xmlDocPtr, NULL as xmlNodePtr, extended);
     return ret;
 }
 #[no_mangle]
@@ -7771,7 +7781,7 @@ pub unsafe extern "C" fn xmlDocCopyNode(
     mut extended: std::ffi::c_int,
 ) -> xmlNodePtr {
     let mut ret: xmlNodePtr = 0 as *mut xmlNode;
-    ret = xmlStaticCopyNode(node, doc, 0 as xmlNodePtr, extended);
+    ret = xmlStaticCopyNode(node, doc, NULL as xmlNodePtr, extended);
     return ret;
 }
 #[no_mangle]
@@ -7780,13 +7790,13 @@ pub unsafe extern "C" fn xmlDocCopyNodeList(
     mut doc: xmlDocPtr,
     mut node: xmlNodePtr,
 ) -> xmlNodePtr {
-    let mut ret: xmlNodePtr = xmlStaticCopyNodeList(node, doc, 0 as xmlNodePtr);
+    let mut ret: xmlNodePtr = xmlStaticCopyNodeList(node, doc, NULL as xmlNodePtr);
     return ret;
 }
 #[no_mangle]
 #[c2rust::src_loc = "4424:1"]
 pub unsafe extern "C" fn xmlCopyNodeList(mut node: xmlNodePtr) -> xmlNodePtr {
-    let mut ret: xmlNodePtr = xmlStaticCopyNodeList(node, 0 as xmlDocPtr, 0 as xmlNodePtr);
+    let mut ret: xmlNodePtr = xmlStaticCopyNodeList(node, NULL as xmlDocPtr, NULL as xmlNodePtr);
     return ret;
 }
 #[no_mangle]
@@ -7794,13 +7804,13 @@ pub unsafe extern "C" fn xmlCopyNodeList(mut node: xmlNodePtr) -> xmlNodePtr {
 pub unsafe extern "C" fn xmlCopyDtd(mut dtd: xmlDtdPtr) -> xmlDtdPtr {
     let mut ret: xmlDtdPtr = 0 as *mut xmlDtd;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
-    let mut p: xmlNodePtr = 0 as xmlNodePtr;
+    let mut p: xmlNodePtr = NULL as xmlNodePtr;
     let mut q: xmlNodePtr = 0 as *mut xmlNode;
     if dtd.is_null() {
         return 0 as xmlDtdPtr;
     }
     ret = xmlNewDtd(
-        0 as xmlDocPtr,
+        NULL as xmlDocPtr,
         (*dtd).name,
         (*dtd).ExternalID,
         (*dtd).SystemID,
@@ -7830,7 +7840,7 @@ pub unsafe extern "C" fn xmlCopyDtd(mut dtd: xmlDtdPtr) -> xmlDtdPtr {
     }
     cur = (*dtd).children as xmlNodePtr;
     while !cur.is_null() {
-        q = 0 as xmlNodePtr;
+        q = NULL as xmlNodePtr;
         if (*cur).type_0 as std::ffi::c_uint
             == XML_ENTITY_DECL as std::ffi::c_int as std::ffi::c_uint
         {
@@ -7871,7 +7881,7 @@ pub unsafe extern "C" fn xmlCopyDtd(mut dtd: xmlDtdPtr) -> xmlDtdPtr {
             }
             (*q).prev = p as *mut _xmlNode;
             (*q).parent = ret as xmlNodePtr as *mut _xmlNode;
-            (*q).next = 0 as *mut _xmlNode;
+            (*q).next = NULL as *mut _xmlNode;
             (*ret).last = q as *mut _xmlNode;
             p = q;
             cur = (*cur).next as xmlNodePtr;
@@ -7908,8 +7918,8 @@ pub unsafe extern "C" fn xmlCopyDoc(
     if recursive == 0 {
         return ret;
     }
-    (*ret).last = 0 as *mut _xmlNode;
-    (*ret).children = 0 as *mut _xmlNode;
+    (*ret).last = NULL as *mut _xmlNode;
+    (*ret).children = NULL as *mut _xmlNode;
     if !((*doc).intSubset).is_null() {
         (*ret).intSubset = xmlCopyDtd((*doc).intSubset as xmlDtdPtr) as *mut _xmlDtd;
         if ((*ret).intSubset).is_null() {
@@ -7927,7 +7937,7 @@ pub unsafe extern "C" fn xmlCopyDoc(
         (*ret).children =
             xmlStaticCopyNodeList((*doc).children as xmlNodePtr, ret, ret as xmlNodePtr)
                 as *mut _xmlNode;
-        (*ret).last = 0 as *mut _xmlNode;
+        (*ret).last = NULL as *mut _xmlNode;
         tmp = (*ret).children as xmlNodePtr;
         while !tmp.is_null() {
             if ((*tmp).next).is_null() {
@@ -8009,7 +8019,7 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
     let mut cur: *const xmlNode = 0 as *const xmlNode;
     let mut tmp: *const xmlNode = 0 as *const xmlNode;
     let mut next: *const xmlNode = 0 as *const xmlNode;
-    let mut buffer: *mut xmlChar = 0 as *mut xmlChar;
+    let mut buffer: *mut xmlChar = NULL as *mut xmlChar;
     let mut temp: *mut xmlChar = 0 as *mut xmlChar;
     let mut buf_len: size_t = 0;
     let mut buf: *mut xmlChar = 0 as *mut xmlChar;
@@ -8055,7 +8065,7 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                 break;
             }
             sep = b"/\0" as *const u8 as *const std::ffi::c_char;
-            next = 0 as *const xmlNode;
+            next = NULL as *const xmlNode;
         } else if (*cur).type_0 as std::ffi::c_uint
             == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
         {
@@ -8072,10 +8082,8 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                         (*(*cur).ns).prefix as *mut std::ffi::c_char,
                         (*cur).name as *mut std::ffi::c_char,
                     );
-                    nametemp[(::core::mem::size_of::<[std::ffi::c_char; 100]>()
-                        as std::ffi::c_ulong)
-                        .wrapping_sub(1 as std::ffi::c_ulong)
-                        as usize] = 0 as std::ffi::c_char;
+                    nametemp[(::core::mem::size_of::<[std::ffi::c_char; 100]>() as usize)
+                        .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
                     name = nametemp.as_mut_ptr();
                 } else {
                     generic = 1 as std::ffi::c_int;
@@ -8095,7 +8103,6 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                                     && xmlStrEqual((*(*cur).ns).prefix, (*(*tmp).ns).prefix) != 0))
                 {
                     occur += 1;
-                    occur;
                 }
                 tmp = (*tmp).prev;
             }
@@ -8113,7 +8120,6 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                                             != 0))
                     {
                         occur += 1;
-                        occur;
                     }
                     tmp = (*tmp).next;
                 }
@@ -8122,7 +8128,6 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                 }
             } else {
                 occur += 1;
-                occur;
             }
         } else if (*cur).type_0 as std::ffi::c_uint
             == XML_COMMENT_NODE as std::ffi::c_int as std::ffi::c_uint
@@ -8136,7 +8141,6 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                     == XML_COMMENT_NODE as std::ffi::c_int as std::ffi::c_uint
                 {
                     occur += 1;
-                    occur;
                 }
                 tmp = (*tmp).prev;
             }
@@ -8147,7 +8151,6 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                         == XML_COMMENT_NODE as std::ffi::c_int as std::ffi::c_uint
                     {
                         occur += 1;
-                        occur;
                     }
                     tmp = (*tmp).next;
                 }
@@ -8156,7 +8159,6 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                 }
             } else {
                 occur += 1;
-                occur;
             }
         } else if (*cur).type_0 as std::ffi::c_uint
             == XML_TEXT_NODE as std::ffi::c_int as std::ffi::c_uint
@@ -8174,7 +8176,6 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                         == XML_CDATA_SECTION_NODE as std::ffi::c_int as std::ffi::c_uint
                 {
                     occur += 1;
-                    occur;
                 }
                 tmp = (*tmp).prev;
             }
@@ -8194,7 +8195,6 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                 }
             } else {
                 occur += 1;
-                occur;
             }
         } else if (*cur).type_0 as std::ffi::c_uint
             == XML_PI_NODE as std::ffi::c_int as std::ffi::c_uint
@@ -8207,8 +8207,8 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                 b"processing-instruction('%s')\0" as *const u8 as *const std::ffi::c_char,
                 (*cur).name as *mut std::ffi::c_char,
             );
-            nametemp[(::core::mem::size_of::<[std::ffi::c_char; 100]>() as std::ffi::c_ulong)
-                .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+            nametemp[(::core::mem::size_of::<[std::ffi::c_char; 100]>() as usize)
+                .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
             name = nametemp.as_mut_ptr();
             next = (*cur).parent;
             tmp = (*cur).prev;
@@ -8218,7 +8218,6 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                     && xmlStrEqual((*cur).name, (*tmp).name) != 0
                 {
                     occur += 1;
-                    occur;
                 }
                 tmp = (*tmp).prev;
             }
@@ -8230,7 +8229,6 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                         && xmlStrEqual((*cur).name, (*tmp).name) != 0
                     {
                         occur += 1;
-                        occur;
                     }
                     tmp = (*tmp).next;
                 }
@@ -8239,7 +8237,6 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                 }
             } else {
                 occur += 1;
-                occur;
             }
         } else if (*cur).type_0 as std::ffi::c_uint
             == XML_ATTRIBUTE_NODE as std::ffi::c_int as std::ffi::c_uint
@@ -8265,17 +8262,17 @@ pub unsafe extern "C" fn xmlGetNodePath(mut node: *const xmlNode) -> *mut xmlCha
                         (*cur).name as *mut std::ffi::c_char,
                     );
                 }
-                nametemp[(::core::mem::size_of::<[std::ffi::c_char; 100]>() as std::ffi::c_ulong)
-                    .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+                nametemp[(::core::mem::size_of::<[std::ffi::c_char; 100]>() as usize)
+                    .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
                 name = nametemp.as_mut_ptr();
             }
             next = (*(cur as xmlAttrPtr)).parent;
         } else {
             next = (*cur).parent;
         }
-        if (xmlStrlen(buffer) as size_t)
-            .wrapping_add(::core::mem::size_of::<[std::ffi::c_char; 100]>() as size_t)
-            .wrapping_add(20 as size_t)
+        if (xmlStrlen(buffer) as usize)
+            .wrapping_add(::core::mem::size_of::<[std::ffi::c_char; 100]>() as usize)
+            .wrapping_add(20 as usize)
             > buf_len
         {
             buf_len = (2 as size_t)
@@ -8364,7 +8361,7 @@ pub unsafe extern "C" fn xmlDocSetRootElement(
     mut doc: xmlDocPtr,
     mut root: xmlNodePtr,
 ) -> xmlNodePtr {
-    let mut old: xmlNodePtr = 0 as xmlNodePtr;
+    let mut old: xmlNodePtr = NULL as xmlNodePtr;
     if doc.is_null() {
         return 0 as xmlNodePtr;
     }
@@ -8414,8 +8411,7 @@ pub unsafe extern "C" fn xmlNodeSetLang(mut cur: xmlNodePtr, mut lang: *const xm
     ns = xmlSearchNsByHref(
         (*cur).doc as xmlDocPtr,
         cur,
-        b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-            as *const xmlChar,
+        XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
     );
     if ns.is_null() {
         return;
@@ -8441,8 +8437,7 @@ pub unsafe extern "C" fn xmlNodeGetLang(mut cur: *const xmlNode) -> *mut xmlChar
         lang = xmlGetNsProp(
             cur,
             b"lang\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-            b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-                as *const xmlChar,
+            XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
         );
         if !lang.is_null() {
             return lang;
@@ -8467,8 +8462,7 @@ pub unsafe extern "C" fn xmlNodeSetSpacePreserve(mut cur: xmlNodePtr, mut val: s
     ns = xmlSearchNsByHref(
         (*cur).doc as xmlDocPtr,
         cur,
-        b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-            as *const xmlChar,
+        XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
     );
     if ns.is_null() {
         return;
@@ -8507,8 +8501,7 @@ pub unsafe extern "C" fn xmlNodeGetSpacePreserve(mut cur: *const xmlNode) -> std
         space = xmlGetNsProp(
             cur,
             b"space\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-            b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-                as *const xmlChar,
+            XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
         );
         if !space.is_null() {
             if xmlStrEqual(
@@ -8538,7 +8531,7 @@ pub unsafe extern "C" fn xmlNodeGetSpacePreserve(mut cur: *const xmlNode) -> std
 pub unsafe extern "C" fn xmlNodeSetName(mut cur: xmlNodePtr, mut name: *const xmlChar) {
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
     let mut dict: xmlDictPtr = 0 as *mut xmlDict;
-    let mut freeme: *const xmlChar = 0 as *const xmlChar;
+    let mut freeme: *const xmlChar = NULL as *const xmlChar;
     if cur.is_null() {
         return;
     }
@@ -8553,7 +8546,7 @@ pub unsafe extern "C" fn xmlNodeSetName(mut cur: xmlNodePtr, mut name: *const xm
     if !doc.is_null() {
         dict = (*doc).dict as xmlDictPtr;
     } else {
-        dict = 0 as xmlDictPtr;
+        dict = NULL as xmlDictPtr;
     }
     if !dict.is_null() {
         if !((*cur).name).is_null() && xmlDictOwns(dict, (*cur).name) == 0 {
@@ -8590,7 +8583,7 @@ pub unsafe extern "C" fn xmlNodeSetBase(mut cur: xmlNodePtr, mut uri: *const xml
                 );
             }
             if uri.is_null() {
-                (*doc).URL = 0 as *const xmlChar;
+                (*doc).URL = NULL as *const xmlChar;
             } else {
                 (*doc).URL = xmlPathToURI(uri);
             }
@@ -8601,8 +8594,7 @@ pub unsafe extern "C" fn xmlNodeSetBase(mut cur: xmlNodePtr, mut uri: *const xml
     ns = xmlSearchNsByHref(
         (*cur).doc as xmlDocPtr,
         cur,
-        b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-            as *const xmlChar,
+        XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
     );
     if ns.is_null() {
         return;
@@ -8631,7 +8623,7 @@ pub unsafe extern "C" fn xmlNodeGetBase(
     mut doc: *const xmlDoc,
     mut cur: *const xmlNode,
 ) -> *mut xmlChar {
-    let mut oldbase: *mut xmlChar = 0 as *mut xmlChar;
+    let mut oldbase: *mut xmlChar = NULL as *mut xmlChar;
     let mut base: *mut xmlChar = 0 as *mut xmlChar;
     let mut newbase: *mut xmlChar = 0 as *mut xmlChar;
     if cur.is_null() && doc.is_null() {
@@ -8697,8 +8689,7 @@ pub unsafe extern "C" fn xmlNodeGetBase(
             base = xmlGetNsProp(
                 cur,
                 b"base\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-                    as *const xmlChar,
+                XML_XML_NAMESPACE.as_ptr() as *const xmlChar,
             );
             if !base.is_null() {
                 if !oldbase.is_null() {
@@ -8817,7 +8808,7 @@ pub unsafe extern "C" fn xmlBufGetNodeContent(
                             break;
                         }
                         if tmp == cur {
-                            tmp = 0 as *const xmlNode;
+                            tmp = NULL as *const xmlNode;
                             break;
                         } else if !((*tmp).next).is_null() {
                             tmp = (*tmp).next;
@@ -8970,7 +8961,7 @@ pub unsafe extern "C" fn xmlNodeSetContent(mut cur: xmlNodePtr, mut content: *co
             if !cur.is_null() {
                 let mut ulccur: xmlNodePtr = (*cur).children as xmlNodePtr;
                 if ulccur.is_null() {
-                    (*cur).last = 0 as *mut _xmlNode;
+                    (*cur).last = NULL as *mut _xmlNode;
                 } else {
                     while !((*ulccur).next).is_null() {
                         (*ulccur).parent = cur as *mut _xmlNode;
@@ -8997,15 +8988,15 @@ pub unsafe extern "C" fn xmlNodeSetContent(mut cur: xmlNodePtr, mut content: *co
             if !((*cur).children).is_null() {
                 xmlFreeNodeList((*cur).children as xmlNodePtr);
             }
-            (*cur).children = 0 as *mut _xmlNode;
+            (*cur).children = NULL as *mut _xmlNode;
             (*cur).last = (*cur).children;
             if !content.is_null() {
                 (*cur).content = xmlStrdup(content);
             } else {
-                (*cur).content = 0 as *mut xmlChar;
+                (*cur).content = NULL as *mut xmlChar;
             }
-            (*cur).properties = 0 as *mut _xmlAttr;
-            (*cur).nsDef = 0 as *mut xmlNs;
+            (*cur).properties = NULL as *mut _xmlAttr;
+            (*cur).nsDef = NULL as *mut xmlNs;
         }
         15 => {}
         17 => {}
@@ -9031,7 +9022,7 @@ pub unsafe extern "C" fn xmlNodeSetContentLen(
             if !cur.is_null() {
                 let mut ulccur: xmlNodePtr = (*cur).children as xmlNodePtr;
                 if ulccur.is_null() {
-                    (*cur).last = 0 as *mut _xmlNode;
+                    (*cur).last = NULL as *mut _xmlNode;
                 } else {
                     while !((*ulccur).next).is_null() {
                         (*ulccur).parent = cur as *mut _xmlNode;
@@ -9058,15 +9049,15 @@ pub unsafe extern "C" fn xmlNodeSetContentLen(
             if !((*cur).children).is_null() {
                 xmlFreeNodeList((*cur).children as xmlNodePtr);
             }
-            (*cur).last = 0 as *mut _xmlNode;
+            (*cur).last = NULL as *mut _xmlNode;
             (*cur).children = (*cur).last;
             if !content.is_null() {
                 (*cur).content = xmlStrndup(content, len);
             } else {
-                (*cur).content = 0 as *mut xmlChar;
+                (*cur).content = NULL as *mut xmlChar;
             }
-            (*cur).properties = 0 as *mut _xmlAttr;
-            (*cur).nsDef = 0 as *mut xmlNs;
+            (*cur).properties = NULL as *mut _xmlAttr;
+            (*cur).nsDef = NULL as *mut xmlNs;
         }
         15 => {}
         17 => {}
@@ -9111,8 +9102,8 @@ pub unsafe extern "C" fn xmlNodeAddContentLen(
                         && xmlDictOwns((*(*cur).doc).dict as xmlDictPtr, (*cur).content) != 0
                 {
                     (*cur).content = xmlStrncatNew((*cur).content, content, len);
-                    (*cur).properties = 0 as *mut _xmlAttr;
-                    (*cur).nsDef = 0 as *mut xmlNs;
+                    (*cur).properties = NULL as *mut _xmlAttr;
+                    (*cur).nsDef = NULL as *mut xmlNs;
                 } else {
                     (*cur).content = xmlStrncat((*cur).content, content, len);
                 }
@@ -9165,7 +9156,7 @@ pub unsafe extern "C" fn xmlGetNsList(
     mut node: *const xmlNode,
 ) -> *mut xmlNsPtr {
     let mut cur: xmlNsPtr = 0 as *mut xmlNs;
-    let mut ret: *mut xmlNsPtr = 0 as *mut xmlNsPtr;
+    let mut ret: *mut xmlNsPtr = NULL as *mut xmlNsPtr;
     let mut nbns: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut maxns: std::ffi::c_int = 10 as std::ffi::c_int;
     let mut i: std::ffi::c_int = 0;
@@ -9193,7 +9184,7 @@ pub unsafe extern "C" fn xmlGetNsList(
                         return 0 as *mut xmlNsPtr;
                     }
                     let ref mut fresh1 = *ret.offset(nbns as isize);
-                    *fresh1 = 0 as xmlNsPtr;
+                    *fresh1 = NULL as xmlNsPtr;
                 }
                 i = 0 as std::ffi::c_int;
                 while i < nbns {
@@ -9203,7 +9194,6 @@ pub unsafe extern "C" fn xmlGetNsList(
                         break;
                     }
                     i += 1;
-                    i;
                 }
                 if i >= nbns {
                     if nbns >= maxns {
@@ -9225,7 +9215,7 @@ pub unsafe extern "C" fn xmlGetNsList(
                     let ref mut fresh3 = *ret.offset(fresh2 as isize);
                     *fresh3 = cur;
                     let ref mut fresh4 = *ret.offset(nbns as isize);
-                    *fresh4 = 0 as xmlNsPtr;
+                    *fresh4 = NULL as xmlNsPtr;
                 }
                 cur = (*cur).next as xmlNsPtr;
             }
@@ -9254,11 +9244,8 @@ unsafe extern "C" fn xmlTreeEnsureXMLDecl(mut doc: xmlDocPtr) -> xmlNsPtr {
         0 as std::ffi::c_int,
         ::core::mem::size_of::<xmlNs>() as size_t,
     );
-    (*ns).type_0 = XML_NAMESPACE_DECL;
-    (*ns).href = xmlStrdup(
-        b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-            as *const xmlChar,
-    );
+    (*ns).type_0 = XML_LOCAL_NAMESPACE as xmlNsType;
+    (*ns).href = xmlStrdup(XML_XML_NAMESPACE.as_ptr() as *const xmlChar);
     (*ns).prefix = xmlStrdup(b"xml\0" as *const u8 as *const std::ffi::c_char as *const xmlChar);
     (*doc).oldNs = ns as *mut _xmlNs;
     return ns;
@@ -9300,11 +9287,8 @@ pub unsafe extern "C" fn xmlSearchNs(
                 0 as std::ffi::c_int,
                 ::core::mem::size_of::<xmlNs>() as size_t,
             );
-            (*cur).type_0 = XML_NAMESPACE_DECL;
-            (*cur).href = xmlStrdup(
-                b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-                    as *const xmlChar,
-            );
+            (*cur).type_0 = XML_LOCAL_NAMESPACE as xmlNsType;
+            (*cur).href = xmlStrdup(XML_XML_NAMESPACE.as_ptr() as *const xmlChar);
             (*cur).prefix =
                 xmlStrdup(b"xml\0" as *const u8 as *const std::ffi::c_char as *const xmlChar);
             (*cur).next = (*node).nsDef as *mut _xmlNs;
@@ -9430,12 +9414,7 @@ pub unsafe extern "C" fn xmlSearchNsByHref(
     {
         return 0 as xmlNsPtr;
     }
-    if xmlStrEqual(
-        href,
-        b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-            as *const xmlChar,
-    ) != 0
-    {
+    if xmlStrEqual(href, XML_XML_NAMESPACE.as_ptr() as *const xmlChar) != 0 {
         if doc.is_null()
             && (*node).type_0 as std::ffi::c_uint
                 == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
@@ -9452,11 +9431,8 @@ pub unsafe extern "C" fn xmlSearchNsByHref(
                 0 as std::ffi::c_int,
                 ::core::mem::size_of::<xmlNs>() as size_t,
             );
-            (*cur).type_0 = XML_NAMESPACE_DECL;
-            (*cur).href = xmlStrdup(
-                b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-                    as *const xmlChar,
-            );
+            (*cur).type_0 = XML_LOCAL_NAMESPACE as xmlNsType;
+            (*cur).href = xmlStrdup(XML_XML_NAMESPACE.as_ptr() as *const xmlChar);
             (*cur).prefix =
                 xmlStrdup(b"xml\0" as *const u8 as *const std::ffi::c_char as *const xmlChar);
             (*cur).next = (*node).nsDef as *mut _xmlNs;
@@ -9600,8 +9576,8 @@ pub unsafe extern "C" fn xmlReconciliateNs(
     mut doc: xmlDocPtr,
     mut tree: xmlNodePtr,
 ) -> std::ffi::c_int {
-    let mut oldNs: *mut xmlNsPtr = 0 as *mut xmlNsPtr;
-    let mut newNs: *mut xmlNsPtr = 0 as *mut xmlNsPtr;
+    let mut oldNs: *mut xmlNsPtr = NULL as *mut xmlNsPtr;
+    let mut newNs: *mut xmlNsPtr = NULL as *mut xmlNsPtr;
     let mut sizeCache: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut nbCache: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut n: xmlNsPtr = 0 as *mut xmlNs;
@@ -9657,7 +9633,6 @@ pub unsafe extern "C" fn xmlReconciliateNs(
                     break;
                 } else {
                     i += 1;
-                    i;
                 }
             }
             if i == nbCache {
@@ -9743,7 +9718,6 @@ pub unsafe extern "C" fn xmlReconciliateNs(
                             break;
                         } else {
                             i += 1;
-                            i;
                         }
                     }
                     if i == nbCache {
@@ -9823,12 +9797,12 @@ pub unsafe extern "C" fn xmlReconciliateNs(
                     if !((*node).parent).is_null() {
                         continue;
                     }
-                    node = 0 as xmlNodePtr;
+                    node = NULL as xmlNodePtr;
                     break;
                 }
             }
             if node == tree {
-                node = 0 as xmlNodePtr;
+                node = NULL as xmlNodePtr;
             }
         }
     }
@@ -9888,9 +9862,9 @@ unsafe extern "C" fn xmlGetPropNodeInternal(
     }
     if !((*node).doc).is_null() && !((*(*node).doc).intSubset).is_null() {
         let mut doc: xmlDocPtr = (*node).doc as xmlDocPtr;
-        let mut attrDecl: xmlAttributePtr = 0 as xmlAttributePtr;
+        let mut attrDecl: xmlAttributePtr = NULL as xmlAttributePtr;
         let mut elemQName: *mut xmlChar = 0 as *mut xmlChar;
-        let mut tmpstr: *mut xmlChar = 0 as *mut xmlChar;
+        let mut tmpstr: *mut xmlChar = NULL as *mut xmlChar;
         if !((*node).ns).is_null() && !((*(*node).ns).prefix).is_null() {
             tmpstr = xmlStrdup((*(*node).ns).prefix);
             tmpstr = xmlStrcat(
@@ -9910,14 +9884,14 @@ unsafe extern "C" fn xmlGetPropNodeInternal(
                 (*doc).intSubset as xmlDtdPtr,
                 elemQName,
                 name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             if attrDecl.is_null() && !((*doc).extSubset).is_null() {
                 attrDecl = xmlGetDtdQAttrDesc(
                     (*doc).extSubset as xmlDtdPtr,
                     elemQName,
                     name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         } else {
@@ -9955,7 +9929,6 @@ unsafe extern "C" fn xmlGetPropNodeInternal(
                     }
                 }
                 cur = cur.offset(1);
-                cur;
             }
             xmlFree.expect("non-null function pointer")(nsList as *mut std::ffi::c_void);
         }
@@ -10073,7 +10046,7 @@ pub unsafe extern "C" fn xmlGetNoNsProp(
     mut name: *const xmlChar,
 ) -> *mut xmlChar {
     let mut prop: xmlAttrPtr = 0 as *mut xmlAttr;
-    prop = xmlGetPropNodeInternal(node, name, 0 as *const xmlChar, xmlCheckDTD);
+    prop = xmlGetPropNodeInternal(node, name, NULL as *const xmlChar, xmlCheckDTD);
     if prop.is_null() {
         return 0 as *mut xmlChar;
     }
@@ -10103,7 +10076,7 @@ pub unsafe extern "C" fn xmlUnsetProp(
     prop = xmlGetPropNodeInternal(
         node as *const xmlNode,
         name,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
         0 as std::ffi::c_int,
     );
     if prop.is_null() {
@@ -10127,7 +10100,7 @@ pub unsafe extern "C" fn xmlUnsetNsProp(
         if !ns.is_null() {
             (*ns).href
         } else {
-            0 as *const xmlChar
+            NULL as *const xmlChar
         },
         0 as std::ffi::c_int,
     );
@@ -10166,7 +10139,7 @@ pub unsafe extern "C" fn xmlSetProp(
             return xmlSetNsProp(node, ns, nqname, value);
         }
     }
-    return xmlSetNsProp(node, 0 as xmlNsPtr, name, value);
+    return xmlSetNsProp(node, NULL as xmlNsPtr, name, value);
 }
 #[no_mangle]
 #[c2rust::src_loc = "6872:1"]
@@ -10186,7 +10159,7 @@ pub unsafe extern "C" fn xmlSetNsProp(
         if !ns.is_null() {
             (*ns).href
         } else {
-            0 as *const xmlChar
+            NULL as *const xmlChar
         },
         0 as std::ffi::c_int,
     );
@@ -10200,8 +10173,8 @@ pub unsafe extern "C" fn xmlSetNsProp(
         if !((*prop).children).is_null() {
             xmlFreeNodeList((*prop).children as xmlNodePtr);
         }
-        (*prop).children = 0 as *mut _xmlNode;
-        (*prop).last = 0 as *mut _xmlNode;
+        (*prop).children = NULL as *mut _xmlNode;
+        (*prop).last = NULL as *mut _xmlNode;
         (*prop).ns = ns as *mut xmlNs;
         if !value.is_null() {
             let mut tmp: xmlNodePtr = 0 as *mut xmlNode;
@@ -10209,7 +10182,7 @@ pub unsafe extern "C" fn xmlSetNsProp(
                 xmlTreeErr(
                     XML_TREE_NOT_UTF8 as std::ffi::c_int,
                     (*node).doc as xmlNodePtr,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
                 if !((*node).doc).is_null() {
                     (*(*node).doc).encoding = xmlStrdup(
@@ -10218,7 +10191,7 @@ pub unsafe extern "C" fn xmlSetNsProp(
                 }
             }
             (*prop).children = xmlNewDocText((*node).doc, value) as *mut _xmlNode;
-            (*prop).last = 0 as *mut _xmlNode;
+            (*prop).last = NULL as *mut _xmlNode;
             tmp = (*prop).children as xmlNodePtr;
             while !tmp.is_null() {
                 (*tmp).parent = prop as xmlNodePtr as *mut _xmlNode;
@@ -10231,7 +10204,12 @@ pub unsafe extern "C" fn xmlSetNsProp(
         if (*prop).atype as std::ffi::c_uint
             == XML_ATTRIBUTE_ID as std::ffi::c_int as std::ffi::c_uint
         {
-            xmlAddID(0 as xmlValidCtxtPtr, (*node).doc as xmlDocPtr, value, prop);
+            xmlAddID(
+                NULL as xmlValidCtxtPtr,
+                (*node).doc as xmlDocPtr,
+                value,
+                prop,
+            );
         }
         return prop;
     }
@@ -10274,7 +10252,6 @@ pub unsafe extern "C" fn xmlIsBlankNode(mut node: *const xmlNode) -> std::ffi::c
             return 0 as std::ffi::c_int;
         }
         cur = cur.offset(1);
-        cur;
     }
     return 1 as std::ffi::c_int;
 }
@@ -10306,7 +10283,7 @@ pub unsafe extern "C" fn xmlTextConcat(
     } else {
         (*node).content = xmlStrncat((*node).content, content, len);
     }
-    (*node).properties = 0 as *mut _xmlAttr;
+    (*node).properties = NULL as *mut _xmlAttr;
     if ((*node).content).is_null() {
         return -(1 as std::ffi::c_int);
     }
@@ -10335,7 +10312,7 @@ pub unsafe extern "C" fn xmlBufferCreate() -> xmlBufferPtr {
         return 0 as xmlBufferPtr;
     }
     *((*ret).content).offset(0 as std::ffi::c_int as isize) = 0 as xmlChar;
-    (*ret).contentIO = 0 as *mut xmlChar;
+    (*ret).contentIO = NULL as *mut xmlChar;
     return ret;
 }
 #[no_mangle]
@@ -10367,9 +10344,9 @@ pub unsafe extern "C" fn xmlBufferCreateSize(mut size: size_t) -> xmlBufferPtr {
         }
         *((*ret).content).offset(0 as std::ffi::c_int as isize) = 0 as xmlChar;
     } else {
-        (*ret).content = 0 as *mut xmlChar;
+        (*ret).content = NULL as *mut xmlChar;
     }
-    (*ret).contentIO = 0 as *mut xmlChar;
+    (*ret).contentIO = NULL as *mut xmlChar;
     return ret;
 }
 #[no_mangle]
@@ -10385,7 +10362,7 @@ pub unsafe extern "C" fn xmlBufferDetach(mut buf: xmlBufferPtr) -> *mut xmlChar 
         return 0 as *mut xmlChar;
     }
     ret = (*buf).content;
-    (*buf).content = 0 as *mut xmlChar;
+    (*buf).content = NULL as *mut xmlChar;
     (*buf).size = 0 as std::ffi::c_uint;
     (*buf).use_0 = 0 as std::ffi::c_uint;
     return ret;
@@ -10625,7 +10602,7 @@ pub unsafe extern "C" fn xmlBufferDump(
 #[c2rust::src_loc = "7352:1"]
 pub unsafe extern "C" fn xmlBufferContent(mut buf: *const xmlBuffer) -> *const xmlChar {
     if buf.is_null() {
-        return 0 as *const xmlChar;
+        return NULL as *const xmlChar;
     }
     return (*buf).content;
 }
@@ -10644,7 +10621,7 @@ pub unsafe extern "C" fn xmlBufferResize(
     mut size: std::ffi::c_uint,
 ) -> std::ffi::c_int {
     let mut newSize: std::ffi::c_uint = 0;
-    let mut rebuf: *mut xmlChar = 0 as *mut xmlChar;
+    let mut rebuf: *mut xmlChar = NULL as *mut xmlChar;
     let mut start_buf: size_t = 0;
     if buf.is_null() {
         return 0 as std::ffi::c_int;
@@ -10665,12 +10642,7 @@ pub unsafe extern "C" fn xmlBufferResize(
                 size.wrapping_add(10 as std::ffi::c_uint)
             };
             while size > newSize {
-                if newSize
-                    > (2147483647 as std::ffi::c_uint)
-                        .wrapping_mul(2 as std::ffi::c_uint)
-                        .wrapping_add(1 as std::ffi::c_uint)
-                        .wrapping_div(2 as std::ffi::c_uint)
-                {
+                if newSize > UINT_MAX.wrapping_div(2 as std::ffi::c_uint) {
                     xmlTreeErrMemory(b"growing buffer\0" as *const u8 as *const std::ffi::c_char);
                     return 0 as std::ffi::c_int;
                 }
@@ -10681,17 +10653,12 @@ pub unsafe extern "C" fn xmlBufferResize(
             newSize = size.wrapping_add(10 as std::ffi::c_uint);
         }
         4 => {
-            if (*buf).use_0 < 4096 as std::ffi::c_uint {
+            if (*buf).use_0 < BASE_BUFFER_SIZE as std::ffi::c_uint {
                 newSize = size;
             } else {
                 newSize = ((*buf).size).wrapping_mul(2 as std::ffi::c_uint);
                 while size > newSize {
-                    if newSize
-                        > (2147483647 as std::ffi::c_uint)
-                            .wrapping_mul(2 as std::ffi::c_uint)
-                            .wrapping_add(1 as std::ffi::c_uint)
-                            .wrapping_div(2 as std::ffi::c_uint)
-                    {
+                    if newSize > UINT_MAX.wrapping_div(2 as std::ffi::c_uint) {
                         xmlTreeErrMemory(
                             b"growing buffer\0" as *const u8 as *const std::ffi::c_char,
                         );
@@ -10939,7 +10906,6 @@ pub unsafe extern "C" fn xmlBufferCCat(
         (*buf).use_0 = ((*buf).use_0).wrapping_add(1);
         *((*buf).content).offset(fresh13 as isize) = *cur as xmlChar;
         cur = cur.offset(1);
-        cur;
     }
     *((*buf).content).offset((*buf).use_0 as isize) = 0 as xmlChar;
     return 0 as std::ffi::c_int;
@@ -11009,11 +10975,9 @@ pub unsafe extern "C" fn xmlBufferWriteQuotedString(
                         6 as std::ffi::c_int,
                     );
                     cur = cur.offset(1);
-                    cur;
                     base = cur;
                 } else {
                     cur = cur.offset(1);
-                    cur;
                 }
             }
             if base != cur {
@@ -11073,6 +11037,12 @@ pub unsafe extern "C" fn xmlSetCompressMode(mut mode: std::ffi::c_int) {
         xmlCompressMode = mode;
     };
 }
+#[c2rust::src_loc = "7802:9"]
+pub const XML_TREE_NSMAP_PARENT: std::ffi::c_int = unsafe { -(1 as std::ffi::c_int) };
+#[c2rust::src_loc = "7804:9"]
+pub const XML_TREE_NSMAP_DOC: std::ffi::c_int = unsafe { -(3 as std::ffi::c_int) };
+#[c2rust::src_loc = "7805:9"]
+pub const XML_TREE_NSMAP_CUSTOM: std::ffi::c_int = unsafe { -(4 as std::ffi::c_int) };
 #[c2rust::src_loc = "7850:1"]
 unsafe extern "C" fn xmlDOMWrapNsMapFree(mut nsmap: xmlNsMapPtr) {
     let mut cur: xmlNsMapItemPtr = 0 as *mut xmlNsMapItem;
@@ -11197,7 +11167,7 @@ unsafe extern "C" fn xmlDOMWrapStoreNs(
         }
     }
     if !ns.is_null() {
-        (*ns).next = xmlNewNs(0 as xmlNodePtr, nsName, prefix) as *mut _xmlNs;
+        (*ns).next = xmlNewNs(NULL as xmlNodePtr, nsName, prefix) as *mut _xmlNs;
         return (*ns).next as xmlNsPtr;
     }
     return 0 as xmlNsPtr;
@@ -11297,9 +11267,9 @@ unsafe extern "C" fn xmlDOMWrapNSNormGatherInScopeNs(
                     mi = xmlDOMWrapNsMapAddItem(
                         map,
                         0 as std::ffi::c_int,
-                        0 as xmlNsPtr,
+                        NULL as xmlNsPtr,
                         ns,
-                        -(1 as std::ffi::c_int),
+                        XML_TREE_NSMAP_PARENT,
                     );
                     if mi.is_null() {
                         return -(1 as std::ffi::c_int);
@@ -11354,7 +11324,6 @@ unsafe extern "C" fn xmlDOMWrapNSNormAddNsMapItem2(
         *(*list).offset((2 as std::ffi::c_int * *number + 1 as std::ffi::c_int) as isize);
     *fresh15 = newNs;
     *number += 1;
-    *number;
     return 0 as std::ffi::c_int;
 }
 #[no_mangle]
@@ -11366,7 +11335,7 @@ pub unsafe extern "C" fn xmlDOMWrapRemoveNode(
     mut options: std::ffi::c_int,
 ) -> std::ffi::c_int {
     let mut current_block: u64;
-    let mut list: *mut xmlNsPtr = 0 as *mut xmlNsPtr;
+    let mut list: *mut xmlNsPtr = NULL as *mut xmlNsPtr;
     let mut sizeList: std::ffi::c_int = 0;
     let mut nbList: std::ffi::c_int = 0;
     let mut i: std::ffi::c_int = 0;
@@ -11439,7 +11408,6 @@ pub unsafe extern "C" fn xmlDOMWrapRemoveNode(
                                 break;
                             } else {
                                 i += 1;
-                                i;
                                 j += 2 as std::ffi::c_int;
                             }
                         }
@@ -11449,7 +11417,7 @@ pub unsafe extern "C" fn xmlDOMWrapRemoveNode(
                     match current_block {
                         5214148354322633952 => {}
                         _ => {
-                            ns = 0 as xmlNsPtr;
+                            ns = NULL as xmlNsPtr;
                             if ctxt.is_null() {
                                 ns = xmlDOMWrapStoreNs(
                                     doc,
@@ -11562,8 +11530,8 @@ unsafe extern "C" fn xmlSearchNsByNamespaceStrict(
     mut prefixed: std::ffi::c_int,
 ) -> std::ffi::c_int {
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
-    let mut prev: xmlNodePtr = 0 as xmlNodePtr;
-    let mut out: xmlNodePtr = 0 as xmlNodePtr;
+    let mut prev: xmlNodePtr = NULL as xmlNodePtr;
+    let mut out: xmlNodePtr = NULL as xmlNodePtr;
     let mut ns: xmlNsPtr = 0 as *mut xmlNs;
     let mut prevns: xmlNsPtr = 0 as *mut xmlNs;
     if doc.is_null() || nsName.is_null() || retNs.is_null() {
@@ -11575,13 +11543,8 @@ unsafe extern "C" fn xmlSearchNsByNamespaceStrict(
     {
         return -(1 as std::ffi::c_int);
     }
-    *retNs = 0 as xmlNsPtr;
-    if xmlStrEqual(
-        nsName,
-        b"http://www.w3.org/XML/1998/namespace\0" as *const u8 as *const std::ffi::c_char
-            as *const xmlChar,
-    ) != 0
-    {
+    *retNs = NULL as xmlNsPtr;
+    if xmlStrEqual(nsName, XML_XML_NAMESPACE.as_ptr() as *const xmlChar) != 0 {
         *retNs = xmlTreeEnsureXMLDecl(doc);
         if (*retNs).is_null() {
             return -(1 as std::ffi::c_int);
@@ -11683,7 +11646,7 @@ unsafe extern "C" fn xmlSearchNsByPrefixStrict(
         return -(1 as std::ffi::c_int);
     }
     if !retNs.is_null() {
-        *retNs = 0 as xmlNsPtr;
+        *retNs = NULL as xmlNsPtr;
     }
     if !prefix.is_null()
         && *prefix.offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == 'x' as i32
@@ -11769,7 +11732,7 @@ unsafe extern "C" fn xmlDOMWrapNSNormDeclareNsForced(
                     doc,
                     (*elem).parent as xmlNodePtr,
                     pref,
-                    0 as *mut xmlNsPtr,
+                    NULL as *mut xmlNsPtr,
                 ) == 1 as std::ffi::c_int
                 {
                     current_block = 10792469860913600790;
@@ -11782,7 +11745,7 @@ unsafe extern "C" fn xmlDOMWrapNSNormDeclareNsForced(
             match current_block {
                 10792469860913600790 => {}
                 _ => {
-                    ret = xmlNewNs(0 as xmlNodePtr, nsName, pref);
+                    ret = xmlNewNs(NULL as xmlNodePtr, nsName, pref);
                     if ret.is_null() {
                         return 0 as xmlNsPtr;
                     }
@@ -11800,7 +11763,6 @@ unsafe extern "C" fn xmlDOMWrapNSNormDeclareNsForced(
             }
         }
         counter += 1;
-        counter;
         if counter > 1000 as std::ffi::c_int {
             return 0 as xmlNsPtr;
         }
@@ -11838,7 +11800,7 @@ unsafe extern "C" fn xmlDOMWrapNSNormAquireNormalizedNs(
     if doc.is_null() || ns.is_null() || retNs.is_null() || nsMap.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    *retNs = 0 as xmlNsPtr;
+    *retNs = NULL as xmlNsPtr;
     if !((*ns).prefix).is_null()
         && *((*ns).prefix).offset(0 as std::ffi::c_int as isize) as std::ffi::c_int == 'x' as i32
         && *((*ns).prefix).offset(1 as std::ffi::c_int as isize) as std::ffi::c_int == 'm' as i32
@@ -11858,8 +11820,8 @@ unsafe extern "C" fn xmlDOMWrapNSNormAquireNormalizedNs(
     {
         mi = (**nsMap).first;
         while !mi.is_null() {
-            if (*mi).depth >= -(1 as std::ffi::c_int)
-                && (ancestorsOnly == 0 || (*mi).depth == -(1 as std::ffi::c_int))
+            if (*mi).depth >= XML_TREE_NSMAP_PARENT
+                && (ancestorsOnly == 0 || (*mi).depth == XML_TREE_NSMAP_PARENT)
                 && (*mi).shadowDepth == -(1 as std::ffi::c_int)
                 && (!((*(*mi).newNs).href).is_null()
                     && *((*(*mi).newNs).href).offset(0 as std::ffi::c_int as isize)
@@ -11887,7 +11849,7 @@ unsafe extern "C" fn xmlDOMWrapNSNormAquireNormalizedNs(
             -(1 as std::ffi::c_int),
             ns,
             tmpns,
-            -(3 as std::ffi::c_int),
+            XML_TREE_NSMAP_DOC,
         ))
         .is_null()
         {
@@ -11945,8 +11907,8 @@ pub unsafe extern "C" fn xmlDOMWrapReconcileNamespaces(
     let mut prevns: xmlNsPtr = 0 as *mut xmlNs;
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
-    let mut curElem: xmlNodePtr = 0 as xmlNodePtr;
-    let mut nsMap: xmlNsMapPtr = 0 as xmlNsMapPtr;
+    let mut curElem: xmlNodePtr = NULL as xmlNodePtr;
+    let mut nsMap: xmlNsMapPtr = NULL as xmlNsMapPtr;
     let mut mi: xmlNsMapItemPtr = 0 as *mut xmlNsMapItem;
     let mut ancestorsOnly: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut optRemoveRedundantNS: std::ffi::c_int = if options as xmlDOMReconcileNSOptions
@@ -11958,7 +11920,7 @@ pub unsafe extern "C" fn xmlDOMWrapReconcileNamespaces(
     } else {
         0 as std::ffi::c_int
     };
-    let mut listRedund: *mut xmlNsPtr = 0 as *mut xmlNsPtr;
+    let mut listRedund: *mut xmlNsPtr = NULL as *mut xmlNsPtr;
     let mut sizeRedund: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut nbRedund: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut ret: std::ffi::c_int = 0;
@@ -11979,9 +11941,8 @@ pub unsafe extern "C" fn xmlDOMWrapReconcileNamespaces(
                 adoptns = 1 as std::ffi::c_int;
                 curElem = cur;
                 depth += 1;
-                depth;
                 if !((*cur).nsDef).is_null() {
-                    prevns = 0 as xmlNsPtr;
+                    prevns = NULL as xmlNsPtr;
                     ns = (*cur).nsDef as xmlNsPtr;
                     while !ns.is_null() {
                         if parnsdone == 0 {
@@ -12008,7 +11969,7 @@ pub unsafe extern "C" fn xmlDOMWrapReconcileNamespaces(
                                     current_block = 18386322304582297246;
                                     break;
                                 }
-                                if (*mi).depth >= -(1 as std::ffi::c_int)
+                                if (*mi).depth >= XML_TREE_NSMAP_PARENT
                                     && (*mi).shadowDepth == -(1 as std::ffi::c_int)
                                     && ((*ns).prefix == (*(*mi).newNs).prefix
                                         || xmlStrEqual((*ns).prefix, (*(*mi).newNs).prefix) != 0)
@@ -12048,7 +12009,7 @@ pub unsafe extern "C" fn xmlDOMWrapReconcileNamespaces(
                                 if !nsMap.is_null() && !((*nsMap).first).is_null() {
                                     mi = (*nsMap).first;
                                     while !mi.is_null() {
-                                        if (*mi).depth >= -(1 as std::ffi::c_int)
+                                        if (*mi).depth >= XML_TREE_NSMAP_PARENT
                                             && (*mi).shadowDepth == -(1 as std::ffi::c_int)
                                             && ((*ns).prefix == (*(*mi).newNs).prefix
                                                 || xmlStrEqual((*ns).prefix, (*(*mi).newNs).prefix)
@@ -12121,7 +12082,6 @@ pub unsafe extern "C" fn xmlDOMWrapReconcileNamespaces(
                                 break;
                             } else {
                                 i += 1;
-                                i;
                                 j += 2 as std::ffi::c_int;
                             }
                         }
@@ -12214,9 +12174,9 @@ pub unsafe extern "C" fn xmlDOMWrapReconcileNamespaces(
                                 mi = (*nsMap).last;
                                 (*nsMap).last = (*mi).prev;
                                 if ((*nsMap).last).is_null() {
-                                    (*nsMap).first = 0 as xmlNsMapItemPtr;
+                                    (*nsMap).first = NULL as xmlNsMapItemPtr;
                                 } else {
-                                    (*(*nsMap).last).next = 0 as xmlNsMapItemPtr;
+                                    (*(*nsMap).last).next = NULL as xmlNsMapItemPtr;
                                 }
                                 (*mi).next = (*nsMap).pool;
                                 (*nsMap).pool = mi;
@@ -12230,7 +12190,6 @@ pub unsafe extern "C" fn xmlDOMWrapReconcileNamespaces(
                             }
                         }
                         depth -= 1;
-                        depth;
                     }
                     if !((*cur).next).is_null() {
                         cur = (*cur).next as xmlNodePtr;
@@ -12273,7 +12232,6 @@ pub unsafe extern "C" fn xmlDOMWrapReconcileNamespaces(
         while i < nbRedund {
             xmlFreeNs(*listRedund.offset(j as isize));
             i += 1;
-            i;
             j += 2 as std::ffi::c_int;
         }
         xmlFree.expect("non-null function pointer")(listRedund as *mut std::ffi::c_void);
@@ -12295,10 +12253,10 @@ unsafe extern "C" fn xmlDOMWrapAdoptBranch(
     let mut current_block: u64;
     let mut ret: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
-    let mut curElem: xmlNodePtr = 0 as xmlNodePtr;
-    let mut nsMap: xmlNsMapPtr = 0 as xmlNsMapPtr;
+    let mut curElem: xmlNodePtr = NULL as xmlNodePtr;
+    let mut nsMap: xmlNsMapPtr = NULL as xmlNsMapPtr;
     let mut mi: xmlNsMapItemPtr = 0 as *mut xmlNsMapItem;
-    let mut ns: xmlNsPtr = 0 as xmlNsPtr;
+    let mut ns: xmlNsPtr = NULL as xmlNsPtr;
     let mut depth: std::ffi::c_int = -(1 as std::ffi::c_int);
     let mut adoptStr: std::ffi::c_int = 1 as std::ffi::c_int;
     let mut parnsdone: std::ffi::c_int = 0;
@@ -12368,7 +12326,6 @@ unsafe extern "C" fn xmlDOMWrapAdoptBranch(
                             1 => {
                                 curElem = cur;
                                 depth += 1;
-                                depth;
                                 if !((*cur).nsDef).is_null()
                                     && (ctxt.is_null() || ((*ctxt).getNsForNodeFunc).is_none())
                                 {
@@ -12386,7 +12343,7 @@ unsafe extern "C" fn xmlDOMWrapAdoptBranch(
                                         if !nsMap.is_null() && !((*nsMap).first).is_null() {
                                             mi = (*nsMap).first;
                                             while !mi.is_null() {
-                                                if (*mi).depth >= -(1 as std::ffi::c_int)
+                                                if (*mi).depth >= XML_TREE_NSMAP_PARENT
                                                     && (*mi).shadowDepth == -(1 as std::ffi::c_int)
                                                     && ((*ns).prefix == (*(*mi).newNs).prefix
                                                         || xmlStrEqual(
@@ -12441,9 +12398,9 @@ unsafe extern "C" fn xmlDOMWrapAdoptBranch(
                                 current_block = 4980110729763304499;
                             }
                             5 => {
-                                (*cur).content = 0 as *mut xmlChar;
-                                (*cur).children = 0 as *mut _xmlNode;
-                                (*cur).last = 0 as *mut _xmlNode;
+                                (*cur).content = NULL as *mut xmlChar;
+                                (*cur).children = NULL as *mut _xmlNode;
+                                (*cur).last = NULL as *mut _xmlNode;
                                 if !((*destDoc).intSubset).is_null()
                                     || !((*destDoc).extSubset).is_null()
                                 {
@@ -12566,7 +12523,7 @@ unsafe extern "C" fn xmlDOMWrapAdoptBranch(
                                                             -(1 as std::ffi::c_int),
                                                             (*cur).ns as xmlNsPtr,
                                                             ns,
-                                                            -(4 as std::ffi::c_int),
+                                                            XML_TREE_NSMAP_CUSTOM,
                                                         ))
                                                         .is_null()
                                                         {
@@ -12580,7 +12537,7 @@ unsafe extern "C" fn xmlDOMWrapAdoptBranch(
                                                             (if !destParent.is_null() {
                                                                 curElem
                                                             } else {
-                                                                0 as xmlNodePtr
+                                                                NULL as xmlNodePtr
                                                             }),
                                                             (*cur).ns as xmlNsPtr,
                                                             &mut ns,
@@ -12640,7 +12597,7 @@ unsafe extern "C" fn xmlDOMWrapAdoptBranch(
                                             == XML_ELEMENT_NODE as std::ffi::c_int
                                                 as std::ffi::c_uint
                                         {
-                                            (*cur).psvi = 0 as *mut std::ffi::c_void;
+                                            (*cur).psvi = NULL as *mut std::ffi::c_void;
                                             (*cur).line = 0 as std::ffi::c_ushort;
                                             (*cur).extra = 0 as std::ffi::c_ushort;
                                             if !((*cur).properties).is_null() {
@@ -12658,7 +12615,7 @@ unsafe extern "C" fn xmlDOMWrapAdoptBranch(
                                             }
                                             (*(cur as xmlAttrPtr)).atype = 0 as xmlAttributeType;
                                             let ref mut fresh16 = (*(cur as xmlAttrPtr)).psvi;
-                                            *fresh16 = 0 as *mut std::ffi::c_void;
+                                            *fresh16 = NULL as *mut std::ffi::c_void;
                                         }
                                     }
                                     _ => {}
@@ -12689,9 +12646,9 @@ unsafe extern "C" fn xmlDOMWrapAdoptBranch(
                                 mi = (*nsMap).last;
                                 (*nsMap).last = (*mi).prev;
                                 if ((*nsMap).last).is_null() {
-                                    (*nsMap).first = 0 as xmlNsMapItemPtr;
+                                    (*nsMap).first = NULL as xmlNsMapItemPtr;
                                 } else {
-                                    (*(*nsMap).last).next = 0 as xmlNsMapItemPtr;
+                                    (*(*nsMap).last).next = NULL as xmlNsMapItemPtr;
                                 }
                                 (*mi).next = (*nsMap).pool;
                                 (*nsMap).pool = mi;
@@ -12705,7 +12662,6 @@ unsafe extern "C" fn xmlDOMWrapAdoptBranch(
                             }
                         }
                         depth -= 1;
-                        depth;
                     }
                     if !((*cur).next).is_null() {
                         cur = (*cur).next as xmlNodePtr;
@@ -12732,7 +12688,7 @@ unsafe extern "C" fn xmlDOMWrapAdoptBranch(
                     (*(*nsMap).last).next = (*nsMap).pool;
                 }
                 (*nsMap).pool = (*nsMap).first;
-                (*nsMap).first = 0 as xmlNsMapItemPtr;
+                (*nsMap).first = NULL as xmlNsMapItemPtr;
             }
         } else {
             xmlDOMWrapNsMapFree(nsMap);
@@ -12755,19 +12711,19 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
     let mut current_block: u64;
     let mut ret: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut cur: xmlNodePtr = 0 as *mut xmlNode;
-    let mut curElem: xmlNodePtr = 0 as xmlNodePtr;
-    let mut nsMap: xmlNsMapPtr = 0 as xmlNsMapPtr;
+    let mut curElem: xmlNodePtr = NULL as xmlNodePtr;
+    let mut nsMap: xmlNsMapPtr = NULL as xmlNsMapPtr;
     let mut mi: xmlNsMapItemPtr = 0 as *mut xmlNsMapItem;
     let mut ns: xmlNsPtr = 0 as *mut xmlNs;
     let mut depth: std::ffi::c_int = -(1 as std::ffi::c_int);
     let mut parnsdone: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut ancestorsOnly: std::ffi::c_int = 0 as std::ffi::c_int;
-    let mut resultClone: xmlNodePtr = 0 as xmlNodePtr;
-    let mut clone: xmlNodePtr = 0 as xmlNodePtr;
-    let mut parentClone: xmlNodePtr = 0 as xmlNodePtr;
-    let mut prevClone: xmlNodePtr = 0 as xmlNodePtr;
-    let mut cloneNs: xmlNsPtr = 0 as xmlNsPtr;
-    let mut cloneNsDefSlot: *mut xmlNsPtr = 0 as *mut xmlNsPtr;
+    let mut resultClone: xmlNodePtr = NULL as xmlNodePtr;
+    let mut clone: xmlNodePtr = NULL as xmlNodePtr;
+    let mut parentClone: xmlNodePtr = NULL as xmlNodePtr;
+    let mut prevClone: xmlNodePtr = NULL as xmlNodePtr;
+    let mut cloneNs: xmlNsPtr = NULL as xmlNsPtr;
+    let mut cloneNsDefSlot: *mut xmlNsPtr = NULL as *mut xmlNsPtr;
     let mut dict: xmlDictPtr = 0 as *mut xmlDict;
     if node.is_null() || resNode.is_null() || destDoc.is_null() {
         return -(1 as std::ffi::c_int);
@@ -12789,7 +12745,7 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
     if !ctxt.is_null() {
         nsMap = (*ctxt).namespaceMap as xmlNsMapPtr;
     }
-    *resNode = 0 as xmlNodePtr;
+    *resNode = NULL as xmlNodePtr;
     cur = node;
     if !cur.is_null()
         && (*cur).type_0 as std::ffi::c_uint
@@ -12905,7 +12861,6 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
                 1 => {
                     curElem = cur;
                     depth += 1;
-                    depth;
                     if !((*cur).nsDef).is_null() {
                         if parnsdone == 0 {
                             if !destParent.is_null() && ctxt.is_null() {
@@ -12936,7 +12891,7 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
                                 0 as std::ffi::c_int,
                                 ::core::mem::size_of::<xmlNs>() as size_t,
                             );
-                            (*cloneNs).type_0 = XML_NAMESPACE_DECL;
+                            (*cloneNs).type_0 = XML_LOCAL_NAMESPACE as xmlNsType;
                             if !((*ns).href).is_null() {
                                 (*cloneNs).href = xmlStrdup((*ns).href);
                             }
@@ -12949,7 +12904,7 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
                                 if !nsMap.is_null() && !((*nsMap).first).is_null() {
                                     mi = (*nsMap).first;
                                     while !mi.is_null() {
-                                        if (*mi).depth >= -(1 as std::ffi::c_int)
+                                        if (*mi).depth >= XML_TREE_NSMAP_PARENT
                                             && (*mi).shadowDepth == -(1 as std::ffi::c_int)
                                             && ((*ns).prefix == (*(*mi).newNs).prefix
                                                 || xmlStrEqual((*ns).prefix, (*(*mi).newNs).prefix)
@@ -13114,7 +13069,7 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
                                         -(1 as std::ffi::c_int),
                                         (*cur).ns as xmlNsPtr,
                                         ns,
-                                        -(4 as std::ffi::c_int),
+                                        XML_TREE_NSMAP_CUSTOM,
                                     ))
                                     .is_null()
                                     {
@@ -13128,7 +13083,7 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
                                         (if !destParent.is_null() {
                                             curElem
                                         } else {
-                                            0 as xmlNodePtr
+                                            NULL as xmlNodePtr
                                         }),
                                         (*cur).ns as xmlNsPtr,
                                         &mut ns,
@@ -13167,7 +13122,7 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
                             );
                             if !idVal.is_null() {
                                 if (xmlAddID(
-                                    0 as xmlValidCtxtPtr,
+                                    NULL as xmlValidCtxtPtr,
                                     destDoc,
                                     idVal,
                                     cur as xmlAttrPtr,
@@ -13191,7 +13146,7 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
                         == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
                         && !((*cur).properties).is_null()
                     {
-                        prevClone = 0 as xmlNodePtr;
+                        prevClone = NULL as xmlNodePtr;
                         parentClone = clone;
                         cur = (*cur).properties as xmlNodePtr;
                         continue;
@@ -13221,9 +13176,9 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
                                     mi = (*nsMap).last;
                                     (*nsMap).last = (*mi).prev;
                                     if ((*nsMap).last).is_null() {
-                                        (*nsMap).first = 0 as xmlNsMapItemPtr;
+                                        (*nsMap).first = NULL as xmlNsMapItemPtr;
                                     } else {
-                                        (*(*nsMap).last).next = 0 as xmlNsMapItemPtr;
+                                        (*(*nsMap).last).next = NULL as xmlNsMapItemPtr;
                                     }
                                     (*mi).next = (*nsMap).pool;
                                     (*nsMap).pool = mi;
@@ -13237,7 +13192,6 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
                                 }
                             }
                             depth -= 1;
-                            depth;
                         }
                         if !((*cur).next).is_null() {
                             prevClone = clone;
@@ -13274,7 +13228,7 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
                             current_block = 12269059967247059257;
                             continue;
                         }
-                        prevClone = 0 as xmlNodePtr;
+                        prevClone = NULL as xmlNodePtr;
                         parentClone = clone;
                         cur = (*cur).children as xmlNodePtr;
                         break;
@@ -13296,7 +13250,7 @@ pub unsafe extern "C" fn xmlDOMWrapCloneNode(
                     (*(*nsMap).last).next = (*nsMap).pool;
                 }
                 (*nsMap).pool = (*nsMap).first;
-                (*nsMap).first = 0 as xmlNsMapItemPtr;
+                (*nsMap).first = NULL as xmlNsMapItemPtr;
             }
         } else {
             xmlDOMWrapNsMapFree(nsMap);
@@ -13322,7 +13276,7 @@ unsafe extern "C" fn xmlDOMWrapAdoptAttr(
     }
     (*attr).doc = destDoc as *mut _xmlDoc;
     if !((*attr).ns).is_null() {
-        let mut ns: xmlNsPtr = 0 as xmlNsPtr;
+        let mut ns: xmlNsPtr = NULL as xmlNsPtr;
         !ctxt.is_null();
         if !((*(*attr).ns).prefix).is_null()
             && *((*(*attr).ns).prefix).offset(0 as std::ffi::c_int as isize) as std::ffi::c_int
@@ -13400,7 +13354,7 @@ unsafe extern "C" fn xmlDOMWrapAdoptAttr(
                 }
             }
             (*attr).atype = 0 as xmlAttributeType;
-            (*attr).psvi = 0 as *mut std::ffi::c_void;
+            (*attr).psvi = NULL as *mut std::ffi::c_void;
             if ((*attr).children).is_null() {
                 return 0 as std::ffi::c_int;
             }
@@ -13432,9 +13386,9 @@ unsafe extern "C" fn xmlDOMWrapAdoptAttr(
                             }
                         }
                         5 => {
-                            (*cur).content = 0 as *mut xmlChar;
-                            (*cur).children = 0 as *mut _xmlNode;
-                            (*cur).last = 0 as *mut _xmlNode;
+                            (*cur).content = NULL as *mut xmlChar;
+                            (*cur).children = NULL as *mut _xmlNode;
+                            (*cur).last = NULL as *mut _xmlNode;
                             if !((*destDoc).intSubset).is_null()
                                 || !((*destDoc).extSubset).is_null()
                             {
@@ -13547,9 +13501,9 @@ pub unsafe extern "C" fn xmlDOMWrapAdoptNode(
                 }
             }
             5 => {
-                (*node).content = 0 as *mut xmlChar;
-                (*node).children = 0 as *mut _xmlNode;
-                (*node).last = 0 as *mut _xmlNode;
+                (*node).content = NULL as *mut xmlChar;
+                (*node).children = NULL as *mut _xmlNode;
+                (*node).last = NULL as *mut _xmlNode;
                 if !((*destDoc).intSubset).is_null() || !((*destDoc).extSubset).is_null() {
                     let mut ent: xmlEntityPtr = 0 as *mut xmlEntity;
                     ent = xmlGetDocEntity(destDoc as *const xmlDoc, (*node).name);

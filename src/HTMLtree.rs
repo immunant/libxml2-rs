@@ -2157,6 +2157,24 @@ pub mod globals_h {
         pub static mut xmlFree: xmlFreeFunc;
     }
 }
+#[c2rust::header_src = "/mnt/ssd1/ahomescu/development/immunant/c2rust-testsuite/tests/libxml2/repo/include/libxml/HTMLtree.h:25"]
+pub mod HTMLtree_h {
+    #[c2rust::src_loc = "32:9"]
+    pub const HTML_TEXT_NODE: std::ffi::c_int = unsafe { XML_TEXT_NODE as std::ffi::c_int };
+    #[c2rust::src_loc = "39:9"]
+    pub const HTML_ENTITY_REF_NODE: std::ffi::c_int =
+        unsafe { XML_ENTITY_REF_NODE as std::ffi::c_int };
+    #[c2rust::src_loc = "46:9"]
+    pub const HTML_COMMENT_NODE: std::ffi::c_int = unsafe { XML_COMMENT_NODE as std::ffi::c_int };
+    #[c2rust::src_loc = "53:9"]
+    pub const HTML_PRESERVE_NODE: std::ffi::c_int =
+        unsafe { XML_CDATA_SECTION_NODE as std::ffi::c_int };
+    #[c2rust::src_loc = "60:9"]
+    pub const HTML_PI_NODE: std::ffi::c_int = unsafe { XML_PI_NODE as std::ffi::c_int };
+    use super::tree_h::{
+        XML_CDATA_SECTION_NODE, XML_COMMENT_NODE, XML_ENTITY_REF_NODE, XML_PI_NODE, XML_TEXT_NODE,
+    };
+}
 #[c2rust::header_src = "/mnt/ssd1/ahomescu/development/immunant/c2rust-testsuite/tests/libxml2/repo/include/libxml/parserInternals.h:29"]
 pub mod parserInternals_h {
     use super::xmlstring_h::xmlChar;
@@ -2192,10 +2210,22 @@ pub mod buf_h {
         pub fn xmlBufBackToBuffer(buf: xmlBufPtr) -> xmlBufferPtr;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:20"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+#[c2rust::header_src = "/usr/lib/clang/20/include/limits.h:23"]
+pub mod limits_h {
+    #[c2rust::src_loc = "50:9"]
+    pub const INT_MAX: std::ffi::c_int = unsafe { 2147483647 as std::ffi::c_int };
+}
+#[c2rust::header_src = "internal:0"]
+pub mod internal {
+    #[c2rust::src_loc = "60:9"]
+    pub const __INT_MAX__: std::ffi::c_int = unsafe { 2147483647 as std::ffi::c_int };
+}
 pub use self::__stddef_size_t_h::size_t;
-use self::buf_h::{
-    xmlBufBackToBuffer, xmlBufCCat, xmlBufCat, xmlBufFromBuffer, xmlBufWriteQuotedString,
-};
 use self::dict_h::_xmlDict;
 pub use self::encoding_h::{
     _xmlCharEncodingHandler, xmlCharEncoding, xmlCharEncodingHandler, xmlCharEncodingHandlerPtr,
@@ -2213,7 +2243,6 @@ pub use self::encoding_h::{
 use self::entities_h::xmlEncodeEntitiesReentrant;
 use self::globals_h::{xmlFree, xmlMalloc};
 pub use self::iconv_h::iconv_t;
-use self::parserInternals_h::{xmlStringText, xmlStringTextNoenc};
 use self::parser_h::xmlInitParser;
 use self::stdio_h::snprintf;
 use self::string_h::memset;
@@ -2236,7 +2265,6 @@ pub use self::tree_h::{
     XML_PI_NODE, XML_TEXT_NODE, XML_XINCLUDE_END, XML_XINCLUDE_START,
 };
 pub use self::types_h::{__off64_t, __off_t};
-use self::uri_h::xmlURIEscapeStr;
 pub use self::xmlIO_h::{
     _xmlOutputBuffer, xmlOutputBufferClose, xmlOutputBufferCreateFile,
     xmlOutputBufferCreateFilename, xmlOutputBufferFlush, xmlOutputBufferWriteString,
@@ -2503,6 +2531,17 @@ pub use self::xmlstring_h::{
 };
 pub use self::FILE_h::FILE;
 pub use self::HTMLparser_h::{_htmlElemDesc, htmlDocPtr, htmlElemDesc, htmlNodePtr, htmlTagLookup};
+pub use self::HTMLtree_h::{
+    HTML_COMMENT_NODE, HTML_ENTITY_REF_NODE, HTML_PI_NODE, HTML_PRESERVE_NODE, HTML_TEXT_NODE,
+};
+pub use self::__stddef_null_h::NULL;
+use self::buf_h::{
+    xmlBufBackToBuffer, xmlBufCCat, xmlBufCat, xmlBufFromBuffer, xmlBufWriteQuotedString,
+};
+pub use self::internal::__INT_MAX__;
+pub use self::limits_h::INT_MAX;
+use self::parserInternals_h::{xmlStringText, xmlStringTextNoenc};
+use self::uri_h::xmlURIEscapeStr;
 extern "C" {
     #[c2rust::src_loc = "339:1"]
     pub fn xmlAllocOutputBufferInternal(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;
@@ -2625,7 +2664,7 @@ pub unsafe extern "C" fn htmlGetMetaEncoding(mut doc: htmlDocPtr) -> *const xmlC
                 let mut attr: xmlAttrPtr = (*cur).properties as xmlAttrPtr;
                 let mut http: std::ffi::c_int = 0;
                 let mut value: *const xmlChar = 0 as *const xmlChar;
-                content = 0 as *const xmlChar;
+                content = NULL as *const xmlChar;
                 http = 0 as std::ffi::c_int;
                 while !attr.is_null() {
                     if !((*attr).children).is_null()
@@ -2712,7 +2751,6 @@ pub unsafe extern "C" fn htmlGetMetaEncoding(mut doc: htmlDocPtr) -> *const xmlC
                     || *encoding as std::ffi::c_int == '\t' as i32
                 {
                     encoding = encoding.offset(1);
-                    encoding;
                 }
             }
             return encoding;
@@ -2727,9 +2765,9 @@ pub unsafe extern "C" fn htmlSetMetaEncoding(
 ) -> std::ffi::c_int {
     let mut current_block: u64;
     let mut cur: htmlNodePtr = 0 as *mut xmlNode;
-    let mut meta: htmlNodePtr = 0 as htmlNodePtr;
-    let mut head: htmlNodePtr = 0 as htmlNodePtr;
-    let mut content: *const xmlChar = 0 as *const xmlChar;
+    let mut meta: htmlNodePtr = NULL as htmlNodePtr;
+    let mut head: htmlNodePtr = NULL as htmlNodePtr;
+    let mut content: *const xmlChar = NULL as *const xmlChar;
     let mut newcontent: [std::ffi::c_char; 100] = [0; 100];
     newcontent[0 as std::ffi::c_int as usize] = 0 as std::ffi::c_char;
     if doc.is_null() {
@@ -2749,8 +2787,8 @@ pub unsafe extern "C" fn htmlSetMetaEncoding(
             b"text/html; charset=%s\0" as *const u8 as *const std::ffi::c_char,
             encoding as *mut std::ffi::c_char,
         );
-        newcontent[(::core::mem::size_of::<[std::ffi::c_char; 100]>() as std::ffi::c_ulong)
-            .wrapping_sub(1 as std::ffi::c_ulong) as usize] = 0 as std::ffi::c_char;
+        newcontent[(::core::mem::size_of::<[std::ffi::c_char; 100]>() as usize)
+            .wrapping_sub(1 as usize) as usize] = 0 as std::ffi::c_char;
     }
     cur = (*doc).children as htmlNodePtr;
     loop {
@@ -2863,7 +2901,7 @@ pub unsafe extern "C" fn htmlSetMetaEncoding(
                         let mut attr: xmlAttrPtr = (*cur).properties as xmlAttrPtr;
                         let mut http: std::ffi::c_int = 0;
                         let mut value: *const xmlChar = 0 as *const xmlChar;
-                        content = 0 as *const xmlChar;
+                        content = NULL as *const xmlChar;
                         http = 0 as std::ffi::c_int;
                         while !attr.is_null() {
                             if !((*attr).children).is_null()
@@ -2914,9 +2952,9 @@ pub unsafe extern "C" fn htmlSetMetaEncoding(
         if !encoding.is_null() && !head.is_null() {
             meta = xmlNewDocNode(
                 doc as xmlDocPtr,
-                0 as xmlNsPtr,
+                NULL as xmlNsPtr,
                 b"meta\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             ) as htmlNodePtr;
             if ((*head).children).is_null() {
                 xmlAddChild(head as xmlNodePtr, meta as xmlNodePtr);
@@ -2961,7 +2999,7 @@ static mut htmlBooleanAttrs: [*const std::ffi::c_char; 14] = [
     b"nowrap\0" as *const u8 as *const std::ffi::c_char,
     b"readonly\0" as *const u8 as *const std::ffi::c_char,
     b"selected\0" as *const u8 as *const std::ffi::c_char,
-    0 as *const std::ffi::c_char,
+    NULL as *const std::ffi::c_char,
 ];
 #[no_mangle]
 #[c2rust::src_loc = "322:1"]
@@ -2974,7 +3012,6 @@ pub unsafe extern "C" fn htmlIsBooleanAttr(mut name: *const xmlChar) -> std::ffi
             return 1 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     return 0 as std::ffi::c_int;
 }
@@ -2983,8 +3020,8 @@ unsafe extern "C" fn htmlSaveErrMemory(mut extra: *const std::ffi::c_char) {
     __xmlSimpleError(
         XML_FROM_OUTPUT as std::ffi::c_int,
         XML_ERR_NO_MEMORY as std::ffi::c_int,
-        0 as xmlNodePtr,
-        0 as *const std::ffi::c_char,
+        NULL as xmlNodePtr,
+        NULL as *const std::ffi::c_char,
         extra,
     );
 }
@@ -2994,7 +3031,7 @@ unsafe extern "C" fn htmlSaveErr(
     mut node: xmlNodePtr,
     mut extra: *const std::ffi::c_char,
 ) {
-    let mut msg: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
+    let mut msg: *const std::ffi::c_char = NULL as *const std::ffi::c_char;
     match code {
         1400 => {
             msg = b"string is not in UTF-8\n\0" as *const u8 as *const std::ffi::c_char;
@@ -3042,16 +3079,18 @@ unsafe extern "C" fn htmlBufNodeDumpFormat(
     memset(
         outbuf as *mut std::ffi::c_void,
         0 as std::ffi::c_int,
-        ::core::mem::size_of::<xmlOutputBuffer>() as size_t,
+        ::core::mem::size_of::<xmlOutputBuffer>(),
     );
     (*outbuf).buffer = buf;
-    (*outbuf).encoder = 0 as xmlCharEncodingHandlerPtr;
-    (*outbuf).writecallback = None;
-    (*outbuf).closecallback = None;
-    (*outbuf).context = 0 as *mut std::ffi::c_void;
+    (*outbuf).encoder = NULL as xmlCharEncodingHandlerPtr;
+    (*outbuf).writecallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlOutputWriteCallback>(NULL as libc::intptr_t);
+    (*outbuf).closecallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlOutputCloseCallback>(NULL as libc::intptr_t);
+    (*outbuf).context = NULL as *mut std::ffi::c_void;
     (*outbuf).written = 0 as std::ffi::c_int;
     use_0 = xmlBufUse(buf);
-    htmlNodeDumpFormatOutput(outbuf, doc, cur, 0 as *const std::ffi::c_char, format);
+    htmlNodeDumpFormatOutput(outbuf, doc, cur, NULL as *const std::ffi::c_char, format);
     xmlFree.expect("non-null function pointer")(outbuf as *mut std::ffi::c_void);
     ret = (xmlBufUse(buf)).wrapping_sub(use_0) as std::ffi::c_int;
     return ret as size_t;
@@ -3075,7 +3114,7 @@ pub unsafe extern "C" fn htmlNodeDump(
     }
     ret = htmlBufNodeDumpFormat(buffer, doc, cur, 1 as std::ffi::c_int);
     xmlBufBackToBuffer(buffer);
-    if ret > 2147483647 as size_t {
+    if ret > INT_MAX as size_t {
         return -(1 as std::ffi::c_int);
     }
     return ret as std::ffi::c_int;
@@ -3090,7 +3129,7 @@ pub unsafe extern "C" fn htmlNodeDumpFileFormat(
     mut format: std::ffi::c_int,
 ) -> std::ffi::c_int {
     let mut buf: xmlOutputBufferPtr = 0 as *mut xmlOutputBuffer;
-    let mut handler: xmlCharEncodingHandlerPtr = 0 as xmlCharEncodingHandlerPtr;
+    let mut handler: xmlCharEncodingHandlerPtr = NULL as xmlCharEncodingHandlerPtr;
     let mut ret: std::ffi::c_int = 0;
     xmlInitParser();
     if !encoding.is_null() {
@@ -3101,7 +3140,7 @@ pub unsafe extern "C" fn htmlNodeDumpFileFormat(
             if handler.is_null() {
                 htmlSaveErr(
                     XML_SAVE_UNKNOWN_ENCODING as std::ffi::c_int,
-                    0 as xmlNodePtr,
+                    NULL as xmlNodePtr,
                     encoding,
                 );
             }
@@ -3134,7 +3173,7 @@ pub unsafe extern "C" fn htmlNodeDumpFile(
         out,
         doc,
         cur,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         1 as std::ffi::c_int,
     );
 }
@@ -3147,14 +3186,14 @@ pub unsafe extern "C" fn htmlDocDumpMemoryFormat(
     mut format: std::ffi::c_int,
 ) {
     let mut buf: xmlOutputBufferPtr = 0 as *mut xmlOutputBuffer;
-    let mut handler: xmlCharEncodingHandlerPtr = 0 as xmlCharEncodingHandlerPtr;
+    let mut handler: xmlCharEncodingHandlerPtr = NULL as xmlCharEncodingHandlerPtr;
     let mut encoding: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
     xmlInitParser();
     if mem.is_null() || size.is_null() {
         return;
     }
     if cur.is_null() {
-        *mem = 0 as *mut xmlChar;
+        *mem = NULL as *mut xmlChar;
         *size = 0 as std::ffi::c_int;
         return;
     }
@@ -3167,7 +3206,7 @@ pub unsafe extern "C" fn htmlDocDumpMemoryFormat(
             if handler.is_null() {
                 htmlSaveErr(
                     XML_SAVE_UNKNOWN_ENCODING as std::ffi::c_int,
-                    0 as xmlNodePtr,
+                    NULL as xmlNodePtr,
                     encoding,
                 );
             }
@@ -3183,11 +3222,11 @@ pub unsafe extern "C" fn htmlDocDumpMemoryFormat(
     }
     buf = xmlAllocOutputBufferInternal(handler);
     if buf.is_null() {
-        *mem = 0 as *mut xmlChar;
+        *mem = NULL as *mut xmlChar;
         *size = 0 as std::ffi::c_int;
         return;
     }
-    htmlDocContentDumpFormatOutput(buf, cur, 0 as *const std::ffi::c_char, format);
+    htmlDocContentDumpFormatOutput(buf, cur, NULL as *const std::ffi::c_char, format);
     xmlOutputBufferFlush(buf);
     if !((*buf).conv).is_null() {
         *size = xmlBufUse((*buf).conv) as std::ffi::c_int;
@@ -3218,7 +3257,7 @@ unsafe extern "C" fn htmlDtdDumpOutput(
         htmlSaveErr(
             XML_SAVE_NO_DOCTYPE as std::ffi::c_int,
             doc as xmlNodePtr,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
         );
         return;
     }
@@ -3298,12 +3337,11 @@ unsafe extern "C" fn htmlAttrDumpOutput(
                     || *tmp as std::ffi::c_int == 0xd as std::ffi::c_int
                 {
                     tmp = tmp.offset(1);
-                    tmp;
                 }
                 loop {
                     let mut escaped: *mut xmlChar = 0 as *mut xmlChar;
                     let mut endChar: xmlChar = 0;
-                    let mut end: *mut xmlChar = 0 as *mut xmlChar;
+                    let mut end: *mut xmlChar = NULL as *mut xmlChar;
                     let mut start: *mut xmlChar = xmlStrstr(
                         tmp,
                         b"<!--\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
@@ -3415,7 +3453,7 @@ pub unsafe extern "C" fn htmlNodeDumpFormatOutput(
         htmlAttrDumpOutput(buf, doc, cur as xmlAttrPtr, encoding);
         return;
     }
-    if (*cur).type_0 as std::ffi::c_uint == XML_TEXT_NODE as std::ffi::c_int as std::ffi::c_uint {
+    if (*cur).type_0 as std::ffi::c_uint == HTML_TEXT_NODE as std::ffi::c_uint {
         if !((*cur).content).is_null() {
             if ((*cur).name == xmlStringText.as_ptr() || (*cur).name != xmlStringTextNoenc.as_ptr())
                 && (((*cur).parent).is_null()
@@ -3440,8 +3478,7 @@ pub unsafe extern "C" fn htmlNodeDumpFormatOutput(
         }
         return;
     }
-    if (*cur).type_0 as std::ffi::c_uint == XML_COMMENT_NODE as std::ffi::c_int as std::ffi::c_uint
-    {
+    if (*cur).type_0 as std::ffi::c_uint == HTML_COMMENT_NODE as std::ffi::c_uint {
         if !((*cur).content).is_null() {
             xmlOutputBufferWriteString(buf, b"<!--\0" as *const u8 as *const std::ffi::c_char);
             xmlOutputBufferWriteString(buf, (*cur).content as *const std::ffi::c_char);
@@ -3449,7 +3486,7 @@ pub unsafe extern "C" fn htmlNodeDumpFormatOutput(
         }
         return;
     }
-    if (*cur).type_0 as std::ffi::c_uint == XML_PI_NODE as std::ffi::c_int as std::ffi::c_uint {
+    if (*cur).type_0 as std::ffi::c_uint == HTML_PI_NODE as std::ffi::c_uint {
         if ((*cur).name).is_null() {
             return;
         }
@@ -3462,17 +3499,13 @@ pub unsafe extern "C" fn htmlNodeDumpFormatOutput(
         xmlOutputBufferWriteString(buf, b">\0" as *const u8 as *const std::ffi::c_char);
         return;
     }
-    if (*cur).type_0 as std::ffi::c_uint
-        == XML_ENTITY_REF_NODE as std::ffi::c_int as std::ffi::c_uint
-    {
+    if (*cur).type_0 as std::ffi::c_uint == HTML_ENTITY_REF_NODE as std::ffi::c_uint {
         xmlOutputBufferWriteString(buf, b"&\0" as *const u8 as *const std::ffi::c_char);
         xmlOutputBufferWriteString(buf, (*cur).name as *const std::ffi::c_char);
         xmlOutputBufferWriteString(buf, b";\0" as *const u8 as *const std::ffi::c_char);
         return;
     }
-    if (*cur).type_0 as std::ffi::c_uint
-        == XML_CDATA_SECTION_NODE as std::ffi::c_int as std::ffi::c_uint
-    {
+    if (*cur).type_0 as std::ffi::c_uint == HTML_PRESERVE_NODE as std::ffi::c_uint {
         if !((*cur).content).is_null() {
             xmlOutputBufferWriteString(buf, (*cur).content as *const std::ffi::c_char);
         }
@@ -3481,7 +3514,7 @@ pub unsafe extern "C" fn htmlNodeDumpFormatOutput(
     if ((*cur).ns).is_null() {
         info = htmlTagLookup((*cur).name);
     } else {
-        info = 0 as *const htmlElemDesc;
+        info = NULL as *const htmlElemDesc;
     }
     xmlOutputBufferWriteString(buf, b"<\0" as *const u8 as *const std::ffi::c_char);
     if !((*cur).ns).is_null() && !((*(*cur).ns).prefix).is_null() {
@@ -3498,10 +3531,9 @@ pub unsafe extern "C" fn htmlNodeDumpFormatOutput(
     if !info.is_null() && (*info).empty as std::ffi::c_int != 0 {
         xmlOutputBufferWriteString(buf, b">\0" as *const u8 as *const std::ffi::c_char);
         if format != 0 && (*info).isinline == 0 && !((*cur).next).is_null() {
-            if (*(*cur).next).type_0 as std::ffi::c_uint
-                != XML_TEXT_NODE as std::ffi::c_int as std::ffi::c_uint
+            if (*(*cur).next).type_0 as std::ffi::c_uint != HTML_TEXT_NODE as std::ffi::c_uint
                 && (*(*cur).next).type_0 as std::ffi::c_uint
-                    != XML_ENTITY_REF_NODE as std::ffi::c_int as std::ffi::c_uint
+                    != HTML_ENTITY_REF_NODE as std::ffi::c_uint
                 && !((*cur).parent).is_null()
                 && !((*(*cur).parent).name).is_null()
                 && *((*(*cur).parent).name).offset(0 as std::ffi::c_int as isize) as std::ffi::c_int
@@ -3539,10 +3571,9 @@ pub unsafe extern "C" fn htmlNodeDumpFormatOutput(
             xmlOutputBufferWriteString(buf, b">\0" as *const u8 as *const std::ffi::c_char);
         }
         if format != 0 && !((*cur).next).is_null() && !info.is_null() && (*info).isinline == 0 {
-            if (*(*cur).next).type_0 as std::ffi::c_uint
-                != XML_TEXT_NODE as std::ffi::c_int as std::ffi::c_uint
+            if (*(*cur).next).type_0 as std::ffi::c_uint != HTML_TEXT_NODE as std::ffi::c_uint
                 && (*(*cur).next).type_0 as std::ffi::c_uint
-                    != XML_ENTITY_REF_NODE as std::ffi::c_int as std::ffi::c_uint
+                    != HTML_ENTITY_REF_NODE as std::ffi::c_uint
                 && !((*cur).parent).is_null()
                 && !((*(*cur).parent).name).is_null()
                 && *((*(*cur).parent).name).offset(0 as std::ffi::c_int as isize) as std::ffi::c_int
@@ -3563,10 +3594,9 @@ pub unsafe extern "C" fn htmlNodeDumpFormatOutput(
         if format != 0
             && !info.is_null()
             && (*info).isinline == 0
+            && (*(*cur).children).type_0 as std::ffi::c_uint != HTML_TEXT_NODE as std::ffi::c_uint
             && (*(*cur).children).type_0 as std::ffi::c_uint
-                != XML_TEXT_NODE as std::ffi::c_int as std::ffi::c_uint
-            && (*(*cur).children).type_0 as std::ffi::c_uint
-                != XML_ENTITY_REF_NODE as std::ffi::c_int as std::ffi::c_uint
+                != HTML_ENTITY_REF_NODE as std::ffi::c_uint
             && (*cur).children != (*cur).last
             && !((*cur).name).is_null()
             && *((*cur).name).offset(0 as std::ffi::c_int as isize) as std::ffi::c_int != 'p' as i32
@@ -3577,10 +3607,8 @@ pub unsafe extern "C" fn htmlNodeDumpFormatOutput(
         if format != 0
             && !info.is_null()
             && (*info).isinline == 0
-            && (*(*cur).last).type_0 as std::ffi::c_uint
-                != XML_TEXT_NODE as std::ffi::c_int as std::ffi::c_uint
-            && (*(*cur).last).type_0 as std::ffi::c_uint
-                != XML_ENTITY_REF_NODE as std::ffi::c_int as std::ffi::c_uint
+            && (*(*cur).last).type_0 as std::ffi::c_uint != HTML_TEXT_NODE as std::ffi::c_uint
+            && (*(*cur).last).type_0 as std::ffi::c_uint != HTML_ENTITY_REF_NODE as std::ffi::c_uint
             && (*cur).children != (*cur).last
             && !((*cur).name).is_null()
             && *((*cur).name).offset(0 as std::ffi::c_int as isize) as std::ffi::c_int != 'p' as i32
@@ -3596,10 +3624,8 @@ pub unsafe extern "C" fn htmlNodeDumpFormatOutput(
     xmlOutputBufferWriteString(buf, (*cur).name as *const std::ffi::c_char);
     xmlOutputBufferWriteString(buf, b">\0" as *const u8 as *const std::ffi::c_char);
     if format != 0 && !info.is_null() && (*info).isinline == 0 && !((*cur).next).is_null() {
-        if (*(*cur).next).type_0 as std::ffi::c_uint
-            != XML_TEXT_NODE as std::ffi::c_int as std::ffi::c_uint
-            && (*(*cur).next).type_0 as std::ffi::c_uint
-                != XML_ENTITY_REF_NODE as std::ffi::c_int as std::ffi::c_uint
+        if (*(*cur).next).type_0 as std::ffi::c_uint != HTML_TEXT_NODE as std::ffi::c_uint
+            && (*(*cur).next).type_0 as std::ffi::c_uint != HTML_ENTITY_REF_NODE as std::ffi::c_uint
             && !((*cur).parent).is_null()
             && !((*(*cur).parent).name).is_null()
             && *((*(*cur).parent).name).offset(0 as std::ffi::c_int as isize) as std::ffi::c_int
@@ -3635,7 +3661,7 @@ pub unsafe extern "C" fn htmlDocContentDumpFormatOutput(
     type_0 = (*cur).type_0 as std::ffi::c_int;
     (*cur).type_0 = XML_HTML_DOCUMENT_NODE;
     if !((*cur).intSubset).is_null() {
-        htmlDtdDumpOutput(buf, cur, 0 as *const std::ffi::c_char);
+        htmlDtdDumpOutput(buf, cur, NULL as *const std::ffi::c_char);
     }
     if !((*cur).children).is_null() {
         htmlNodeListDumpOutput(buf, cur, (*cur).children as xmlNodePtr, encoding, format);
@@ -3656,7 +3682,7 @@ pub unsafe extern "C" fn htmlDocContentDumpOutput(
 #[c2rust::src_loc = "1074:1"]
 pub unsafe extern "C" fn htmlDocDump(mut f: *mut FILE, mut cur: xmlDocPtr) -> std::ffi::c_int {
     let mut buf: xmlOutputBufferPtr = 0 as *mut xmlOutputBuffer;
-    let mut handler: xmlCharEncodingHandlerPtr = 0 as xmlCharEncodingHandlerPtr;
+    let mut handler: xmlCharEncodingHandlerPtr = NULL as xmlCharEncodingHandlerPtr;
     let mut encoding: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
     let mut ret: std::ffi::c_int = 0;
     xmlInitParser();
@@ -3672,7 +3698,7 @@ pub unsafe extern "C" fn htmlDocDump(mut f: *mut FILE, mut cur: xmlDocPtr) -> st
             if handler.is_null() {
                 htmlSaveErr(
                     XML_SAVE_UNKNOWN_ENCODING as std::ffi::c_int,
-                    0 as xmlNodePtr,
+                    NULL as xmlNodePtr,
                     encoding,
                 );
             }
@@ -3690,7 +3716,7 @@ pub unsafe extern "C" fn htmlDocDump(mut f: *mut FILE, mut cur: xmlDocPtr) -> st
     if buf.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    htmlDocContentDumpOutput(buf, cur, 0 as *const std::ffi::c_char);
+    htmlDocContentDumpOutput(buf, cur, NULL as *const std::ffi::c_char);
     ret = xmlOutputBufferClose(buf);
     return ret;
 }
@@ -3701,7 +3727,7 @@ pub unsafe extern "C" fn htmlSaveFile(
     mut cur: xmlDocPtr,
 ) -> std::ffi::c_int {
     let mut buf: xmlOutputBufferPtr = 0 as *mut xmlOutputBuffer;
-    let mut handler: xmlCharEncodingHandlerPtr = 0 as xmlCharEncodingHandlerPtr;
+    let mut handler: xmlCharEncodingHandlerPtr = NULL as xmlCharEncodingHandlerPtr;
     let mut encoding: *const std::ffi::c_char = 0 as *const std::ffi::c_char;
     let mut ret: std::ffi::c_int = 0;
     if cur.is_null() || filename.is_null() {
@@ -3717,7 +3743,7 @@ pub unsafe extern "C" fn htmlSaveFile(
             if handler.is_null() {
                 htmlSaveErr(
                     XML_SAVE_UNKNOWN_ENCODING as std::ffi::c_int,
-                    0 as xmlNodePtr,
+                    NULL as xmlNodePtr,
                     encoding,
                 );
             }
@@ -3735,7 +3761,7 @@ pub unsafe extern "C" fn htmlSaveFile(
     if buf.is_null() {
         return 0 as std::ffi::c_int;
     }
-    htmlDocContentDumpOutput(buf, cur, 0 as *const std::ffi::c_char);
+    htmlDocContentDumpOutput(buf, cur, NULL as *const std::ffi::c_char);
     ret = xmlOutputBufferClose(buf);
     return ret;
 }
@@ -3748,7 +3774,7 @@ pub unsafe extern "C" fn htmlSaveFileFormat(
     mut format: std::ffi::c_int,
 ) -> std::ffi::c_int {
     let mut buf: xmlOutputBufferPtr = 0 as *mut xmlOutputBuffer;
-    let mut handler: xmlCharEncodingHandlerPtr = 0 as xmlCharEncodingHandlerPtr;
+    let mut handler: xmlCharEncodingHandlerPtr = NULL as xmlCharEncodingHandlerPtr;
     let mut ret: std::ffi::c_int = 0;
     if cur.is_null() || filename.is_null() {
         return -(1 as std::ffi::c_int);
@@ -3762,7 +3788,7 @@ pub unsafe extern "C" fn htmlSaveFileFormat(
             if handler.is_null() {
                 htmlSaveErr(
                     XML_SAVE_UNKNOWN_ENCODING as std::ffi::c_int,
-                    0 as xmlNodePtr,
+                    NULL as xmlNodePtr,
                     encoding,
                 );
             }

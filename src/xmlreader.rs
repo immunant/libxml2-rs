@@ -1047,11 +1047,11 @@ pub mod parser_h {
     #[c2rust::src_loc = "1090:5"]
     pub const XML_PARSE_RECOVER: C2RustUnnamed = 1;
     #[c2rust::src_loc = "139:9"]
-    pub const XML_DETECT_IDS: std::ffi::c_int = 2 as std::ffi::c_int;
+    pub const XML_DETECT_IDS: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
     #[c2rust::src_loc = "148:9"]
-    pub const XML_COMPLETE_ATTRS: std::ffi::c_int = 4 as std::ffi::c_int;
+    pub const XML_COMPLETE_ATTRS: std::ffi::c_int = unsafe { 4 as std::ffi::c_int };
     #[c2rust::src_loc = "671:9"]
-    pub const XML_SAX2_MAGIC: std::ffi::c_uint = 0xdeedbeaf as std::ffi::c_uint;
+    pub const XML_SAX2_MAGIC: std::ffi::c_uint = unsafe { 0xdeedbeaf as std::ffi::c_uint };
     use super::dict_h::xmlDictPtr;
     use super::hash_h::xmlHashTablePtr;
     use super::tree_h::{
@@ -1663,6 +1663,21 @@ pub mod xinclude_h {
     pub type xmlXIncludeCtxtPtr = *mut xmlXIncludeCtxt;
     #[c2rust::src_loc = "86:1"]
     pub type xmlXIncludeCtxt = _xmlXIncludeCtxt;
+    #[c2rust::src_loc = "30:9"]
+    pub const XINCLUDE_NS: [std::ffi::c_char; 32] = unsafe {
+        *::core::mem::transmute::<&[u8; 32], &[std::ffi::c_char; 32]>(
+            b"http://www.w3.org/2003/XInclude\0",
+        )
+    };
+    #[c2rust::src_loc = "36:9"]
+    pub const XINCLUDE_OLD_NS: [std::ffi::c_char; 32] = unsafe {
+        *::core::mem::transmute::<&[u8; 32], &[std::ffi::c_char; 32]>(
+            b"http://www.w3.org/2001/XInclude\0",
+        )
+    };
+    #[c2rust::src_loc = "42:9"]
+    pub const XINCLUDE_NODE: [std::ffi::c_char; 8] =
+        unsafe { *::core::mem::transmute::<&[u8; 8], &[std::ffi::c_char; 8]>(b"include\0") };
     use super::tree_h::{xmlDoc, xmlDocPtr, xmlNode, xmlNodePtr};
     extern "C" {
         #[c2rust::src_loc = "86:16"]
@@ -1774,12 +1789,13 @@ pub mod buf_h {
         pub fn xmlBufResetInput(buf: xmlBufPtr, input: xmlParserInputPtr) -> std::ffi::c_int;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:28"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 pub use self::__stdarg_va_list_h::va_list;
 pub use self::__stddef_size_t_h::size_t;
-use self::buf_h::{
-    xmlBufCreateSize, xmlBufEmpty, xmlBufFree, xmlBufGetAllocationScheme, xmlBufResetInput,
-    xmlBufSetAllocationScheme,
-};
 pub use self::dict_h::{
     _xmlDict, xmlDict, xmlDictCreate, xmlDictFree, xmlDictLookup, xmlDictOwns, xmlDictPtr,
     xmlDictQLookup,
@@ -1811,7 +1827,6 @@ pub use self::hash_h::{
 pub use self::iconv_h::iconv_t;
 pub use self::internal::{__builtin_va_list, __va_list_tag};
 use self::libxml_h::__xmlRegisterCallbacks;
-use self::parserInternals_h::{inputPush, xmlNewInputStream, xmlSwitchToEncoding};
 pub use self::parser_h::{
     _xmlParserCtxt, _xmlParserInput, _xmlParserNodeInfo, _xmlParserNodeInfoSeq, _xmlSAXHandler,
     _xmlSAXLocator, attributeDeclSAXFunc, cdataBlockSAXFunc, charactersSAXFunc, commentSAXFunc,
@@ -1877,7 +1892,6 @@ pub use self::tree_h::{
     XML_ENTITY_REF_NODE, XML_HTML_DOCUMENT_NODE, XML_NAMESPACE_DECL, XML_NOTATION_NODE,
     XML_PI_NODE, XML_TEXT_NODE, XML_XINCLUDE_END, XML_XINCLUDE_START,
 };
-use self::uri_h::xmlCanonicPath;
 pub use self::valid_h::{
     _xmlValidCtxt, _xmlValidState, xmlFreeRefTable, xmlIDTable, xmlIDTablePtr, xmlIsID,
     xmlRefTable, xmlRefTablePtr, xmlValidCtxt, xmlValidCtxtPtr, xmlValidState,
@@ -1886,7 +1900,8 @@ pub use self::valid_h::{
 };
 pub use self::xinclude_h::{
     _xmlXIncludeCtxt, xmlXIncludeCtxt, xmlXIncludeCtxtPtr, xmlXIncludeFreeContext,
-    xmlXIncludeNewContext, xmlXIncludeProcessNode, xmlXIncludeSetFlags,
+    xmlXIncludeNewContext, xmlXIncludeProcessNode, xmlXIncludeSetFlags, XINCLUDE_NODE, XINCLUDE_NS,
+    XINCLUDE_OLD_NS,
 };
 pub use self::xmlIO_h::{
     _xmlParserInputBuffer, xmlAllocParserInputBuffer, xmlFreeParserInputBuffer,
@@ -1932,6 +1947,13 @@ pub use self::xmlschemas_h::{
 };
 pub use self::xmlstring_h::{xmlChar, xmlStrEqual, xmlStrcat, xmlStrdup, xmlStrlen};
 use self::SAX2_h::xmlSAXVersion;
+pub use self::__stddef_null_h::NULL;
+use self::buf_h::{
+    xmlBufCreateSize, xmlBufEmpty, xmlBufFree, xmlBufGetAllocationScheme, xmlBufResetInput,
+    xmlBufSetAllocationScheme,
+};
+use self::parserInternals_h::{inputPush, xmlNewInputStream, xmlSwitchToEncoding};
+use self::uri_h::xmlCanonicPath;
 #[derive(Copy, Clone)]
 #[repr(C)]
 #[c2rust::src_loc = "122:8"]
@@ -2015,18 +2037,22 @@ pub const XML_TEXTREADER_VALIDATE_DTD: xmlTextReaderValidate = 1;
 #[c2rust::src_loc = "116:5"]
 pub const XML_TEXTREADER_NOT_VALIDATE: xmlTextReaderValidate = 0;
 #[c2rust::src_loc = "49:9"]
-pub const MAX_ERR_MSG_SIZE: std::ffi::c_int = 64000 as std::ffi::c_int;
+pub const MAX_ERR_MSG_SIZE: std::ffi::c_int = unsafe { 64000 as std::ffi::c_int };
+#[c2rust::src_loc = "93:9"]
+pub const CHUNK_SIZE: std::ffi::c_int = unsafe { 512 as std::ffi::c_int };
 #[c2rust::src_loc = "101:9"]
-pub const XML_TEXTREADER_INPUT: std::ffi::c_int = 1 as std::ffi::c_int;
+pub const XML_TEXTREADER_INPUT: std::ffi::c_int = unsafe { 1 as std::ffi::c_int };
 #[c2rust::src_loc = "102:9"]
-pub const XML_TEXTREADER_CTXT: std::ffi::c_int = 2 as std::ffi::c_int;
+pub const XML_TEXTREADER_CTXT: std::ffi::c_int = unsafe { 2 as std::ffi::c_int };
+#[c2rust::src_loc = "189:9"]
+pub const NODE_IS_EMPTY: std::ffi::c_int = unsafe { 0x1 as std::ffi::c_int };
 #[c2rust::src_loc = "190:9"]
-pub const NODE_IS_PRESERVED: std::ffi::c_int = 0x2 as std::ffi::c_int;
+pub const NODE_IS_PRESERVED: std::ffi::c_int = unsafe { 0x2 as std::ffi::c_int };
 #[c2rust::src_loc = "191:9"]
-pub const NODE_IS_SPRESERVED: std::ffi::c_int = 0x4 as std::ffi::c_int;
+pub const NODE_IS_SPRESERVED: std::ffi::c_int = unsafe { 0x4 as std::ffi::c_int };
 #[c2rust::src_loc = "230:1"]
 unsafe extern "C" fn xmlFreeID(mut id: xmlIDPtr) {
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if id.is_null() {
         return;
     }
@@ -2081,8 +2107,8 @@ unsafe extern "C" fn xmlTextReaderRemoveID(
         return -(1 as std::ffi::c_int);
     }
     (*id).name = (*attr).name;
-    (*attr).name = 0 as *const xmlChar;
-    (*id).attr = 0 as xmlAttrPtr;
+    (*attr).name = NULL as *const xmlChar;
+    (*id).attr = NULL as xmlAttrPtr;
     return 0 as std::ffi::c_int;
 }
 #[c2rust::src_loc = "288:1"]
@@ -2091,7 +2117,7 @@ unsafe extern "C" fn xmlTextReaderFreeProp(mut reader: xmlTextReaderPtr, mut cur
     if !reader.is_null() && !((*reader).ctxt).is_null() {
         dict = (*(*reader).ctxt).dict;
     } else {
-        dict = 0 as xmlDictPtr;
+        dict = NULL as xmlDictPtr;
     }
     if cur.is_null() {
         return;
@@ -2130,7 +2156,6 @@ unsafe extern "C" fn xmlTextReaderFreeProp(mut reader: xmlTextReaderPtr, mut cur
         (*cur).next = (*(*reader).ctxt).freeAttrs as *mut _xmlAttr;
         (*(*reader).ctxt).freeAttrs = cur;
         (*(*reader).ctxt).freeAttrsNr += 1;
-        (*(*reader).ctxt).freeAttrsNr;
     } else {
         xmlFree.expect("non-null function pointer")(cur as *mut std::ffi::c_void);
     };
@@ -2151,7 +2176,7 @@ unsafe extern "C" fn xmlTextReaderFreeNodeList(mut reader: xmlTextReaderPtr, mut
     if !reader.is_null() && !((*reader).ctxt).is_null() {
         dict = (*(*reader).ctxt).dict;
     } else {
-        dict = 0 as xmlDictPtr;
+        dict = NULL as xmlDictPtr;
     }
     if cur.is_null() {
         return;
@@ -2180,7 +2205,7 @@ unsafe extern "C" fn xmlTextReaderFreeNodeList(mut reader: xmlTextReaderPtr, mut
                 if (*(*cur).children).parent == cur {
                     xmlTextReaderFreeNodeList(reader, (*cur).children as xmlNodePtr);
                 }
-                (*cur).children = 0 as *mut _xmlNode;
+                (*cur).children = NULL as *mut _xmlNode;
             }
             if __xmlRegisterCallbacks != 0 && (*__xmlDeregisterNodeDefaultValue()).is_some() {
                 (*__xmlDeregisterNodeDefaultValue()).expect("non-null function pointer")(cur);
@@ -2249,7 +2274,6 @@ unsafe extern "C" fn xmlTextReaderFreeNodeList(mut reader: xmlTextReaderPtr, mut
                 (*cur).next = (*(*reader).ctxt).freeElems as *mut _xmlNode;
                 (*(*reader).ctxt).freeElems = cur;
                 (*(*reader).ctxt).freeElemsNr += 1;
-                (*(*reader).ctxt).freeElemsNr;
             } else {
                 xmlFree.expect("non-null function pointer")(cur as *mut std::ffi::c_void);
             }
@@ -2263,7 +2287,7 @@ unsafe extern "C" fn xmlTextReaderFreeNode(mut reader: xmlTextReaderPtr, mut cur
     if !reader.is_null() && !((*reader).ctxt).is_null() {
         dict = (*(*reader).ctxt).dict;
     } else {
-        dict = 0 as xmlDictPtr;
+        dict = NULL as xmlDictPtr;
     }
     if (*cur).type_0 as std::ffi::c_uint == XML_DTD_NODE as std::ffi::c_int as std::ffi::c_uint {
         xmlFreeDtd(cur as xmlDtdPtr);
@@ -2288,7 +2312,7 @@ unsafe extern "C" fn xmlTextReaderFreeNode(mut reader: xmlTextReaderPtr, mut cur
         if (*(*cur).children).parent == cur {
             xmlTextReaderFreeNodeList(reader, (*cur).children as xmlNodePtr);
         }
-        (*cur).children = 0 as *mut _xmlNode;
+        (*cur).children = NULL as *mut _xmlNode;
     }
     if __xmlRegisterCallbacks != 0 && (*__xmlDeregisterNodeDefaultValue()).is_some() {
         (*__xmlDeregisterNodeDefaultValue()).expect("non-null function pointer")(cur);
@@ -2355,7 +2379,6 @@ unsafe extern "C" fn xmlTextReaderFreeNode(mut reader: xmlTextReaderPtr, mut cur
         (*cur).next = (*(*reader).ctxt).freeElems as *mut _xmlNode;
         (*(*reader).ctxt).freeElems = cur;
         (*(*reader).ctxt).freeElemsNr += 1;
-        (*(*reader).ctxt).freeElemsNr;
     } else {
         xmlFree.expect("non-null function pointer")(cur as *mut std::ffi::c_void);
     };
@@ -2390,24 +2413,24 @@ unsafe extern "C" fn xmlTextReaderFreeDoc(mut reader: xmlTextReaderPtr, mut cur:
     if !((*cur).ids).is_null() {
         xmlTextReaderFreeIDTable((*cur).ids as xmlIDTablePtr);
     }
-    (*cur).ids = 0 as *mut std::ffi::c_void;
+    (*cur).ids = NULL as *mut std::ffi::c_void;
     if !((*cur).refs).is_null() {
         xmlFreeRefTable((*cur).refs as xmlRefTablePtr);
     }
-    (*cur).refs = 0 as *mut std::ffi::c_void;
+    (*cur).refs = NULL as *mut std::ffi::c_void;
     extSubset = (*cur).extSubset as xmlDtdPtr;
     intSubset = (*cur).intSubset as xmlDtdPtr;
     if intSubset == extSubset {
-        extSubset = 0 as xmlDtdPtr;
+        extSubset = NULL as xmlDtdPtr;
     }
     if !extSubset.is_null() {
         xmlUnlinkNode((*cur).extSubset as xmlNodePtr);
-        (*cur).extSubset = 0 as *mut _xmlDtd;
+        (*cur).extSubset = NULL as *mut _xmlDtd;
         xmlFreeDtd(extSubset);
     }
     if !intSubset.is_null() {
         xmlUnlinkNode((*cur).intSubset as xmlNodePtr);
-        (*cur).intSubset = 0 as *mut _xmlDtd;
+        (*cur).intSubset = NULL as *mut _xmlDtd;
         xmlFreeDtd(intSubset);
     }
     if !((*cur).children).is_null() {
@@ -2487,16 +2510,15 @@ unsafe extern "C" fn xmlTextReaderEntPop(mut reader: xmlTextReaderPtr) -> xmlNod
         return 0 as xmlNodePtr;
     }
     (*reader).entNr -= 1;
-    (*reader).entNr;
     if (*reader).entNr > 0 as std::ffi::c_int {
         (*reader).ent =
             *((*reader).entTab).offset(((*reader).entNr - 1 as std::ffi::c_int) as isize);
     } else {
-        (*reader).ent = 0 as xmlNodePtr;
+        (*reader).ent = NULL as xmlNodePtr;
     }
     ret = *((*reader).entTab).offset((*reader).entNr as isize);
     let ref mut fresh2 = *((*reader).entTab).offset((*reader).entNr as isize);
-    *fresh2 = 0 as xmlNodePtr;
+    *fresh2 = NULL as xmlNodePtr;
     return ret;
 }
 #[c2rust::src_loc = "666:1"]
@@ -2517,7 +2539,7 @@ unsafe extern "C" fn xmlTextReaderStartElement(
             && *((*(*ctxt).input).cur).offset(1 as std::ffi::c_int as isize) as std::ffi::c_int
                 == '>' as i32
         {
-            (*(*ctxt).node).extra = 0x1 as std::ffi::c_ushort;
+            (*(*ctxt).node).extra = NODE_IS_EMPTY as std::ffi::c_ushort;
         }
     }
     if !reader.is_null() {
@@ -2569,7 +2591,7 @@ unsafe extern "C" fn xmlTextReaderStartElementNs(
             && *((*(*ctxt).input).cur).offset(1 as std::ffi::c_int as isize) as std::ffi::c_int
                 == '>' as i32
         {
-            (*(*ctxt).node).extra = 0x1 as std::ffi::c_ushort;
+            (*(*ctxt).node).extra = NODE_IS_EMPTY as std::ffi::c_ushort;
         }
     }
     if !reader.is_null() {
@@ -2628,7 +2650,8 @@ unsafe extern "C" fn xmlTextReaderPushData(mut reader: xmlTextReaderPtr) -> std:
     inbuf = (*(*reader).input).buffer;
     alloc = xmlBufGetAllocationScheme(inbuf);
     while (*reader).state as std::ffi::c_int == XML_TEXTREADER_NONE as std::ffi::c_int {
-        if xmlBufUse(inbuf) < ((*reader).cur).wrapping_add(512 as std::ffi::c_uint) as size_t {
+        if xmlBufUse(inbuf) < ((*reader).cur).wrapping_add(CHUNK_SIZE as std::ffi::c_uint) as size_t
+        {
             if !((*reader).mode != XML_TEXTREADER_MODE_EOF as std::ffi::c_int) {
                 break;
             }
@@ -2652,15 +2675,17 @@ unsafe extern "C" fn xmlTextReaderPushData(mut reader: xmlTextReaderPtr) -> std:
                 break;
             }
         }
-        if xmlBufUse(inbuf) >= ((*reader).cur).wrapping_add(512 as std::ffi::c_uint) as size_t {
+        if xmlBufUse(inbuf)
+            >= ((*reader).cur).wrapping_add(CHUNK_SIZE as std::ffi::c_uint) as size_t
+        {
             val = xmlParseChunk(
                 (*reader).ctxt,
                 (xmlBufContent(inbuf as *const xmlBuf) as *const std::ffi::c_char)
                     .offset((*reader).cur as isize),
-                512 as std::ffi::c_int,
+                CHUNK_SIZE,
                 0 as std::ffi::c_int,
             );
-            (*reader).cur = ((*reader).cur).wrapping_add(512 as std::ffi::c_uint);
+            (*reader).cur = ((*reader).cur).wrapping_add(CHUNK_SIZE as std::ffi::c_uint);
             if val != 0 as std::ffi::c_int {
                 (*(*reader).ctxt).wellFormed = 0 as std::ffi::c_int;
             }
@@ -2686,7 +2711,7 @@ unsafe extern "C" fn xmlTextReaderPushData(mut reader: xmlTextReaderPtr) -> std:
     if (*reader).mode == XML_TEXTREADER_MODE_INTERACTIVE as std::ffi::c_int {
         if alloc != XML_BUFFER_ALLOC_IMMUTABLE as std::ffi::c_int {
             if (*reader).cur >= 4096 as std::ffi::c_uint
-                && (xmlBufUse(inbuf)).wrapping_sub((*reader).cur as size_t) <= 512 as size_t
+                && (xmlBufUse(inbuf)).wrapping_sub((*reader).cur as size_t) <= CHUNK_SIZE as size_t
             {
                 val = xmlBufShrink(inbuf, (*reader).cur as size_t) as std::ffi::c_int;
                 if val >= 0 as std::ffi::c_int {
@@ -2780,7 +2805,6 @@ unsafe extern "C" fn xmlTextReaderValidatePush(mut reader: xmlTextReaderPtr) {
         }
         if ret != 1 as std::ffi::c_int {
             (*reader).rngValidErrors += 1;
-            (*reader).rngValidErrors;
         }
     }
 }
@@ -2808,7 +2832,6 @@ unsafe extern "C" fn xmlTextReaderValidateCData(
         ret = xmlRelaxNGValidatePushCData((*reader).rngValidCtxt, data, len);
         if ret != 1 as std::ffi::c_int {
             (*reader).rngValidErrors += 1;
-            (*reader).rngValidErrors;
         }
     }
 }
@@ -2853,14 +2876,13 @@ unsafe extern "C" fn xmlTextReaderValidatePop(mut reader: xmlTextReaderPtr) {
         let mut ret: std::ffi::c_int = 0;
         if !((*reader).rngFullNode).is_null() {
             if node == (*reader).rngFullNode {
-                (*reader).rngFullNode = 0 as xmlNodePtr;
+                (*reader).rngFullNode = NULL as xmlNodePtr;
             }
             return;
         }
         ret = xmlRelaxNGValidatePopElement((*reader).rngValidCtxt, (*(*reader).ctxt).myDoc, node);
         if ret != 1 as std::ffi::c_int {
             (*reader).rngValidErrors += 1;
-            (*reader).rngValidErrors;
         }
     }
 }
@@ -3042,7 +3064,7 @@ unsafe extern "C" fn xmlTextReaderCollectSiblings(mut node: xmlNodePtr) -> *mut 
     }
     buffer = xmlBufferCreate();
     if buffer.is_null() {
-        return 0 as *mut xmlChar;
+        return NULL as *mut xmlChar;
     }
     while !node.is_null() {
         match (*node).type_0 as std::ffi::c_uint {
@@ -3060,7 +3082,7 @@ unsafe extern "C" fn xmlTextReaderCollectSiblings(mut node: xmlNodePtr) -> *mut 
         node = (*node).next as xmlNodePtr;
     }
     ret = (*buffer).content;
-    (*buffer).content = 0 as *mut xmlChar;
+    (*buffer).content = NULL as *mut xmlChar;
     xmlBufferFree(buffer);
     return ret;
 }
@@ -3071,11 +3093,11 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
     let mut val: std::ffi::c_int = 0;
     let mut olddepth: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut oldstate: xmlTextReaderState = XML_TEXTREADER_START;
-    let mut oldnode: xmlNodePtr = 0 as xmlNodePtr;
+    let mut oldnode: xmlNodePtr = NULL as xmlNodePtr;
     if reader.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    (*reader).curnode = 0 as xmlNodePtr;
+    (*reader).curnode = NULL as xmlNodePtr;
     if !((*reader).doc).is_null() {
         return xmlTextReaderReadTree(reader);
     }
@@ -3181,7 +3203,6 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
                     {
                         (*reader).node = (*(*reader).node).children as xmlNodePtr;
                         (*reader).depth += 1;
-                        (*reader).depth;
                         (*reader).state = XML_TEXTREADER_ELEMENT;
                         current_block = 11706937937385085332;
                         continue;
@@ -3192,7 +3213,7 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
                         && (*(*reader).node).type_0 as std::ffi::c_uint
                             == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
                         && ((*(*reader).node).children).is_null()
-                        && (*(*reader).node).extra as std::ffi::c_int & 0x1 as std::ffi::c_int
+                        && (*(*reader).node).extra as std::ffi::c_int & NODE_IS_EMPTY
                             == 0 as std::ffi::c_int
                         && (*reader).in_xinclude <= 0 as std::ffi::c_int
                     {
@@ -3209,7 +3230,6 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
                             && (*(*reader).node).extra as std::ffi::c_int & NODE_IS_SPRESERVED != 0
                         {
                             (*reader).preserves -= 1;
-                            (*reader).preserves;
                         }
                         (*reader).node = (*(*reader).node).next as xmlNodePtr;
                         (*reader).state = XML_TEXTREADER_ELEMENT;
@@ -3234,7 +3254,7 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
                     && (*(*reader).node).type_0 as std::ffi::c_uint
                         == XML_ELEMENT_NODE as std::ffi::c_int as std::ffi::c_uint
                     && ((*(*reader).node).children).is_null()
-                    && (*(*reader).node).extra as std::ffi::c_int & 0x1 as std::ffi::c_int
+                    && (*(*reader).node).extra as std::ffi::c_int & NODE_IS_EMPTY
                         == 0 as std::ffi::c_int
                 {
                     (*reader).state = XML_TEXTREADER_END;
@@ -3251,7 +3271,6 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
                         && (*(*reader).node).extra as std::ffi::c_int & NODE_IS_SPRESERVED != 0
                     {
                         (*reader).preserves -= 1;
-                        (*reader).preserves;
                     }
                     (*reader).node = (*(*reader).node).parent as xmlNodePtr;
                     if ((*reader).node).is_null()
@@ -3274,7 +3293,7 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
                                 return -(1 as std::ffi::c_int);
                             }
                         }
-                        (*reader).node = 0 as xmlNodePtr;
+                        (*reader).node = NULL as xmlNodePtr;
                         (*reader).depth = -(1 as std::ffi::c_int);
                         if !oldnode.is_null()
                             && (*reader).preserves == 0 as std::ffi::c_int
@@ -3303,7 +3322,6 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
                             xmlTextReaderFreeNode(reader, tmp_0);
                         }
                         (*reader).depth -= 1;
-                        (*reader).depth;
                         (*reader).state = XML_TEXTREADER_BACKTRACK;
                         current_block = 11706937937385085332;
                     }
@@ -3328,14 +3346,11 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
                     && !((*(*reader).node).ns).is_null()
                     && (xmlStrEqual(
                         (*(*(*reader).node).ns).href,
-                        b"http://www.w3.org/2003/XInclude\0" as *const u8 as *const std::ffi::c_char
-                            as *const xmlChar,
+                        XINCLUDE_NS.as_ptr() as *const xmlChar,
                     ) != 0
                         || xmlStrEqual(
                             (*(*(*reader).node).ns).href,
-                            b"http://www.w3.org/2001/XInclude\0" as *const u8
-                                as *const std::ffi::c_char
-                                as *const xmlChar,
+                            XINCLUDE_OLD_NS.as_ptr() as *const xmlChar,
                         ) != 0)
                 {
                     if ((*reader).xincctxt).is_null() {
@@ -3355,14 +3370,12 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
                         == XML_XINCLUDE_START as std::ffi::c_int as std::ffi::c_uint
                 {
                     (*reader).in_xinclude += 1;
-                    (*reader).in_xinclude;
                     current_block = 12508600668321678874;
                 } else if !((*reader).node).is_null()
                     && (*(*reader).node).type_0 as std::ffi::c_uint
                         == XML_XINCLUDE_END as std::ffi::c_int as std::ffi::c_uint
                 {
                     (*reader).in_xinclude -= 1;
-                    (*reader).in_xinclude;
                     current_block = 12508600668321678874;
                 } else {
                     if !((*reader).node).is_null()
@@ -3406,7 +3419,6 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
                     {
                         (*reader).node = xmlTextReaderEntPop(reader);
                         (*reader).depth += 1;
-                        (*reader).depth;
                         current_block = 12508600668321678874;
                     } else {
                         if (*reader).validate as std::ffi::c_uint
@@ -3452,7 +3464,6 @@ pub unsafe extern "C" fn xmlTextReaderRead(mut reader: xmlTextReaderPtr) -> std:
                                     break;
                                 } else {
                                     i += 1;
-                                    i;
                                 }
                             }
                         }
@@ -3521,7 +3532,7 @@ pub unsafe extern "C" fn xmlTextReaderNext(mut reader: xmlTextReaderPtr) -> std:
     {
         return xmlTextReaderRead(reader);
     }
-    if (*cur).extra as std::ffi::c_int & 0x1 as std::ffi::c_int != 0 {
+    if (*cur).extra as std::ffi::c_int & NODE_IS_EMPTY != 0 {
         return xmlTextReaderRead(reader);
     }
     loop {
@@ -3545,7 +3556,7 @@ pub unsafe extern "C" fn xmlTextReaderReadInnerXml(mut reader: xmlTextReaderPtr)
     let mut buff2: xmlBufferPtr = 0 as *mut xmlBuffer;
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
     if (xmlTextReaderExpand(reader)).is_null() {
-        return 0 as *mut xmlChar;
+        return NULL as *mut xmlChar;
     }
     doc = (*(*reader).node).doc as xmlDocPtr;
     buff = xmlBufferCreate();
@@ -3559,7 +3570,7 @@ pub unsafe extern "C" fn xmlTextReaderReadInnerXml(mut reader: xmlTextReaderPtr)
             xmlFreeNode(node);
             xmlBufferFree(buff2);
             xmlBufferFree(buff);
-            return 0 as *mut xmlChar;
+            return NULL as *mut xmlChar;
         }
         xmlBufferCat(buff, (*buff2).content);
         xmlFreeNode(node);
@@ -3567,7 +3578,7 @@ pub unsafe extern "C" fn xmlTextReaderReadInnerXml(mut reader: xmlTextReaderPtr)
         cur_node = (*cur_node).next as xmlNodePtr;
     }
     resbuf = (*buff).content;
-    (*buff).content = 0 as *mut xmlChar;
+    (*buff).content = NULL as *mut xmlChar;
     xmlBufferFree(buff);
     return resbuf;
 }
@@ -3579,7 +3590,7 @@ pub unsafe extern "C" fn xmlTextReaderReadOuterXml(mut reader: xmlTextReaderPtr)
     let mut buff: xmlBufferPtr = 0 as *mut xmlBuffer;
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
     if (xmlTextReaderExpand(reader)).is_null() {
-        return 0 as *mut xmlChar;
+        return NULL as *mut xmlChar;
     }
     node = (*reader).node;
     doc = (*node).doc as xmlDocPtr;
@@ -3594,10 +3605,10 @@ pub unsafe extern "C" fn xmlTextReaderReadOuterXml(mut reader: xmlTextReaderPtr)
     {
         xmlFreeNode(node);
         xmlBufferFree(buff);
-        return 0 as *mut xmlChar;
+        return NULL as *mut xmlChar;
     }
     resbuf = (*buff).content;
-    (*buff).content = 0 as *mut xmlChar;
+    (*buff).content = NULL as *mut xmlChar;
     xmlFreeNode(node);
     xmlBufferFree(buff);
     return resbuf;
@@ -3677,7 +3688,6 @@ unsafe extern "C" fn xmlTextReaderNextTree(mut reader: xmlTextReaderPtr) -> std:
         }
         (*reader).node = (*(*reader).node).parent as xmlNodePtr;
         (*reader).depth -= 1;
-        (*reader).depth;
         (*reader).state = XML_TEXTREADER_BACKTRACK;
         xmlTextReaderNextTree(reader);
     }
@@ -3710,7 +3720,6 @@ unsafe extern "C" fn xmlTextReaderReadTree(mut reader: xmlTextReaderPtr) -> std:
                 if !((*(*reader).node).children).is_null() {
                     (*reader).node = (*(*reader).node).children as xmlNodePtr;
                     (*reader).depth += 1;
-                    (*reader).depth;
                     (*reader).state = XML_TEXTREADER_START;
                     current_block = 18111997491737181923;
                 } else if (*(*reader).node).type_0 as std::ffi::c_uint
@@ -3741,7 +3750,6 @@ unsafe extern "C" fn xmlTextReaderReadTree(mut reader: xmlTextReaderPtr) -> std:
                         }
                         (*reader).node = (*(*reader).node).parent as xmlNodePtr;
                         (*reader).depth -= 1;
-                        (*reader).depth;
                         (*reader).state = XML_TEXTREADER_BACKTRACK;
                     } else {
                         (*reader).state = XML_TEXTREADER_END;
@@ -3806,8 +3814,8 @@ pub unsafe extern "C" fn xmlNewTextReader(
         0 as std::ffi::c_int,
         ::core::mem::size_of::<xmlTextReader>() as size_t,
     );
-    (*ret).doc = 0 as xmlDocPtr;
-    (*ret).entTab = 0 as *mut xmlNodePtr;
+    (*ret).doc = NULL as xmlDocPtr;
+    (*ret).entTab = NULL as *mut xmlNodePtr;
     (*ret).entMax = 0 as std::ffi::c_int;
     (*ret).entNr = 0 as std::ffi::c_int;
     (*ret).input = input;
@@ -3875,8 +3883,11 @@ pub unsafe extern "C" fn xmlNewTextReader(
                 ) -> (),
         ) as endElementNsSAX2Func;
     } else {
-        (*ret).startElementNs = None;
-        (*ret).endElementNs = None;
+        (*ret).startElementNs = ::core::mem::transmute::<libc::intptr_t, startElementNsSAX2Func>(
+            NULL as libc::intptr_t,
+        );
+        (*ret).endElementNs =
+            ::core::mem::transmute::<libc::intptr_t, endElementNsSAX2Func>(NULL as libc::intptr_t);
     }
     (*ret).characters = (*(*ret).sax).characters;
     (*(*ret).sax).characters = Some(
@@ -3893,15 +3904,15 @@ pub unsafe extern "C" fn xmlNewTextReader(
             as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar, std::ffi::c_int) -> (),
     ) as cdataBlockSAXFunc;
     (*ret).mode = XML_TEXTREADER_MODE_INITIAL as std::ffi::c_int;
-    (*ret).node = 0 as xmlNodePtr;
-    (*ret).curnode = 0 as xmlNodePtr;
+    (*ret).node = NULL as xmlNodePtr;
+    (*ret).curnode = NULL as xmlNodePtr;
     if xmlBufUse((*(*ret).input).buffer) < 4 as size_t {
         xmlParserInputBufferRead(input, 4 as std::ffi::c_int);
     }
     if xmlBufUse((*(*ret).input).buffer) >= 4 as size_t {
         (*ret).ctxt = xmlCreatePushParserCtxt(
             (*ret).sax,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             xmlBufContent((*(*ret).input).buffer as *const xmlBuf) as *const std::ffi::c_char,
             4 as std::ffi::c_int,
             URI,
@@ -3911,8 +3922,8 @@ pub unsafe extern "C" fn xmlNewTextReader(
     } else {
         (*ret).ctxt = xmlCreatePushParserCtxt(
             (*ret).sax,
-            0 as *mut std::ffi::c_void,
-            0 as *const std::ffi::c_char,
+            NULL as *mut std::ffi::c_void,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             URI,
         );
@@ -3938,7 +3949,7 @@ pub unsafe extern "C" fn xmlNewTextReader(
     (*ret).dict = (*(*ret).ctxt).dict;
     (*ret).xinclude = 0 as std::ffi::c_int;
     (*ret).patternMax = 0 as std::ffi::c_int;
-    (*ret).patternTab = 0 as *mut xmlPatternPtr;
+    (*ret).patternTab = NULL as *mut xmlPatternPtr;
     return ret;
 }
 #[no_mangle]
@@ -3948,7 +3959,7 @@ pub unsafe extern "C" fn xmlNewTextReaderFilename(
 ) -> xmlTextReaderPtr {
     let mut input: xmlParserInputBufferPtr = 0 as *mut xmlParserInputBuffer;
     let mut ret: xmlTextReaderPtr = 0 as *mut xmlTextReader;
-    let mut directory: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut directory: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     input = xmlParserInputBufferCreateFilename(URI, XML_CHAR_ENCODING_NONE);
     if input.is_null() {
         return 0 as xmlTextReaderPtr;
@@ -3978,27 +3989,27 @@ pub unsafe extern "C" fn xmlFreeTextReader(mut reader: xmlTextReaderPtr) {
     }
     if !((*reader).rngSchemas).is_null() {
         xmlRelaxNGFree((*reader).rngSchemas);
-        (*reader).rngSchemas = 0 as xmlRelaxNGPtr;
+        (*reader).rngSchemas = NULL as xmlRelaxNGPtr;
     }
     if !((*reader).rngValidCtxt).is_null() {
         if (*reader).rngPreserveCtxt == 0 {
             xmlRelaxNGFreeValidCtxt((*reader).rngValidCtxt);
         }
-        (*reader).rngValidCtxt = 0 as xmlRelaxNGValidCtxtPtr;
+        (*reader).rngValidCtxt = NULL as xmlRelaxNGValidCtxtPtr;
     }
     if !((*reader).xsdPlug).is_null() {
         xmlSchemaSAXUnplug((*reader).xsdPlug);
-        (*reader).xsdPlug = 0 as xmlSchemaSAXPlugPtr;
+        (*reader).xsdPlug = NULL as xmlSchemaSAXPlugPtr;
     }
     if !((*reader).xsdValidCtxt).is_null() {
         if (*reader).xsdPreserveCtxt == 0 {
             xmlSchemaFreeValidCtxt((*reader).xsdValidCtxt);
         }
-        (*reader).xsdValidCtxt = 0 as xmlSchemaValidCtxtPtr;
+        (*reader).xsdValidCtxt = NULL as xmlSchemaValidCtxtPtr;
     }
     if !((*reader).xsdSchemas).is_null() {
         xmlSchemaFree((*reader).xsdSchemas);
-        (*reader).xsdSchemas = 0 as xmlSchemaPtr;
+        (*reader).xsdSchemas = NULL as xmlSchemaPtr;
     }
     if !((*reader).xincctxt).is_null() {
         xmlXIncludeFreeContext((*reader).xincctxt);
@@ -4011,7 +4022,6 @@ pub unsafe extern "C" fn xmlFreeTextReader(mut reader: xmlTextReaderPtr) {
                 xmlFreePattern(*((*reader).patternTab).offset(i as isize));
             }
             i += 1;
-            i;
         }
         xmlFree.expect("non-null function pointer")((*reader).patternTab as *mut std::ffi::c_void);
     }
@@ -4020,7 +4030,7 @@ pub unsafe extern "C" fn xmlFreeTextReader(mut reader: xmlTextReaderPtr) {
     }
     if !((*reader).ctxt).is_null() {
         if (*reader).dict == (*(*reader).ctxt).dict {
-            (*reader).dict = 0 as xmlDictPtr;
+            (*reader).dict = NULL as xmlDictPtr;
         }
         if !((*(*reader).ctxt).vctxt.vstateTab).is_null()
             && (*(*reader).ctxt).vctxt.vstateMax > 0 as std::ffi::c_int
@@ -4028,22 +4038,22 @@ pub unsafe extern "C" fn xmlFreeTextReader(mut reader: xmlTextReaderPtr) {
             while (*(*reader).ctxt).vctxt.vstateNr > 0 as std::ffi::c_int {
                 xmlValidatePopElement(
                     &mut (*(*reader).ctxt).vctxt,
-                    0 as xmlDocPtr,
-                    0 as xmlNodePtr,
-                    0 as *const xmlChar,
+                    NULL as xmlDocPtr,
+                    NULL as xmlNodePtr,
+                    NULL as *const xmlChar,
                 );
             }
             xmlFree.expect("non-null function pointer")(
                 (*(*reader).ctxt).vctxt.vstateTab as *mut std::ffi::c_void,
             );
-            (*(*reader).ctxt).vctxt.vstateTab = 0 as *mut xmlValidState;
+            (*(*reader).ctxt).vctxt.vstateTab = NULL as *mut xmlValidState;
             (*(*reader).ctxt).vctxt.vstateMax = 0 as std::ffi::c_int;
         }
         if !((*(*reader).ctxt).myDoc).is_null() {
             if (*reader).preserve == 0 as std::ffi::c_int {
                 xmlTextReaderFreeDoc(reader, (*(*reader).ctxt).myDoc);
             }
-            (*(*reader).ctxt).myDoc = 0 as xmlDocPtr;
+            (*(*reader).ctxt).myDoc = NULL as xmlDocPtr;
         }
         if (*reader).allocs & XML_TEXTREADER_CTXT != 0 {
             xmlFreeParserCtxt((*reader).ctxt);
@@ -4072,8 +4082,8 @@ pub unsafe extern "C" fn xmlTextReaderClose(mut reader: xmlTextReaderPtr) -> std
     if reader.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    (*reader).node = 0 as xmlNodePtr;
-    (*reader).curnode = 0 as xmlNodePtr;
+    (*reader).node = NULL as xmlNodePtr;
+    (*reader).curnode = NULL as xmlNodePtr;
     (*reader).mode = XML_TEXTREADER_MODE_CLOSED as std::ffi::c_int;
     if !((*reader).ctxt).is_null() {
         xmlStopParser((*reader).ctxt);
@@ -4081,7 +4091,7 @@ pub unsafe extern "C" fn xmlTextReaderClose(mut reader: xmlTextReaderPtr) -> std
             if (*reader).preserve == 0 as std::ffi::c_int {
                 xmlTextReaderFreeDoc(reader, (*(*reader).ctxt).myDoc);
             }
-            (*(*reader).ctxt).myDoc = 0 as xmlDocPtr;
+            (*(*reader).ctxt).myDoc = NULL as xmlDocPtr;
         }
     }
     if !((*reader).input).is_null() && (*reader).allocs & XML_TEXTREADER_INPUT != 0 {
@@ -4119,7 +4129,6 @@ pub unsafe extern "C" fn xmlTextReaderGetAttributeNo(
     while i < no && !ns.is_null() {
         ns = (*ns).next as xmlNsPtr;
         i += 1;
-        i;
     }
     if !ns.is_null() {
         return xmlStrdup((*ns).href);
@@ -4134,7 +4143,6 @@ pub unsafe extern "C" fn xmlTextReaderGetAttributeNo(
             return 0 as *mut xmlChar;
         }
         i += 1;
-        i;
     }
     ret = xmlNodeListGetString(
         (*(*reader).node).doc as xmlDocPtr,
@@ -4152,10 +4160,10 @@ pub unsafe extern "C" fn xmlTextReaderGetAttribute(
     mut reader: xmlTextReaderPtr,
     mut name: *const xmlChar,
 ) -> *mut xmlChar {
-    let mut prefix: *mut xmlChar = 0 as *mut xmlChar;
+    let mut prefix: *mut xmlChar = NULL as *mut xmlChar;
     let mut localname: *mut xmlChar = 0 as *mut xmlChar;
     let mut ns: xmlNsPtr = 0 as *mut xmlNs;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if reader.is_null() || name.is_null() {
         return 0 as *mut xmlChar;
     }
@@ -4184,7 +4192,7 @@ pub unsafe extern "C" fn xmlTextReaderGetAttribute(
                 }
                 ns = (*ns).next as xmlNsPtr;
             }
-            return 0 as *mut xmlChar;
+            return NULL as *mut xmlChar;
         }
         return xmlGetNoNsProp((*reader).node as *const xmlNode, name);
     }
@@ -4221,7 +4229,7 @@ pub unsafe extern "C" fn xmlTextReaderGetAttributeNs(
     mut localName: *const xmlChar,
     mut namespaceURI: *const xmlChar,
 ) -> *mut xmlChar {
-    let mut prefix: *mut xmlChar = 0 as *mut xmlChar;
+    let mut prefix: *mut xmlChar = NULL as *mut xmlChar;
     let mut ns: xmlNsPtr = 0 as *mut xmlNs;
     if reader.is_null() || localName.is_null() {
         return 0 as *mut xmlChar;
@@ -4258,7 +4266,7 @@ pub unsafe extern "C" fn xmlTextReaderGetAttributeNs(
             }
             ns = (*ns).next as xmlNsPtr;
         }
-        return 0 as *mut xmlChar;
+        return NULL as *mut xmlChar;
     }
     return xmlGetNsProp((*reader).node as *const xmlNode, localName, namespaceURI);
 }
@@ -4267,15 +4275,15 @@ pub unsafe extern "C" fn xmlTextReaderGetAttributeNs(
 pub unsafe extern "C" fn xmlTextReaderGetRemainder(
     mut reader: xmlTextReaderPtr,
 ) -> xmlParserInputBufferPtr {
-    let mut ret: xmlParserInputBufferPtr = 0 as xmlParserInputBufferPtr;
+    let mut ret: xmlParserInputBufferPtr = NULL as xmlParserInputBufferPtr;
     if reader.is_null() {
         return 0 as xmlParserInputBufferPtr;
     }
     if ((*reader).node).is_null() {
         return 0 as xmlParserInputBufferPtr;
     }
-    (*reader).node = 0 as xmlNodePtr;
-    (*reader).curnode = 0 as xmlNodePtr;
+    (*reader).node = NULL as xmlNodePtr;
+    (*reader).curnode = NULL as xmlNodePtr;
     (*reader).mode = XML_TEXTREADER_MODE_EOF as std::ffi::c_int;
     if !((*reader).ctxt).is_null() {
         xmlStopParser((*reader).ctxt);
@@ -4283,12 +4291,12 @@ pub unsafe extern "C" fn xmlTextReaderGetRemainder(
             if (*reader).preserve == 0 as std::ffi::c_int {
                 xmlTextReaderFreeDoc(reader, (*(*reader).ctxt).myDoc);
             }
-            (*(*reader).ctxt).myDoc = 0 as xmlDocPtr;
+            (*(*reader).ctxt).myDoc = NULL as xmlDocPtr;
         }
     }
     if (*reader).allocs & XML_TEXTREADER_INPUT != 0 {
         ret = (*reader).input;
-        (*reader).input = 0 as xmlParserInputBufferPtr;
+        (*reader).input = NULL as xmlParserInputBufferPtr;
         (*reader).allocs -= XML_TEXTREADER_INPUT;
     } else {
         (*__xmlGenericError()).expect("non-null function pointer")(
@@ -4340,13 +4348,12 @@ pub unsafe extern "C" fn xmlTextReaderMoveToAttributeNo(
     {
         return -(1 as std::ffi::c_int);
     }
-    (*reader).curnode = 0 as xmlNodePtr;
+    (*reader).curnode = NULL as xmlNodePtr;
     ns = (*(*reader).node).nsDef as xmlNsPtr;
     i = 0 as std::ffi::c_int;
     while i < no && !ns.is_null() {
         ns = (*ns).next as xmlNsPtr;
         i += 1;
-        i;
     }
     if !ns.is_null() {
         (*reader).curnode = ns as xmlNodePtr;
@@ -4362,7 +4369,6 @@ pub unsafe extern "C" fn xmlTextReaderMoveToAttributeNo(
             return 0 as std::ffi::c_int;
         }
         i += 1;
-        i;
     }
     (*reader).curnode = cur as xmlNodePtr;
     return 1 as std::ffi::c_int;
@@ -4374,7 +4380,7 @@ pub unsafe extern "C" fn xmlTextReaderMoveToAttribute(
     mut name: *const xmlChar,
 ) -> std::ffi::c_int {
     let mut current_block: u64;
-    let mut prefix: *mut xmlChar = 0 as *mut xmlChar;
+    let mut prefix: *mut xmlChar = NULL as *mut xmlChar;
     let mut localname: *mut xmlChar = 0 as *mut xmlChar;
     let mut ns: xmlNsPtr = 0 as *mut xmlNs;
     let mut prop: xmlAttrPtr = 0 as *mut xmlAttr;
@@ -4487,7 +4493,7 @@ pub unsafe extern "C" fn xmlTextReaderMoveToAttributeNs(
     let mut prop: xmlAttrPtr = 0 as *mut xmlAttr;
     let mut node: xmlNodePtr = 0 as *mut xmlNode;
     let mut ns: xmlNsPtr = 0 as *mut xmlNs;
-    let mut prefix: *mut xmlChar = 0 as *mut xmlChar;
+    let mut prefix: *mut xmlChar = NULL as *mut xmlChar;
     if reader.is_null() || localName.is_null() || namespaceURI.is_null() {
         return -(1 as std::ffi::c_int);
     }
@@ -4620,7 +4626,7 @@ pub unsafe extern "C" fn xmlTextReaderMoveToElement(
         return 0 as std::ffi::c_int;
     }
     if !((*reader).curnode).is_null() {
-        (*reader).curnode = 0 as xmlNodePtr;
+        (*reader).curnode = NULL as xmlNodePtr;
         return 1 as std::ffi::c_int;
     }
     return 0 as std::ffi::c_int;
@@ -4677,7 +4683,7 @@ pub unsafe extern "C" fn xmlTextReaderReadAttributeValue(
 pub unsafe extern "C" fn xmlTextReaderConstEncoding(
     mut reader: xmlTextReaderPtr,
 ) -> *const xmlChar {
-    let mut doc: xmlDocPtr = 0 as xmlDocPtr;
+    let mut doc: xmlDocPtr = NULL as xmlDocPtr;
     if reader.is_null() {
         return 0 as *const xmlChar;
     }
@@ -4728,13 +4734,11 @@ pub unsafe extern "C" fn xmlTextReaderAttributeCount(
     attr = (*node).properties as xmlAttrPtr;
     while !attr.is_null() {
         ret += 1;
-        ret;
         attr = (*attr).next as xmlAttrPtr;
     }
     ns = (*node).nsDef as xmlNsPtr;
     while !ns.is_null() {
         ret += 1;
-        ret;
         ns = (*ns).next as xmlNsPtr;
     }
     return ret;
@@ -4817,8 +4821,8 @@ pub unsafe extern "C" fn xmlTextReaderIsEmptyElement(
     if (*reader).in_xinclude > 0 as std::ffi::c_int {
         return 1 as std::ffi::c_int;
     }
-    return ((*(*reader).node).extra as std::ffi::c_int & 0x1 as std::ffi::c_int
-        != 0 as std::ffi::c_int) as std::ffi::c_int;
+    return ((*(*reader).node).extra as std::ffi::c_int & NODE_IS_EMPTY != 0 as std::ffi::c_int)
+        as std::ffi::c_int;
 }
 #[no_mangle]
 #[c2rust::src_loc = "3117:1"]
@@ -5183,7 +5187,7 @@ pub unsafe extern "C" fn xmlTextReaderBaseUri(mut reader: xmlTextReaderPtr) -> *
     if reader.is_null() || ((*reader).node).is_null() {
         return 0 as *mut xmlChar;
     }
-    return xmlNodeGetBase(0 as *const xmlDoc, (*reader).node as *const xmlNode);
+    return xmlNodeGetBase(NULL as *const xmlDoc, (*reader).node as *const xmlNode);
 }
 #[no_mangle]
 #[c2rust::src_loc = "3459:1"]
@@ -5193,7 +5197,7 @@ pub unsafe extern "C" fn xmlTextReaderConstBaseUri(mut reader: xmlTextReaderPtr)
     if reader.is_null() || ((*reader).node).is_null() {
         return 0 as *const xmlChar;
     }
-    tmp = xmlNodeGetBase(0 as *const xmlDoc, (*reader).node as *const xmlNode);
+    tmp = xmlNodeGetBase(NULL as *const xmlDoc, (*reader).node as *const xmlNode);
     if tmp.is_null() {
         return 0 as *const xmlChar;
     }
@@ -5294,7 +5298,7 @@ pub unsafe extern "C" fn xmlTextReaderValue(mut reader: xmlTextReaderPtr) -> *mu
                 );
             } else {
                 return xmlNodeListGetString(
-                    0 as xmlDocPtr,
+                    NULL as xmlDocPtr,
                     (*attr).children,
                     1 as std::ffi::c_int,
                 );
@@ -5576,7 +5580,6 @@ pub unsafe extern "C" fn xmlTextReaderPreserve(mut reader: xmlTextReaderPtr) -> 
         (*cur).extra = ((*cur).extra as std::ffi::c_int | NODE_IS_SPRESERVED) as std::ffi::c_ushort;
     }
     (*reader).preserves += 1;
-    (*reader).preserves;
     parent = (*cur).parent as xmlNodePtr;
     while !parent.is_null() {
         if (*parent).type_0 as std::ffi::c_uint
@@ -5680,7 +5683,7 @@ unsafe extern "C" fn xmlTextReaderValidityErrorRelay(
             (*reader).errorFuncArg,
             str,
             XML_PARSER_SEVERITY_VALIDITY_ERROR,
-            0 as xmlTextReaderLocatorPtr,
+            NULL as xmlTextReaderLocatorPtr,
         );
     }
     if !str.is_null() {
@@ -5705,7 +5708,7 @@ unsafe extern "C" fn xmlTextReaderValidityWarningRelay(
             (*reader).errorFuncArg,
             str,
             XML_PARSER_SEVERITY_VALIDITY_WARNING,
-            0 as xmlTextReaderLocatorPtr,
+            NULL as xmlTextReaderLocatorPtr,
         );
     }
     if !str.is_null() {
@@ -5736,13 +5739,13 @@ pub unsafe extern "C" fn xmlTextReaderRelaxNGSetSchema(
     if schema.is_null() {
         if !((*reader).rngSchemas).is_null() {
             xmlRelaxNGFree((*reader).rngSchemas);
-            (*reader).rngSchemas = 0 as xmlRelaxNGPtr;
+            (*reader).rngSchemas = NULL as xmlRelaxNGPtr;
         }
         if !((*reader).rngValidCtxt).is_null() {
             if (*reader).rngPreserveCtxt == 0 {
                 xmlRelaxNGFreeValidCtxt((*reader).rngValidCtxt);
             }
-            (*reader).rngValidCtxt = 0 as xmlRelaxNGValidCtxtPtr;
+            (*reader).rngValidCtxt = NULL as xmlRelaxNGValidCtxtPtr;
         }
         (*reader).rngPreserveCtxt = 0 as std::ffi::c_int;
         return 0 as std::ffi::c_int;
@@ -5752,13 +5755,13 @@ pub unsafe extern "C" fn xmlTextReaderRelaxNGSetSchema(
     }
     if !((*reader).rngSchemas).is_null() {
         xmlRelaxNGFree((*reader).rngSchemas);
-        (*reader).rngSchemas = 0 as xmlRelaxNGPtr;
+        (*reader).rngSchemas = NULL as xmlRelaxNGPtr;
     }
     if !((*reader).rngValidCtxt).is_null() {
         if (*reader).rngPreserveCtxt == 0 {
             xmlRelaxNGFreeValidCtxt((*reader).rngValidCtxt);
         }
-        (*reader).rngValidCtxt = 0 as xmlRelaxNGValidCtxtPtr;
+        (*reader).rngValidCtxt = NULL as xmlRelaxNGValidCtxtPtr;
     }
     (*reader).rngPreserveCtxt = 0 as std::ffi::c_int;
     (*reader).rngValidCtxt = xmlRelaxNGNewValidCtxt(schema);
@@ -5798,7 +5801,7 @@ pub unsafe extern "C" fn xmlTextReaderRelaxNGSetSchema(
         );
     }
     (*reader).rngValidErrors = 0 as std::ffi::c_int;
-    (*reader).rngFullNode = 0 as xmlNodePtr;
+    (*reader).rngFullNode = NULL as xmlNodePtr;
     (*reader).validate = XML_TEXTREADER_VALIDATE_RNG;
     return 0 as std::ffi::c_int;
 }
@@ -5813,7 +5816,7 @@ unsafe extern "C" fn xmlTextReaderLocator(
         return -(1 as std::ffi::c_int);
     }
     if !file.is_null() {
-        *file = 0 as *const std::ffi::c_char;
+        *file = NULL as *const std::ffi::c_char;
     }
     if !line.is_null() {
         *line = 0 as std::ffi::c_ulong;
@@ -5863,18 +5866,18 @@ pub unsafe extern "C" fn xmlTextReaderSetSchema(
     if schema.is_null() {
         if !((*reader).xsdPlug).is_null() {
             xmlSchemaSAXUnplug((*reader).xsdPlug);
-            (*reader).xsdPlug = 0 as xmlSchemaSAXPlugPtr;
+            (*reader).xsdPlug = NULL as xmlSchemaSAXPlugPtr;
         }
         if !((*reader).xsdValidCtxt).is_null() {
             if (*reader).xsdPreserveCtxt == 0 {
                 xmlSchemaFreeValidCtxt((*reader).xsdValidCtxt);
             }
-            (*reader).xsdValidCtxt = 0 as xmlSchemaValidCtxtPtr;
+            (*reader).xsdValidCtxt = NULL as xmlSchemaValidCtxtPtr;
         }
         (*reader).xsdPreserveCtxt = 0 as std::ffi::c_int;
         if !((*reader).xsdSchemas).is_null() {
             xmlSchemaFree((*reader).xsdSchemas);
-            (*reader).xsdSchemas = 0 as xmlSchemaPtr;
+            (*reader).xsdSchemas = NULL as xmlSchemaPtr;
         }
         return 0 as std::ffi::c_int;
     }
@@ -5883,23 +5886,23 @@ pub unsafe extern "C" fn xmlTextReaderSetSchema(
     }
     if !((*reader).xsdPlug).is_null() {
         xmlSchemaSAXUnplug((*reader).xsdPlug);
-        (*reader).xsdPlug = 0 as xmlSchemaSAXPlugPtr;
+        (*reader).xsdPlug = NULL as xmlSchemaSAXPlugPtr;
     }
     if !((*reader).xsdValidCtxt).is_null() {
         if (*reader).xsdPreserveCtxt == 0 {
             xmlSchemaFreeValidCtxt((*reader).xsdValidCtxt);
         }
-        (*reader).xsdValidCtxt = 0 as xmlSchemaValidCtxtPtr;
+        (*reader).xsdValidCtxt = NULL as xmlSchemaValidCtxtPtr;
     }
     (*reader).xsdPreserveCtxt = 0 as std::ffi::c_int;
     if !((*reader).xsdSchemas).is_null() {
         xmlSchemaFree((*reader).xsdSchemas);
-        (*reader).xsdSchemas = 0 as xmlSchemaPtr;
+        (*reader).xsdSchemas = NULL as xmlSchemaPtr;
     }
     (*reader).xsdValidCtxt = xmlSchemaNewValidCtxt(schema);
     if ((*reader).xsdValidCtxt).is_null() {
         xmlSchemaFree((*reader).xsdSchemas);
-        (*reader).xsdSchemas = 0 as xmlSchemaPtr;
+        (*reader).xsdSchemas = NULL as xmlSchemaPtr;
         return -(1 as std::ffi::c_int);
     }
     (*reader).xsdPlug = xmlSchemaSAXPlug(
@@ -5909,9 +5912,9 @@ pub unsafe extern "C" fn xmlTextReaderSetSchema(
     );
     if ((*reader).xsdPlug).is_null() {
         xmlSchemaFree((*reader).xsdSchemas);
-        (*reader).xsdSchemas = 0 as xmlSchemaPtr;
+        (*reader).xsdSchemas = NULL as xmlSchemaPtr;
         xmlSchemaFreeValidCtxt((*reader).xsdValidCtxt);
-        (*reader).xsdValidCtxt = 0 as xmlSchemaValidCtxtPtr;
+        (*reader).xsdValidCtxt = NULL as xmlSchemaValidCtxtPtr;
         return -(1 as std::ffi::c_int);
     }
     xmlSchemaValidateSetLocator(
@@ -5985,12 +5988,12 @@ unsafe extern "C" fn xmlTextReaderRelaxNGValidateInternal(
         if (*reader).rngPreserveCtxt == 0 {
             xmlRelaxNGFreeValidCtxt((*reader).rngValidCtxt);
         }
-        (*reader).rngValidCtxt = 0 as xmlRelaxNGValidCtxtPtr;
+        (*reader).rngValidCtxt = NULL as xmlRelaxNGValidCtxtPtr;
     }
     (*reader).rngPreserveCtxt = 0 as std::ffi::c_int;
     if !((*reader).rngSchemas).is_null() {
         xmlRelaxNGFree((*reader).rngSchemas);
-        (*reader).rngSchemas = 0 as xmlRelaxNGPtr;
+        (*reader).rngSchemas = NULL as xmlRelaxNGPtr;
     }
     if rng.is_null() && ctxt.is_null() {
         return 0 as std::ffi::c_int;
@@ -6038,7 +6041,7 @@ unsafe extern "C" fn xmlTextReaderRelaxNGValidateInternal(
         (*reader).rngValidCtxt = xmlRelaxNGNewValidCtxt((*reader).rngSchemas);
         if ((*reader).rngValidCtxt).is_null() {
             xmlRelaxNGFree((*reader).rngSchemas);
-            (*reader).rngSchemas = 0 as xmlRelaxNGPtr;
+            (*reader).rngSchemas = NULL as xmlRelaxNGPtr;
             return -(1 as std::ffi::c_int);
         }
     } else {
@@ -6078,7 +6081,7 @@ unsafe extern "C" fn xmlTextReaderRelaxNGValidateInternal(
         );
     }
     (*reader).rngValidErrors = 0 as std::ffi::c_int;
-    (*reader).rngFullNode = 0 as xmlNodePtr;
+    (*reader).rngFullNode = NULL as xmlNodePtr;
     (*reader).validate = XML_TEXTREADER_VALIDATE_RNG;
     return 0 as std::ffi::c_int;
 }
@@ -6103,18 +6106,18 @@ unsafe extern "C" fn xmlTextReaderSchemaValidateInternal(
     }
     if !((*reader).xsdPlug).is_null() {
         xmlSchemaSAXUnplug((*reader).xsdPlug);
-        (*reader).xsdPlug = 0 as xmlSchemaSAXPlugPtr;
+        (*reader).xsdPlug = NULL as xmlSchemaSAXPlugPtr;
     }
     if !((*reader).xsdValidCtxt).is_null() {
         if (*reader).xsdPreserveCtxt == 0 {
             xmlSchemaFreeValidCtxt((*reader).xsdValidCtxt);
         }
-        (*reader).xsdValidCtxt = 0 as xmlSchemaValidCtxtPtr;
+        (*reader).xsdValidCtxt = NULL as xmlSchemaValidCtxtPtr;
     }
     (*reader).xsdPreserveCtxt = 0 as std::ffi::c_int;
     if !((*reader).xsdSchemas).is_null() {
         xmlSchemaFree((*reader).xsdSchemas);
-        (*reader).xsdSchemas = 0 as xmlSchemaPtr;
+        (*reader).xsdSchemas = NULL as xmlSchemaPtr;
     }
     if xsd.is_null() && ctxt.is_null() {
         return 0 as std::ffi::c_int;
@@ -6152,7 +6155,7 @@ unsafe extern "C" fn xmlTextReaderSchemaValidateInternal(
         (*reader).xsdValidCtxt = xmlSchemaNewValidCtxt((*reader).xsdSchemas);
         if ((*reader).xsdValidCtxt).is_null() {
             xmlSchemaFree((*reader).xsdSchemas);
-            (*reader).xsdSchemas = 0 as xmlSchemaPtr;
+            (*reader).xsdSchemas = NULL as xmlSchemaPtr;
             return -(1 as std::ffi::c_int);
         }
         (*reader).xsdPlug = xmlSchemaSAXPlug(
@@ -6162,9 +6165,9 @@ unsafe extern "C" fn xmlTextReaderSchemaValidateInternal(
         );
         if ((*reader).xsdPlug).is_null() {
             xmlSchemaFree((*reader).xsdSchemas);
-            (*reader).xsdSchemas = 0 as xmlSchemaPtr;
+            (*reader).xsdSchemas = NULL as xmlSchemaPtr;
             xmlSchemaFreeValidCtxt((*reader).xsdValidCtxt);
-            (*reader).xsdValidCtxt = 0 as xmlSchemaValidCtxtPtr;
+            (*reader).xsdValidCtxt = NULL as xmlSchemaValidCtxtPtr;
             return -(1 as std::ffi::c_int);
         }
     } else {
@@ -6176,7 +6179,7 @@ unsafe extern "C" fn xmlTextReaderSchemaValidateInternal(
             &mut (*(*reader).ctxt).userData,
         );
         if ((*reader).xsdPlug).is_null() {
-            (*reader).xsdValidCtxt = 0 as xmlSchemaValidCtxtPtr;
+            (*reader).xsdValidCtxt = NULL as xmlSchemaValidCtxtPtr;
             (*reader).xsdPreserveCtxt = 0 as std::ffi::c_int;
             return -(1 as std::ffi::c_int);
         }
@@ -6238,7 +6241,7 @@ pub unsafe extern "C" fn xmlTextReaderSchemaValidateCtxt(
 ) -> std::ffi::c_int {
     return xmlTextReaderSchemaValidateInternal(
         reader,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         ctxt,
         options,
     );
@@ -6252,7 +6255,7 @@ pub unsafe extern "C" fn xmlTextReaderSchemaValidate(
     return xmlTextReaderSchemaValidateInternal(
         reader,
         xsd,
-        0 as xmlSchemaValidCtxtPtr,
+        NULL as xmlSchemaValidCtxtPtr,
         0 as std::ffi::c_int,
     );
 }
@@ -6265,7 +6268,7 @@ pub unsafe extern "C" fn xmlTextReaderRelaxNGValidateCtxt(
 ) -> std::ffi::c_int {
     return xmlTextReaderRelaxNGValidateInternal(
         reader,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         ctxt,
         options,
     );
@@ -6279,7 +6282,7 @@ pub unsafe extern "C" fn xmlTextReaderRelaxNGValidate(
     return xmlTextReaderRelaxNGValidateInternal(
         reader,
         rng,
-        0 as xmlRelaxNGValidCtxtPtr,
+        NULL as xmlRelaxNGValidCtxtPtr,
         0 as std::ffi::c_int,
     );
 }
@@ -6313,7 +6316,7 @@ pub unsafe extern "C" fn xmlTextReaderIsNamespaceDecl(
 pub unsafe extern "C" fn xmlTextReaderConstXmlVersion(
     mut reader: xmlTextReaderPtr,
 ) -> *const xmlChar {
-    let mut doc: xmlDocPtr = 0 as xmlDocPtr;
+    let mut doc: xmlDocPtr = NULL as xmlDocPtr;
     if reader.is_null() {
         return 0 as *const xmlChar;
     }
@@ -6334,7 +6337,7 @@ pub unsafe extern "C" fn xmlTextReaderConstXmlVersion(
 #[no_mangle]
 #[c2rust::src_loc = "4709:1"]
 pub unsafe extern "C" fn xmlTextReaderStandalone(mut reader: xmlTextReaderPtr) -> std::ffi::c_int {
-    let mut doc: xmlDocPtr = 0 as xmlDocPtr;
+    let mut doc: xmlDocPtr = NULL as xmlDocPtr;
     if reader.is_null() {
         return -(1 as std::ffi::c_int);
     }
@@ -6356,7 +6359,7 @@ unsafe extern "C" fn xmlTextReaderBuildMessage(
     let mut size: std::ffi::c_int = 0 as std::ffi::c_int;
     let mut chars: std::ffi::c_int = 0;
     let mut larger: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
-    let mut str: *mut std::ffi::c_char = 0 as *mut std::ffi::c_char;
+    let mut str: *mut std::ffi::c_char = NULL as *mut std::ffi::c_char;
     let mut aq: ::core::ffi::VaListImpl;
     loop {
         aq = ap.clone();
@@ -6369,7 +6372,7 @@ unsafe extern "C" fn xmlTextReaderBuildMessage(
             if !str.is_null() {
                 xmlFree.expect("non-null function pointer")(str as *mut std::ffi::c_void);
             }
-            return 0 as *mut std::ffi::c_char;
+            return NULL as *mut std::ffi::c_char;
         }
         if chars < size || size == MAX_ERR_MSG_SIZE {
             break;
@@ -6391,7 +6394,7 @@ unsafe extern "C" fn xmlTextReaderBuildMessage(
             if !str.is_null() {
                 xmlFree.expect("non-null function pointer")(str as *mut std::ffi::c_void);
             }
-            return 0 as *mut std::ffi::c_char;
+            return NULL as *mut std::ffi::c_char;
         }
         str = larger;
     }
@@ -6429,12 +6432,12 @@ pub unsafe extern "C" fn xmlTextReaderLocatorBaseURI(
     mut locator: xmlTextReaderLocatorPtr,
 ) -> *mut xmlChar {
     let mut ctx: xmlParserCtxtPtr = locator as xmlParserCtxtPtr;
-    let mut ret: *mut xmlChar = 0 as *mut xmlChar;
+    let mut ret: *mut xmlChar = NULL as *mut xmlChar;
     if locator.is_null() {
         return 0 as *mut xmlChar;
     }
     if !((*ctx).node).is_null() {
-        ret = xmlNodeGetBase(0 as *const xmlDoc, (*ctx).node as *const xmlNode);
+        ret = xmlNodeGetBase(NULL as *const xmlDoc, (*ctx).node as *const xmlNode);
     } else {
         let mut input: xmlParserInputPtr = 0 as *mut xmlParserInput;
         input = (*ctx).input;
@@ -6444,7 +6447,7 @@ pub unsafe extern "C" fn xmlTextReaderLocatorBaseURI(
         if !input.is_null() {
             ret = xmlStrdup((*input).filename as *mut xmlChar);
         } else {
-            ret = 0 as *mut xmlChar;
+            ret = NULL as *mut xmlChar;
         }
     }
     return ret;
@@ -6558,7 +6561,10 @@ pub unsafe extern "C" fn xmlTextReaderSetErrorHandler(
             xmlTextReaderError
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, ...) -> (),
         ) as errorSAXFunc;
-        (*(*(*reader).ctxt).sax).serror = None;
+        (*(*(*reader).ctxt).sax).serror = ::core::mem::transmute::<
+            libc::intptr_t,
+            xmlStructuredErrorFunc,
+        >(NULL as libc::intptr_t);
         (*(*reader).ctxt).vctxt.error = Some(
             xmlTextReaderValidityError
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, ...) -> (),
@@ -6572,7 +6578,9 @@ pub unsafe extern "C" fn xmlTextReaderSetErrorHandler(
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, ...) -> (),
         ) as xmlValidityWarningFunc;
         (*reader).errorFunc = f;
-        (*reader).sErrorFunc = None;
+        (*reader).sErrorFunc = ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+            NULL as libc::intptr_t,
+        );
         (*reader).errorFuncArg = arg;
         if !((*reader).rngValidCtxt).is_null() {
             xmlRelaxNGSetValidErrors(
@@ -6597,7 +6605,9 @@ pub unsafe extern "C" fn xmlTextReaderSetErrorHandler(
             );
             xmlRelaxNGSetValidStructuredErrors(
                 (*reader).rngValidCtxt,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
         }
@@ -6624,7 +6634,9 @@ pub unsafe extern "C" fn xmlTextReaderSetErrorHandler(
             );
             xmlSchemaSetValidStructuredErrors(
                 (*reader).xsdValidCtxt,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
         }
@@ -6645,32 +6657,48 @@ pub unsafe extern "C" fn xmlTextReaderSetErrorHandler(
             xmlParserValidityWarning
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, ...) -> (),
         ) as xmlValidityWarningFunc;
-        (*reader).errorFunc = None;
-        (*reader).sErrorFunc = None;
-        (*reader).errorFuncArg = 0 as *mut std::ffi::c_void;
+        (*reader).errorFunc = ::core::mem::transmute::<libc::intptr_t, xmlTextReaderErrorFunc>(
+            NULL as libc::intptr_t,
+        );
+        (*reader).sErrorFunc = ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+            NULL as libc::intptr_t,
+        );
+        (*reader).errorFuncArg = NULL as *mut std::ffi::c_void;
         if !((*reader).rngValidCtxt).is_null() {
             xmlRelaxNGSetValidErrors(
                 (*reader).rngValidCtxt,
-                None,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGValidityErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
+                ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGValidityWarningFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
             xmlRelaxNGSetValidStructuredErrors(
                 (*reader).rngValidCtxt,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
         }
         if !((*reader).xsdValidCtxt).is_null() {
             xmlSchemaSetValidErrors(
                 (*reader).xsdValidCtxt,
-                None,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlSchemaValidityErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
+                ::core::mem::transmute::<libc::intptr_t, xmlSchemaValidityWarningFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
             xmlSchemaSetValidStructuredErrors(
                 (*reader).xsdValidCtxt,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
         }
@@ -6684,7 +6712,8 @@ pub unsafe extern "C" fn xmlTextReaderSetStructuredErrorHandler(
     mut arg: *mut std::ffi::c_void,
 ) {
     if f.is_some() {
-        (*(*(*reader).ctxt).sax).error = None;
+        (*(*(*reader).ctxt).sax).error =
+            ::core::mem::transmute::<libc::intptr_t, errorSAXFunc>(NULL as libc::intptr_t);
         (*(*(*reader).ctxt).sax).serror = Some(
             xmlTextReaderStructuredError
                 as unsafe extern "C" fn(*mut std::ffi::c_void, xmlErrorPtr) -> (),
@@ -6702,13 +6731,19 @@ pub unsafe extern "C" fn xmlTextReaderSetStructuredErrorHandler(
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, ...) -> (),
         ) as xmlValidityWarningFunc;
         (*reader).sErrorFunc = f;
-        (*reader).errorFunc = None;
+        (*reader).errorFunc = ::core::mem::transmute::<libc::intptr_t, xmlTextReaderErrorFunc>(
+            NULL as libc::intptr_t,
+        );
         (*reader).errorFuncArg = arg;
         if !((*reader).rngValidCtxt).is_null() {
             xmlRelaxNGSetValidErrors(
                 (*reader).rngValidCtxt,
-                None,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGValidityErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
+                ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGValidityWarningFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
             xmlRelaxNGSetValidStructuredErrors(
@@ -6723,8 +6758,12 @@ pub unsafe extern "C" fn xmlTextReaderSetStructuredErrorHandler(
         if !((*reader).xsdValidCtxt).is_null() {
             xmlSchemaSetValidErrors(
                 (*reader).xsdValidCtxt,
-                None,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlSchemaValidityErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
+                ::core::mem::transmute::<libc::intptr_t, xmlSchemaValidityWarningFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
             xmlSchemaSetValidStructuredErrors(
@@ -6741,7 +6780,10 @@ pub unsafe extern "C" fn xmlTextReaderSetStructuredErrorHandler(
             xmlParserError
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, ...) -> (),
         ) as errorSAXFunc;
-        (*(*(*reader).ctxt).sax).serror = None;
+        (*(*(*reader).ctxt).sax).serror = ::core::mem::transmute::<
+            libc::intptr_t,
+            xmlStructuredErrorFunc,
+        >(NULL as libc::intptr_t);
         (*(*reader).ctxt).vctxt.error = Some(
             xmlParserValidityError
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, ...) -> (),
@@ -6754,32 +6796,48 @@ pub unsafe extern "C" fn xmlTextReaderSetStructuredErrorHandler(
             xmlParserValidityWarning
                 as unsafe extern "C" fn(*mut std::ffi::c_void, *const std::ffi::c_char, ...) -> (),
         ) as xmlValidityWarningFunc;
-        (*reader).errorFunc = None;
-        (*reader).sErrorFunc = None;
-        (*reader).errorFuncArg = 0 as *mut std::ffi::c_void;
+        (*reader).errorFunc = ::core::mem::transmute::<libc::intptr_t, xmlTextReaderErrorFunc>(
+            NULL as libc::intptr_t,
+        );
+        (*reader).sErrorFunc = ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+            NULL as libc::intptr_t,
+        );
+        (*reader).errorFuncArg = NULL as *mut std::ffi::c_void;
         if !((*reader).rngValidCtxt).is_null() {
             xmlRelaxNGSetValidErrors(
                 (*reader).rngValidCtxt,
-                None,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGValidityErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
+                ::core::mem::transmute::<libc::intptr_t, xmlRelaxNGValidityWarningFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
             xmlRelaxNGSetValidStructuredErrors(
                 (*reader).rngValidCtxt,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
         }
         if !((*reader).xsdValidCtxt).is_null() {
             xmlSchemaSetValidErrors(
                 (*reader).xsdValidCtxt,
-                None,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlSchemaValidityErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
+                ::core::mem::transmute::<libc::intptr_t, xmlSchemaValidityWarningFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
             xmlSchemaSetValidStructuredErrors(
                 (*reader).xsdValidCtxt,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                    NULL as libc::intptr_t,
+                ),
                 reader as *mut std::ffi::c_void,
             );
         }
@@ -6836,7 +6894,7 @@ pub unsafe extern "C" fn xmlTextReaderSetup(
         return -(1 as std::ffi::c_int);
     }
     options |= XML_PARSE_COMPACT as std::ffi::c_int;
-    (*reader).doc = 0 as xmlDocPtr;
+    (*reader).doc = NULL as xmlDocPtr;
     (*reader).entNr = 0 as std::ffi::c_int;
     (*reader).parserFlags = options;
     (*reader).validate = XML_TEXTREADER_NOT_VALIDATE;
@@ -6845,7 +6903,7 @@ pub unsafe extern "C" fn xmlTextReaderSetup(
         && (*reader).allocs & XML_TEXTREADER_INPUT != 0
     {
         xmlFreeParserInputBuffer((*reader).input);
-        (*reader).input = 0 as xmlParserInputBufferPtr;
+        (*reader).input = NULL as xmlParserInputBufferPtr;
         (*reader).allocs -= XML_TEXTREADER_INPUT;
     }
     if !input.is_null() {
@@ -6917,8 +6975,11 @@ pub unsafe extern "C" fn xmlTextReaderSetup(
                 ) -> (),
         ) as endElementNsSAX2Func;
     } else {
-        (*reader).startElementNs = None;
-        (*reader).endElementNs = None;
+        (*reader).startElementNs = ::core::mem::transmute::<libc::intptr_t, startElementNsSAX2Func>(
+            NULL as libc::intptr_t,
+        );
+        (*reader).endElementNs =
+            ::core::mem::transmute::<libc::intptr_t, endElementNsSAX2Func>(NULL as libc::intptr_t);
     }
     (*reader).characters = (*(*reader).sax).characters;
     (*(*reader).sax).characters = Some(
@@ -6935,8 +6996,8 @@ pub unsafe extern "C" fn xmlTextReaderSetup(
             as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar, std::ffi::c_int) -> (),
     ) as cdataBlockSAXFunc;
     (*reader).mode = XML_TEXTREADER_MODE_INITIAL as std::ffi::c_int;
-    (*reader).node = 0 as xmlNodePtr;
-    (*reader).curnode = 0 as xmlNodePtr;
+    (*reader).node = NULL as xmlNodePtr;
+    (*reader).curnode = NULL as xmlNodePtr;
     if !input.is_null() {
         if xmlBufUse((*(*reader).input).buffer) < 4 as size_t {
             xmlParserInputBufferRead(input, 4 as std::ffi::c_int);
@@ -6945,7 +7006,7 @@ pub unsafe extern "C" fn xmlTextReaderSetup(
             if xmlBufUse((*(*reader).input).buffer) >= 4 as size_t {
                 (*reader).ctxt = xmlCreatePushParserCtxt(
                     (*reader).sax,
-                    0 as *mut std::ffi::c_void,
+                    NULL as *mut std::ffi::c_void,
                     xmlBufContent((*(*reader).input).buffer as *const xmlBuf)
                         as *const std::ffi::c_char,
                     4 as std::ffi::c_int,
@@ -6956,8 +7017,8 @@ pub unsafe extern "C" fn xmlTextReaderSetup(
             } else {
                 (*reader).ctxt = xmlCreatePushParserCtxt(
                     (*reader).sax,
-                    0 as *mut std::ffi::c_void,
-                    0 as *const std::ffi::c_char,
+                    NULL as *mut std::ffi::c_void,
+                    NULL as *const std::ffi::c_char,
                     0 as std::ffi::c_int,
                     URL,
                 );
@@ -6979,7 +7040,7 @@ pub unsafe extern "C" fn xmlTextReaderSetup(
                 return -(1 as std::ffi::c_int);
             }
             if URL.is_null() {
-                (*inputStream).filename = 0 as *const std::ffi::c_char;
+                (*inputStream).filename = NULL as *const std::ffi::c_char;
             } else {
                 (*inputStream).filename =
                     xmlCanonicPath(URL as *const xmlChar) as *mut std::ffi::c_char;
@@ -7019,13 +7080,13 @@ pub unsafe extern "C" fn xmlTextReaderSetup(
     (*(*reader).ctxt).parseMode = XML_PARSE_READER;
     if !((*reader).xincctxt).is_null() {
         xmlXIncludeFreeContext((*reader).xincctxt);
-        (*reader).xincctxt = 0 as xmlXIncludeCtxtPtr;
+        (*reader).xincctxt = NULL as xmlXIncludeCtxtPtr;
     }
     if options & XML_PARSE_XINCLUDE as std::ffi::c_int != 0 {
         (*reader).xinclude = 1 as std::ffi::c_int;
         (*reader).xinclude_name = xmlDictLookup(
             (*reader).dict,
-            b"include\0" as *const u8 as *const std::ffi::c_char as *const xmlChar,
+            XINCLUDE_NODE.as_ptr() as *const xmlChar,
             -(1 as std::ffi::c_int),
         );
         options -= XML_PARSE_XINCLUDE as std::ffi::c_int;
@@ -7039,11 +7100,10 @@ pub unsafe extern "C" fn xmlTextReaderSetup(
     }
     while (*reader).patternNr > 0 as std::ffi::c_int {
         (*reader).patternNr -= 1;
-        (*reader).patternNr;
         if !(*((*reader).patternTab).offset((*reader).patternNr as isize)).is_null() {
             xmlFreePattern(*((*reader).patternTab).offset((*reader).patternNr as isize));
             let ref mut fresh5 = *((*reader).patternTab).offset((*reader).patternNr as isize);
-            *fresh5 = 0 as xmlPatternPtr;
+            *fresh5 = NULL as xmlPatternPtr;
         }
     }
     if options & XML_PARSE_DTDVALID as std::ffi::c_int != 0 {
@@ -7064,7 +7124,7 @@ pub unsafe extern "C" fn xmlTextReaderSetup(
         (*(*(*reader).ctxt).input).filename =
             xmlStrdup(URL as *const xmlChar) as *mut std::ffi::c_char;
     }
-    (*reader).doc = 0 as xmlDocPtr;
+    (*reader).doc = NULL as xmlDocPtr;
     return 0 as std::ffi::c_int;
 }
 #[no_mangle]
@@ -7100,10 +7160,10 @@ pub unsafe extern "C" fn xmlReaderWalker(mut doc: xmlDocPtr) -> xmlTextReaderPtr
         ::core::mem::size_of::<xmlTextReader>() as size_t,
     );
     (*ret).entNr = 0 as std::ffi::c_int;
-    (*ret).input = 0 as xmlParserInputBufferPtr;
+    (*ret).input = NULL as xmlParserInputBufferPtr;
     (*ret).mode = XML_TEXTREADER_MODE_INITIAL as std::ffi::c_int;
-    (*ret).node = 0 as xmlNodePtr;
-    (*ret).curnode = 0 as xmlNodePtr;
+    (*ret).node = NULL as xmlNodePtr;
+    (*ret).curnode = NULL as xmlNodePtr;
     (*ret).base = 0 as std::ffi::c_uint;
     (*ret).cur = 0 as std::ffi::c_uint;
     (*ret).allocs = XML_TEXTREADER_CTXT;
@@ -7141,8 +7201,8 @@ pub unsafe extern "C" fn xmlReaderForFile(
     }
     xmlTextReaderSetup(
         reader,
-        0 as xmlParserInputBufferPtr,
-        0 as *const std::ffi::c_char,
+        NULL as xmlParserInputBufferPtr,
+        NULL as *const std::ffi::c_char,
         encoding,
         options,
     );
@@ -7169,7 +7229,13 @@ pub unsafe extern "C" fn xmlReaderForMemory(
         return 0 as xmlTextReaderPtr;
     }
     (*reader).allocs |= XML_TEXTREADER_INPUT;
-    xmlTextReaderSetup(reader, 0 as xmlParserInputBufferPtr, URL, encoding, options);
+    xmlTextReaderSetup(
+        reader,
+        NULL as xmlParserInputBufferPtr,
+        URL,
+        encoding,
+        options,
+    );
     return reader;
 }
 #[no_mangle]
@@ -7189,14 +7255,21 @@ pub unsafe extern "C" fn xmlReaderForFd(
     if input.is_null() {
         return 0 as xmlTextReaderPtr;
     }
-    (*input).closecallback = None;
+    (*input).closecallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlInputCloseCallback>(NULL as libc::intptr_t);
     reader = xmlNewTextReader(input, URL);
     if reader.is_null() {
         xmlFreeParserInputBuffer(input);
         return 0 as xmlTextReaderPtr;
     }
     (*reader).allocs |= XML_TEXTREADER_INPUT;
-    xmlTextReaderSetup(reader, 0 as xmlParserInputBufferPtr, URL, encoding, options);
+    xmlTextReaderSetup(
+        reader,
+        NULL as xmlParserInputBufferPtr,
+        URL,
+        encoding,
+        options,
+    );
     return reader;
 }
 #[no_mangle]
@@ -7227,7 +7300,13 @@ pub unsafe extern "C" fn xmlReaderForIO(
         return 0 as xmlTextReaderPtr;
     }
     (*reader).allocs |= XML_TEXTREADER_INPUT;
-    xmlTextReaderSetup(reader, 0 as xmlParserInputBufferPtr, URL, encoding, options);
+    xmlTextReaderSetup(
+        reader,
+        NULL as xmlParserInputBufferPtr,
+        URL,
+        encoding,
+        options,
+    );
     return reader;
 }
 #[no_mangle]
@@ -7249,10 +7328,10 @@ pub unsafe extern "C" fn xmlReaderNewWalker(
         xmlCtxtReset((*reader).ctxt);
     }
     (*reader).entNr = 0 as std::ffi::c_int;
-    (*reader).input = 0 as xmlParserInputBufferPtr;
+    (*reader).input = NULL as xmlParserInputBufferPtr;
     (*reader).mode = XML_TEXTREADER_MODE_INITIAL as std::ffi::c_int;
-    (*reader).node = 0 as xmlNodePtr;
-    (*reader).curnode = 0 as xmlNodePtr;
+    (*reader).node = NULL as xmlNodePtr;
+    (*reader).curnode = NULL as xmlNodePtr;
     (*reader).base = 0 as std::ffi::c_uint;
     (*reader).cur = 0 as std::ffi::c_uint;
     (*reader).allocs = XML_TEXTREADER_CTXT;
@@ -7357,7 +7436,8 @@ pub unsafe extern "C" fn xmlReaderNewFd(
     if input.is_null() {
         return -(1 as std::ffi::c_int);
     }
-    (*input).closecallback = None;
+    (*input).closecallback =
+        ::core::mem::transmute::<libc::intptr_t, xmlInputCloseCallback>(NULL as libc::intptr_t);
     return xmlTextReaderSetup(reader, input, URL, encoding, options);
 }
 #[no_mangle]

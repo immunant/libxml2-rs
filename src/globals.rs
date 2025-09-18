@@ -345,7 +345,7 @@ pub mod tree_h {
     #[c2rust::src_loc = "75:5"]
     pub const XML_BUFFER_ALLOC_DOUBLEIT: xmlBufferAllocationScheme = 0;
     #[c2rust::src_loc = "56:9"]
-    pub const BASE_BUFFER_SIZE: std::ffi::c_int = 4096 as std::ffi::c_int;
+    pub const BASE_BUFFER_SIZE: std::ffi::c_int = unsafe { 4096 as std::ffi::c_int };
     use super::dict_h::_xmlDict;
     use super::entities_h::_xmlEntity;
     use super::parser_h::{_xmlParserInput, _xmlSAXLocator};
@@ -858,6 +858,12 @@ pub mod globals_h {
     use super::xmlerror_h::{xmlError, xmlGenericErrorFunc, xmlStructuredErrorFunc};
     use super::xmlmemory_h::{xmlFreeFunc, xmlMallocFunc, xmlReallocFunc, xmlStrdupFunc};
 }
+#[c2rust::header_src = "/mnt/ssd1/ahomescu/development/immunant/c2rust-testsuite/tests/libxml2/repo/include/libxml/xmlversion.h:15"]
+pub mod xmlversion_h {
+    #[c2rust::src_loc = "46:9"]
+    pub const LIBXML_VERSION_STRING: [std::ffi::c_char; 6] =
+        unsafe { *::core::mem::transmute::<&[u8; 6], &[std::ffi::c_char; 6]>(b"20909\0") };
+}
 #[c2rust::header_src = "/mnt/ssd1/ahomescu/development/immunant/c2rust-testsuite/tests/libxml2/repo/libxml.h:15"]
 pub mod libxml_h {
     extern "C" {
@@ -1037,6 +1043,11 @@ pub mod SAX_h {
         pub fn initdocbDefaultSAXHandler(hdlr: *mut xmlSAXHandlerV1);
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:18"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
 pub use self::__stddef_size_t_h::size_t;
 use self::dict_h::_xmlDict;
 pub use self::encoding_h::{
@@ -1110,6 +1121,7 @@ pub use self::xmlerror_h::{
 };
 pub use self::xmlmemory_h::{xmlFreeFunc, xmlMallocFunc, xmlReallocFunc, xmlStrdupFunc};
 pub use self::xmlstring_h::{xmlChar, xmlCharStrdup, xmlStrdup};
+pub use self::xmlversion_h::LIBXML_VERSION_STRING;
 use self::SAX2_h::{
     xmlSAX2AttributeDecl, xmlSAX2CDataBlock, xmlSAX2Characters, xmlSAX2Comment, xmlSAX2ElementDecl,
     xmlSAX2EndDocument, xmlSAX2EndElement, xmlSAX2EntityDecl, xmlSAX2ExternalSubset,
@@ -1121,6 +1133,7 @@ use self::SAX2_h::{
     xmlSAX2UnparsedEntityDecl,
 };
 use self::SAX_h::{initdocbDefaultSAXHandler, inithtmlDefaultSAXHandler, initxmlDefaultSAXHandler};
+pub use self::__stddef_null_h::NULL;
 extern "C" {
     #[c2rust::src_loc = "307:1"]
     pub fn xmlGenericErrorDefaultFunc(
@@ -1130,7 +1143,7 @@ extern "C" {
     );
 }
 #[c2rust::src_loc = "40:20"]
-static mut xmlThrDefMutex: xmlMutexPtr = 0 as *const xmlMutex as xmlMutexPtr;
+static mut xmlThrDefMutex: xmlMutexPtr = NULL as xmlMutexPtr;
 #[no_mangle]
 #[c2rust::src_loc = "47:1"]
 pub unsafe extern "C" fn xmlInitGlobals() {
@@ -1143,7 +1156,7 @@ pub unsafe extern "C" fn xmlInitGlobals() {
 pub unsafe extern "C" fn xmlCleanupGlobals() {
     if !xmlThrDefMutex.is_null() {
         xmlFreeMutex(xmlThrDefMutex);
-        xmlThrDefMutex = 0 as xmlMutexPtr;
+        xmlThrDefMutex = NULL as xmlMutexPtr;
     }
     __xmlGlobalInitMutexDestroy();
 }
@@ -1232,26 +1245,48 @@ pub static mut xmlSubstituteEntitiesDefaultValue: std::ffi::c_int = 0 as std::ff
 static mut xmlSubstituteEntitiesDefaultValueThrDef: std::ffi::c_int = 0 as std::ffi::c_int;
 #[no_mangle]
 #[c2rust::src_loc = "290:21"]
-pub static mut xmlRegisterNodeDefaultValue: xmlRegisterNodeFunc = None;
+pub static mut xmlRegisterNodeDefaultValue: xmlRegisterNodeFunc = unsafe {
+    ::core::mem::transmute::<libc::intptr_t, xmlRegisterNodeFunc>(NULL as libc::intptr_t)
+};
 #[c2rust::src_loc = "291:28"]
-static mut xmlRegisterNodeDefaultValueThrDef: xmlRegisterNodeFunc = None;
+static mut xmlRegisterNodeDefaultValueThrDef: xmlRegisterNodeFunc = unsafe {
+    ::core::mem::transmute::<libc::intptr_t, xmlRegisterNodeFunc>(NULL as libc::intptr_t)
+};
 #[no_mangle]
 #[c2rust::src_loc = "292:23"]
-pub static mut xmlDeregisterNodeDefaultValue: xmlDeregisterNodeFunc = None;
+pub static mut xmlDeregisterNodeDefaultValue: xmlDeregisterNodeFunc = unsafe {
+    ::core::mem::transmute::<libc::intptr_t, xmlDeregisterNodeFunc>(NULL as libc::intptr_t)
+};
 #[c2rust::src_loc = "293:30"]
-static mut xmlDeregisterNodeDefaultValueThrDef: xmlDeregisterNodeFunc = None;
+static mut xmlDeregisterNodeDefaultValueThrDef: xmlDeregisterNodeFunc = unsafe {
+    ::core::mem::transmute::<libc::intptr_t, xmlDeregisterNodeFunc>(NULL as libc::intptr_t)
+};
 #[no_mangle]
 #[c2rust::src_loc = "295:40"]
-pub static mut xmlParserInputBufferCreateFilenameValue: xmlParserInputBufferCreateFilenameFunc =
-    None;
+pub static mut xmlParserInputBufferCreateFilenameValue: xmlParserInputBufferCreateFilenameFunc = unsafe {
+    ::core::mem::transmute::<libc::intptr_t, xmlParserInputBufferCreateFilenameFunc>(
+        NULL as libc::intptr_t,
+    )
+};
 #[c2rust::src_loc = "296:47"]
-static mut xmlParserInputBufferCreateFilenameValueThrDef: xmlParserInputBufferCreateFilenameFunc =
-    None;
+static mut xmlParserInputBufferCreateFilenameValueThrDef: xmlParserInputBufferCreateFilenameFunc = unsafe {
+    ::core::mem::transmute::<libc::intptr_t, xmlParserInputBufferCreateFilenameFunc>(
+        NULL as libc::intptr_t,
+    )
+};
 #[no_mangle]
 #[c2rust::src_loc = "298:35"]
-pub static mut xmlOutputBufferCreateFilenameValue: xmlOutputBufferCreateFilenameFunc = None;
+pub static mut xmlOutputBufferCreateFilenameValue: xmlOutputBufferCreateFilenameFunc = unsafe {
+    ::core::mem::transmute::<libc::intptr_t, xmlOutputBufferCreateFilenameFunc>(
+        NULL as libc::intptr_t,
+    )
+};
 #[c2rust::src_loc = "299:42"]
-static mut xmlOutputBufferCreateFilenameValueThrDef: xmlOutputBufferCreateFilenameFunc = None;
+static mut xmlOutputBufferCreateFilenameValueThrDef: xmlOutputBufferCreateFilenameFunc = unsafe {
+    ::core::mem::transmute::<libc::intptr_t, xmlOutputBufferCreateFilenameFunc>(
+        NULL as libc::intptr_t,
+    )
+};
 #[no_mangle]
 #[c2rust::src_loc = "315:21"]
 pub static mut xmlGenericError: xmlGenericErrorFunc = unsafe {
@@ -1269,23 +1304,23 @@ static mut xmlGenericErrorThrDef: xmlGenericErrorFunc = unsafe {
 };
 #[no_mangle]
 #[c2rust::src_loc = "322:24"]
-pub static mut xmlStructuredError: xmlStructuredErrorFunc = None;
+pub static mut xmlStructuredError: xmlStructuredErrorFunc = unsafe {
+    ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t)
+};
 #[c2rust::src_loc = "323:31"]
-static mut xmlStructuredErrorThrDef: xmlStructuredErrorFunc = None;
+static mut xmlStructuredErrorThrDef: xmlStructuredErrorFunc = unsafe {
+    ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t)
+};
 #[no_mangle]
 #[c2rust::src_loc = "329:7"]
-pub static mut xmlGenericErrorContext: *mut std::ffi::c_void =
-    0 as *const std::ffi::c_void as *mut std::ffi::c_void;
+pub static mut xmlGenericErrorContext: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
 #[c2rust::src_loc = "330:14"]
-static mut xmlGenericErrorContextThrDef: *mut std::ffi::c_void =
-    0 as *const std::ffi::c_void as *mut std::ffi::c_void;
+static mut xmlGenericErrorContextThrDef: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
 #[no_mangle]
 #[c2rust::src_loc = "336:7"]
-pub static mut xmlStructuredErrorContext: *mut std::ffi::c_void =
-    0 as *const std::ffi::c_void as *mut std::ffi::c_void;
+pub static mut xmlStructuredErrorContext: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
 #[c2rust::src_loc = "337:14"]
-static mut xmlStructuredErrorContextThrDef: *mut std::ffi::c_void =
-    0 as *const std::ffi::c_void as *mut std::ffi::c_void;
+static mut xmlStructuredErrorContextThrDef: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
 #[no_mangle]
 #[c2rust::src_loc = "338:10"]
 pub static mut xmlLastError: xmlError = _xmlError {
@@ -1549,19 +1584,37 @@ pub static mut htmlDefaultSAXHandler: xmlSAXHandlerV1 = unsafe {
                         *const xmlChar,
                     ) -> (),
             ),
-            isStandalone: None,
-            hasInternalSubset: None,
-            hasExternalSubset: None,
-            resolveEntity: None,
+            isStandalone: ::core::mem::transmute::<libc::intptr_t, isStandaloneSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            hasInternalSubset: ::core::mem::transmute::<libc::intptr_t, hasInternalSubsetSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            hasExternalSubset: ::core::mem::transmute::<libc::intptr_t, hasExternalSubsetSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            resolveEntity: ::core::mem::transmute::<libc::intptr_t, resolveEntitySAXFunc>(
+                NULL as libc::intptr_t,
+            ),
             getEntity: Some(
                 xmlSAX2GetEntity
                     as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> xmlEntityPtr,
             ),
-            entityDecl: None,
-            notationDecl: None,
-            attributeDecl: None,
-            elementDecl: None,
-            unparsedEntityDecl: None,
+            entityDecl: ::core::mem::transmute::<libc::intptr_t, entityDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            notationDecl: ::core::mem::transmute::<libc::intptr_t, notationDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            attributeDecl: ::core::mem::transmute::<libc::intptr_t, attributeDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            elementDecl: ::core::mem::transmute::<libc::intptr_t, elementDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            unparsedEntityDecl: ::core::mem::transmute::<libc::intptr_t, unparsedEntityDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
             setDocumentLocator: Some(
                 xmlSAX2SetDocumentLocator
                     as unsafe extern "C" fn(*mut std::ffi::c_void, xmlSAXLocatorPtr) -> (),
@@ -1584,7 +1637,9 @@ pub static mut htmlDefaultSAXHandler: xmlSAXHandlerV1 = unsafe {
                 xmlSAX2EndElement
                     as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> (),
             ),
-            reference: None,
+            reference: ::core::mem::transmute::<libc::intptr_t, referenceSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
             characters: Some(
                 xmlSAX2Characters
                     as unsafe extern "C" fn(
@@ -1648,7 +1703,9 @@ pub static mut htmlDefaultSAXHandler: xmlSAXHandlerV1 = unsafe {
                         std::ffi::c_int,
                     ) -> (),
             ),
-            externalSubset: None,
+            externalSubset: ::core::mem::transmute::<libc::intptr_t, externalSubsetSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
             initialized: 0 as std::ffi::c_uint,
         };
         init
@@ -1703,10 +1760,18 @@ pub static mut docbDefaultSAXHandler: xmlSAXHandlerV1 = unsafe {
                         *mut xmlChar,
                     ) -> (),
             ),
-            notationDecl: None,
-            attributeDecl: None,
-            elementDecl: None,
-            unparsedEntityDecl: None,
+            notationDecl: ::core::mem::transmute::<libc::intptr_t, notationDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            attributeDecl: ::core::mem::transmute::<libc::intptr_t, attributeDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            elementDecl: ::core::mem::transmute::<libc::intptr_t, elementDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            unparsedEntityDecl: ::core::mem::transmute::<libc::intptr_t, unparsedEntityDeclSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
             setDocumentLocator: Some(
                 xmlSAX2SetDocumentLocator
                     as unsafe extern "C" fn(*mut std::ffi::c_void, xmlSAXLocatorPtr) -> (),
@@ -1749,7 +1814,10 @@ pub static mut docbDefaultSAXHandler: xmlSAXHandlerV1 = unsafe {
                         std::ffi::c_int,
                     ) -> (),
             ),
-            processingInstruction: None,
+            processingInstruction: ::core::mem::transmute::<
+                libc::intptr_t,
+                processingInstructionSAXFunc,
+            >(NULL as libc::intptr_t),
             comment: Some(
                 xmlSAX2Comment as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> (),
             ),
@@ -1781,8 +1849,12 @@ pub static mut docbDefaultSAXHandler: xmlSAXHandlerV1 = unsafe {
                 xmlSAX2GetParameterEntity
                     as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> xmlEntityPtr,
             ),
-            cdataBlock: None,
-            externalSubset: None,
+            cdataBlock: ::core::mem::transmute::<libc::intptr_t, cdataBlockSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
+            externalSubset: ::core::mem::transmute::<libc::intptr_t, externalSubsetSAXFunc>(
+                NULL as libc::intptr_t,
+            ),
             initialized: 0 as std::ffi::c_uint,
         };
         init
@@ -1853,7 +1925,7 @@ pub unsafe extern "C" fn xmlInitializeGlobalState(mut gs: xmlGlobalStatePtr) {
     (*gs).xmlLineNumbersDefaultValue = xmlLineNumbersDefaultValueThrDef;
     (*gs).xmlLoadExtDtdDefaultValue = xmlLoadExtDtdDefaultValueThrDef;
     (*gs).xmlParserDebugEntities = xmlParserDebugEntitiesThrDef;
-    (*gs).xmlParserVersion = b"20909\0" as *const u8 as *const std::ffi::c_char;
+    (*gs).xmlParserVersion = LIBXML_VERSION_STRING.as_ptr();
     (*gs).xmlPedanticParserDefaultValue = xmlPedanticParserDefaultValueThrDef;
     (*gs).xmlSaveNoEmptyTags = xmlSaveNoEmptyTagsThrDef;
     (*gs).xmlSubstituteEntitiesDefaultValue = xmlSubstituteEntitiesDefaultValueThrDef;

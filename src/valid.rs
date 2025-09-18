@@ -2757,9 +2757,9 @@ pub mod valid_h {
     #[c2rust::src_loc = "150:1"]
     pub type xmlRefTablePtr = *mut xmlRefTable;
     #[c2rust::src_loc = "67:9"]
-    pub const XML_CTXT_FINISH_DTD_0: std::ffi::c_uint = 0xabcd1234 as std::ffi::c_uint;
+    pub const XML_CTXT_FINISH_DTD_0: std::ffi::c_uint = unsafe { 0xabcd1234 as std::ffi::c_uint };
     #[c2rust::src_loc = "73:9"]
-    pub const XML_CTXT_FINISH_DTD_1: std::ffi::c_uint = 0xabcd1235 as std::ffi::c_uint;
+    pub const XML_CTXT_FINISH_DTD_1: std::ffi::c_uint = unsafe { 0xabcd1235 as std::ffi::c_uint };
     use super::_xmlValidState;
     use super::hash_h::_xmlHashTable;
     use super::tree_h::{xmlDocPtr, xmlNodePtr};
@@ -3058,6 +3058,12 @@ pub mod parserInternals_h {
         ) -> std::ffi::c_int;
     }
 }
+#[c2rust::header_src = "/usr/lib/clang/20/include/__stddef_null.h:16"]
+pub mod __stddef_null_h {
+    #[c2rust::src_loc = "26:9"]
+    pub const NULL: std::ffi::c_int = unsafe { 0 as std::ffi::c_int };
+}
+pub use self::__stddef_null_h::NULL;
 pub use self::__stddef_size_t_h::size_t;
 pub use self::chvalid_h::{
     _xmlChLRange, _xmlChRangeGroup, _xmlChSRange, xmlChLRange, xmlChRangeGroup, xmlChSRange,
@@ -3448,9 +3454,10 @@ pub struct xmlValidateMemo_t {
 pub type xmlValidateMemoPtr = *mut xmlValidateMemo;
 #[c2rust::src_loc = "57:1"]
 unsafe extern "C" fn xmlVErrMemory(mut ctxt: xmlValidCtxtPtr, mut extra: *const std::ffi::c_char) {
-    let mut channel: xmlGenericErrorFunc = None;
-    let mut pctxt: xmlParserCtxtPtr = 0 as xmlParserCtxtPtr;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut channel: xmlGenericErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t);
+    let mut pctxt: xmlParserCtxtPtr = NULL as xmlParserCtxtPtr;
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if !ctxt.is_null() {
         channel = (*ctxt).error as xmlGenericErrorFunc;
         data = (*ctxt).userData;
@@ -3466,19 +3473,21 @@ unsafe extern "C" fn xmlVErrMemory(mut ctxt: xmlValidCtxtPtr, mut extra: *const 
     }
     if !extra.is_null() {
         __xmlRaiseError(
-            None,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
             channel,
             data,
             pctxt as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_VALID as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             extra,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed : %s\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3486,19 +3495,21 @@ unsafe extern "C" fn xmlVErrMemory(mut ctxt: xmlValidCtxtPtr, mut extra: *const 
         );
     } else {
         __xmlRaiseError(
-            None,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
             channel,
             data,
             pctxt as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_VALID as std::ffi::c_int,
             XML_ERR_NO_MEMORY as std::ffi::c_int,
             XML_ERR_FATAL,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"Memory allocation failed\n\0" as *const u8 as *const std::ffi::c_char,
@@ -3512,9 +3523,10 @@ unsafe extern "C" fn xmlErrValid(
     mut msg: *const std::ffi::c_char,
     mut extra: *const std::ffi::c_char,
 ) {
-    let mut channel: xmlGenericErrorFunc = None;
-    let mut pctxt: xmlParserCtxtPtr = 0 as xmlParserCtxtPtr;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut channel: xmlGenericErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t);
+    let mut pctxt: xmlParserCtxtPtr = NULL as xmlParserCtxtPtr;
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if !ctxt.is_null() {
         channel = (*ctxt).error as xmlGenericErrorFunc;
         data = (*ctxt).userData;
@@ -3530,19 +3542,21 @@ unsafe extern "C" fn xmlErrValid(
     }
     if !extra.is_null() {
         __xmlRaiseError(
-            None,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
             channel,
             data,
             pctxt as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_VALID as std::ffi::c_int,
             error as std::ffi::c_int,
             XML_ERR_ERROR,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             extra,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             msg,
@@ -3550,19 +3564,21 @@ unsafe extern "C" fn xmlErrValid(
         );
     } else {
         __xmlRaiseError(
-            None,
+            ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(
+                NULL as libc::intptr_t,
+            ),
             channel,
             data,
             pctxt as *mut std::ffi::c_void,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             XML_FROM_VALID as std::ffi::c_int,
             error as std::ffi::c_int,
             XML_ERR_ERROR,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
             0 as std::ffi::c_int,
             0 as std::ffi::c_int,
             b"%s\0" as *const u8 as *const std::ffi::c_char,
@@ -3580,10 +3596,12 @@ unsafe extern "C" fn xmlErrValidNode(
     mut str2: *const xmlChar,
     mut str3: *const xmlChar,
 ) {
-    let mut schannel: xmlStructuredErrorFunc = None;
-    let mut channel: xmlGenericErrorFunc = None;
-    let mut pctxt: xmlParserCtxtPtr = 0 as xmlParserCtxtPtr;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut schannel: xmlStructuredErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t);
+    let mut channel: xmlGenericErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t);
+    let mut pctxt: xmlParserCtxtPtr = NULL as xmlParserCtxtPtr;
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if !ctxt.is_null() {
         channel = (*ctxt).error as xmlGenericErrorFunc;
         data = (*ctxt).userData;
@@ -3606,7 +3624,7 @@ unsafe extern "C" fn xmlErrValidNode(
         XML_FROM_VALID as std::ffi::c_int,
         error as std::ffi::c_int,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         str1 as *const std::ffi::c_char,
         str2 as *const std::ffi::c_char,
@@ -3629,10 +3647,12 @@ unsafe extern "C" fn xmlErrValidNodeNr(
     mut int2: std::ffi::c_int,
     mut str3: *const xmlChar,
 ) {
-    let mut schannel: xmlStructuredErrorFunc = None;
-    let mut channel: xmlGenericErrorFunc = None;
-    let mut pctxt: xmlParserCtxtPtr = 0 as xmlParserCtxtPtr;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut schannel: xmlStructuredErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t);
+    let mut channel: xmlGenericErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t);
+    let mut pctxt: xmlParserCtxtPtr = NULL as xmlParserCtxtPtr;
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if !ctxt.is_null() {
         channel = (*ctxt).error as xmlGenericErrorFunc;
         data = (*ctxt).userData;
@@ -3655,11 +3675,11 @@ unsafe extern "C" fn xmlErrValidNodeNr(
         XML_FROM_VALID as std::ffi::c_int,
         error as std::ffi::c_int,
         XML_ERR_ERROR,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         str1 as *const std::ffi::c_char,
         str3 as *const std::ffi::c_char,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         int2,
         0 as std::ffi::c_int,
         msg,
@@ -3678,10 +3698,12 @@ unsafe extern "C" fn xmlErrValidWarning(
     mut str2: *const xmlChar,
     mut str3: *const xmlChar,
 ) {
-    let mut schannel: xmlStructuredErrorFunc = None;
-    let mut channel: xmlGenericErrorFunc = None;
-    let mut pctxt: xmlParserCtxtPtr = 0 as xmlParserCtxtPtr;
-    let mut data: *mut std::ffi::c_void = 0 as *mut std::ffi::c_void;
+    let mut schannel: xmlStructuredErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlStructuredErrorFunc>(NULL as libc::intptr_t);
+    let mut channel: xmlGenericErrorFunc =
+        ::core::mem::transmute::<libc::intptr_t, xmlGenericErrorFunc>(NULL as libc::intptr_t);
+    let mut pctxt: xmlParserCtxtPtr = NULL as xmlParserCtxtPtr;
+    let mut data: *mut std::ffi::c_void = NULL as *mut std::ffi::c_void;
     if !ctxt.is_null() {
         channel = (*ctxt).warning as xmlGenericErrorFunc;
         data = (*ctxt).userData;
@@ -3704,7 +3726,7 @@ unsafe extern "C" fn xmlErrValidWarning(
         XML_FROM_VALID as std::ffi::c_int,
         error as std::ffi::c_int,
         XML_ERR_WARNING,
-        0 as *const std::ffi::c_char,
+        NULL as *const std::ffi::c_char,
         0 as std::ffi::c_int,
         str1 as *const std::ffi::c_char,
         str2 as *const std::ffi::c_char,
@@ -3769,10 +3791,16 @@ unsafe extern "C" fn vstateVPush(
         }
         if !((*elemDecl).contModel).is_null() {
             let ref mut fresh2 = (*((*ctxt).vstateTab).offset((*ctxt).vstateNr as isize)).exec;
-            *fresh2 = xmlRegNewExecCtxt((*elemDecl).contModel, None, 0 as *mut std::ffi::c_void);
+            *fresh2 = xmlRegNewExecCtxt(
+                (*elemDecl).contModel,
+                ::core::mem::transmute::<libc::intptr_t, xmlRegExecCallbacks>(
+                    NULL as libc::intptr_t,
+                ),
+                NULL as *mut std::ffi::c_void,
+            );
         } else {
             let ref mut fresh3 = (*((*ctxt).vstateTab).offset((*ctxt).vstateNr as isize)).exec;
-            *fresh3 = 0 as xmlRegExecCtxtPtr;
+            *fresh3 = NULL as xmlRegExecCtxtPtr;
             xmlErrValidNode(
                 ctxt,
                 elemDecl as xmlNodePtr,
@@ -3780,8 +3808,8 @@ unsafe extern "C" fn vstateVPush(
                 b"Failed to build content model regexp for %s\n\0" as *const u8
                     as *const std::ffi::c_char,
                 (*node).name,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
     }
@@ -3796,12 +3824,11 @@ unsafe extern "C" fn vstateVPop(mut ctxt: xmlValidCtxtPtr) -> std::ffi::c_int {
         return -(1 as std::ffi::c_int);
     }
     (*ctxt).vstateNr -= 1;
-    (*ctxt).vstateNr;
     elemDecl = (*((*ctxt).vstateTab).offset((*ctxt).vstateNr as isize)).elemDecl;
     let ref mut fresh5 = (*((*ctxt).vstateTab).offset((*ctxt).vstateNr as isize)).elemDecl;
-    *fresh5 = 0 as xmlElementPtr;
+    *fresh5 = NULL as xmlElementPtr;
     let ref mut fresh6 = (*((*ctxt).vstateTab).offset((*ctxt).vstateNr as isize)).node;
-    *fresh6 = 0 as xmlNodePtr;
+    *fresh6 = NULL as xmlNodePtr;
     if !elemDecl.is_null()
         && (*elemDecl).etype as std::ffi::c_uint
             == XML_ELEMENT_TYPE_ELEMENT as std::ffi::c_int as std::ffi::c_uint
@@ -3809,13 +3836,13 @@ unsafe extern "C" fn vstateVPop(mut ctxt: xmlValidCtxtPtr) -> std::ffi::c_int {
         xmlRegFreeExecCtxt((*((*ctxt).vstateTab).offset((*ctxt).vstateNr as isize)).exec);
     }
     let ref mut fresh7 = (*((*ctxt).vstateTab).offset((*ctxt).vstateNr as isize)).exec;
-    *fresh7 = 0 as xmlRegExecCtxtPtr;
+    *fresh7 = NULL as xmlRegExecCtxtPtr;
     if (*ctxt).vstateNr >= 1 as std::ffi::c_int {
         (*ctxt).vstate = &mut *((*ctxt).vstateTab)
             .offset(((*ctxt).vstateNr - 1 as std::ffi::c_int) as isize)
             as *mut xmlValidState;
     } else {
-        (*ctxt).vstate = 0 as *mut xmlValidState;
+        (*ctxt).vstate = NULL as *mut xmlValidState;
     }
     return (*ctxt).vstateNr;
 }
@@ -3870,15 +3897,14 @@ unsafe extern "C" fn nodeVPop(mut ctxt: xmlValidCtxtPtr) -> xmlNodePtr {
         return 0 as xmlNodePtr;
     }
     (*ctxt).nodeNr -= 1;
-    (*ctxt).nodeNr;
     if (*ctxt).nodeNr > 0 as std::ffi::c_int {
         (*ctxt).node = *((*ctxt).nodeTab).offset(((*ctxt).nodeNr - 1 as std::ffi::c_int) as isize);
     } else {
-        (*ctxt).node = 0 as xmlNodePtr;
+        (*ctxt).node = NULL as xmlNodePtr;
     }
     ret = *((*ctxt).nodeTab).offset((*ctxt).nodeNr as isize);
     let ref mut fresh10 = *((*ctxt).nodeTab).offset((*ctxt).nodeNr as isize);
-    *fresh10 = 0 as xmlNodePtr;
+    *fresh10 = NULL as xmlNodePtr;
     return ret;
 }
 #[c2rust::src_loc = "658:1"]
@@ -3890,13 +3916,13 @@ unsafe extern "C" fn xmlValidBuildAContentModel(
     if content.is_null() {
         xmlErrValidNode(
             ctxt,
-            0 as xmlNodePtr,
+            NULL as xmlNodePtr,
             XML_ERR_INTERNAL_ERROR,
             b"Found NULL content in content model of %s\n\0" as *const u8
                 as *const std::ffi::c_char,
             name,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as std::ffi::c_int;
     }
@@ -3904,12 +3930,12 @@ unsafe extern "C" fn xmlValidBuildAContentModel(
         1 => {
             xmlErrValidNode(
                 ctxt,
-                0 as xmlNodePtr,
+                NULL as xmlNodePtr,
                 XML_ERR_INTERNAL_ERROR,
                 b"Found PCDATA in content model of %s\n\0" as *const u8 as *const std::ffi::c_char,
                 name,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as std::ffi::c_int;
         }
@@ -3935,18 +3961,18 @@ unsafe extern "C" fn xmlValidBuildAContentModel(
                     (*ctxt).state = xmlAutomataNewTransition(
                         (*ctxt).am,
                         (*ctxt).state,
-                        0 as xmlAutomataStatePtr,
+                        NULL as xmlAutomataStatePtr,
                         fullname,
-                        0 as *mut std::ffi::c_void,
+                        NULL as *mut std::ffi::c_void,
                     );
                 }
                 2 => {
                     (*ctxt).state = xmlAutomataNewTransition(
                         (*ctxt).am,
                         (*ctxt).state,
-                        0 as xmlAutomataStatePtr,
+                        NULL as xmlAutomataStatePtr,
                         fullname,
-                        0 as *mut std::ffi::c_void,
+                        NULL as *mut std::ffi::c_void,
                     );
                     xmlAutomataNewEpsilon((*ctxt).am, oldstate, (*ctxt).state);
                 }
@@ -3954,27 +3980,30 @@ unsafe extern "C" fn xmlValidBuildAContentModel(
                     (*ctxt).state = xmlAutomataNewTransition(
                         (*ctxt).am,
                         (*ctxt).state,
-                        0 as xmlAutomataStatePtr,
+                        NULL as xmlAutomataStatePtr,
                         fullname,
-                        0 as *mut std::ffi::c_void,
+                        NULL as *mut std::ffi::c_void,
                     );
                     xmlAutomataNewTransition(
                         (*ctxt).am,
                         (*ctxt).state,
                         (*ctxt).state,
                         fullname,
-                        0 as *mut std::ffi::c_void,
+                        NULL as *mut std::ffi::c_void,
                     );
                 }
                 3 => {
-                    (*ctxt).state =
-                        xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, 0 as xmlAutomataStatePtr);
+                    (*ctxt).state = xmlAutomataNewEpsilon(
+                        (*ctxt).am,
+                        (*ctxt).state,
+                        NULL as xmlAutomataStatePtr,
+                    );
                     xmlAutomataNewTransition(
                         (*ctxt).am,
                         (*ctxt).state,
                         (*ctxt).state,
                         fullname,
-                        0 as *mut std::ffi::c_void,
+                        NULL as *mut std::ffi::c_void,
                     );
                 }
                 _ => {}
@@ -3993,7 +4022,7 @@ unsafe extern "C" fn xmlValidBuildAContentModel(
                 != XML_ELEMENT_CONTENT_ONCE as std::ffi::c_int as std::ffi::c_uint
             {
                 (*ctxt).state =
-                    xmlAutomataNewEpsilon((*ctxt).am, oldstate_0, 0 as xmlAutomataStatePtr);
+                    xmlAutomataNewEpsilon((*ctxt).am, oldstate_0, NULL as xmlAutomataStatePtr);
                 oldstate_0 = (*ctxt).state;
             }
             loop {
@@ -4009,7 +4038,7 @@ unsafe extern "C" fn xmlValidBuildAContentModel(
             }
             xmlValidBuildAContentModel(content, ctxt, name);
             oldend = (*ctxt).state;
-            (*ctxt).state = xmlAutomataNewEpsilon((*ctxt).am, oldend, 0 as xmlAutomataStatePtr);
+            (*ctxt).state = xmlAutomataNewEpsilon((*ctxt).am, oldend, NULL as xmlAutomataStatePtr);
             match ocur as std::ffi::c_uint {
                 2 => {
                     xmlAutomataNewEpsilon((*ctxt).am, oldstate_0, (*ctxt).state);
@@ -4035,7 +4064,7 @@ unsafe extern "C" fn xmlValidBuildAContentModel(
                     == XML_ELEMENT_CONTENT_MULT as std::ffi::c_int as std::ffi::c_uint
             {
                 (*ctxt).state =
-                    xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, 0 as xmlAutomataStatePtr);
+                    xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, NULL as xmlAutomataStatePtr);
             }
             oldstate_1 = (*ctxt).state;
             oldend_0 = xmlAutomataNewState((*ctxt).am);
@@ -4055,7 +4084,8 @@ unsafe extern "C" fn xmlValidBuildAContentModel(
             (*ctxt).state = oldstate_1;
             xmlValidBuildAContentModel(content, ctxt, name);
             xmlAutomataNewEpsilon((*ctxt).am, (*ctxt).state, oldend_0);
-            (*ctxt).state = xmlAutomataNewEpsilon((*ctxt).am, oldend_0, 0 as xmlAutomataStatePtr);
+            (*ctxt).state =
+                xmlAutomataNewEpsilon((*ctxt).am, oldend_0, NULL as xmlAutomataStatePtr);
             match ocur_0 as std::ffi::c_uint {
                 2 => {
                     xmlAutomataNewEpsilon((*ctxt).am, oldstate_1, (*ctxt).state);
@@ -4115,8 +4145,8 @@ pub unsafe extern "C" fn xmlValidBuildContentModel(
             XML_ERR_INTERNAL_ERROR,
             b"Cannot create automata for element %s\n\0" as *const u8 as *const std::ffi::c_char,
             (*elem).name,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as std::ffi::c_int;
     }
@@ -4141,17 +4171,17 @@ pub unsafe extern "C" fn xmlValidBuildContentModel(
                 as *const std::ffi::c_char,
             (*elem).name,
             expr.as_mut_ptr() as *mut xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         (*ctxt).valid = 0 as std::ffi::c_int;
-        (*ctxt).state = 0 as xmlAutomataStatePtr;
+        (*ctxt).state = NULL as xmlAutomataStatePtr;
         xmlFreeAutomata((*ctxt).am);
-        (*ctxt).am = 0 as xmlAutomataPtr;
+        (*ctxt).am = NULL as xmlAutomataPtr;
         return 0 as std::ffi::c_int;
     }
-    (*ctxt).state = 0 as xmlAutomataStatePtr;
+    (*ctxt).state = NULL as xmlAutomataStatePtr;
     xmlFreeAutomata((*ctxt).am);
-    (*ctxt).am = 0 as xmlAutomataPtr;
+    (*ctxt).am = NULL as xmlAutomataPtr;
     return 1 as std::ffi::c_int;
 }
 #[no_mangle]
@@ -4163,7 +4193,7 @@ pub unsafe extern "C" fn xmlNewValidCtxt() -> xmlValidCtxtPtr {
     ) as xmlValidCtxtPtr;
     if ret.is_null() {
         xmlVErrMemory(
-            0 as xmlValidCtxtPtr,
+            NULL as xmlValidCtxtPtr,
             b"malloc failed\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlValidCtxtPtr;
@@ -4194,7 +4224,7 @@ pub unsafe extern "C" fn xmlNewDocElementContent(
     mut type_0: xmlElementContentType,
 ) -> xmlElementContentPtr {
     let mut ret: xmlElementContentPtr = 0 as *mut xmlElementContent;
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if !doc.is_null() {
         dict = (*doc).dict as xmlDictPtr;
     }
@@ -4202,32 +4232,32 @@ pub unsafe extern "C" fn xmlNewDocElementContent(
         2 => {
             if name.is_null() {
                 xmlErrValid(
-                    0 as xmlValidCtxtPtr,
+                    NULL as xmlValidCtxtPtr,
                     XML_ERR_INTERNAL_ERROR,
                     b"xmlNewElementContent : name == NULL !\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
             }
         }
         1 | 3 | 4 => {
             if !name.is_null() {
                 xmlErrValid(
-                    0 as xmlValidCtxtPtr,
+                    NULL as xmlValidCtxtPtr,
                     XML_ERR_INTERNAL_ERROR,
                     b"xmlNewElementContent : name != NULL !\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
             }
         }
         _ => {
             xmlErrValid(
-                0 as xmlValidCtxtPtr,
+                NULL as xmlValidCtxtPtr,
                 XML_ERR_INTERNAL_ERROR,
                 b"Internal: ELEMENT content corrupted invalid type\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
             return 0 as xmlElementContentPtr;
         }
@@ -4237,7 +4267,7 @@ pub unsafe extern "C" fn xmlNewDocElementContent(
     ) as xmlElementContentPtr;
     if ret.is_null() {
         xmlVErrMemory(
-            0 as xmlValidCtxtPtr,
+            NULL as xmlValidCtxtPtr,
             b"malloc failed\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlElementContentPtr;
@@ -4275,7 +4305,7 @@ pub unsafe extern "C" fn xmlNewElementContent(
     mut name: *const xmlChar,
     mut type_0: xmlElementContentType,
 ) -> xmlElementContentPtr {
-    return xmlNewDocElementContent(0 as xmlDocPtr, name, type_0);
+    return xmlNewDocElementContent(NULL as xmlDocPtr, name, type_0);
 }
 #[no_mangle]
 #[c2rust::src_loc = "1007:1"]
@@ -4283,10 +4313,10 @@ pub unsafe extern "C" fn xmlCopyDocElementContent(
     mut doc: xmlDocPtr,
     mut cur: xmlElementContentPtr,
 ) -> xmlElementContentPtr {
-    let mut ret: xmlElementContentPtr = 0 as xmlElementContentPtr;
-    let mut prev: xmlElementContentPtr = 0 as xmlElementContentPtr;
+    let mut ret: xmlElementContentPtr = NULL as xmlElementContentPtr;
+    let mut prev: xmlElementContentPtr = NULL as xmlElementContentPtr;
     let mut tmp: xmlElementContentPtr = 0 as *mut xmlElementContent;
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if cur.is_null() {
         return 0 as xmlElementContentPtr;
     }
@@ -4298,7 +4328,7 @@ pub unsafe extern "C" fn xmlCopyDocElementContent(
     ) as xmlElementContentPtr;
     if ret.is_null() {
         xmlVErrMemory(
-            0 as xmlValidCtxtPtr,
+            NULL as xmlValidCtxtPtr,
             b"malloc failed\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlElementContentPtr;
@@ -4340,7 +4370,7 @@ pub unsafe extern "C" fn xmlCopyDocElementContent(
             >() as size_t) as xmlElementContentPtr;
             if tmp.is_null() {
                 xmlVErrMemory(
-                    0 as xmlValidCtxtPtr,
+                    NULL as xmlValidCtxtPtr,
                     b"malloc failed\0" as *const u8 as *const std::ffi::c_char,
                 );
                 return ret;
@@ -4385,7 +4415,7 @@ pub unsafe extern "C" fn xmlCopyDocElementContent(
 pub unsafe extern "C" fn xmlCopyElementContent(
     mut cur: xmlElementContentPtr,
 ) -> xmlElementContentPtr {
-    return xmlCopyDocElementContent(0 as xmlDocPtr, cur);
+    return xmlCopyDocElementContent(NULL as xmlDocPtr, cur);
 }
 #[no_mangle]
 #[c2rust::src_loc = "1100:1"]
@@ -4394,7 +4424,7 @@ pub unsafe extern "C" fn xmlFreeDocElementContent(
     mut cur: xmlElementContentPtr,
 ) {
     let mut next: xmlElementContentPtr = 0 as *mut xmlElementContent;
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if !doc.is_null() {
         dict = (*doc).dict as xmlDictPtr;
     }
@@ -4404,11 +4434,11 @@ pub unsafe extern "C" fn xmlFreeDocElementContent(
             1 | 2 | 3 | 4 => {}
             _ => {
                 xmlErrValid(
-                    0 as xmlValidCtxtPtr,
+                    NULL as xmlValidCtxtPtr,
                     XML_ERR_INTERNAL_ERROR,
                     b"Internal: ELEMENT content corrupted invalid type\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
                 return;
             }
@@ -4446,7 +4476,7 @@ pub unsafe extern "C" fn xmlFreeDocElementContent(
 #[no_mangle]
 #[c2rust::src_loc = "1144:1"]
 pub unsafe extern "C" fn xmlFreeElementContent(mut cur: xmlElementContentPtr) {
-    xmlFreeDocElementContent(0 as xmlDocPtr, cur);
+    xmlFreeDocElementContent(NULL as xmlDocPtr, cur);
 }
 #[c2rust::src_loc = "1158:1"]
 unsafe extern "C" fn xmlDumpElementContent(
@@ -4555,11 +4585,11 @@ unsafe extern "C" fn xmlDumpElementContent(
         }
         _ => {
             xmlErrValid(
-                0 as xmlValidCtxtPtr,
+                NULL as xmlValidCtxtPtr,
                 XML_ERR_INTERNAL_ERROR,
                 b"Internal: ELEMENT content corrupted invalid type\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
         }
     }
@@ -4792,7 +4822,7 @@ pub unsafe extern "C" fn xmlAddElementDecl(
 ) -> xmlElementPtr {
     let mut ret: xmlElementPtr = 0 as *mut xmlElement;
     let mut table: xmlElementTablePtr = 0 as *mut xmlElementTable;
-    let mut oldAttributes: xmlAttributePtr = 0 as xmlAttributePtr;
+    let mut oldAttributes: xmlAttributePtr = NULL as xmlAttributePtr;
     let mut ns: *mut xmlChar = 0 as *mut xmlChar;
     let mut uqname: *mut xmlChar = 0 as *mut xmlChar;
     if dtd.is_null() {
@@ -4809,7 +4839,7 @@ pub unsafe extern "C" fn xmlAddElementDecl(
                     XML_ERR_INTERNAL_ERROR,
                     b"xmlAddElementDecl: content != NULL for EMPTY\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
                 return 0 as xmlElementPtr;
             }
@@ -4821,7 +4851,7 @@ pub unsafe extern "C" fn xmlAddElementDecl(
                     XML_ERR_INTERNAL_ERROR,
                     b"xmlAddElementDecl: content != NULL for ANY\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
                 return 0 as xmlElementPtr;
             }
@@ -4833,7 +4863,7 @@ pub unsafe extern "C" fn xmlAddElementDecl(
                     XML_ERR_INTERNAL_ERROR,
                     b"xmlAddElementDecl: content == NULL for MIXED\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
                 return 0 as xmlElementPtr;
             }
@@ -4845,7 +4875,7 @@ pub unsafe extern "C" fn xmlAddElementDecl(
                     XML_ERR_INTERNAL_ERROR,
                     b"xmlAddElementDecl: content == NULL for ELEMENT\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
                 return 0 as xmlElementPtr;
             }
@@ -4856,7 +4886,7 @@ pub unsafe extern "C" fn xmlAddElementDecl(
                 XML_ERR_INTERNAL_ERROR,
                 b"Internal: ELEMENT decl corrupted invalid type\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
             return 0 as xmlElementPtr;
         }
@@ -4867,7 +4897,7 @@ pub unsafe extern "C" fn xmlAddElementDecl(
     }
     table = (*dtd).elements as xmlElementTablePtr;
     if table.is_null() {
-        let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+        let mut dict: xmlDictPtr = NULL as xmlDictPtr;
         if !((*dtd).doc).is_null() {
             dict = (*(*dtd).doc).dict as xmlDictPtr;
         }
@@ -4899,12 +4929,14 @@ pub unsafe extern "C" fn xmlAddElementDecl(
                 == XML_ELEMENT_TYPE_UNDEFINED as std::ffi::c_int as std::ffi::c_uint
         {
             oldAttributes = (*ret).attributes;
-            (*ret).attributes = 0 as xmlAttributePtr;
+            (*ret).attributes = NULL as xmlAttributePtr;
             xmlHashRemoveEntry2(
                 (*(*(*dtd).doc).intSubset).elements as xmlHashTablePtr,
                 name,
                 ns,
-                None,
+                ::core::mem::transmute::<libc::intptr_t, xmlHashDeallocator>(
+                    NULL as libc::intptr_t,
+                ),
             );
             xmlFreeElement(ret);
         }
@@ -4920,8 +4952,8 @@ pub unsafe extern "C" fn xmlAddElementDecl(
                 XML_DTD_ELEM_REDEFINED,
                 b"Redefinition of element %s\n\0" as *const u8 as *const std::ffi::c_char,
                 name,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             if !uqname.is_null() {
                 xmlFree.expect("non-null function pointer")(uqname as *mut std::ffi::c_void);
@@ -4933,7 +4965,7 @@ pub unsafe extern "C" fn xmlAddElementDecl(
         }
         if !ns.is_null() {
             xmlFree.expect("non-null function pointer")(ns as *mut std::ffi::c_void);
-            ns = 0 as *mut xmlChar;
+            ns = NULL as *mut xmlChar;
         }
     } else {
         ret = xmlMalloc.expect("non-null function pointer")(
@@ -4987,8 +5019,8 @@ pub unsafe extern "C" fn xmlAddElementDecl(
                 XML_DTD_ELEM_REDEFINED,
                 b"Redefinition of element %s\n\0" as *const u8 as *const std::ffi::c_char,
                 name,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             xmlFreeElement(ret);
             if !uqname.is_null() {
@@ -5056,7 +5088,7 @@ unsafe extern "C" fn xmlCopyElement(
     ) as xmlElementPtr;
     if cur.is_null() {
         xmlVErrMemory(
-            0 as xmlValidCtxtPtr,
+            NULL as xmlValidCtxtPtr,
             b"malloc failed\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as *mut std::ffi::c_void;
@@ -5071,15 +5103,15 @@ unsafe extern "C" fn xmlCopyElement(
     if !((*elem).name).is_null() {
         (*cur).name = xmlStrdup((*elem).name);
     } else {
-        (*cur).name = 0 as *const xmlChar;
+        (*cur).name = NULL as *const xmlChar;
     }
     if !((*elem).prefix).is_null() {
         (*cur).prefix = xmlStrdup((*elem).prefix);
     } else {
-        (*cur).prefix = 0 as *const xmlChar;
+        (*cur).prefix = NULL as *const xmlChar;
     }
     (*cur).content = xmlCopyElementContent((*elem).content);
-    (*cur).attributes = 0 as xmlAttributePtr;
+    (*cur).attributes = NULL as xmlAttributePtr;
     return cur as *mut std::ffi::c_void;
 }
 #[no_mangle]
@@ -5145,11 +5177,11 @@ pub unsafe extern "C" fn xmlDumpElementDecl(mut buf: xmlBufferPtr, mut elem: xml
         }
         _ => {
             xmlErrValid(
-                0 as xmlValidCtxtPtr,
+                NULL as xmlValidCtxtPtr,
                 XML_ERR_INTERNAL_ERROR,
                 b"Internal: ELEMENT struct corrupted invalid type\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
         }
     };
@@ -5190,7 +5222,7 @@ pub unsafe extern "C" fn xmlCreateEnumeration(mut name: *const xmlChar) -> xmlEn
     ) as xmlEnumerationPtr;
     if ret.is_null() {
         xmlVErrMemory(
-            0 as xmlValidCtxtPtr,
+            NULL as xmlValidCtxtPtr,
             b"malloc failed\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as xmlEnumerationPtr;
@@ -5235,7 +5267,7 @@ pub unsafe extern "C" fn xmlCopyEnumeration(mut cur: xmlEnumerationPtr) -> xmlEn
     if !((*cur).next).is_null() {
         (*ret).next = xmlCopyEnumeration((*cur).next as xmlEnumerationPtr) as *mut _xmlEnumeration;
     } else {
-        (*ret).next = 0 as *mut _xmlEnumeration;
+        (*ret).next = NULL as *mut _xmlEnumeration;
     }
     return ret;
 }
@@ -5269,7 +5301,6 @@ unsafe extern "C" fn xmlScanIDAttributeDecl(
             == XML_ATTRIBUTE_ID as std::ffi::c_int as std::ffi::c_uint
         {
             ret += 1;
-            ret;
             if ret > 1 as std::ffi::c_int && err != 0 {
                 xmlErrValidNode(
                     ctxt,
@@ -5279,7 +5310,7 @@ unsafe extern "C" fn xmlScanIDAttributeDecl(
                         as *const std::ffi::c_char,
                     (*elem).name,
                     (*cur).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         }
@@ -5296,7 +5327,7 @@ unsafe extern "C" fn xmlFreeAttribute(mut attr: xmlAttributePtr) {
     if !((*attr).doc).is_null() {
         dict = (*(*attr).doc).dict as xmlDictPtr;
     } else {
-        dict = 0 as xmlDictPtr;
+        dict = NULL as xmlDictPtr;
     }
     xmlUnlinkNode(attr as xmlNodePtr);
     if !((*attr).tree).is_null() {
@@ -5363,7 +5394,7 @@ pub unsafe extern "C" fn xmlAddAttributeDecl(
     let mut ret: xmlAttributePtr = 0 as *mut xmlAttribute;
     let mut table: xmlAttributeTablePtr = 0 as *mut xmlAttributeTable;
     let mut elemDef: xmlElementPtr = 0 as *mut xmlElement;
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if dtd.is_null() {
         xmlFreeEnumeration(tree);
         return 0 as xmlAttributePtr;
@@ -5387,7 +5418,7 @@ pub unsafe extern "C" fn xmlAddAttributeDecl(
                 XML_ERR_INTERNAL_ERROR,
                 b"Internal: ATTRIBUTE struct corrupted invalid type\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
             xmlFreeEnumeration(tree);
             return 0 as xmlAttributePtr;
@@ -5406,7 +5437,7 @@ pub unsafe extern "C" fn xmlAddAttributeDecl(
             name,
             defaultValue,
         );
-        defaultValue = 0 as *const xmlChar;
+        defaultValue = NULL as *const xmlChar;
         if !ctxt.is_null() {
             (*ctxt).valid = 0 as std::ffi::c_int;
         }
@@ -5494,7 +5525,7 @@ pub unsafe extern "C" fn xmlAddAttributeDecl(
                 as *const std::ffi::c_char,
             name,
             elem,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         xmlFreeAttribute(ret);
         return 0 as xmlAttributePtr;
@@ -5502,7 +5533,7 @@ pub unsafe extern "C" fn xmlAddAttributeDecl(
     elemDef = xmlGetDtdElementDesc2(dtd, elem, 1 as std::ffi::c_int);
     if !elemDef.is_null() {
         if type_0 as std::ffi::c_uint == XML_ATTRIBUTE_ID as std::ffi::c_int as std::ffi::c_uint
-            && xmlScanIDAttributeDecl(0 as xmlValidCtxtPtr, elemDef, 1 as std::ffi::c_int)
+            && xmlScanIDAttributeDecl(NULL as xmlValidCtxtPtr, elemDef, 1 as std::ffi::c_int)
                 != 0 as std::ffi::c_int
         {
             xmlErrValidNode(
@@ -5513,7 +5544,7 @@ pub unsafe extern "C" fn xmlAddAttributeDecl(
                     as *const std::ffi::c_char,
                 elem,
                 name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             if !ctxt.is_null() {
                 (*ctxt).valid = 0 as std::ffi::c_int;
@@ -5599,7 +5630,7 @@ unsafe extern "C" fn xmlCopyAttribute(
     ) as xmlAttributePtr;
     if cur.is_null() {
         xmlVErrMemory(
-            0 as xmlValidCtxtPtr,
+            NULL as xmlValidCtxtPtr,
             b"malloc failed\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as *mut std::ffi::c_void;
@@ -5695,11 +5726,11 @@ pub unsafe extern "C" fn xmlDumpAttributeDecl(mut buf: xmlBufferPtr, mut attr: x
         }
         _ => {
             xmlErrValid(
-                0 as xmlValidCtxtPtr,
+                NULL as xmlValidCtxtPtr,
                 XML_ERR_INTERNAL_ERROR,
                 b"Internal: ATTRIBUTE struct corrupted invalid type\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
         }
     }
@@ -5716,11 +5747,11 @@ pub unsafe extern "C" fn xmlDumpAttributeDecl(mut buf: xmlBufferPtr, mut attr: x
         }
         _ => {
             xmlErrValid(
-                0 as xmlValidCtxtPtr,
+                NULL as xmlValidCtxtPtr,
                 XML_ERR_INTERNAL_ERROR,
                 b"Internal: ATTRIBUTE struct corrupted invalid def\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
         }
     }
@@ -5804,7 +5835,7 @@ pub unsafe extern "C" fn xmlAddNotationDecl(
     }
     table = (*dtd).notations as xmlNotationTablePtr;
     if table.is_null() {
-        let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+        let mut dict: xmlDictPtr = NULL as xmlDictPtr;
         if !((*dtd).doc).is_null() {
             dict = (*(*dtd).doc).dict as xmlDictPtr;
         }
@@ -5843,7 +5874,7 @@ pub unsafe extern "C" fn xmlAddNotationDecl(
     }
     if xmlHashAddEntry(table as xmlHashTablePtr, name, ret as *mut std::ffi::c_void) != 0 {
         xmlErrValid(
-            0 as xmlValidCtxtPtr,
+            NULL as xmlValidCtxtPtr,
             XML_DTD_NOTATION_REDEFINED,
             b"xmlAddNotationDecl: %s already defined\n\0" as *const u8 as *const std::ffi::c_char,
             name as *const std::ffi::c_char,
@@ -5883,7 +5914,7 @@ unsafe extern "C" fn xmlCopyNotation(
     ) as xmlNotationPtr;
     if cur.is_null() {
         xmlVErrMemory(
-            0 as xmlValidCtxtPtr,
+            NULL as xmlValidCtxtPtr,
             b"malloc failed\0" as *const u8 as *const std::ffi::c_char,
         );
         return 0 as *mut std::ffi::c_void;
@@ -5891,17 +5922,17 @@ unsafe extern "C" fn xmlCopyNotation(
     if !((*nota).name).is_null() {
         (*cur).name = xmlStrdup((*nota).name);
     } else {
-        (*cur).name = 0 as *const xmlChar;
+        (*cur).name = NULL as *const xmlChar;
     }
     if !((*nota).PublicID).is_null() {
         (*cur).PublicID = xmlStrdup((*nota).PublicID);
     } else {
-        (*cur).PublicID = 0 as *const xmlChar;
+        (*cur).PublicID = NULL as *const xmlChar;
     }
     if !((*nota).SystemID).is_null() {
         (*cur).SystemID = xmlStrdup((*nota).SystemID);
     } else {
-        (*cur).SystemID = 0 as *const xmlChar;
+        (*cur).SystemID = NULL as *const xmlChar;
     }
     return cur as *mut std::ffi::c_void;
 }
@@ -5977,7 +6008,7 @@ pub unsafe extern "C" fn xmlDumpNotationTable(
 }
 #[c2rust::src_loc = "2573:1"]
 unsafe extern "C" fn xmlFreeID(mut id: xmlIDPtr) {
-    let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+    let mut dict: xmlDictPtr = NULL as xmlDictPtr;
     if id.is_null() {
         return;
     }
@@ -6056,10 +6087,10 @@ pub unsafe extern "C" fn xmlAddID(
         } else {
             (*ret).name = xmlStrdup((*attr).name);
         }
-        (*ret).attr = 0 as xmlAttrPtr;
+        (*ret).attr = NULL as xmlAttrPtr;
     } else {
         (*ret).attr = attr;
-        (*ret).name = 0 as *const xmlChar;
+        (*ret).name = NULL as *const xmlChar;
     }
     (*ret).lineno = xmlGetLineNo((*attr).parent) as std::ffi::c_int;
     if xmlHashAddEntry(
@@ -6075,8 +6106,8 @@ pub unsafe extern "C" fn xmlAddID(
                 XML_DTD_ID_REDEFINED,
                 b"ID %s already defined\n\0" as *const u8 as *const std::ffi::c_char,
                 value,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         xmlFreeID(ret);
@@ -6157,7 +6188,7 @@ pub unsafe extern "C" fn xmlIsID(
     } else if elem.is_null() {
         return 0 as std::ffi::c_int;
     } else {
-        let mut attrDecl: xmlAttributePtr = 0 as xmlAttributePtr;
+        let mut attrDecl: xmlAttributePtr = NULL as xmlAttributePtr;
         let mut felem: [xmlChar; 50] = [0; 50];
         let mut fattr: [xmlChar; 50] = [0; 50];
         let mut fullelemname: *mut xmlChar = 0 as *mut xmlChar;
@@ -6361,9 +6392,9 @@ pub unsafe extern "C" fn xmlAddRef(
     (*ret).value = xmlStrdup(value);
     if !ctxt.is_null() && (*ctxt).vstateNr != 0 as std::ffi::c_int {
         (*ret).name = xmlStrdup((*attr).name);
-        (*ret).attr = 0 as xmlAttrPtr;
+        (*ret).attr = NULL as xmlAttrPtr;
     } else {
-        (*ret).name = 0 as *const xmlChar;
+        (*ret).name = NULL as *const xmlChar;
         (*ret).attr = attr;
     }
     (*ret).lineno = xmlGetLineNo((*attr).parent) as std::ffi::c_int;
@@ -6381,11 +6412,11 @@ pub unsafe extern "C" fn xmlAddRef(
         );
         if ref_list.is_null() {
             xmlErrValid(
-                0 as xmlValidCtxtPtr,
+                NULL as xmlValidCtxtPtr,
                 XML_ERR_INTERNAL_ERROR,
                 b"xmlAddRef: Reference list creation failed!\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
             current_block = 6998401748443514076;
         } else if xmlHashAddEntry(
@@ -6396,11 +6427,11 @@ pub unsafe extern "C" fn xmlAddRef(
         {
             xmlListDelete(ref_list);
             xmlErrValid(
-                0 as xmlValidCtxtPtr,
+                NULL as xmlValidCtxtPtr,
                 XML_ERR_INTERNAL_ERROR,
                 b"xmlAddRef: Reference list insertion failed!\n\0" as *const u8
                     as *const std::ffi::c_char,
-                0 as *const std::ffi::c_char,
+                NULL as *const std::ffi::c_char,
             );
             current_block = 6998401748443514076;
         } else {
@@ -6413,11 +6444,11 @@ pub unsafe extern "C" fn xmlAddRef(
         14648156034262866959 => {
             if xmlListAppend(ref_list, ret as *mut std::ffi::c_void) != 0 as std::ffi::c_int {
                 xmlErrValid(
-                    0 as xmlValidCtxtPtr,
+                    NULL as xmlValidCtxtPtr,
                     XML_ERR_INTERNAL_ERROR,
                     b"xmlAddRef: Reference list insertion failed!\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
             } else {
                 return ret;
@@ -6539,7 +6570,7 @@ pub unsafe extern "C" fn xmlRemoveRef(mut doc: xmlDocPtr, mut attr: xmlAttrPtr) 
         xmlHashUpdateEntry(
             table as xmlHashTablePtr,
             ID,
-            0 as *mut std::ffi::c_void,
+            NULL as *mut std::ffi::c_void,
             Some(
                 xmlFreeRefTableEntry
                     as unsafe extern "C" fn(*mut std::ffi::c_void, *const xmlChar) -> (),
@@ -6573,8 +6604,8 @@ pub unsafe extern "C" fn xmlGetDtdElementDesc(
 ) -> xmlElementPtr {
     let mut table: xmlElementTablePtr = 0 as *mut xmlElementTable;
     let mut cur: xmlElementPtr = 0 as *mut xmlElement;
-    let mut uqname: *mut xmlChar = 0 as *mut xmlChar;
-    let mut prefix: *mut xmlChar = 0 as *mut xmlChar;
+    let mut uqname: *mut xmlChar = NULL as *mut xmlChar;
+    let mut prefix: *mut xmlChar = NULL as *mut xmlChar;
     if dtd.is_null() || name.is_null() {
         return 0 as xmlElementPtr;
     }
@@ -6603,13 +6634,13 @@ unsafe extern "C" fn xmlGetDtdElementDesc2(
 ) -> xmlElementPtr {
     let mut table: xmlElementTablePtr = 0 as *mut xmlElementTable;
     let mut cur: xmlElementPtr = 0 as *mut xmlElement;
-    let mut uqname: *mut xmlChar = 0 as *mut xmlChar;
-    let mut prefix: *mut xmlChar = 0 as *mut xmlChar;
+    let mut uqname: *mut xmlChar = NULL as *mut xmlChar;
+    let mut prefix: *mut xmlChar = NULL as *mut xmlChar;
     if dtd.is_null() {
         return 0 as xmlElementPtr;
     }
     if ((*dtd).elements).is_null() {
-        let mut dict: xmlDictPtr = 0 as xmlDictPtr;
+        let mut dict: xmlDictPtr = NULL as xmlDictPtr;
         if !((*dtd).doc).is_null() {
             dict = (*(*dtd).doc).dict as xmlDictPtr;
         }
@@ -6623,7 +6654,7 @@ unsafe extern "C" fn xmlGetDtdElementDesc2(
         }
         if table.is_null() {
             xmlVErrMemory(
-                0 as xmlValidCtxtPtr,
+                NULL as xmlValidCtxtPtr,
                 b"element table allocation failed\0" as *const u8 as *const std::ffi::c_char,
             );
             return 0 as xmlElementPtr;
@@ -6641,7 +6672,7 @@ unsafe extern "C" fn xmlGetDtdElementDesc2(
         ) as xmlElementPtr;
         if cur.is_null() {
             xmlVErrMemory(
-                0 as xmlValidCtxtPtr,
+                NULL as xmlValidCtxtPtr,
                 b"malloc failed\0" as *const u8 as *const std::ffi::c_char,
             );
             return 0 as xmlElementPtr;
@@ -6696,8 +6727,8 @@ pub unsafe extern "C" fn xmlGetDtdAttrDesc(
 ) -> xmlAttributePtr {
     let mut table: xmlAttributeTablePtr = 0 as *mut xmlAttributeTable;
     let mut cur: xmlAttributePtr = 0 as *mut xmlAttribute;
-    let mut uqname: *mut xmlChar = 0 as *mut xmlChar;
-    let mut prefix: *mut xmlChar = 0 as *mut xmlChar;
+    let mut uqname: *mut xmlChar = NULL as *mut xmlChar;
+    let mut prefix: *mut xmlChar = NULL as *mut xmlChar;
     if dtd.is_null() {
         return 0 as xmlAttributePtr;
     }
@@ -6718,7 +6749,7 @@ pub unsafe extern "C" fn xmlGetDtdAttrDesc(
             xmlFree.expect("non-null function pointer")(uqname as *mut std::ffi::c_void);
         }
     } else {
-        cur = xmlHashLookup3(table as xmlHashTablePtr, name, 0 as *const xmlChar, elem)
+        cur = xmlHashLookup3(table as xmlHashTablePtr, name, NULL as *const xmlChar, elem)
             as xmlAttributePtr;
     }
     return cur;
@@ -6779,8 +6810,8 @@ pub unsafe extern "C" fn xmlValidateNotationUse(
             XML_DTD_UNKNOWN_NOTATION,
             b"NOTATION %s is not declared\n\0" as *const u8 as *const std::ffi::c_char,
             notationName,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as std::ffi::c_int;
     }
@@ -6946,15 +6977,15 @@ unsafe extern "C" fn xmlValidateNameValueInternal(
         return 0 as std::ffi::c_int;
     }
     cur = value;
-    val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+    val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
     cur = cur.offset(len as isize);
     if xmlIsDocNameStartChar(doc, val) == 0 {
         return 0 as std::ffi::c_int;
     }
-    val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+    val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
     cur = cur.offset(len as isize);
     while xmlIsDocNameChar(doc, val) != 0 {
-        val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+        val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
         cur = cur.offset(len as isize);
     }
     if val != 0 as std::ffi::c_int {
@@ -6965,7 +6996,7 @@ unsafe extern "C" fn xmlValidateNameValueInternal(
 #[no_mangle]
 #[c2rust::src_loc = "3552:1"]
 pub unsafe extern "C" fn xmlValidateNameValue(mut value: *const xmlChar) -> std::ffi::c_int {
-    return xmlValidateNameValueInternal(0 as xmlDocPtr, value);
+    return xmlValidateNameValueInternal(NULL as xmlDocPtr, value);
 }
 #[c2rust::src_loc = "3567:1"]
 unsafe extern "C" fn xmlValidateNamesValueInternal(
@@ -6979,29 +7010,29 @@ unsafe extern "C" fn xmlValidateNamesValueInternal(
         return 0 as std::ffi::c_int;
     }
     cur = value;
-    val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+    val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
     cur = cur.offset(len as isize);
     if xmlIsDocNameStartChar(doc, val) == 0 {
         return 0 as std::ffi::c_int;
     }
-    val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+    val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
     cur = cur.offset(len as isize);
     while xmlIsDocNameChar(doc, val) != 0 {
-        val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+        val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
         cur = cur.offset(len as isize);
     }
     while val == 0x20 as std::ffi::c_int {
         while val == 0x20 as std::ffi::c_int {
-            val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+            val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
             cur = cur.offset(len as isize);
         }
         if xmlIsDocNameStartChar(doc, val) == 0 {
             return 0 as std::ffi::c_int;
         }
-        val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+        val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
         cur = cur.offset(len as isize);
         while xmlIsDocNameChar(doc, val) != 0 {
-            val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+            val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
             cur = cur.offset(len as isize);
         }
     }
@@ -7013,7 +7044,7 @@ unsafe extern "C" fn xmlValidateNamesValueInternal(
 #[no_mangle]
 #[c2rust::src_loc = "3620:1"]
 pub unsafe extern "C" fn xmlValidateNamesValue(mut value: *const xmlChar) -> std::ffi::c_int {
-    return xmlValidateNamesValueInternal(0 as xmlDocPtr, value);
+    return xmlValidateNamesValueInternal(NULL as xmlDocPtr, value);
 }
 #[c2rust::src_loc = "3637:1"]
 unsafe extern "C" fn xmlValidateNmtokenValueInternal(
@@ -7027,15 +7058,15 @@ unsafe extern "C" fn xmlValidateNmtokenValueInternal(
         return 0 as std::ffi::c_int;
     }
     cur = value;
-    val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+    val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
     cur = cur.offset(len as isize);
     if xmlIsDocNameChar(doc, val) == 0 {
         return 0 as std::ffi::c_int;
     }
-    val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+    val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
     cur = cur.offset(len as isize);
     while xmlIsDocNameChar(doc, val) != 0 {
-        val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+        val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
         cur = cur.offset(len as isize);
     }
     if val != 0 as std::ffi::c_int {
@@ -7046,7 +7077,7 @@ unsafe extern "C" fn xmlValidateNmtokenValueInternal(
 #[no_mangle]
 #[c2rust::src_loc = "3673:1"]
 pub unsafe extern "C" fn xmlValidateNmtokenValue(mut value: *const xmlChar) -> std::ffi::c_int {
-    return xmlValidateNmtokenValueInternal(0 as xmlDocPtr, value);
+    return xmlValidateNmtokenValueInternal(NULL as xmlDocPtr, value);
 }
 #[c2rust::src_loc = "3690:1"]
 unsafe extern "C" fn xmlValidateNmtokensValueInternal(
@@ -7060,7 +7091,7 @@ unsafe extern "C" fn xmlValidateNmtokensValueInternal(
         return 0 as std::ffi::c_int;
     }
     cur = value;
-    val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+    val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
     cur = cur.offset(len as isize);
     while if val < 0x100 as std::ffi::c_int {
         (val == 0x20 as std::ffi::c_int
@@ -7070,19 +7101,19 @@ unsafe extern "C" fn xmlValidateNmtokensValueInternal(
         0 as std::ffi::c_int
     } != 0
     {
-        val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+        val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
         cur = cur.offset(len as isize);
     }
     if xmlIsDocNameChar(doc, val) == 0 {
         return 0 as std::ffi::c_int;
     }
     while xmlIsDocNameChar(doc, val) != 0 {
-        val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+        val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
         cur = cur.offset(len as isize);
     }
     while val == 0x20 as std::ffi::c_int {
         while val == 0x20 as std::ffi::c_int {
-            val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+            val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
             cur = cur.offset(len as isize);
         }
         if val == 0 as std::ffi::c_int {
@@ -7091,10 +7122,10 @@ unsafe extern "C" fn xmlValidateNmtokensValueInternal(
         if xmlIsDocNameChar(doc, val) == 0 {
             return 0 as std::ffi::c_int;
         }
-        val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+        val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
         cur = cur.offset(len as isize);
         while xmlIsDocNameChar(doc, val) != 0 {
-            val = xmlStringCurrentChar(0 as xmlParserCtxtPtr, cur, &mut len);
+            val = xmlStringCurrentChar(NULL as xmlParserCtxtPtr, cur, &mut len);
             cur = cur.offset(len as isize);
         }
     }
@@ -7106,7 +7137,7 @@ unsafe extern "C" fn xmlValidateNmtokensValueInternal(
 #[no_mangle]
 #[c2rust::src_loc = "3749:1"]
 pub unsafe extern "C" fn xmlValidateNmtokensValue(mut value: *const xmlChar) -> std::ffi::c_int {
-    return xmlValidateNmtokensValueInternal(0 as xmlDocPtr, value);
+    return xmlValidateNmtokensValueInternal(NULL as xmlDocPtr, value);
 }
 #[no_mangle]
 #[c2rust::src_loc = "3769:1"]
@@ -7139,7 +7170,7 @@ pub unsafe extern "C" fn xmlValidateAttributeValue(
     mut type_0: xmlAttributeType,
     mut value: *const xmlChar,
 ) -> std::ffi::c_int {
-    return xmlValidateAttributeValueInternal(0 as xmlDocPtr, type_0, value);
+    return xmlValidateAttributeValueInternal(NULL as xmlDocPtr, type_0, value);
 }
 #[c2rust::src_loc = "3869:1"]
 unsafe extern "C" fn xmlValidateAttributeValue2(
@@ -7167,7 +7198,7 @@ unsafe extern "C" fn xmlValidateAttributeValue2(
                         as *const std::ffi::c_char,
                     name,
                     value,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 ret = 0 as std::ffi::c_int;
             } else if (*ent).etype as std::ffi::c_uint
@@ -7181,14 +7212,14 @@ unsafe extern "C" fn xmlValidateAttributeValue2(
                         as *const std::ffi::c_char,
                     name,
                     value,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 ret = 0 as std::ffi::c_int;
             }
         }
         6 => {
             let mut dup: *mut xmlChar = 0 as *mut xmlChar;
-            let mut nam: *mut xmlChar = 0 as *mut xmlChar;
+            let mut nam: *mut xmlChar = NULL as *mut xmlChar;
             let mut cur: *mut xmlChar = 0 as *mut xmlChar;
             let mut save: xmlChar = 0;
             let mut ent_0: xmlEntityPtr = 0 as *mut xmlEntity;
@@ -7206,7 +7237,6 @@ unsafe extern "C" fn xmlValidateAttributeValue2(
                         || *cur as std::ffi::c_int == 0xd as std::ffi::c_int)
                 {
                     cur = cur.offset(1);
-                    cur;
                 }
                 save = *cur;
                 *cur = 0 as xmlChar;
@@ -7220,7 +7250,7 @@ unsafe extern "C" fn xmlValidateAttributeValue2(
                             as *const std::ffi::c_char,
                         name,
                         nam,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     ret = 0 as std::ffi::c_int;
                 } else if (*ent_0).etype as std::ffi::c_uint
@@ -7234,7 +7264,7 @@ unsafe extern "C" fn xmlValidateAttributeValue2(
                             as *const u8 as *const std::ffi::c_char,
                         name,
                         nam,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     ret = 0 as std::ffi::c_int;
                 }
@@ -7248,7 +7278,6 @@ unsafe extern "C" fn xmlValidateAttributeValue2(
                     || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
                 {
                     cur = cur.offset(1);
-                    cur;
                 }
             }
             xmlFree.expect("non-null function pointer")(dup as *mut std::ffi::c_void);
@@ -7268,7 +7297,7 @@ unsafe extern "C" fn xmlValidateAttributeValue2(
                         as *const std::ffi::c_char,
                     name,
                     value,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 ret = 0 as std::ffi::c_int;
             }
@@ -7289,7 +7318,7 @@ pub unsafe extern "C" fn xmlValidCtxtNormalizeAttributeValue(
     let mut ret: *mut xmlChar = 0 as *mut xmlChar;
     let mut dst: *mut xmlChar = 0 as *mut xmlChar;
     let mut src: *const xmlChar = 0 as *const xmlChar;
-    let mut attrDecl: xmlAttributePtr = 0 as xmlAttributePtr;
+    let mut attrDecl: xmlAttributePtr = NULL as xmlAttributePtr;
     let mut extsubset: std::ffi::c_int = 0 as std::ffi::c_int;
     if doc.is_null() {
         return 0 as *mut xmlChar;
@@ -7351,13 +7380,11 @@ pub unsafe extern "C" fn xmlValidCtxtNormalizeAttributeValue(
     dst = ret;
     while *src as std::ffi::c_int == 0x20 as std::ffi::c_int {
         src = src.offset(1);
-        src;
     }
     while *src as std::ffi::c_int != 0 as std::ffi::c_int {
         if *src as std::ffi::c_int == 0x20 as std::ffi::c_int {
             while *src as std::ffi::c_int == 0x20 as std::ffi::c_int {
                 src = src.offset(1);
-                src;
             }
             if *src as std::ffi::c_int != 0 as std::ffi::c_int {
                 let fresh11 = dst;
@@ -7382,7 +7409,7 @@ pub unsafe extern "C" fn xmlValidCtxtNormalizeAttributeValue(
                 as *const u8 as *const std::ffi::c_char,
             name,
             (*elem).name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         (*ctxt).valid = 0 as std::ffi::c_int;
     }
@@ -7399,7 +7426,7 @@ pub unsafe extern "C" fn xmlValidNormalizeAttributeValue(
     let mut ret: *mut xmlChar = 0 as *mut xmlChar;
     let mut dst: *mut xmlChar = 0 as *mut xmlChar;
     let mut src: *const xmlChar = 0 as *const xmlChar;
-    let mut attrDecl: xmlAttributePtr = 0 as xmlAttributePtr;
+    let mut attrDecl: xmlAttributePtr = NULL as xmlAttributePtr;
     if doc.is_null() {
         return 0 as *mut xmlChar;
     }
@@ -7448,13 +7475,11 @@ pub unsafe extern "C" fn xmlValidNormalizeAttributeValue(
     dst = ret;
     while *src as std::ffi::c_int == 0x20 as std::ffi::c_int {
         src = src.offset(1);
-        src;
     }
     while *src as std::ffi::c_int != 0 as std::ffi::c_int {
         if *src as std::ffi::c_int == 0x20 as std::ffi::c_int {
             while *src as std::ffi::c_int == 0x20 as std::ffi::c_int {
                 src = src.offset(1);
-                src;
             }
             if *src as std::ffi::c_int != 0 as std::ffi::c_int {
                 let fresh14 = dst;
@@ -7483,7 +7508,6 @@ unsafe extern "C" fn xmlValidateAttributeIdCallback(
     if (*attr).atype as std::ffi::c_uint == XML_ATTRIBUTE_ID as std::ffi::c_int as std::ffi::c_uint
     {
         *count += 1;
-        *count;
     }
 }
 #[no_mangle]
@@ -7514,7 +7538,7 @@ pub unsafe extern "C" fn xmlValidateAttributeDecl(
                     as *const std::ffi::c_char,
                 (*attr).name,
                 (*attr).elem,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         ret &= val;
@@ -7533,7 +7557,7 @@ pub unsafe extern "C" fn xmlValidateAttributeDecl(
                 as *const std::ffi::c_char,
             (*attr).name,
             (*attr).elem,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         ret = 0 as std::ffi::c_int;
     }
@@ -7543,7 +7567,7 @@ pub unsafe extern "C" fn xmlValidateAttributeDecl(
         let mut elem: xmlElementPtr =
             xmlGetDtdElementDesc((*doc).intSubset as xmlDtdPtr, (*attr).elem);
         if !elem.is_null() {
-            nbId = xmlScanIDAttributeDecl(0 as xmlValidCtxtPtr, elem, 0 as std::ffi::c_int);
+            nbId = xmlScanIDAttributeDecl(NULL as xmlValidCtxtPtr, elem, 0 as std::ffi::c_int);
         } else {
             let mut table: xmlAttributeTablePtr = 0 as *mut xmlAttributeTable;
             nbId = 0 as std::ffi::c_int;
@@ -7551,8 +7575,8 @@ pub unsafe extern "C" fn xmlValidateAttributeDecl(
                 table = (*(*doc).intSubset).attributes as xmlAttributeTablePtr;
                 xmlHashScan3(
                     table as xmlHashTablePtr,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                     (*attr).elem,
                     Some(
                         xmlValidateAttributeIdCallback
@@ -7581,7 +7605,7 @@ pub unsafe extern "C" fn xmlValidateAttributeDecl(
             let mut extId: std::ffi::c_int = 0 as std::ffi::c_int;
             elem = xmlGetDtdElementDesc((*doc).extSubset as xmlDtdPtr, (*attr).elem);
             if !elem.is_null() {
-                extId = xmlScanIDAttributeDecl(0 as xmlValidCtxtPtr, elem, 0 as std::ffi::c_int);
+                extId = xmlScanIDAttributeDecl(NULL as xmlValidCtxtPtr, elem, 0 as std::ffi::c_int);
             }
             if extId > 1 as std::ffi::c_int {
                 xmlErrValidNodeNr(
@@ -7603,7 +7627,7 @@ pub unsafe extern "C" fn xmlValidateAttributeDecl(
                         as *const u8 as *const std::ffi::c_char,
                     (*attr).elem,
                     (*attr).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
         }
@@ -7687,7 +7711,7 @@ pub unsafe extern "C" fn xmlValidateElementDecl(
                                         as *const std::ffi::c_char,
                                     (*elem).name,
                                     name,
-                                    0 as *const xmlChar,
+                                    NULL as *const xmlChar,
                                 );
                             } else {
                                 xmlErrValidNode(
@@ -7727,7 +7751,7 @@ pub unsafe extern "C" fn xmlValidateElementDecl(
                                         as *const std::ffi::c_char,
                                     (*elem).name,
                                     name,
-                                    0 as *const xmlChar,
+                                    NULL as *const xmlChar,
                                 );
                             } else {
                                 xmlErrValidNode(
@@ -7764,8 +7788,8 @@ pub unsafe extern "C" fn xmlValidateElementDecl(
             XML_DTD_ELEM_REDEFINED,
             b"Redefinition of element %s\n\0" as *const u8 as *const std::ffi::c_char,
             (*elem).name,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         ret = 0 as std::ffi::c_int;
     }
@@ -7782,8 +7806,8 @@ pub unsafe extern "C" fn xmlValidateElementDecl(
             XML_DTD_ELEM_REDEFINED,
             b"Redefinition of element %s\n\0" as *const u8 as *const std::ffi::c_char,
             (*elem).name,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
         ret = 0 as std::ffi::c_int;
     }
@@ -7798,7 +7822,7 @@ pub unsafe extern "C" fn xmlValidateOneAttribute(
     mut attr: xmlAttrPtr,
     mut value: *const xmlChar,
 ) -> std::ffi::c_int {
-    let mut attrDecl: xmlAttributePtr = 0 as xmlAttributePtr;
+    let mut attrDecl: xmlAttributePtr = NULL as xmlAttributePtr;
     let mut val: std::ffi::c_int = 0;
     let mut ret: std::ffi::c_int = 1 as std::ffi::c_int;
     if doc.is_null() {
@@ -7882,7 +7906,7 @@ pub unsafe extern "C" fn xmlValidateOneAttribute(
                 as *const std::ffi::c_char,
             (*attr).name,
             (*elem).name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         return 0 as std::ffi::c_int;
     }
@@ -7897,7 +7921,7 @@ pub unsafe extern "C" fn xmlValidateOneAttribute(
                 as *const std::ffi::c_char,
             (*attr).name,
             (*elem).name,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
         );
         ret = 0 as std::ffi::c_int;
     }
@@ -8029,7 +8053,7 @@ pub unsafe extern "C" fn xmlValidateOneNamespace(
     mut ns: xmlNsPtr,
     mut value: *const xmlChar,
 ) -> std::ffi::c_int {
-    let mut attrDecl: xmlAttributePtr = 0 as xmlAttributePtr;
+    let mut attrDecl: xmlAttributePtr = NULL as xmlAttributePtr;
     let mut val: std::ffi::c_int = 0;
     let mut ret: std::ffi::c_int = 1 as std::ffi::c_int;
     if doc.is_null() {
@@ -8133,7 +8157,7 @@ pub unsafe extern "C" fn xmlValidateOneNamespace(
                     as *const std::ffi::c_char,
                 (*ns).prefix,
                 (*elem).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             xmlErrValidNode(
@@ -8143,8 +8167,8 @@ pub unsafe extern "C" fn xmlValidateOneNamespace(
                 b"No declaration for attribute xmlns of element %s\n\0" as *const u8
                     as *const std::ffi::c_char,
                 (*elem).name,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         return 0 as std::ffi::c_int;
@@ -8160,7 +8184,7 @@ pub unsafe extern "C" fn xmlValidateOneNamespace(
                     as *const std::ffi::c_char,
                 (*ns).prefix,
                 (*elem).name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         } else {
             xmlErrValidNode(
@@ -8170,8 +8194,8 @@ pub unsafe extern "C" fn xmlValidateOneNamespace(
                 b"Syntax of value for attribute xmlns of %s is not valid\n\0" as *const u8
                     as *const std::ffi::c_char,
                 (*elem).name,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         ret = 0 as std::ffi::c_int;
@@ -8200,7 +8224,7 @@ pub unsafe extern "C" fn xmlValidateOneNamespace(
                         as *const u8 as *const std::ffi::c_char,
                     (*elem).name,
                     (*attrDecl).defaultValue,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             ret = 0 as std::ffi::c_int;
@@ -8236,7 +8260,7 @@ pub unsafe extern "C" fn xmlValidateOneNamespace(
                         as *const u8 as *const std::ffi::c_char,
                     value,
                     (*elem).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             ret = 0 as std::ffi::c_int;
@@ -8268,7 +8292,7 @@ pub unsafe extern "C" fn xmlValidateOneNamespace(
                         as *const u8 as *const std::ffi::c_char,
                     value,
                     (*elem).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             ret = 0 as std::ffi::c_int;
@@ -8305,7 +8329,7 @@ pub unsafe extern "C" fn xmlValidateOneNamespace(
                         as *const u8 as *const std::ffi::c_char,
                     value,
                     (*elem).name,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             ret = 0 as std::ffi::c_int;
@@ -8335,7 +8359,7 @@ pub unsafe extern "C" fn xmlValidateOneNamespace(
                     as *const std::ffi::c_char,
                 (*elem).name,
                 (*attrDecl).defaultValue,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
         }
         ret = 0 as std::ffi::c_int;
@@ -8477,8 +8501,12 @@ unsafe extern "C" fn xmlValidateElementContent(
         }
         (*ctxt).nodeMax = 0 as std::ffi::c_int;
         (*ctxt).nodeNr = 0 as std::ffi::c_int;
-        (*ctxt).nodeTab = 0 as *mut xmlNodePtr;
-        exec = xmlRegNewExecCtxt((*elemDecl).contModel, None, 0 as *mut std::ffi::c_void);
+        (*ctxt).nodeTab = NULL as *mut xmlNodePtr;
+        exec = xmlRegNewExecCtxt(
+            (*elemDecl).contModel,
+            ::core::mem::transmute::<libc::intptr_t, xmlRegExecCallbacks>(NULL as libc::intptr_t),
+            NULL as *mut std::ffi::c_void,
+        );
         if !exec.is_null() {
             cur = child;
             loop {
@@ -8525,7 +8553,7 @@ unsafe extern "C" fn xmlValidateElementContent(
                                 ret = xmlRegExecPushString(
                                     exec,
                                     fullname,
-                                    0 as *mut std::ffi::c_void,
+                                    NULL as *mut std::ffi::c_void,
                                 );
                                 if fullname != fn_0.as_mut_ptr()
                                     && fullname != (*cur).name as *mut xmlChar
@@ -8536,8 +8564,11 @@ unsafe extern "C" fn xmlValidateElementContent(
                                 }
                             }
                         } else {
-                            ret =
-                                xmlRegExecPushString(exec, (*cur).name, 0 as *mut std::ffi::c_void);
+                            ret = xmlRegExecPushString(
+                                exec,
+                                (*cur).name,
+                                NULL as *mut std::ffi::c_void,
+                            );
                         }
                     }
                     _ => {}
@@ -8553,8 +8584,11 @@ unsafe extern "C" fn xmlValidateElementContent(
             }
             match current_block {
                 14832935472441733737 => {
-                    ret =
-                        xmlRegExecPushString(exec, 0 as *const xmlChar, 0 as *mut std::ffi::c_void);
+                    ret = xmlRegExecPushString(
+                        exec,
+                        NULL as *const xmlChar,
+                        NULL as *mut std::ffi::c_void,
+                    );
                 }
                 _ => {}
             }
@@ -8598,7 +8632,7 @@ unsafe extern "C" fn xmlValidateElementContent(
                             as *const u8 as *const std::ffi::c_char,
                         expr.as_mut_ptr() as *mut xmlChar,
                         list.as_mut_ptr() as *mut xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                 }
             } else if !name.is_null() {
@@ -8609,8 +8643,8 @@ unsafe extern "C" fn xmlValidateElementContent(
                     b"Element %s content does not follow the DTD\n\0" as *const u8
                         as *const std::ffi::c_char,
                     name,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             } else {
                 xmlErrValidNode(
@@ -8619,9 +8653,9 @@ unsafe extern "C" fn xmlValidateElementContent(
                     XML_DTD_CONTENT_MODEL,
                     b"Element content does not follow the DTD\n\0" as *const u8
                         as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
             }
             ret = 0 as std::ffi::c_int;
@@ -8633,7 +8667,7 @@ unsafe extern "C" fn xmlValidateElementContent(
         (*ctxt).nodeNr = 0 as std::ffi::c_int;
         if !((*ctxt).nodeTab).is_null() {
             xmlFree.expect("non-null function pointer")((*ctxt).nodeTab as *mut std::ffi::c_void);
-            (*ctxt).nodeTab = 0 as *mut xmlNodePtr;
+            (*ctxt).nodeTab = NULL as *mut xmlNodePtr;
         }
         return ret;
     };
@@ -8685,7 +8719,7 @@ unsafe extern "C" fn xmlValidateOneCdataElement(
     (*ctxt).nodeNr = 0 as std::ffi::c_int;
     if !((*ctxt).nodeTab).is_null() {
         xmlFree.expect("non-null function pointer")((*ctxt).nodeTab as *mut std::ffi::c_void);
-        (*ctxt).nodeTab = 0 as *mut xmlNodePtr;
+        (*ctxt).nodeTab = NULL as *mut xmlNodePtr;
     }
     return ret;
 }
@@ -8722,10 +8756,10 @@ unsafe extern "C" fn xmlValidateCheckMixed(
                     != XML_ELEMENT_CONTENT_PCDATA as std::ffi::c_int as std::ffi::c_uint
             {
                 xmlErrValid(
-                    0 as xmlValidCtxtPtr,
+                    NULL as xmlValidCtxtPtr,
                     XML_DTD_MIXED_CORRUPT,
                     b"Internal: MIXED struct corrupted\n\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
                 break;
             }
@@ -8764,7 +8798,7 @@ unsafe extern "C" fn xmlValidateCheckMixed(
                     ctxt,
                     XML_DTD_MIXED_CORRUPT,
                     b"Internal: MIXED struct corrupted\n\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const std::ffi::c_char,
+                    NULL as *const std::ffi::c_char,
                 );
                 break;
             }
@@ -8780,8 +8814,8 @@ unsafe extern "C" fn xmlValidGetElemDecl(
     mut elem: xmlNodePtr,
     mut extsubset: *mut std::ffi::c_int,
 ) -> xmlElementPtr {
-    let mut elemDecl: xmlElementPtr = 0 as xmlElementPtr;
-    let mut prefix: *const xmlChar = 0 as *const xmlChar;
+    let mut elemDecl: xmlElementPtr = NULL as xmlElementPtr;
+    let mut prefix: *const xmlChar = NULL as *const xmlChar;
     if ctxt.is_null() || doc.is_null() || elem.is_null() || ((*elem).name).is_null() {
         return 0 as xmlElementPtr;
     }
@@ -8816,8 +8850,8 @@ unsafe extern "C" fn xmlValidGetElemDecl(
             XML_DTD_UNKNOWN_ELEM,
             b"No declaration for element %s\n\0" as *const u8 as *const std::ffi::c_char,
             (*elem).name,
-            0 as *const xmlChar,
-            0 as *const xmlChar,
+            NULL as *const xmlChar,
+            NULL as *const xmlChar,
         );
     }
     return elemDecl;
@@ -8853,8 +8887,8 @@ pub unsafe extern "C" fn xmlValidatePushElement(
                         b"Element %s was declared EMPTY this one has content\n\0" as *const u8
                             as *const std::ffi::c_char,
                         (*(*state).node).name,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     ret = 0 as std::ffi::c_int;
                 }
@@ -8870,8 +8904,8 @@ pub unsafe extern "C" fn xmlValidatePushElement(
                             b"Element %s was declared #PCDATA but contains non text nodes\n\0"
                                 as *const u8 as *const std::ffi::c_char,
                             (*(*state).node).name,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                         ret = 0 as std::ffi::c_int;
                     } else {
@@ -8886,15 +8920,18 @@ pub unsafe extern "C" fn xmlValidatePushElement(
                                     as *const std::ffi::c_char,
                                 qname,
                                 (*(*state).node).name,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                         }
                     }
                 }
                 4 => {
                     if !((*state).exec).is_null() {
-                        ret =
-                            xmlRegExecPushString((*state).exec, qname, 0 as *mut std::ffi::c_void);
+                        ret = xmlRegExecPushString(
+                            (*state).exec,
+                            qname,
+                            NULL as *mut std::ffi::c_void,
+                        );
                         if ret < 0 as std::ffi::c_int {
                             xmlErrValidNode(
                                 ctxt,
@@ -8905,7 +8942,7 @@ pub unsafe extern "C" fn xmlValidatePushElement(
                                     as *const std::ffi::c_char,
                                 (*(*state).node).name,
                                 qname,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             ret = 0 as std::ffi::c_int;
                         } else {
@@ -8969,14 +9006,13 @@ pub unsafe extern "C" fn xmlValidatePushCData(
                                             b"Element %s content does not follow the DTD, Text not allowed\n\0"
                                                 as *const u8 as *const std::ffi::c_char,
                                             (*(*state).node).name,
-                                            0 as *const xmlChar,
-                                            0 as *const xmlChar,
+                                            NULL as *const xmlChar,
+                                            NULL as *const xmlChar,
                                         );
                                         ret = 0 as std::ffi::c_int;
                                         break;
                                     } else {
                                         i += 1;
-                                        i;
                                     }
                                 }
                             }
@@ -8990,8 +9026,8 @@ pub unsafe extern "C" fn xmlValidatePushCData(
                                     as *const u8
                                     as *const std::ffi::c_char,
                                 (*(*state).node).name,
-                                0 as *const xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             ret = 0 as std::ffi::c_int;
                         }
@@ -9024,14 +9060,13 @@ pub unsafe extern "C" fn xmlValidatePushCData(
                                             b"Element %s content does not follow the DTD, Text not allowed\n\0"
                                                 as *const u8 as *const std::ffi::c_char,
                                             (*(*state).node).name,
-                                            0 as *const xmlChar,
-                                            0 as *const xmlChar,
+                                            NULL as *const xmlChar,
+                                            NULL as *const xmlChar,
                                         );
                                         ret = 0 as std::ffi::c_int;
                                         break;
                                     } else {
                                         i += 1;
-                                        i;
                                     }
                                 }
                             }
@@ -9045,8 +9080,8 @@ pub unsafe extern "C" fn xmlValidatePushCData(
                                     as *const u8
                                     as *const std::ffi::c_char,
                                 (*(*state).node).name,
-                                0 as *const xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             ret = 0 as std::ffi::c_int;
                         }
@@ -9079,14 +9114,13 @@ pub unsafe extern "C" fn xmlValidatePushCData(
                                             b"Element %s content does not follow the DTD, Text not allowed\n\0"
                                                 as *const u8 as *const std::ffi::c_char,
                                             (*(*state).node).name,
-                                            0 as *const xmlChar,
-                                            0 as *const xmlChar,
+                                            NULL as *const xmlChar,
+                                            NULL as *const xmlChar,
                                         );
                                         ret = 0 as std::ffi::c_int;
                                         break;
                                     } else {
                                         i += 1;
-                                        i;
                                     }
                                 }
                             }
@@ -9100,8 +9134,8 @@ pub unsafe extern "C" fn xmlValidatePushCData(
                                     as *const u8
                                     as *const std::ffi::c_char,
                                 (*(*state).node).name,
-                                0 as *const xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             ret = 0 as std::ffi::c_int;
                         }
@@ -9136,8 +9170,8 @@ pub unsafe extern "C" fn xmlValidatePopElement(
                 if !((*state).exec).is_null() {
                     ret = xmlRegExecPushString(
                         (*state).exec,
-                        0 as *const xmlChar,
-                        0 as *mut std::ffi::c_void,
+                        NULL as *const xmlChar,
+                        NULL as *mut std::ffi::c_void,
                     );
                     if ret == 0 as std::ffi::c_int {
                         xmlErrValidNode(
@@ -9147,8 +9181,8 @@ pub unsafe extern "C" fn xmlValidatePopElement(
                             b"Element %s content does not follow the DTD, Expecting more child\n\0"
                                 as *const u8 as *const std::ffi::c_char,
                             (*(*state).node).name,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                     } else {
                         ret = 1 as std::ffi::c_int;
@@ -9168,7 +9202,7 @@ pub unsafe extern "C" fn xmlValidateOneElement(
     mut elem: xmlNodePtr,
 ) -> std::ffi::c_int {
     let mut current_block: u64;
-    let mut elemDecl: xmlElementPtr = 0 as xmlElementPtr;
+    let mut elemDecl: xmlElementPtr = NULL as xmlElementPtr;
     let mut cont: xmlElementContentPtr = 0 as *mut xmlElementContent;
     let mut attr: xmlAttributePtr = 0 as *mut xmlAttribute;
     let mut child: xmlNodePtr = 0 as *mut xmlNode;
@@ -9191,9 +9225,9 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                 elem,
                 XML_ERR_INTERNAL_ERROR,
                 b"Attribute element not expected\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as std::ffi::c_int;
         }
@@ -9204,9 +9238,9 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                     elem,
                     XML_ERR_INTERNAL_ERROR,
                     b"Text element has children !\n\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 return 0 as std::ffi::c_int;
             }
@@ -9216,9 +9250,9 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                     elem,
                     XML_ERR_INTERNAL_ERROR,
                     b"Text element has namespace !\n\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 return 0 as std::ffi::c_int;
             }
@@ -9228,9 +9262,9 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                     elem,
                     XML_ERR_INTERNAL_ERROR,
                     b"Text element has no content !\n\0" as *const u8 as *const std::ffi::c_char,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 return 0 as std::ffi::c_int;
             }
@@ -9244,9 +9278,9 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                 elem,
                 XML_ERR_INTERNAL_ERROR,
                 b"Entity element not expected\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as std::ffi::c_int;
         }
@@ -9256,9 +9290,9 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                 elem,
                 XML_ERR_INTERNAL_ERROR,
                 b"Notation element not expected\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as std::ffi::c_int;
         }
@@ -9268,9 +9302,9 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                 elem,
                 XML_ERR_INTERNAL_ERROR,
                 b"Document element not expected\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as std::ffi::c_int;
         }
@@ -9280,9 +9314,9 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                 elem,
                 XML_ERR_INTERNAL_ERROR,
                 b"HTML Document not expected\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as std::ffi::c_int;
         }
@@ -9293,9 +9327,9 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                 elem,
                 XML_ERR_INTERNAL_ERROR,
                 b"unknown element type\n\0" as *const u8 as *const std::ffi::c_char,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return 0 as std::ffi::c_int;
         }
@@ -9313,8 +9347,8 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                     XML_DTD_UNKNOWN_ELEM,
                     b"No declaration for element %s\n\0" as *const u8 as *const std::ffi::c_char,
                     (*elem).name,
-                    0 as *const xmlChar,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 return 0 as std::ffi::c_int;
             }
@@ -9327,8 +9361,8 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                         b"Element %s was declared EMPTY this one has content\n\0" as *const u8
                             as *const std::ffi::c_char,
                         (*elem).name,
-                        0 as *const xmlChar,
-                        0 as *const xmlChar,
+                        NULL as *const xmlChar,
+                        NULL as *const xmlChar,
                     );
                     ret = 0 as std::ffi::c_int;
                 }
@@ -9347,8 +9381,8 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                             b"Element %s was declared #PCDATA but contains non text nodes\n\0"
                                 as *const u8 as *const std::ffi::c_char,
                             (*elem).name,
-                            0 as *const xmlChar,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                     }
                 } else {
@@ -9400,11 +9434,11 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                                                 as std::ffi::c_uint
                                     {
                                         xmlErrValid(
-                                            0 as xmlValidCtxtPtr,
+                                            NULL as xmlValidCtxtPtr,
                                             XML_DTD_MIXED_CORRUPT,
                                             b"Internal: MIXED struct corrupted\n\0" as *const u8
                                                 as *const std::ffi::c_char,
-                                            0 as *const std::ffi::c_char,
+                                            NULL as *const std::ffi::c_char,
                                         );
                                         break;
                                     }
@@ -9461,7 +9495,7 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                                                 XML_DTD_MIXED_CORRUPT,
                                                 b"Internal: MIXED struct corrupted\n\0" as *const u8
                                                     as *const std::ffi::c_char,
-                                                0 as *const std::ffi::c_char,
+                                                NULL as *const std::ffi::c_char,
                                             );
                                             break;
                                         }
@@ -9476,7 +9510,7 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                                                 as *const u8 as *const std::ffi::c_char,
                                             name,
                                             (*elem).name,
-                                            0 as *const xmlChar,
+                                            NULL as *const xmlChar,
                                         );
                                         ret = 0 as std::ffi::c_int;
                                     }
@@ -9501,7 +9535,6 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                                 || *content as std::ffi::c_int == 0xd as std::ffi::c_int
                             {
                                 content = content.offset(1);
-                                content;
                             }
                             if *content as std::ffi::c_int == 0 as std::ffi::c_int {
                                 xmlErrValidNode(
@@ -9511,8 +9544,8 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                                     b"standalone: %s declared in the external subset contains white spaces nodes\n\0"
                                         as *const u8 as *const std::ffi::c_char,
                                     (*elem).name,
-                                    0 as *const xmlChar,
-                                    0 as *const xmlChar,
+                                    NULL as *const xmlChar,
+                                    NULL as *const xmlChar,
                                 );
                                 ret = 0 as std::ffi::c_int;
                                 break;
@@ -9621,7 +9654,7 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                                     as *const std::ffi::c_char,
                                 (*elem).name,
                                 (*attr).name,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             ret = 0 as std::ffi::c_int;
                         } else {
@@ -9683,8 +9716,8 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                                 b"Element %s namespace name for default namespace does not match the DTD\n\0"
                                     as *const u8 as *const std::ffi::c_char,
                                 (*elem).name,
-                                0 as *const xmlChar,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             ret = 0 as std::ffi::c_int;
                         }
@@ -9712,7 +9745,7 @@ pub unsafe extern "C" fn xmlValidateOneElement(
                                     as *const std::ffi::c_char,
                                 (*elem).name,
                                 (*ns_2).prefix,
-                                0 as *const xmlChar,
+                                NULL as *const xmlChar,
                             );
                             ret = 0 as std::ffi::c_int;
                         }
@@ -9745,7 +9778,7 @@ pub unsafe extern "C" fn xmlValidateRoot(
             ctxt,
             XML_DTD_NO_ROOT,
             b"no root element\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
         );
         return 0 as std::ffi::c_int;
     }
@@ -9761,7 +9794,7 @@ pub unsafe extern "C" fn xmlValidateRoot(
                     50 as std::ffi::c_int,
                 );
                 if fullname.is_null() {
-                    xmlVErrMemory(ctxt, 0 as *const std::ffi::c_char);
+                    xmlVErrMemory(ctxt, NULL as *const std::ffi::c_char);
                     return 0 as std::ffi::c_int;
                 }
                 ret = xmlStrEqual((*(*doc).intSubset).name, fullname);
@@ -9796,7 +9829,7 @@ pub unsafe extern "C" fn xmlValidateRoot(
                                 as *const std::ffi::c_char,
                             (*root).name,
                             (*(*doc).intSubset).name,
-                            0 as *const xmlChar,
+                            NULL as *const xmlChar,
                         );
                         return 0 as std::ffi::c_int;
                     }
@@ -9857,8 +9890,14 @@ pub unsafe extern "C" fn xmlValidateElement(
         ns = (*elem).nsDef as xmlNsPtr;
         while !ns.is_null() {
             if ((*elem).ns).is_null() {
-                ret &=
-                    xmlValidateOneNamespace(ctxt, doc, elem, 0 as *const xmlChar, ns, (*ns).href);
+                ret &= xmlValidateOneNamespace(
+                    ctxt,
+                    doc,
+                    elem,
+                    NULL as *const xmlChar,
+                    ns,
+                    (*ns).href,
+                );
             } else {
                 ret &=
                     xmlValidateOneNamespace(ctxt, doc, elem, (*(*elem).ns).prefix, ns, (*ns).href);
@@ -9890,7 +9929,7 @@ unsafe extern "C" fn xmlValidateRef(
     attr = (*ref_0).attr;
     if attr.is_null() {
         let mut dup: *mut xmlChar = 0 as *mut xmlChar;
-        let mut str: *mut xmlChar = 0 as *mut xmlChar;
+        let mut str: *mut xmlChar = NULL as *mut xmlChar;
         let mut cur: *mut xmlChar = 0 as *mut xmlChar;
         let mut save: xmlChar = 0;
         dup = xmlStrdup(name);
@@ -9908,7 +9947,6 @@ unsafe extern "C" fn xmlValidateRef(
                     || *cur as std::ffi::c_int == 0xd as std::ffi::c_int)
             {
                 cur = cur.offset(1);
-                cur;
             }
             save = *cur;
             *cur = 0 as xmlChar;
@@ -9916,7 +9954,7 @@ unsafe extern "C" fn xmlValidateRef(
             if id.is_null() {
                 xmlErrValidNodeNr(
                     ctxt,
-                    0 as xmlNodePtr,
+                    NULL as xmlNodePtr,
                     XML_DTD_UNKNOWN_ID,
                     b"attribute %s line %d references an unknown ID \"%s\"\n\0" as *const u8
                         as *const std::ffi::c_char,
@@ -9936,7 +9974,6 @@ unsafe extern "C" fn xmlValidateRef(
                 || *cur as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 cur = cur.offset(1);
-                cur;
             }
         }
         xmlFree.expect("non-null function pointer")(dup as *mut std::ffi::c_void);
@@ -9953,7 +9990,7 @@ unsafe extern "C" fn xmlValidateRef(
                     as *const std::ffi::c_char,
                 (*attr).name,
                 name,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             (*ctxt).valid = 0 as std::ffi::c_int;
         }
@@ -9961,7 +9998,7 @@ unsafe extern "C" fn xmlValidateRef(
         == XML_ATTRIBUTE_IDREFS as std::ffi::c_int as std::ffi::c_uint
     {
         let mut dup_0: *mut xmlChar = 0 as *mut xmlChar;
-        let mut str_0: *mut xmlChar = 0 as *mut xmlChar;
+        let mut str_0: *mut xmlChar = NULL as *mut xmlChar;
         let mut cur_0: *mut xmlChar = 0 as *mut xmlChar;
         let mut save_0: xmlChar = 0;
         dup_0 = xmlStrdup(name);
@@ -9983,7 +10020,6 @@ unsafe extern "C" fn xmlValidateRef(
                     || *cur_0 as std::ffi::c_int == 0xd as std::ffi::c_int)
             {
                 cur_0 = cur_0.offset(1);
-                cur_0;
             }
             save_0 = *cur_0;
             *cur_0 = 0 as xmlChar;
@@ -9997,7 +10033,7 @@ unsafe extern "C" fn xmlValidateRef(
                         as *const std::ffi::c_char,
                     (*attr).name,
                     str_0,
-                    0 as *const xmlChar,
+                    NULL as *const xmlChar,
                 );
                 (*ctxt).valid = 0 as std::ffi::c_int;
             }
@@ -10011,7 +10047,6 @@ unsafe extern "C" fn xmlValidateRef(
                 || *cur_0 as std::ffi::c_int == 0xd as std::ffi::c_int
             {
                 cur_0 = cur_0.offset(1);
-                cur_0;
             }
         }
         xmlFree.expect("non-null function pointer")(dup_0 as *mut std::ffi::c_void);
@@ -10071,7 +10106,7 @@ pub unsafe extern "C" fn xmlValidateDocumentFinal(
             ctxt,
             XML_DTD_NO_DOC,
             b"xmlValidateDocumentFinal: doc == NULL\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
         );
         return 0 as std::ffi::c_int;
     }
@@ -10115,7 +10150,7 @@ pub unsafe extern "C" fn xmlValidateDtd(
     oldExt = (*doc).extSubset as xmlDtdPtr;
     oldInt = (*doc).intSubset as xmlDtdPtr;
     (*doc).extSubset = dtd as *mut _xmlDtd;
-    (*doc).intSubset = 0 as *mut _xmlDtd;
+    (*doc).intSubset = NULL as *mut _xmlDtd;
     ret = xmlValidateRoot(ctxt, doc);
     if ret == 0 as std::ffi::c_int {
         (*doc).extSubset = oldExt as *mut _xmlDtd;
@@ -10124,11 +10159,11 @@ pub unsafe extern "C" fn xmlValidateDtd(
     }
     if !((*doc).ids).is_null() {
         xmlFreeIDTable((*doc).ids as xmlIDTablePtr);
-        (*doc).ids = 0 as *mut std::ffi::c_void;
+        (*doc).ids = NULL as *mut std::ffi::c_void;
     }
     if !((*doc).refs).is_null() {
         xmlFreeRefTable((*doc).refs as xmlRefTablePtr);
-        (*doc).refs = 0 as *mut std::ffi::c_void;
+        (*doc).refs = NULL as *mut std::ffi::c_void;
     }
     root = xmlDocGetRootElement(doc as *const xmlDoc);
     ret = xmlValidateElement(ctxt, doc, root);
@@ -10171,7 +10206,7 @@ unsafe extern "C" fn xmlValidateAttributeCallback(
     let mut ctxt: xmlValidCtxtPtr = data as xmlValidCtxtPtr;
     let mut ret: std::ffi::c_int = 0;
     let mut doc: xmlDocPtr = 0 as *mut xmlDoc;
-    let mut elem: xmlElementPtr = 0 as xmlElementPtr;
+    let mut elem: xmlElementPtr = NULL as xmlElementPtr;
     if cur.is_null() {
         return;
     }
@@ -10238,13 +10273,13 @@ unsafe extern "C" fn xmlValidateAttributeCallback(
         if elem.is_null() {
             xmlErrValidNode(
                 ctxt,
-                0 as xmlNodePtr,
+                NULL as xmlNodePtr,
                 XML_DTD_UNKNOWN_ELEM,
                 b"attribute %s: could not find decl for element %s\n\0" as *const u8
                     as *const std::ffi::c_char,
                 (*cur).name,
                 (*cur).elem,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             return;
         }
@@ -10253,13 +10288,13 @@ unsafe extern "C" fn xmlValidateAttributeCallback(
         {
             xmlErrValidNode(
                 ctxt,
-                0 as xmlNodePtr,
+                NULL as xmlNodePtr,
                 XML_DTD_EMPTY_NOTATION,
                 b"NOTATION attribute %s declared for EMPTY element %s\n\0" as *const u8
                     as *const std::ffi::c_char,
                 (*cur).name,
                 (*cur).elem,
-                0 as *const xmlChar,
+                NULL as *const xmlChar,
             );
             (*ctxt).valid = 0 as std::ffi::c_int;
         }
@@ -10362,7 +10397,7 @@ pub unsafe extern "C" fn xmlValidateDocument(
             ctxt,
             XML_DTD_NO_DTD,
             b"no DTD found!\n\0" as *const u8 as *const std::ffi::c_char,
-            0 as *const std::ffi::c_char,
+            NULL as *const std::ffi::c_char,
         );
         return 0 as std::ffi::c_int;
     }
@@ -10385,7 +10420,7 @@ pub unsafe extern "C" fn xmlValidateDocument(
                 return 0 as std::ffi::c_int;
             }
         } else {
-            sysID = 0 as *mut xmlChar;
+            sysID = NULL as *mut xmlChar;
         }
         (*doc).extSubset =
             xmlParseDTD((*(*doc).intSubset).ExternalID, sysID as *const xmlChar) as *mut _xmlDtd;
@@ -10415,11 +10450,11 @@ pub unsafe extern "C" fn xmlValidateDocument(
     }
     if !((*doc).ids).is_null() {
         xmlFreeIDTable((*doc).ids as xmlIDTablePtr);
-        (*doc).ids = 0 as *mut std::ffi::c_void;
+        (*doc).ids = NULL as *mut std::ffi::c_void;
     }
     if !((*doc).refs).is_null() {
         xmlFreeRefTable((*doc).refs as xmlRefTablePtr);
-        (*doc).refs = 0 as *mut std::ffi::c_void;
+        (*doc).refs = NULL as *mut std::ffi::c_void;
     }
     ret = xmlValidateDtdFinal(ctxt, doc);
     if xmlValidateRoot(ctxt, doc) == 0 {
@@ -10457,7 +10492,6 @@ pub unsafe extern "C" fn xmlValidGetPotentialChildren(
                     return *len;
                 }
                 i += 1;
-                i;
             }
             let fresh17 = *len;
             *len = *len + 1;
@@ -10471,7 +10505,6 @@ pub unsafe extern "C" fn xmlValidGetPotentialChildren(
                     return *len;
                 }
                 i += 1;
-                i;
             }
             let fresh19 = *len;
             *len = *len + 1;
@@ -10826,20 +10859,20 @@ pub unsafe extern "C" fn xmlValidGetValidElements(
     prev_next = (if !prev.is_null() {
         (*prev).next
     } else {
-        0 as *mut _xmlNode
+        NULL as *mut _xmlNode
     }) as *mut xmlNode;
     next_prev = (if !next.is_null() {
         (*next).prev
     } else {
-        0 as *mut _xmlNode
+        NULL as *mut _xmlNode
     }) as *mut xmlNode;
     parent_childs = (*parent).children as *mut xmlNode;
     parent_last = (*parent).last as *mut xmlNode;
     test_node = xmlNewDocNode(
         (*ref_node).doc as xmlDocPtr,
-        0 as xmlNsPtr,
+        NULL as xmlNsPtr,
         b"<!dummy?>\0" as *const u8 as *const std::ffi::c_char as *mut xmlChar,
-        0 as *const xmlChar,
+        NULL as *const xmlChar,
     ) as *mut xmlNode;
     if test_node.is_null() {
         return -(1 as std::ffi::c_int);
@@ -10876,7 +10909,6 @@ pub unsafe extern "C" fn xmlValidGetValidElements(
                     break;
                 }
                 j += 1;
-                j;
             }
             let fresh21 = nb_valid_elements;
             nb_valid_elements = nb_valid_elements + 1;
@@ -10887,7 +10919,6 @@ pub unsafe extern "C" fn xmlValidGetValidElements(
             }
         }
         i += 1;
-        i;
     }
     if !prev.is_null() {
         (*prev).next = prev_next as *mut _xmlNode;
