@@ -628,55 +628,55 @@ pub mod encoding_h {
         ) -> std::ffi::c_int,
     >;
     #[c2rust::src_loc = "61:5"]
-    pub const XML_CHAR_ENCODING_UTF8: C2RustUnnamed_2 = 1;
+    pub const XML_CHAR_ENCODING_UTF8: C2RustUnnamed_2x = 1;
     #[c2rust::src_loc = "58:9"]
-    pub type C2RustUnnamed_2 = std::ffi::c_int;
+    pub type C2RustUnnamed_2x = std::ffi::c_int;
     #[c2rust::src_loc = "82:5"]
-    pub const XML_CHAR_ENCODING_ASCII: C2RustUnnamed_2 = 22;
+    pub const XML_CHAR_ENCODING_ASCII: C2RustUnnamed_2x = 22;
     #[c2rust::src_loc = "81:5"]
-    pub const XML_CHAR_ENCODING_EUC_JP: C2RustUnnamed_2 = 21;
+    pub const XML_CHAR_ENCODING_EUC_JP: C2RustUnnamed_2x = 21;
     #[c2rust::src_loc = "80:5"]
-    pub const XML_CHAR_ENCODING_SHIFT_JIS: C2RustUnnamed_2 = 20;
+    pub const XML_CHAR_ENCODING_SHIFT_JIS: C2RustUnnamed_2x = 20;
     #[c2rust::src_loc = "79:5"]
-    pub const XML_CHAR_ENCODING_2022_JP: C2RustUnnamed_2 = 19;
+    pub const XML_CHAR_ENCODING_2022_JP: C2RustUnnamed_2x = 19;
     #[c2rust::src_loc = "78:5"]
-    pub const XML_CHAR_ENCODING_8859_9: C2RustUnnamed_2 = 18;
+    pub const XML_CHAR_ENCODING_8859_9: C2RustUnnamed_2x = 18;
     #[c2rust::src_loc = "77:5"]
-    pub const XML_CHAR_ENCODING_8859_8: C2RustUnnamed_2 = 17;
+    pub const XML_CHAR_ENCODING_8859_8: C2RustUnnamed_2x = 17;
     #[c2rust::src_loc = "76:5"]
-    pub const XML_CHAR_ENCODING_8859_7: C2RustUnnamed_2 = 16;
+    pub const XML_CHAR_ENCODING_8859_7: C2RustUnnamed_2x = 16;
     #[c2rust::src_loc = "75:5"]
-    pub const XML_CHAR_ENCODING_8859_6: C2RustUnnamed_2 = 15;
+    pub const XML_CHAR_ENCODING_8859_6: C2RustUnnamed_2x = 15;
     #[c2rust::src_loc = "74:5"]
-    pub const XML_CHAR_ENCODING_8859_5: C2RustUnnamed_2 = 14;
+    pub const XML_CHAR_ENCODING_8859_5: C2RustUnnamed_2x = 14;
     #[c2rust::src_loc = "73:5"]
-    pub const XML_CHAR_ENCODING_8859_4: C2RustUnnamed_2 = 13;
+    pub const XML_CHAR_ENCODING_8859_4: C2RustUnnamed_2x = 13;
     #[c2rust::src_loc = "72:5"]
-    pub const XML_CHAR_ENCODING_8859_3: C2RustUnnamed_2 = 12;
+    pub const XML_CHAR_ENCODING_8859_3: C2RustUnnamed_2x = 12;
     #[c2rust::src_loc = "71:5"]
-    pub const XML_CHAR_ENCODING_8859_2: C2RustUnnamed_2 = 11;
+    pub const XML_CHAR_ENCODING_8859_2: C2RustUnnamed_2x = 11;
     #[c2rust::src_loc = "70:5"]
-    pub const XML_CHAR_ENCODING_8859_1: C2RustUnnamed_2 = 10;
+    pub const XML_CHAR_ENCODING_8859_1: C2RustUnnamed_2x = 10;
     #[c2rust::src_loc = "69:5"]
-    pub const XML_CHAR_ENCODING_UCS2: C2RustUnnamed_2 = 9;
+    pub const XML_CHAR_ENCODING_UCS2: C2RustUnnamed_2x = 9;
     #[c2rust::src_loc = "68:5"]
-    pub const XML_CHAR_ENCODING_UCS4_3412: C2RustUnnamed_2 = 8;
+    pub const XML_CHAR_ENCODING_UCS4_3412: C2RustUnnamed_2x = 8;
     #[c2rust::src_loc = "67:5"]
-    pub const XML_CHAR_ENCODING_UCS4_2143: C2RustUnnamed_2 = 7;
+    pub const XML_CHAR_ENCODING_UCS4_2143: C2RustUnnamed_2x = 7;
     #[c2rust::src_loc = "66:5"]
-    pub const XML_CHAR_ENCODING_EBCDIC: C2RustUnnamed_2 = 6;
+    pub const XML_CHAR_ENCODING_EBCDIC: C2RustUnnamed_2x = 6;
     #[c2rust::src_loc = "65:5"]
-    pub const XML_CHAR_ENCODING_UCS4BE: C2RustUnnamed_2 = 5;
+    pub const XML_CHAR_ENCODING_UCS4BE: C2RustUnnamed_2x = 5;
     #[c2rust::src_loc = "64:5"]
-    pub const XML_CHAR_ENCODING_UCS4LE: C2RustUnnamed_2 = 4;
+    pub const XML_CHAR_ENCODING_UCS4LE: C2RustUnnamed_2x = 4;
     #[c2rust::src_loc = "63:5"]
-    pub const XML_CHAR_ENCODING_UTF16BE: C2RustUnnamed_2 = 3;
+    pub const XML_CHAR_ENCODING_UTF16BE: C2RustUnnamed_2x = 3;
     #[c2rust::src_loc = "62:5"]
-    pub const XML_CHAR_ENCODING_UTF16LE: C2RustUnnamed_2 = 2;
+    pub const XML_CHAR_ENCODING_UTF16LE: C2RustUnnamed_2x = 2;
     #[c2rust::src_loc = "60:5"]
-    pub const XML_CHAR_ENCODING_NONE: C2RustUnnamed_2 = 0;
+    pub const XML_CHAR_ENCODING_NONE: C2RustUnnamed_2x = 0;
     #[c2rust::src_loc = "59:5"]
-    pub const XML_CHAR_ENCODING_ERROR: C2RustUnnamed_2 = -1;
+    pub const XML_CHAR_ENCODING_ERROR: C2RustUnnamed_2x = -1;
     use super::iconv_h::iconv_t;
 }
 #[c2rust::header_src = "/usr/include/iconv.h:34"]
@@ -3470,7 +3470,7 @@ pub use self::FILE_h::FILE;
 pub use self::__stddef_ptrdiff_t_h::ptrdiff_t;
 pub use self::encoding_h::{
     _xmlCharEncodingHandler, xmlCharEncodingHandler, xmlCharEncodingHandlerPtr,
-    xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc, C2RustUnnamed_2,
+    xmlCharEncodingInputFunc, xmlCharEncodingOutputFunc, C2RustUnnamed_2x,
     XML_CHAR_ENCODING_2022_JP, XML_CHAR_ENCODING_8859_1, XML_CHAR_ENCODING_8859_2,
     XML_CHAR_ENCODING_8859_3, XML_CHAR_ENCODING_8859_4, XML_CHAR_ENCODING_8859_5,
     XML_CHAR_ENCODING_8859_6, XML_CHAR_ENCODING_8859_7, XML_CHAR_ENCODING_8859_8,
