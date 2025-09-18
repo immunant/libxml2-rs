@@ -2427,9 +2427,6 @@ pub mod timsort_h {
         pub alloc: size_t,
         pub storage: *mut xmlNodePtr,
     }
-    #[c2rust::src_loc = "78:9"]
-    pub const CLZ: unsafe extern "C" fn(std::ffi::c_ulonglong) -> std::ffi::c_int =
-        unsafe { __builtin_clzll };
     #[inline]
     #[c2rust::src_loc = "129:1"]
     pub unsafe extern "C" fn compute_minrun(size: uint64_t) -> std::ffi::c_int {
@@ -3257,7 +3254,7 @@ pub use self::timsort_h::{
     libxml_domnode_binary_insertion_sort_start, libxml_domnode_check_invariant,
     libxml_domnode_count_run, libxml_domnode_reverse_elements, libxml_domnode_tim_sort,
     libxml_domnode_tim_sort_collapse, libxml_domnode_tim_sort_merge,
-    libxml_domnode_tim_sort_resize, CLZ, PUSH_NEXT, TEMP_STORAGE_T, TIM_SORT_RUN_T,
+    libxml_domnode_tim_sort_resize, PUSH_NEXT, TEMP_STORAGE_T, TIM_SORT_RUN_T,
 };
 pub use self::types_h::{__int32_t, __off64_t, __off_t, __uint64_t};
 use self::valid_h::xmlGetID;
